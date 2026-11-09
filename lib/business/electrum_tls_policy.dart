@@ -46,3 +46,20 @@ bool hasElectrumCertificateException({
 String normalizeElectrumCertificateServer(String server) {
   return parseNodeUrl(server).toLowerCase();
 }
+
+/// Certificate exceptions to keep from settings saved by versions that exempted
+/// [implicitException] without asking; the user accepted every other entry.
+List<String> carryOverCertificateExceptions(
+  Object? legacy, {
+  required String implicitException,
+}) {
+  if (legacy is! List) {
+    return [];
+  }
+
+  final dropped = normalizeElectrumCertificateServer(implicitException);
+  return [
+    for (final server in legacy.whereType<String>())
+      if (normalizeElectrumCertificateServer(server) != dropped) server,
+  ];
+}

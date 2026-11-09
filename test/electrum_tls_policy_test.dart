@@ -76,4 +76,28 @@ void main() {
       });
     }
   });
+
+  group('carryOverCertificateExceptions', () {
+    const implicit = 'ssl://electrum.bitaroo.net:50002';
+    const accepted = 'ssl://node.example.com:50002';
+
+    for (final (name, legacy, expected) in [
+      ('drops the implicit exception', [implicit, accepted], [accepted]),
+      ('drops it in another spelling', ['Electrum.Bitaroo.net:50002'], []),
+      ('keeps exceptions the user accepted', [accepted], [accepted]),
+      ('missing legacy key', null, []),
+      ('malformed legacy value', 'not a list', []),
+      ('skips non-string entries', [accepted, 1, null], [accepted]),
+    ]) {
+      test(name, () {
+        expect(
+          carryOverCertificateExceptions(
+            legacy,
+            implicitException: implicit,
+          ),
+          expected,
+        );
+      });
+    }
+  });
 }

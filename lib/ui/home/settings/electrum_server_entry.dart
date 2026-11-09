@@ -23,6 +23,49 @@ import 'package:tor/tor.dart';
 
 enum ElectrumServerEntryState { pending, valid, invalid }
 
+/// Shows the invalid-certificate warning; true when the user connects anyway.
+Future<bool> confirmInvalidCertificate(BuildContext context) {
+  final completer = Completer<bool>();
+  showEnvoyPopUp(
+    context,
+    S().privacy_invalidCertificateModal_content,
+    S().privacy_invalidCertificateModal_connectAnyway,
+    (ctx) {
+      Navigator.of(ctx).pop();
+      completer.complete(true);
+    },
+    title: S().privacy_invalidCertificateModal_header,
+    secondaryButtonLabel: S().component_back,
+    onSecondaryButtonTap: (ctx) {
+      Navigator.of(ctx).pop();
+      completer.complete(false);
+    },
+    icon: EnvoyIcons.info,
+    dismissible: false,
+    showCloseButton: false,
+  );
+  return completer.future;
+}
+
+/// Warns before switching to a public server with a self-signed certificate
+/// and saves the exception once the user accepts; false when they go back.
+Future<bool> confirmPublicServerCertificate(
+  BuildContext context,
+  PublicServer server,
+) async {
+  if (!server.selfSignedCertificate ||
+      Settings().hasCertificateException(server.address)) {
+    return true;
+  }
+
+  if (!await confirmInvalidCertificate(context)) {
+    return false;
+  }
+
+  Settings().addSkipCertValidation(server.address);
+  return true;
+}
+
 class ElectrumServerEntry extends ConsumerStatefulWidget {
   final Function(String) setter;
   final String Function() getter;
@@ -302,26 +345,7 @@ class _ElectrumServerEntryState extends ConsumerState<ElectrumServerEntry> {
 
   Future<bool> _showCertErrorDialog() async {
     if (!mounted) return false;
-    final completer = Completer<bool>();
-    showEnvoyPopUp(
-      context,
-      S().privacy_invalidCertificateModal_content,
-      S().privacy_invalidCertificateModal_connectAnyway,
-      (ctx) {
-        Navigator.of(ctx).pop();
-        completer.complete(true);
-      },
-      title: S().privacy_invalidCertificateModal_header,
-      secondaryButtonLabel: S().component_back,
-      onSecondaryButtonTap: (ctx) {
-        Navigator.of(ctx).pop();
-        completer.complete(false);
-      },
-      icon: EnvoyIcons.info,
-      dismissible: false,
-      showCloseButton: false,
-    );
-    return completer.future;
+    return confirmInvalidCertificate(context);
   }
 
   Future<void> _checkEsploraServer(String address) async {

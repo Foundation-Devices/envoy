@@ -44,6 +44,7 @@ class _AdvancedSettingsOptionsState
   bool _betterPerformance = !Settings().torEnabled();
   bool _showPersonalNodeTextField = getInitialElectrumDropdownIndex() == 1;
   bool _showPersonalExplorerTextField = !Settings().usingDefaultBlockExplorer;
+  final _nodeDropdownKey = GlobalKey<EnvoyDropdownState>();
 
   @override
   Widget build(BuildContext context) {
@@ -326,6 +327,7 @@ class _AdvancedSettingsOptionsState
                                   Material(
                                     color: Colors.transparent,
                                     child: EnvoyDropdown(
+                                      key: _nodeDropdownKey,
                                       openAbove: true,
                                       initialIndex:
                                           getInitialElectrumDropdownIndex(),
@@ -482,9 +484,18 @@ class _AdvancedSettingsOptionsState
   }
 
   Future<void> _handleDropdownChange(EnvoyDropdownOption newOption) async {
-    setState(() {
-      _showPersonalNodeTextField = newOption.value == "personalNode";
-    });
+    if (newOption.value == "bitaroo" &&
+        !await confirmPublicServerCertificate(context, PublicServer.bitaroo)) {
+      // Back: show the server that is still in use.
+      _nodeDropdownKey.currentState
+          ?.setSelectedIndex(getInitialElectrumDropdownIndex());
+      return;
+    }
+    if (mounted) {
+      setState(() {
+        _showPersonalNodeTextField = newOption.value == "personalNode";
+      });
+    }
 
     if (newOption.value == "break") {
       return;

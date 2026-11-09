@@ -40,6 +40,7 @@ class PrivacyCardState extends ConsumerState<PrivacyCard> {
   bool _showPersonalNodeTextField = getInitialElectrumDropdownIndex() == 1;
   bool _showPersonalExplorerTextField = !Settings().usingDefaultBlockExplorer;
   bool _betterPerformance = !Settings().torEnabled();
+  final _nodeDropdownKey = GlobalKey<EnvoyDropdownState>();
 
   bool? _useLocalAuth = false;
   final ScrollController _scrollController = ScrollController();
@@ -83,13 +84,22 @@ class PrivacyCardState extends ConsumerState<PrivacyCard> {
     }
   }
 
-  void _handleDropdownChange(EnvoyDropdownOption newOption) {
+  Future<void> _handleDropdownChange(EnvoyDropdownOption newOption) async {
     if (newOption.value == "break") {
       return;
     }
-    setState(() {
-      _showPersonalNodeTextField = newOption.value == "personalNode";
-    });
+    if (newOption.value == "bitaroo" &&
+        !await confirmPublicServerCertificate(context, PublicServer.bitaroo)) {
+      // Back: show the server that is still in use.
+      _nodeDropdownKey.currentState
+          ?.setSelectedIndex(getInitialElectrumDropdownIndex());
+      return;
+    }
+    if (mounted) {
+      setState(() {
+        _showPersonalNodeTextField = newOption.value == "personalNode";
+      });
+    }
 
     if (newOption.value == "foundation") {
       Settings().useDefaultElectrumServer(true);
@@ -252,6 +262,7 @@ class PrivacyCardState extends ConsumerState<PrivacyCard> {
                       ),
                       const SizedBox(height: EnvoySpacing.medium2),
                       EnvoyDropdown(
+                        key: _nodeDropdownKey,
                         initialIndex: getInitialElectrumDropdownIndex(),
                         options: [
                           EnvoyDropdownOption(
