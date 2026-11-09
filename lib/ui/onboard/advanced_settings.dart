@@ -487,8 +487,11 @@ class _AdvancedSettingsOptionsState
     if (newOption.value == "bitaroo" &&
         !await confirmPublicServerCertificate(context, PublicServer.bitaroo)) {
       // Back: show the server that is still in use.
-      _nodeDropdownKey.currentState
-          ?.setSelectedIndex(getInitialElectrumDropdownIndex());
+      final index = getInitialElectrumDropdownIndex();
+      _nodeDropdownKey.currentState?.setSelectedIndex(index);
+      if (mounted) {
+        setState(() => _showPersonalNodeTextField = index == 1);
+      }
       return;
     }
     if (mounted) {

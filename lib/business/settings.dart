@@ -238,7 +238,7 @@ class Settings extends ChangeNotifier {
   }
 
   // A new key, so restore() can tell settings saved before the Bitaroo fix.
-  @JsonKey(name: "certificateExceptions", defaultValue: [])
+  @JsonKey(name: certificateExceptionsKey, defaultValue: [])
   List<String> skipCertValidationServers = [];
 
   bool hasCertificateException(String server) {
@@ -611,25 +611,23 @@ class Settings extends ChangeNotifier {
         json["usingDefaultElectrumServer"] = true;
       }
 
-      // Older versions exempted Bitaroo without asking. Carry the other
-      // exceptions over to the new key once and drop that one.
-      json.putIfAbsent(
-        "certificateExceptions",
-        () => carryOverCertificateExceptions(
-          json["skipCertValidationServers"],
-          implicitException: PublicServer.bitaroo.address,
-        ),
+      final keepCurrentNode = fromBackup &&
+          (Settings().nodeChangedInAdvanced || Settings().torChangedInAdvanced);
+
+      // Older versions exempted Bitaroo without asking. A node kept from
+      // Advanced settings keeps the exception the user accepted for it.
+      migrateCertificateExceptions(
+        json,
+        implicitException: PublicServer.bitaroo.address,
+        keep: keepCurrentNode ? Settings().skipCertValidationServers : const [],
       );
 
-      if (fromBackup) {
-        if (Settings().nodeChangedInAdvanced ||
-            Settings().torChangedInAdvanced) {
-          json["usingTor"] = Settings().usingTor;
-          json["usingDefaultElectrumServer"] =
-              Settings().usingDefaultElectrumServer;
-          json["selectedElectrumAddress"] = Settings().selectedElectrumAddress;
-          json["personalElectrumAddress"] = Settings().personalElectrumAddress;
-        }
+      if (keepCurrentNode) {
+        json["usingTor"] = Settings().usingTor;
+        json["usingDefaultElectrumServer"] =
+            Settings().usingDefaultElectrumServer;
+        json["selectedElectrumAddress"] = Settings().selectedElectrumAddress;
+        json["personalElectrumAddress"] = Settings().personalElectrumAddress;
       }
       Settings.fromJson(json);
     }

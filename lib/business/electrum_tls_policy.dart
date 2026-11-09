@@ -47,19 +47,26 @@ String normalizeElectrumCertificateServer(String server) {
   return parseNodeUrl(server).toLowerCase();
 }
 
-/// Certificate exceptions to keep from settings saved by versions that exempted
-/// [implicitException] without asking; the user accepted every other entry.
-List<String> carryOverCertificateExceptions(
-  Object? legacy, {
-  required String implicitException,
-}) {
-  if (legacy is! List) {
-    return [];
-  }
+const certificateExceptionsKey = "certificateExceptions";
 
+/// Updates the certificate exceptions in saved settings [json]. A list saved by
+/// older versions moves to [certificateExceptionsKey] without
+/// [implicitException], which they added without asking; [keep] is added.
+void migrateCertificateExceptions(
+  Map<String, dynamic> json, {
+  required String implicitException,
+  Iterable<String> keep = const [],
+}) {
   final dropped = normalizeElectrumCertificateServer(implicitException);
-  return [
-    for (final server in legacy.whereType<String>())
-      if (normalizeElectrumCertificateServer(server) != dropped) server,
-  ];
+  final saved = json.putIfAbsent(
+    certificateExceptionsKey,
+    () => [
+      for (final server in _strings(json["skipCertValidationServers"]))
+        if (normalizeElectrumCertificateServer(server) != dropped) server,
+    ],
+  );
+  json[certificateExceptionsKey] = {..._strings(saved), ...keep}.toList();
 }
+
+Iterable<String> _strings(Object? value) =>
+    value is List ? value.whereType<String>() : const [];
