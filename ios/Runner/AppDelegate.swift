@@ -12,6 +12,7 @@ private let sdCardEventChannel = "sd_card_events"
 private var eventSink: FlutterEventSink? = nil
 
 private var folderAccessResult: FlutterResult? = nil
+private var returnSelectedFolderPath = false
 
 private let appGroupID = "group.com.foundationdevices.envoy"
 
@@ -84,8 +85,9 @@ func getSdCardBookmark() -> URL {
                     result(FlutterError(code: "param", message: "data or format error", details: nil))
                 }
             case "prompt_folder_access":
-                folderAccessResult = result
-                self.promptUserForFolderAccess()
+                self.promptUserForFolderAccess(result: result)
+            case "pick_local_prime_firmware_folder":
+                self.promptUserForFolderAccess(result: result, returnPath: true)
             case "get_time_zone":
                 result(TimeZone.current.identifier)
             case "access_folder":
@@ -204,16 +206,29 @@ func getSdCardBookmark() -> URL {
 
     // MARK: - Folder access
     
-    private func promptUserForFolderAccess() {
+    private func promptUserForFolderAccess(result: @escaping FlutterResult, returnPath: Bool = false) {
+        guard folderAccessResult == nil else {
+            result(
+                FlutterError(
+                    code: "picker_active",
+                    message: "A folder selection is already active.",
+                    details: nil
+                )
+            )
+            return
+        }
+
+        folderAccessResult = result
+        returnSelectedFolderPath = returnPath
+
         guard let controller = flutterViewController else {
-            folderAccessResult?(
+            finishFolderAccess(
                 FlutterError(
                     code: "SCENE_UNAVAILABLE",
                     message: "The Envoy window is not available.",
                     details: nil
                 )
             )
-            folderAccessResult = nil
             return
         }
         
@@ -230,7 +245,12 @@ func getSdCardBookmark() -> URL {
     
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentAt url: URL) {
         guard url.startAccessingSecurityScopedResource() else {
-            folderAccessResult?(nil)
+            finishFolderAccess(nil)
+            return
+        }
+
+        if returnSelectedFolderPath {
+            finishFolderAccess(url.path)
             return
         }
         
@@ -241,7 +261,17 @@ func getSdCardBookmark() -> URL {
             print(error)
         }
         
-        folderAccessResult?(url.absoluteString)
+        finishFolderAccess(url.absoluteString)
+    }
+
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        finishFolderAccess(nil)
+    }
+
+    private func finishFolderAccess(_ result: Any?) {
+        folderAccessResult?(result)
+        folderAccessResult = nil
+        returnSelectedFolderPath = false
     }
     
     // MARK: - Secure screen

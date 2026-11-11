@@ -12,7 +12,7 @@ import 'package:envoy/ui/widgets/toast/envoy_toast.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
@@ -140,14 +140,12 @@ class _DevOptionsPageState extends State<DevOptionsPage> {
   }
 
   Future<String?> _pickLocalFirmwareFolder() {
-    if (Platform.isAndroid) {
+    if (Platform.isAndroid || Platform.isIOS) {
       return _envoyPlatform.invokeMethod<String>(
         'pick_local_prime_firmware_folder',
       );
     }
-    return FilePicker.platform.getDirectoryPath(
-      dialogTitle: "Select firmware folder",
-    );
+    return getDirectoryPath();
   }
 
   Future<void> _clearLocalQlv2FirmwareFolder() async {
