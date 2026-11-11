@@ -4,17 +4,19 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
   workflow_dispatch:
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   NIX_CONFIG: access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   nix-check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: [ self-hosted, Linux, X64 ]
     steps:
       - uses: actions/checkout@v3
@@ -41,21 +43,13 @@ jobs:
         if: steps.check-nix.outputs.installed == 'false'
         uses: DeterminateSystems/nix-installer-action@main
 
-#      - uses: actions/cache@v4
-#        id: cache-cargo
-#        with:
-#          path: |
-#            ~/.cargo/registry/index/
-#            ~/.cargo/registry/cache/
-#            ~/.cargo/git/db/
-#            target/
-#          key: ${{ github.workflow }}-cache-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('Cargo.lock') }}
-#          restore-keys: |
-#            ${{ github.workflow }}-cache-${{ hashFiles('rust-toolchain.toml') }}
-#        name: Cache cargo registry and target
-
-#      - run: mkdir -p ~/.cargo/registry ~/.cargo/git
-#        name: Make sure cache directories exist
+      - uses: actions/cache@v4
+        with:
+          path: target/
+          key: ${{ runner.os }}-cargo-target-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-target-
+        name: Cache Rust build outputs
 
       - name: Debug - Check user and Nix daemon
         run: |
