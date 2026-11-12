@@ -132,13 +132,11 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
         })
 
         setupAccessorySession()
-        setupBluetoothManager()
     }
 
     override init() {
         super.init()
         setupAccessorySession()
-        setupBluetoothManager()
     }
 
     func attachFlutterController(_ controller: FlutterViewController?) {
