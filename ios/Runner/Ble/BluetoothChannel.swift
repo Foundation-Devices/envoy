@@ -368,7 +368,7 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
     }
 
     private func setupBluetoothManager() {
-        guard centralManager == nil else { return }
+        guard !isShuttingDown, !isPickerPresented, centralManager == nil else { return }
 
         // Use the shared BLE queue for all BLE operations
         centralManager = CBCentralManager(
@@ -378,6 +378,19 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
                 CBCentralManagerOptionRestoreIdentifierKey: restoreIdentifier
             ]
         )
+    }
+
+    private func suspendBluetoothManagerForAccessoryPicker() {
+        stopReconnection()
+        centralManager?.stopScan()
+        centralManager?.delegate = nil
+        centralManager = nil
+    }
+
+    private func resumeBluetoothManagerAfterAccessoryPicker() {
+        guard isPickerPresented else { return }
+        isPickerPresented = false
+        setupBluetoothManager()
     }
 
     /// Clean up Bluetooth resources before app termination.
@@ -409,6 +422,7 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
         eventSink = nil
         scanEventSink = nil
         setupResult = nil
+        isPickerPresented = false
 
         // Clear accessory references
         pairedAccessories.removeAll()
@@ -524,7 +538,13 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
             result(nil)
             return
         }
+
+        guard !isPickerPresented else {
+            result(nil)
+            return
+        }
         
+        isPickerPresented = true
         setupResult = result
 
         // Ensure we're on the main thread for UI operations
@@ -559,10 +579,13 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
             descriptor: passportDescriptor
         )
 
+        suspendBluetoothManagerForAccessoryPicker()
+
         do {
             try await session.showPicker(for: [passportDisplayItem])
         } catch {
             print("Failed to show picker: \(error.localizedDescription)")
+            resumeBluetoothManagerAfterAccessoryPicker()
             // Call the result callback with failure if picker fails to show
             if let result = setupResult {
                 result(nil)
@@ -592,6 +615,7 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
         case .pickerDidPresent:
             print("Accessory picker presented")
         case .pickerDidDismiss:
+            resumeBluetoothManagerAfterAccessoryPicker()
             if let result = setupResult {
                 result(nil)
                 setupResult = nil
@@ -614,7 +638,6 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
         print("\(Self.TAG)   - Bluetooth ID: \(accessory.bluetoothIdentifier?.uuidString ?? "None")")
         print("\(Self.TAG)   - Has Bluetooth ID: \(hasBluetoothId)")
 
-        // No-op if already initialized (setupBluetoothManager guards on centralManager == nil).
         setupBluetoothManager()
 
         // Create QLConnection for this accessory if it has a Bluetooth ID
@@ -652,7 +675,7 @@ class BluetoothChannel: NSObject, CBCentralManagerDelegate, FlutterStreamHandler
             return
         }
 
-        // No-op if already initialized (setupBluetoothManager guards on centralManager == nil).
+        // No-op if already initialized or the accessory picker is active.
         setupBluetoothManager()
 
         for accessory in accessories {
