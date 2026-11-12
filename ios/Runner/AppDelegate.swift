@@ -42,6 +42,7 @@ func getSdCardBookmark() -> URL {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
         MagicBackup.shared.start()
+        ShardStore.shared.start()
 
         pendingAppClipHandoffURL = checkAppClipHandoff()
 
@@ -56,6 +57,7 @@ func getSdCardBookmark() -> URL {
     private func configureFlutterChannels(binaryMessenger: FlutterBinaryMessenger) {
         NativeLogStream.shared.register(binaryMessenger: binaryMessenger)
         MagicBackup.shared.register(binaryMessenger: binaryMessenger)
+        ShardStore.shared.register(binaryMessenger: binaryMessenger)
 
         sdCardFlutterEventChannel = FlutterEventChannel(
             name: sdCardEventChannel,
