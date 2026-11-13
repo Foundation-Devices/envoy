@@ -115,7 +115,7 @@ final class ShardStore: NSObject {
         }
 
         var timestamp: UInt32?
-        if let rawTimestamp = arguments["timestamp"] {
+        if let rawTimestamp = arguments["timestamp"], !(rawTimestamp is NSNull) {
             guard let number = rawTimestamp as? NSNumber,
                   number.int64Value >= 0,
                   number.uint64Value <= UInt64(UInt32.max) else {
