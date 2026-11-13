@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:backup/backup.dart';
+import 'package:envoy/account/accounts_manager.dart';
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:envoy/business/restore_account_metadata.dart';
 import 'package:envoy/business/settings.dart';
@@ -28,7 +29,6 @@ import 'package:envoy/ui/widgets/scanner/decoders/seed_decoder.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/build_context_extension.dart';
-import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,6 +55,44 @@ enum MagicRecoveryWalletState {
   accountRestoreFailed,
   validSeedNoBackup,
   readingBackup,
+}
+
+enum RecoveryBackAction {
+  stay,
+  leave,
+  undoLocalRestoreAndLeave,
+}
+
+/// Back never erases: the full erase also deletes the server backup and the
+/// device copy of the seed, which a restore just brought back.
+@visibleForTesting
+RecoveryBackAction recoveryBackAction(
+  MagicRecoveryWalletState state, {
+  required bool preserveRecoveredAccounts,
+}) {
+  // Retained partial-restore accounts must not leak into another recovery,
+  // and a retry in flight must settle before its buttons unlock.
+  if (preserveRecoveredAccounts) {
+    return RecoveryBackAction.stay;
+  }
+  // Exhaustive, so a new state has to choose; none may fall into the undo.
+  return switch (state) {
+    // A restored wallet is forward-only, like the wallet-creation success pages.
+    MagicRecoveryWalletState.success => RecoveryBackAction.stay,
+    // An attempt can take minutes over Tor, so back must still leave; the
+    // attempt finishes in the background, as it always has.
+    MagicRecoveryWalletState.recovering ||
+    MagicRecoveryWalletState.readingBackup =>
+      RecoveryBackAction.leave,
+    MagicRecoveryWalletState.backupNotFound ||
+    MagicRecoveryWalletState.serverNotReachable ||
+    MagicRecoveryWalletState.seedNotFound ||
+    MagicRecoveryWalletState.unableToDecryptBackup ||
+    MagicRecoveryWalletState.failure ||
+    MagicRecoveryWalletState.accountRestoreFailed ||
+    MagicRecoveryWalletState.validSeedNoBackup =>
+      RecoveryBackAction.undoLocalRestoreAndLeave,
+  };
 }
 
 class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
@@ -87,6 +125,7 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   // the same restore; it only lived in a local before.
   String? _passphrase;
   bool _preserveRecoveredAccounts = false;
+  bool _undoing = false;
 
   // Every seed scanned on this screen: any of them may have been stored
   // locally by a restore that then failed with no account created.
@@ -237,36 +276,43 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   }
 
   Future<bool> _handleBackPress() async {
-    final inFlight =
-        _magicRecoverWalletState == MagicRecoveryWalletState.recovering ||
-            _magicRecoverWalletState == MagicRecoveryWalletState.readingBackup;
-    // Retained partial-restore accounts must not leak into a different
-    // recovery started from the welcome flow, and a retry in flight must
-    // settle before its buttons unlock: two restores must never overlap.
-    if (_preserveRecoveredAccounts) {
-      return false;
+    switch (recoveryBackAction(
+      _magicRecoverWalletState,
+      preserveRecoveredAccounts: _preserveRecoveredAccounts,
+    )) {
+      case RecoveryBackAction.stay:
+        return false;
+      case RecoveryBackAction.leave:
+        return true;
+      case RecoveryBackAction.undoLocalRestoreAndLeave:
+        // A second press during the undo would run it twice and pop twice.
+        if (_undoing) {
+          return false;
+        }
+        _undoing = true;
+        try {
+          await _undoLocalRestore();
+        } finally {
+          _undoing = false;
+        }
+        return true;
     }
-    // An attempt can take minutes over Tor, so back must still leave; the
-    // attempt finishes in the background, as it always has.
-    if (inFlight) {
-      return true;
-    }
-    //remove seed that recovered from qr
+  }
+
+  // Undoes only what a failed restore on this screen wrote to this phone,
+  // never the server backup or the device-backup copy of the seed.
+  Future<void> _undoLocalRestore() async {
+    // Hot accounts present on entry set _preserveRecoveredAccounts, so any
+    // here came from this screen's restore.
     if (EnvoySeed().walletDerived()) {
       await EnvoyReport().log(
         "Magic Backup",
-        "recovery screen requested wallet seed deletion",
+        "recovery screen removed the accounts of an abandoned restore",
       );
-      try {
-        EnvoySeed().delete();
-      } catch (exception) {
-        kPrint(exception);
-      }
-      return true;
+      await NgAccountManager().deleteHotWalletAccounts();
     }
-    // A restore can store the scanned seed and then fail before creating
-    // any account. Undo that local write (never the remote backup): put back
-    // the seed storage held before the first scan, or clear it if none.
+    // A restore can store the scanned seed and then fail: put back the seed
+    // storage held before the first scan, or clear it if none.
     final stored = _scannedSeeds.isEmpty ? null : await EnvoySeed().get();
     // Whichever scan last wrote storage, not just the latest scan.
     if (stored != null &&
@@ -287,7 +333,6 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
         await EnvoySeed().removeSeed();
       }
     }
-    return true;
   }
 
   @override
