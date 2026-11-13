@@ -36,7 +36,8 @@ class PrimeShard {
           await _logIOSShardStoreEvent(
             "Legacy shard migration completed: "
             "${status.sources} source file(s) migrated and verified, "
-            "${status.shards} shard record(s) verified",
+            "${status.shards} shard record(s) verified, "
+            "${status.failures} source file(s) failed",
           );
         } catch (e, stack) {
           await _logIOSShardStoreEvent(
@@ -68,10 +69,6 @@ class PrimeShard {
     int? timestamp,
   }) async {
     if (Platform.isIOS) {
-      final currentShard = await _readIOSShard(
-        fingerprint: fingerprint,
-        timestamp: timestamp,
-      );
       try {
         // An older Envoy installation can still update the shared iCloud file,
         // so merge it again before selecting latest.
@@ -81,25 +78,12 @@ class PrimeShard {
           "Legacy shard migration retry failed: $e",
           stackTrace: stack,
         );
-        final availableShard = currentShard ??
-            await _readIOSShard(
-              fingerprint: fingerprint,
-              timestamp: timestamp,
-            );
-        if (availableShard != null) {
-          return availableShard;
-        }
-        rethrow;
       }
 
-      final migratedShard = await _readIOSShard(
+      return _readIOSShard(
         fingerprint: fingerprint,
         timestamp: timestamp,
       );
-      if (migratedShard != null) {
-        return migratedShard;
-      }
-      return null;
     }
 
     return ShardBackupFile.getShard(
@@ -125,55 +109,71 @@ class PrimeShard {
     }
   }
 
-  static Future<({int sources, int shards})> _migrateIOSShards() async {
+  static Future<({int sources, int shards, int failures})>
+      _migrateIOSShards() async {
     final snapshots = await _shardStorePlatform.invokeMethod<List<Object?>>(
           'read_legacy_prime_shard_files',
         ) ??
         const [];
+    var sourceCount = 0;
     var shardCount = 0;
-    final verifiedSnapshots = <({String identifier, Uint8List data})>[];
+    var failureCount = 0;
 
     for (final snapshot in snapshots) {
-      if (snapshot is! Map<Object?, Object?>) {
-        throw const FormatException('Invalid legacy Prime shard snapshot');
-      }
-      final data = snapshot['data'];
-      final identifier = snapshot['identifier'];
-      if (identifier is! String || data is! Uint8List) {
-        throw const FormatException('Invalid legacy Prime shard data');
-      }
-
-      final backups = data.isEmpty
-          ? const <ShardBackup>[]
-          : await ShardBackupFile.decodeBytes(data: data);
-      shardCount += backups.length;
-      for (final backup in backups) {
-        await _writeIOSShard(backup);
-        final readback = await _readIOSShard(
-          fingerprint: Uint8List.fromList(backup.fingerprint),
-          timestamp: backup.timestamp.toInt(),
-        );
-        if (!listEquals(readback, backup.shard)) {
-          throw StateError('Prime shard migration readback failed');
+      var identifier = "unknown";
+      try {
+        if (snapshot is! Map<Object?, Object?>) {
+          throw const FormatException('Invalid legacy Prime shard snapshot');
         }
+        final data = snapshot['data'];
+        final rawIdentifier = snapshot['identifier'];
+        if (rawIdentifier is String) {
+          identifier = rawIdentifier;
+        }
+        if (rawIdentifier is! String || data is! Uint8List) {
+          throw const FormatException('Invalid legacy Prime shard data');
+        }
+
+        final backups = data.isEmpty
+            ? const <ShardBackup>[]
+            : await ShardBackupFile.decodeBytes(data: data);
+        for (final backup in backups) {
+          await _writeIOSShard(backup);
+          final readback = await _readIOSShard(
+            fingerprint: Uint8List.fromList(backup.fingerprint),
+            timestamp: backup.timestamp.toInt(),
+          );
+          if (!listEquals(readback, backup.shard)) {
+            throw StateError('Prime shard migration readback failed');
+          }
+          shardCount++;
+        }
+
+        final finalized = await _shardStorePlatform.invokeMethod<bool>(
+          'finalize_legacy_prime_shard_file',
+          {
+            'identifier': identifier,
+            'data': data,
+          },
+        );
+        if (finalized != true) {
+          throw StateError('Legacy Prime shard cleanup failed');
+        }
+        sourceCount++;
+      } catch (e, stack) {
+        failureCount++;
+        await _logIOSShardStoreEvent(
+          "Legacy shard migration source failed: $identifier: $e",
+          stackTrace: stack,
+        );
       }
-      verifiedSnapshots.add((identifier: identifier, data: data));
     }
 
-    for (final snapshot in verifiedSnapshots) {
-      final finalized = await _shardStorePlatform.invokeMethod<bool>(
-        'finalize_legacy_prime_shard_file',
-        {
-          'identifier': snapshot.identifier,
-          'data': snapshot.data,
-        },
-      );
-      if (finalized != true) {
-        throw StateError('Legacy Prime shard cleanup failed');
-      }
-    }
-
-    return (sources: snapshots.length, shards: shardCount);
+    return (
+      sources: sourceCount,
+      shards: shardCount,
+      failures: failureCount,
+    );
   }
 
   static Future<int> clearIOSShardStoreForDebug() async {
