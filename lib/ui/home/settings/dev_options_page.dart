@@ -165,7 +165,8 @@ class _DevOptionsPageState extends State<DevOptionsPage> {
             content: const Text(
               "This deletes every Envoy and Link shard record in the shared "
               "iCloud Keychain. The deletion can sync to other devices. "
-              "Retained legacy files can migrate records again.",
+              "Local migration rollback copies are kept for one release but "
+              "are not restored automatically.",
             ),
             actions: [
               TextButton(

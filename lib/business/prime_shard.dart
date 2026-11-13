@@ -35,7 +35,7 @@ class PrimeShard {
           final status = await _migrateIOSShards();
           await _logIOSShardStoreEvent(
             "Legacy shard migration completed: "
-            "${status.sources} source file(s) migrated and verified, "
+            "${status.sources} source file(s) migrated, backed up, and removed, "
             "${status.shards} shard record(s) verified, "
             "${status.failures} source file(s) failed",
           );

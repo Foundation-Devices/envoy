@@ -19,6 +19,7 @@ final class ShardStore: NSObject {
     private static let sharedAccessGroupSuffix = "com.foundationdevices.shared"
     private static let accessGroupProbeService = "com.foundationdevices.envoy.shard-store-probe"
     private static let appGroupID = "group.com.foundationdevices.envoy"
+    private static let legacyBackupDirectoryName = "ShardMigrationRollback-v1"
 
     private let ubiquitousStore = NSUbiquitousKeyValueStore.default
     private var channel: FlutterMethodChannel?
@@ -426,7 +427,7 @@ final class ShardStore: NSObject {
                     .first(where: { $0.0 == identifier })?.1 else {
                     throw ShardStoreError.invalidArguments
                 }
-                let backupURL = sourceURL.appendingPathExtension("bak")
+                let backupURL = try self.legacyBackupURL(identifier: identifier)
                 let fileManager = FileManager.default
                 let backupMatchesExpectedData = {
                     (try? Data(contentsOf: backupURL)) == expectedData
@@ -455,23 +456,21 @@ final class ShardStore: NSObject {
                     throw ShardStoreError.legacySourceChanged
                 }
 
+                // shortcut: Keep one protected rollback copy; delete it in the next migration version.
                 if !backupMatchesExpectedData() {
                     try currentData.write(to: backupURL, options: .atomic)
                 }
                 try fileManager.setAttributes(
-                    [.protectionKey: FileProtectionType.complete],
+                    [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
                     ofItemAtPath: backupURL.path
                 )
                 guard try Data(contentsOf: backupURL) == currentData else {
                     throw ShardStoreError.backupVerificationFailed
                 }
 
-                // Older Envoy installations can still refresh these through iCloud.
-                if identifier == "icloud-documents"
-                    || identifier == "application-support-v1" {
-                    self.log("backed up and retained legacy shard source \(identifier)")
-                    DispatchQueue.main.async { result(true) }
-                    return
+                if identifier == "application-support-v1" {
+                    self.ubiquitousStore.removeObject(forKey: Self.legacyKVSKey)
+                    self.ubiquitousStore.synchronize()
                 }
 
                 do {
@@ -537,6 +536,23 @@ final class ShardStore: NSObject {
             appropriateFor: nil,
             create: true
         )
+    }
+
+    private func legacyBackupURL(identifier: String) throws -> URL {
+        var directoryURL = try applicationSupportURL().appendingPathComponent(
+            Self.legacyBackupDirectoryName,
+            isDirectory: true
+        )
+        try FileManager.default.createDirectory(
+            at: directoryURL,
+            withIntermediateDirectories: true
+        )
+        var resourceValues = URLResourceValues()
+        resourceValues.isExcludedFromBackup = true
+        try directoryURL.setResourceValues(resourceValues)
+        return directoryURL
+            .appendingPathComponent(identifier)
+            .appendingPathExtension("bak")
     }
 
     private func restoreLegacyDataFromKVS() {
