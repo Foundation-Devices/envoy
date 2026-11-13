@@ -53,7 +53,8 @@ final _qlActiveStreamProvider =
 });
 
 final primeQLActivityProvider = Provider.family<bool, Device?>((ref, device) {
-  if (device == null) return false;
+  // Only a Prime has a QL connection; qlConnection() throws for a Core.
+  if (device == null || device.type != DeviceType.passportPrime) return false;
   ref.watch(_qlActiveStreamProvider(device));
   return device.qlConnection().isQLActive();
 });
