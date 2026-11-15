@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:envoy/business/local_prime_firmware_update.dart';
+import 'package:envoy/business/prime_shard.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/ui/home/settings/qlv2_diagnostics_page.dart';
 import 'package:envoy/ui/widgets/toast/envoy_toast.dart';
@@ -13,6 +14,7 @@ import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
 import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +31,7 @@ class DevOptionsPage extends StatefulWidget {
 class _DevOptionsPageState extends State<DevOptionsPage> {
   bool _wipingWallet = false;
   bool _selectingLocalFirmware = false;
+  bool _clearingShardStore = false;
 
   void _showToast(String message, {bool isError = false}) {
     if (!mounted) {
@@ -152,6 +155,64 @@ class _DevOptionsPageState extends State<DevOptionsPage> {
     LocalPrimeFirmwareUpdateOverride.instance.clear();
     setState(() {});
     _showToast("Local QLV2 firmware folder cleared");
+  }
+
+  Future<void> _clearShardStore() async {
+    final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: const Text("Clear shard Keychain?"),
+            content: const Text(
+              "This deletes every Envoy and Link shard record in the shared "
+              "iCloud Keychain. The deletion can sync to other devices. "
+              "Local migration rollback copies are kept for one release but "
+              "are not restored automatically.",
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(false),
+                child: const Text("Cancel"),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(dialogContext).pop(true),
+                child: const Text("Clear"),
+              ),
+            ],
+          ),
+        ) ??
+        false;
+    if (!confirmed || !mounted) {
+      return;
+    }
+
+    setState(() {
+      _clearingShardStore = true;
+    });
+    try {
+      final deleted = await PrimeShard.clearIOSShardStoreForDebug();
+      _showToast("Cleared $deleted shard Keychain item(s)");
+    } catch (e, stackTrace) {
+      kPrint(
+        "[PrimeShardMigration] shard store clear failed: $e",
+        stackTrace: stackTrace,
+      );
+      try {
+        await EnvoyReport().log(
+          "PrimeShardMigration",
+          "Shard store debug clear failed: $e",
+          stackTrace: stackTrace,
+        );
+      } catch (logError, logStackTrace) {
+        kPrint(logError, stackTrace: logStackTrace);
+      }
+      _showToast("Failed to clear shard Keychain", isError: true);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _clearingShardStore = false;
+        });
+      }
+    }
   }
 
   @override
@@ -394,14 +455,31 @@ class _DevOptionsPageState extends State<DevOptionsPage> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
               ),
-              child: _DevOptionTile(
-                title: "Wipe Envoy wallet",
-                subtitle: "Delete the local Envoy wallet data on this device.",
-                titleColor: dangerColor,
-                subtitleColor: subtitleColor,
-                iconColor: dangerColor,
-                isLoading: _wipingWallet,
-                onTap: _wipingWallet ? null : _wipeWallet,
+              child: Column(
+                children: [
+                  if (Platform.isIOS && kDebugMode) ...[
+                    _DevOptionTile(
+                      title: "Clear shard Keychain",
+                      subtitle: "Delete shared Envoy and Link shard records.",
+                      titleColor: dangerColor,
+                      subtitleColor: subtitleColor,
+                      iconColor: dangerColor,
+                      isLoading: _clearingShardStore,
+                      onTap: _clearingShardStore ? null : _clearShardStore,
+                    ),
+                    const Divider(height: 1, color: dividerColor),
+                  ],
+                  _DevOptionTile(
+                    title: "Wipe Envoy wallet",
+                    subtitle:
+                        "Delete the local Envoy wallet data on this device.",
+                    titleColor: dangerColor,
+                    subtitleColor: subtitleColor,
+                    iconColor: dangerColor,
+                    isLoading: _wipingWallet,
+                    onTap: _wipingWallet ? null : _wipeWallet,
+                  ),
+                ],
               ),
             ),
           ],

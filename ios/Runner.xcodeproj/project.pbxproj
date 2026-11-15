@@ -14,6 +14,7 @@
 		6990A7EE2EE0F44800CF4CD2 /* QLConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6990A7EF2EE0F44200CF4CD2 /* QLConnection.swift */; };
 		69A1B2C32F7B000100000002 /* MagicBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A1B2C32F7B000100000001 /* MagicBackup.swift */; };
 		69A1B2C32F7B000100000004 /* NativeLogStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A1B2C32F7B000100000003 /* NativeLogStream.swift */; };
+		69A1B2C32F7B000100000006 /* ShardStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A1B2C32F7B000100000005 /* ShardStore.swift */; };
 		69D2B1EF2F69CA150036674A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69D2B1EE2F69CA150036674A /* Assets.xcassets */; };
 		69F1741D2EB4C0F00017F73A /* BluetoothChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F1741C2EB4C0E30017F73A /* BluetoothChannel.swift */; };
 		69F174212EB4C1110017F73A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F174202EB4C1100017F73A /* SceneDelegate.swift */; };
@@ -63,6 +64,7 @@
 		6990A7EF2EE0F44200CF4CD2 /* QLConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLConnection.swift; sourceTree = "<group>"; };
 		69A1B2C32F7B000100000001 /* MagicBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagicBackup.swift; sourceTree = "<group>"; };
 		69A1B2C32F7B000100000003 /* NativeLogStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeLogStream.swift; sourceTree = "<group>"; };
+		69A1B2C32F7B000100000005 /* ShardStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShardStore.swift; sourceTree = "<group>"; };
 		69D2B1EE2F69CA150036674A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		69F1741C2EB4C0E30017F73A /* BluetoothChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothChannel.swift; sourceTree = "<group>"; };
 		69F174202EB4C1100017F73A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -189,6 +191,7 @@
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				69A1B2C32F7B000100000001 /* MagicBackup.swift */,
+				69A1B2C32F7B000100000005 /* ShardStore.swift */,
 				69A1B2C32F7B000100000003 /* NativeLogStream.swift */,
 				69F174202EB4C1100017F73A /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -397,6 +400,7 @@
 			files = (
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				69A1B2C32F7B000100000002 /* MagicBackup.swift in Sources */,
+				69A1B2C32F7B000100000006 /* ShardStore.swift in Sources */,
 				69A1B2C32F7B000100000004 /* NativeLogStream.swift in Sources */,
 				69F174212EB4C1110017F73A /* SceneDelegate.swift in Sources */,
 				6990A7EE2EE0F44800CF4CD2 /* QLConnection.swift in Sources */,
@@ -677,6 +681,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
