@@ -19,7 +19,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: [ self-hosted, Linux, X64 ]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Check if Nix is installed
         id: check-nix
@@ -95,6 +95,9 @@ jobs:
           '
         name: Build Rust libs
 
+      - run: nix develop --command flutter build apk --debug --target-platform android-arm64
+        name: Build Android app (Gradle and AGP)
+
       - run: nix develop --command flutter test
         name: Run Dart tests
 
@@ -107,3 +110,47 @@ jobs:
 
       - run: nix develop --command cargo test
         name: Run Rust tests
+
+  apple-build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: [ self-hosted, macOS, ARM64 ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check if Nix is installed
+        id: check-nix
+        run: |
+          if [ -d "/nix/var/nix/profiles/default/bin" ]; then
+            echo "installed=true" >> $GITHUB_OUTPUT
+          else
+            echo "installed=false" >> $GITHUB_OUTPUT
+          fi
+        shell: bash
+
+      - name: Setup Nix daemon
+        if: steps.check-nix.outputs.installed == 'true'
+        run: |
+          export PATH=/nix/var/nix/profiles/default/bin:$PATH
+          echo "PATH=/nix/var/nix/profiles/default/bin:$PATH" >> $GITHUB_ENV
+          nix --version
+
+      - name: Setup Nix
+        if: steps.check-nix.outputs.installed == 'false'
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - uses: actions/cache@v4
+        with:
+          path: target/
+          key: ${{ runner.os }}-cargo-target-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-target-
+        name: Cache Rust build outputs
+
+      - run: nix develop --command flutter config --enable-swift-package-manager
+        name: Enable Swift Package Manager
+
+      - run: nix develop --command flutter pub get
+        name: Get Flutter dependencies
+
+      - run: nix develop --command flutter build ios --debug --no-codesign
+        name: Build iOS app (SwiftPM with CocoaPods fallback)

@@ -8,7 +8,7 @@ import 'dart:async';
 import 'package:envoy/business/local_storage.dart';
 import 'package:envoy/ui/lock/authenticate_page.dart';
 import 'package:envoy/util/console.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 //default envoy session timeout
 const envoySessionTimeout = Duration(seconds: 120);

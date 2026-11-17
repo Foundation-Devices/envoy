@@ -7,7 +7,7 @@ import 'package:envoy/business/settings.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
 import 'package:envoy/util/amount.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/components/amount_widget.dart';
 import 'package:envoy/business/locale.dart';
 import 'package:envoy/ui/amount_entry.dart';

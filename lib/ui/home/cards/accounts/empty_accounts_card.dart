@@ -8,7 +8,7 @@ import 'package:envoy/ui/home/setup_overlay.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ngwallet/ngwallet.dart';
 
 class EmptyAccountsCard extends StatelessWidget {

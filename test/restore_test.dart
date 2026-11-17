@@ -7,7 +7,7 @@ import 'dart:convert';
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:sembast/sembast_io.dart';
 import 'package:sembast/utils/sembast_import_export.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('Migrate old SharedPreferences backups to sembast format', () async {

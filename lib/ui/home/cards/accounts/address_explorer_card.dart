@@ -22,7 +22,7 @@ import 'package:envoy/ui/home/cards/accounts/detail/filter_options.dart';
 import 'package:envoy/util/envoy_storage.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
 import 'package:envoy/ui/widgets/scanner/decoders/generic_qr_decoder.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

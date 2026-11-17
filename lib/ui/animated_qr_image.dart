@@ -10,7 +10,7 @@ import 'dart:typed_data';
 
 import 'package:envoy/business/uniform_resource.dart';
 import 'package:envoy/ui/widgets/envoy_qr_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:ur/ur.dart';
 

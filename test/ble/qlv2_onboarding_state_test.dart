@@ -18,11 +18,12 @@ import 'package:envoy/ui/onboard/prime/state/qlv2/prime_onboarding_qlv2_onboardi
 import 'package:envoy/ui/routes/accounts_router.dart';
 import 'package:envoy/ui/widgets/envoy_gradient_progress.dart';
 import 'package:envoy/ui/widgets/envoy_step_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:foundation_api/foundation_api.dart' as qlv1;
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mockito/mockito.dart';
 import 'package:qlv2/qlv2.dart' as qlv2;
 
@@ -392,6 +393,14 @@ void main() {
     expect(find.byKey(const ValueKey('accounts-home')), findsOneWidget);
     expect(container.read(onboardingDeviceProvider), isNull);
     expect(container.read(primeUpdateStateProvider), PrimeFwUpdateStep.idle);
+
+    await tester.runAsync(() async {
+      await GoogleFonts.pendingFonts();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
   });
 
   testWidgets('QL v2 transfer uses indeterminate progress', (tester) async {

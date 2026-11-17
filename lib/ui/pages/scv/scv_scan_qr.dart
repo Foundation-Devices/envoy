@@ -11,7 +11,7 @@ import 'package:envoy/ui/pages/scv/scv_show_qr.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/widgets/scanner/decoders/scv_decoder.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScvScanQrPage extends StatelessWidget {
   final Challenge challenge;

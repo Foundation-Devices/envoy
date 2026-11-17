@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/home/cards/accounts/azteco/azteco_redeem_modal.dart';
 import 'package:envoy/ui/home/cards/accounts/azteco/loading_modal.dart';
 import 'package:envoy/business/azteco_voucher.dart';
