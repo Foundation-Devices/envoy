@@ -382,7 +382,7 @@ class RawTransactionOutput {
 }
 
 @freezed
-class Utxo with _$Utxo {
+abstract class Utxo with _$Utxo {
   const factory Utxo({
     required String txid,
     required int vout,

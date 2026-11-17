@@ -8,7 +8,7 @@ import 'package:envoy/business/settings.dart';
 import 'package:envoy/ui/envoy_colors.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
 import 'package:envoy/util/xfp_endian.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ngwallet/ngwallet.dart';
 import 'package:uuid/uuid.dart';
 

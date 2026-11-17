@@ -15,8 +15,7 @@ import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/app_scale_clamp.dart';
 import 'package:envoy/util/bug_report_helper.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
@@ -57,15 +56,15 @@ class _MigrationAppState extends State<MigrationApp> {
 
     return ProviderScope(
       child: MaterialApp(
-        builder: (context, child) =>
-            AppScaleClamp(child: child ?? const SizedBox.shrink()),
+        // ignore: deprecated_member_use
+        builder: (context, child) => MaterialUiCompatibilityBridge(
+          child: AppScaleClamp(child: child ?? const SizedBox.shrink()),
+        ),
         themeMode: ThemeMode.dark,
         debugShowCheckedModeBanner: false,
-        localizationsDelegates: const [
+        localizationsDelegates: [
           S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: S.delegate.supportedLocales,
         theme: ThemeData(

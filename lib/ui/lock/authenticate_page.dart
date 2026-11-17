@@ -18,9 +18,8 @@ import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/app_scale_clamp.dart';
 import 'package:envoy/ui/widgets/blur_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:local_auth/error_codes.dart' as auth_error;
@@ -59,14 +58,14 @@ class AuthenticateApp extends StatelessWidget {
     );
 
     return MaterialApp.router(
-      builder: (context, child) =>
-          AppScaleClamp(child: child ?? const SizedBox.shrink()),
+      // ignore: deprecated_member_use
+      builder: (context, child) => MaterialUiCompatibilityBridge(
+        child: AppScaleClamp(child: child ?? const SizedBox.shrink()),
+      ),
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [
+      localizationsDelegates: [
         S.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: S.delegate.supportedLocales,
       theme: ThemeData(

@@ -5,7 +5,7 @@
 import 'dart:async';
 import 'package:envoy/account/accounts_manager.dart';
 import 'package:envoy/business/btcpay_voucher.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_dialog.dart';
 import 'package:ngwallet/ngwallet.dart';
 

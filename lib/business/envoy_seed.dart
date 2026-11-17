@@ -32,7 +32,7 @@ import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
 import 'package:envoy/util/list_utils.dart';
 import 'package:file_saver/file_saver.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:http_tor/http_tor.dart' show HttpTor;
 import 'package:ngwallet/ngwallet.dart';

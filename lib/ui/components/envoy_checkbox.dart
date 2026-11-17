@@ -9,8 +9,8 @@
 
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 ///Custom Envoy styled Checkbox component extended from material checkbox
 

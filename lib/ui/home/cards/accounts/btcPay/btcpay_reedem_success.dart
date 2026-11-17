@@ -5,7 +5,7 @@
 import 'package:envoy/ui/envoy_button.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/generated/l10n.dart';
 
 class BtcPayRedeemModalSuccess extends StatefulWidget {

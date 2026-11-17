@@ -4,7 +4,7 @@
 
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/ui/envoy_method_channel.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final sent = <bool>[];

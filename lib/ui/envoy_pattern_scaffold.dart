@@ -8,7 +8,7 @@ import 'package:envoy/ui/components/stripe_painter.dart';
 import 'package:envoy/ui/shield.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget envoyScaffoldShieldScrollView(BuildContext context, Widget child) {
   double shieldBottom = MediaQuery.of(context).padding.bottom + 6.0;

@@ -4,7 +4,7 @@
 
 import 'package:envoy/ui/background.dart';
 import 'package:envoy/ui/shield.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 
 class OnboardPageBackground extends StatelessWidget {

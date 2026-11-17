@@ -44,7 +44,12 @@
             pkgs.flutterPackages.mkFlutter (
               flutterData
               // {
-                inherit (pkgs.flutter347.unwrapped) patches;
+                patches = builtins.filter (
+                  patch:
+                  !(lib.hasSuffix "disable-auto-update.patch" (toString patch))
+                  && !(lib.hasSuffix "override-host-platform-base.patch" (toString patch))
+                  && !(lib.hasSuffix "gradle-flutter-tools-wrapper.patch" (toString patch))
+                ) pkgs.flutter347.unwrapped.patches;
               }
             )
           );

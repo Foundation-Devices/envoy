@@ -4,7 +4,7 @@
 
 // Based on https://github.com/mponkin/fading_edge_scrollview
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FadingEdgeScrollView extends StatefulWidget {
   /// child widget

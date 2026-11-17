@@ -13,7 +13,7 @@ import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/expandable_page_view.dart';
 import 'package:envoy/util/easing.dart';
 import 'package:envoy/util/haptics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/theme/envoy_icons.dart';
 
 class VerifySeedPuzzleWidget extends StatefulWidget {

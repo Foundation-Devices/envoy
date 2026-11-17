@@ -5,7 +5,7 @@
 import 'dart:io';
 import 'package:envoy/util/console.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:ur/ur.dart';
 import 'package:envoy/business/uniform_resource.dart';
 import 'package:convert/convert.dart';
