@@ -28,7 +28,7 @@
     "linux": {
       "aarch64-darwin": "sha256-VZM+dfzv2gTzkipnElGpUSH72XeXA6FhIMic2mTPsTk=",
       "aarch64-linux": "sha256-VZM+dfzv2gTzkipnElGpUSH72XeXA6FhIMic2mTPsTk=",
-      "x86_64-linux": "sha256-VZM+dfzv2gTzkipnElGpUSH72XeXA6FhIMic2mTPsTk="
+      "x86_64-linux": "sha256-iLeibDjFm6EekQ662OdPRoLKm/3/LAIZ7wc8f4hIBY0="
     },
     "macos": {
       "aarch64-darwin": "sha256-Traah4zaifvVEFBwtGFEdotyIxwWmuHJ2gv37ZStFfU=",
