@@ -63,8 +63,8 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           LAST_SHA: ${{ steps.last-review.outputs.sha }}
-          # One rule for every Foundation-Devices repo, on PRs into any branch. In the Claude
-          # Console it matches organization id 68249620 and the pull_request event only.
+          # One rule shared by every Foundation-Devices repo. In the Claude Console it matches
+          # the organization alone: any repo, branch and event.
           ANTHROPIC_FEDERATION_RULE_ID: fdrl_01BUWKA5CetZemvTCkf394Cj
           ANTHROPIC_ORGANIZATION_ID: 7ee86a7f-c9d9-40fa-976f-e24a276b2304
           ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Y91Wv6zqbHTiXh35fDtp2R
