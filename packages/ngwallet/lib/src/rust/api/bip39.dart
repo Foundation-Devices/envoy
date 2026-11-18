@@ -49,26 +49,33 @@ class DerivedDescriptor {
 class EnvoyBip39 {
   const EnvoyBip39();
 
-  static Future<List<DerivedDescriptor>> deriveDescriptorFromSeed(
-          {required String seedWords,
-          required Network network,
-          String? passphrase}) =>
-      RustLib.instance.api.crateApiBip39EnvoyBip39DeriveDescriptorFromSeed(
-          seedWords: seedWords, network: network, passphrase: passphrase);
+  static Future<List<DerivedDescriptor>> deriveDescriptorFromSeed({
+    required String seedWords,
+    required Network network,
+    String? passphrase,
+  }) => RustLib.instance.api.crateApiBip39EnvoyBip39DeriveDescriptorFromSeed(
+    seedWords: seedWords,
+    network: network,
+    passphrase: passphrase,
+  );
 
-  static Future<String> deriveFingerprintFromSeed(
-          {required String seedWords,
-          String? passphrase,
-          required Network network}) =>
-      RustLib.instance.api.crateApiBip39EnvoyBip39DeriveFingerprintFromSeed(
-          seedWords: seedWords, passphrase: passphrase, network: network);
+  static Future<String> deriveFingerprintFromSeed({
+    required String seedWords,
+    String? passphrase,
+    required Network network,
+  }) => RustLib.instance.api.crateApiBip39EnvoyBip39DeriveFingerprintFromSeed(
+    seedWords: seedWords,
+    passphrase: passphrase,
+    network: network,
+  );
 
   static Future<String> generateSeed() =>
       RustLib.instance.api.crateApiBip39EnvoyBip39GenerateSeed();
 
-  static Future<bool> validateSeed({required String seedWords}) =>
-      RustLib.instance.api
-          .crateApiBip39EnvoyBip39ValidateSeed(seedWords: seedWords);
+  static Future<bool> validateSeed({required String seedWords}) => RustLib
+      .instance
+      .api
+      .crateApiBip39EnvoyBip39ValidateSeed(seedWords: seedWords);
 
   @override
   int get hashCode => 0;

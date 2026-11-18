@@ -11,7 +11,15 @@ export 'src/rust/api/bip39.dart' show EnvoyBip39;
 // export 'src/rust/api/bip39.dart' show Seed;
 // export 'src/rust/api/bip39.dart' show DescriptorFromSeed;
 export 'src/rust/api/envoy_wallet.dart' show Network;
-export 'src/rust/api/errors.dart' show TxComposeError;
+export 'src/rust/api/errors.dart'
+    show
+        TxComposeError,
+        TxComposeError_CoinSelectionError,
+        TxComposeError_Error,
+        TxComposeError_InsufficientFunds,
+        TxComposeError_InsufficientFees,
+        TxComposeError_InsufficientFeeRate,
+        TxComposeError_LockedUtxoSelected;
 export 'src/rust/api/errors.dart'
     show
         BroadcastError,

@@ -18,8 +18,10 @@ abstract class InboundDownloadApp implements RustOpaqueInterface {
 
   Future<void> finish();
 
-  Future<void> send(
-      {required DownloadAppPartHeader partHeader, required List<int> data});
+  Future<void> send({
+    required DownloadAppPartHeader partHeader,
+    required List<int> data,
+  });
 
   Future<void> start({required DownloadAppHeader header});
 }

@@ -17,9 +17,10 @@ abstract class InboundDownloadBenchmark implements RustOpaqueInterface {
 
   Future<void> finish();
 
-  Future<void> send(
-      {required DownloadBenchmarkPartHeader partHeader,
-      required List<int> data});
+  Future<void> send({
+    required DownloadBenchmarkPartHeader partHeader,
+    required List<int> data,
+  });
 
   Future<void> start({required DownloadBenchmarkHeader header});
 }

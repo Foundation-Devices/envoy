@@ -14,9 +14,10 @@ void main() {
           'target/debug/librust_lib_backup.${Platform.isMacOS ? "dylib" : "so"}')));
 
   test('Test offline restore wrong file', () async {
-    // Create bogus file
-    const filename = 'bogus.mpa';
-    var file = File(filename);
+    final testDirectory =
+        Directory.systemTemp.createTempSync('envoy_backup_test_');
+    addTearDown(() => testDirectory.deleteSync(recursive: true));
+    final file = File('${testDirectory.path}/bogus.mpa');
     file.writeAsStringSync('bogus');
 
     // Try restoring

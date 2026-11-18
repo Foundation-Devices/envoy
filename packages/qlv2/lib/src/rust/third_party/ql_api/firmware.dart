@@ -20,17 +20,14 @@ sealed class DownloadFirmwareHeader with _$DownloadFirmwareHeader {
   ) = DownloadFirmwareHeader_Available;
   const factory DownloadFirmwareHeader.notAvailable() =
       DownloadFirmwareHeader_NotAvailable;
-  const factory DownloadFirmwareHeader.error({
-    required String error,
-  }) = DownloadFirmwareHeader_Error;
+  const factory DownloadFirmwareHeader.error({required String error}) =
+      DownloadFirmwareHeader_Error;
 }
 
 class DownloadFirmwareParams {
   final String currentVersion;
 
-  const DownloadFirmwareParams({
-    required this.currentVersion,
-  });
+  const DownloadFirmwareParams({required this.currentVersion});
 
   @override
   int get hashCode => currentVersion.hashCode;
@@ -119,9 +116,7 @@ class FirmwareUpdateAvailable {
 class FirmwareUpdateCheckParams {
   final String currentVersion;
 
-  const FirmwareUpdateCheckParams({
-    required this.currentVersion,
-  });
+  const FirmwareUpdateCheckParams({required this.currentVersion});
 
   @override
   int get hashCode => currentVersion.hashCode;
@@ -145,9 +140,4 @@ sealed class FirmwareUpdateCheckResponse with _$FirmwareUpdateCheckResponse {
       FirmwareUpdateCheckResponse_NotAvailable;
 }
 
-enum InstallErrorStage {
-  download,
-  verify,
-  install,
-  ;
-}
+enum InstallErrorStage { download, verify, install }

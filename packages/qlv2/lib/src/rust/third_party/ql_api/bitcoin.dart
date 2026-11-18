@@ -15,10 +15,7 @@ class AccountUpdatedEvent {
   final String accountId;
   final Uint8List update;
 
-  const AccountUpdatedEvent({
-    required this.accountId,
-    required this.update,
-  });
+  const AccountUpdatedEvent({required this.accountId, required this.update});
 
   @override
   int get hashCode => accountId.hashCode ^ update.hashCode;
@@ -78,22 +75,17 @@ class BroadcastTransactionParams {
 sealed class BroadcastTransactionResponse with _$BroadcastTransactionResponse {
   const BroadcastTransactionResponse._();
 
-  const factory BroadcastTransactionResponse.broadcast({
-    required String txid,
-  }) = BroadcastTransactionResponse_Broadcast;
-  const factory BroadcastTransactionResponse.error({
-    required String error,
-  }) = BroadcastTransactionResponse_Error;
+  const factory BroadcastTransactionResponse.broadcast({required String txid}) =
+      BroadcastTransactionResponse_Broadcast;
+  const factory BroadcastTransactionResponse.error({required String error}) =
+      BroadcastTransactionResponse_Error;
 }
 
 class SignPsbtParams {
   final String accountId;
   final Uint8List psbt;
 
-  const SignPsbtParams({
-    required this.accountId,
-    required this.psbt,
-  });
+  const SignPsbtParams({required this.accountId, required this.psbt});
 
   @override
   int get hashCode => accountId.hashCode ^ psbt.hashCode;
@@ -111,11 +103,9 @@ class SignPsbtParams {
 sealed class SignPsbtResponse with _$SignPsbtResponse {
   const SignPsbtResponse._();
 
-  const factory SignPsbtResponse.signed({
-    required Uint8List psbt,
-  }) = SignPsbtResponse_Signed;
+  const factory SignPsbtResponse.signed({required Uint8List psbt}) =
+      SignPsbtResponse_Signed;
   const factory SignPsbtResponse.rejected() = SignPsbtResponse_Rejected;
-  const factory SignPsbtResponse.error({
-    required String error,
-  }) = SignPsbtResponse_Error;
+  const factory SignPsbtResponse.error({required String error}) =
+      SignPsbtResponse_Error;
 }

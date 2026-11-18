@@ -37,9 +37,7 @@ class BackupChunk {
 class BackupMetadata {
   final int totalChunks;
 
-  const BackupMetadata({
-    required this.totalChunks,
-  });
+  const BackupMetadata({required this.totalChunks});
 
   @override
   int get hashCode => totalChunks.hashCode;
@@ -55,9 +53,7 @@ class BackupMetadata {
 class BackupShardRequest {
   final Shard shard;
 
-  const BackupShardRequest({
-    required this.shard,
-  });
+  const BackupShardRequest({required this.shard});
 
   @override
   int get hashCode => shard.hashCode;
@@ -75,21 +71,18 @@ sealed class BackupShardResponse with _$BackupShardResponse {
   const BackupShardResponse._();
 
   const factory BackupShardResponse.success() = BackupShardResponse_Success;
-  const factory BackupShardResponse.error({
-    required String error,
-  }) = BackupShardResponse_Error;
+  const factory BackupShardResponse.error({required String error}) =
+      BackupShardResponse_Error;
 }
 
 @freezed
 sealed class CreateMagicBackupEvent with _$CreateMagicBackupEvent {
   const CreateMagicBackupEvent._();
 
-  const factory CreateMagicBackupEvent.start(
-    StartMagicBackup field0,
-  ) = CreateMagicBackupEvent_Start;
-  const factory CreateMagicBackupEvent.chunk(
-    BackupChunk field0,
-  ) = CreateMagicBackupEvent_Chunk;
+  const factory CreateMagicBackupEvent.start(StartMagicBackup field0) =
+      CreateMagicBackupEvent_Start;
+  const factory CreateMagicBackupEvent.chunk(BackupChunk field0) =
+      CreateMagicBackupEvent_Chunk;
 }
 
 @freezed
@@ -98,9 +91,8 @@ sealed class CreateMagicBackupResult with _$CreateMagicBackupResult {
 
   const factory CreateMagicBackupResult.success() =
       CreateMagicBackupResult_Success;
-  const factory CreateMagicBackupResult.error({
-    required String error,
-  }) = CreateMagicBackupResult_Error;
+  const factory CreateMagicBackupResult.error({required String error}) =
+      CreateMagicBackupResult_Error;
 }
 
 class CreateMagicBackupV2 {
@@ -188,9 +180,7 @@ class EnvoyMagicBackupEnabledRequest {
 class EnvoyMagicBackupEnabledResponse {
   final bool enabled;
 
-  const EnvoyMagicBackupEnabledResponse({
-    required this.enabled,
-  });
+  const EnvoyMagicBackupEnabledResponse({required this.enabled});
 
   @override
   int get hashCode => enabled.hashCode;
@@ -233,15 +223,12 @@ class GetMagicBackupV2 {
 sealed class MagicBackupRequestV2 with _$MagicBackupRequestV2 {
   const MagicBackupRequestV2._();
 
-  const factory MagicBackupRequestV2.create(
-    CreateMagicBackupV2 field0,
-  ) = MagicBackupRequestV2_Create;
-  const factory MagicBackupRequestV2.get_(
-    GetMagicBackupV2 field0,
-  ) = MagicBackupRequestV2_Get;
-  const factory MagicBackupRequestV2.delete(
-    DeleteMagicBackupV2 field0,
-  ) = MagicBackupRequestV2_Delete;
+  const factory MagicBackupRequestV2.create(CreateMagicBackupV2 field0) =
+      MagicBackupRequestV2_Create;
+  const factory MagicBackupRequestV2.get_(GetMagicBackupV2 field0) =
+      MagicBackupRequestV2_Get;
+  const factory MagicBackupRequestV2.delete(DeleteMagicBackupV2 field0) =
+      MagicBackupRequestV2_Delete;
 }
 
 @freezed
@@ -249,13 +236,11 @@ sealed class MagicBackupResponseV2 with _$MagicBackupResponseV2 {
   const MagicBackupResponseV2._();
 
   const factory MagicBackupResponseV2.created() = MagicBackupResponseV2_Created;
-  const factory MagicBackupResponseV2.backup({
-    required Uint8List data,
-  }) = MagicBackupResponseV2_Backup;
+  const factory MagicBackupResponseV2.backup({required Uint8List data}) =
+      MagicBackupResponseV2_Backup;
   const factory MagicBackupResponseV2.deleted() = MagicBackupResponseV2_Deleted;
-  const factory MagicBackupResponseV2.error({
-    required String error,
-  }) = MagicBackupResponseV2_Error;
+  const factory MagicBackupResponseV2.error({required String error}) =
+      MagicBackupResponseV2_Error;
 }
 
 class PrimeMagicBackupEnabled {
@@ -303,9 +288,7 @@ class PrimeMagicBackupStatusRequest {
 class PrimeMagicBackupStatusResponse {
   final bool shardBackupFound;
 
-  const PrimeMagicBackupStatusResponse({
-    required this.shardBackupFound,
-  });
+  const PrimeMagicBackupStatusResponse({required this.shardBackupFound});
 
   @override
   int get hashCode => shardBackupFound.hashCode;
@@ -324,15 +307,12 @@ sealed class RestoreMagicBackupEvent with _$RestoreMagicBackupEvent {
 
   const factory RestoreMagicBackupEvent.notFound() =
       RestoreMagicBackupEvent_NotFound;
-  const factory RestoreMagicBackupEvent.starting(
-    BackupMetadata field0,
-  ) = RestoreMagicBackupEvent_Starting;
-  const factory RestoreMagicBackupEvent.chunk(
-    BackupChunk field0,
-  ) = RestoreMagicBackupEvent_Chunk;
-  const factory RestoreMagicBackupEvent.error({
-    required String error,
-  }) = RestoreMagicBackupEvent_Error;
+  const factory RestoreMagicBackupEvent.starting(BackupMetadata field0) =
+      RestoreMagicBackupEvent_Starting;
+  const factory RestoreMagicBackupEvent.chunk(BackupChunk field0) =
+      RestoreMagicBackupEvent_Chunk;
+  const factory RestoreMagicBackupEvent.error({required String error}) =
+      RestoreMagicBackupEvent_Error;
 }
 
 class RestoreMagicBackupRequest {
@@ -364,19 +344,15 @@ sealed class RestoreMagicBackupResult with _$RestoreMagicBackupResult {
 
   const factory RestoreMagicBackupResult.success() =
       RestoreMagicBackupResult_Success;
-  const factory RestoreMagicBackupResult.error({
-    required String error,
-  }) = RestoreMagicBackupResult_Error;
+  const factory RestoreMagicBackupResult.error({required String error}) =
+      RestoreMagicBackupResult_Error;
 }
 
 class RestoreShardRequest {
   final SeedFingerprint seedFingerprint;
   final int? timestamp;
 
-  const RestoreShardRequest({
-    required this.seedFingerprint,
-    this.timestamp,
-  });
+  const RestoreShardRequest({required this.seedFingerprint, this.timestamp});
 
   @override
   int get hashCode => seedFingerprint.hashCode ^ timestamp.hashCode;
@@ -394,21 +370,17 @@ class RestoreShardRequest {
 sealed class RestoreShardResponse with _$RestoreShardResponse {
   const RestoreShardResponse._();
 
-  const factory RestoreShardResponse.success({
-    required Shard shard,
-  }) = RestoreShardResponse_Success;
-  const factory RestoreShardResponse.error({
-    required String error,
-  }) = RestoreShardResponse_Error;
+  const factory RestoreShardResponse.success({required Shard shard}) =
+      RestoreShardResponse_Success;
+  const factory RestoreShardResponse.error({required String error}) =
+      RestoreShardResponse_Error;
   const factory RestoreShardResponse.notFound() = RestoreShardResponse_NotFound;
 }
 
 class SeedFingerprint {
   final U8Array32 field0;
 
-  const SeedFingerprint({
-    required this.field0,
-  });
+  const SeedFingerprint({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;
@@ -424,9 +396,7 @@ class SeedFingerprint {
 class Shard {
   final Uint8List field0;
 
-  const Shard({
-    required this.field0,
-  });
+  const Shard({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;

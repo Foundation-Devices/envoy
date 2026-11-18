@@ -10,10 +10,7 @@ class AccountUpdate {
   final String accountId;
   final Uint8List update;
 
-  const AccountUpdate({
-    required this.accountId,
-    required this.update,
-  });
+  const AccountUpdate({required this.accountId, required this.update});
 
   @override
   int get hashCode => accountId.hashCode ^ update.hashCode;
@@ -30,9 +27,7 @@ class AccountUpdate {
 class ApplyPassphrase {
   final String? fingerprint;
 
-  const ApplyPassphrase({
-    this.fingerprint,
-  });
+  const ApplyPassphrase({this.fingerprint});
 
   @override
   int get hashCode => fingerprint.hashCode;
@@ -49,10 +44,7 @@ class BroadcastTransaction {
   final String accountId;
   final Uint8List psbt;
 
-  const BroadcastTransaction({
-    required this.accountId,
-    required this.psbt,
-  });
+  const BroadcastTransaction({required this.accountId, required this.psbt});
 
   @override
   int get hashCode => accountId.hashCode ^ psbt.hashCode;
@@ -70,10 +62,7 @@ class SignPsbt {
   final String accountId;
   final Uint8List psbt;
 
-  const SignPsbt({
-    required this.accountId,
-    required this.psbt,
-  });
+  const SignPsbt({required this.accountId, required this.psbt});
 
   @override
   int get hashCode => accountId.hashCode ^ psbt.hashCode;

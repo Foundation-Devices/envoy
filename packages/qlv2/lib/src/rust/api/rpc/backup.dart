@@ -72,7 +72,6 @@ sealed class UploadMagicBackupStreamItem with _$UploadMagicBackupStreamItem {
   const factory UploadMagicBackupStreamItem.partHeader(
     UploadMagicBackupPartHeader field0,
   ) = UploadMagicBackupStreamItem_PartHeader;
-  const factory UploadMagicBackupStreamItem.partChunk(
-    Uint8List field0,
-  ) = UploadMagicBackupStreamItem_PartChunk;
+  const factory UploadMagicBackupStreamItem.partChunk(Uint8List field0) =
+      UploadMagicBackupStreamItem_PartChunk;
 }

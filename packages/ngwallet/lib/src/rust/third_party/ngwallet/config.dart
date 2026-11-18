@@ -32,7 +32,6 @@ enum AddressType {
 
   /// Bip48/1 script.
   p2ShWsh,
-  ;
 }
 
 class NgAccountBackup {
