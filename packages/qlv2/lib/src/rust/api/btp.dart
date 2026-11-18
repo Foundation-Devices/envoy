@@ -9,9 +9,10 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 Future<BtpDechunker> getDecoder() =>
     RustLib.instance.api.crateApiBtpGetDecoder();
 
-Future<DecoderStatus> decode(
-        {required List<int> data, required BtpDechunker decoder}) =>
-    RustLib.instance.api.crateApiBtpDecode(data: data, decoder: decoder);
+Future<DecoderStatus> decode({
+  required List<int> data,
+  required BtpDechunker decoder,
+}) => RustLib.instance.api.crateApiBtpDecode(data: data, decoder: decoder);
 
 Future<List<Uint8List>> encode({required List<int> data}) =>
     RustLib.instance.api.crateApiBtpEncode(data: data);
@@ -23,10 +24,7 @@ class DecoderStatus {
   final double progress;
   final Uint8List? payload;
 
-  const DecoderStatus({
-    required this.progress,
-    this.payload,
-  });
+  const DecoderStatus({required this.progress, this.payload});
 
   @override
   int get hashCode => progress.hashCode ^ payload.hashCode;

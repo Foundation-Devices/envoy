@@ -201,19 +201,23 @@ base class NativeServerFeatures extends Struct {
   external Pointer<Uint8> genesisHash;
 }
 
-typedef WalletInitRust = Pointer<Uint8> Function(
-    Pointer<Utf8> name,
-    Pointer<Utf8> externalDescriptor,
-    Pointer<Utf8> internalDescriptor,
-    Pointer<Utf8> dataDir,
-    Uint16 network);
+typedef WalletInitRust =
+    Pointer<Uint8> Function(
+      Pointer<Utf8> name,
+      Pointer<Utf8> externalDescriptor,
+      Pointer<Utf8> internalDescriptor,
+      Pointer<Utf8> dataDir,
+      Uint16 network,
+    );
 
-typedef WalletInitDart = Pointer<Uint8> Function(
-    Pointer<Utf8> name,
-    Pointer<Utf8> externalDescriptor,
-    Pointer<Utf8> internalDescriptor,
-    Pointer<Utf8> dataDir,
-    int network);
+typedef WalletInitDart =
+    Pointer<Uint8> Function(
+      Pointer<Utf8> name,
+      Pointer<Utf8> externalDescriptor,
+      Pointer<Utf8> internalDescriptor,
+      Pointer<Utf8> dataDir,
+      int network,
+    );
 
 typedef WalletDropRust = Pointer<Utf8> Function(Pointer<Uint8> wallet);
 typedef WalletDropDart = Pointer<Utf8> Function(Pointer<Uint8> wallet);
@@ -221,38 +225,58 @@ typedef WalletDropDart = Pointer<Utf8> Function(Pointer<Uint8> wallet);
 typedef WalletGetAddressRust = Pointer<Utf8> Function(Pointer<Uint8> wallet);
 typedef WalletGetAddressDart = Pointer<Utf8> Function(Pointer<Uint8> wallet);
 
-typedef WalletSyncRust = Bool Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> electrumAddress, Int32 torPort);
-typedef WalletSyncDart = bool Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> electrumAddress, int torPort);
+typedef WalletSyncRust =
+    Bool Function(
+      Pointer<Uint8> wallet,
+      Pointer<Utf8> electrumAddress,
+      Int32 torPort,
+    );
+typedef WalletSyncDart =
+    bool Function(
+      Pointer<Uint8> wallet,
+      Pointer<Utf8> electrumAddress,
+      int torPort,
+    );
 
 typedef WalletGetBalanceRust = Uint64 Function(Pointer<Uint8> wallet);
 typedef WalletGetBalanceDart = int Function(Pointer<Uint8> wallet);
 
-typedef WalletGetFeeRateRust = Double Function(
-    Pointer<Utf8> electrumAddress, Int32 torPort, Uint16 target);
-typedef WalletGetFeeRateDart = double Function(
-    Pointer<Utf8> electrumAddress, int torPort, int target);
+typedef WalletGetFeeRateRust =
+    Double Function(
+      Pointer<Utf8> electrumAddress,
+      Int32 torPort,
+      Uint16 target,
+    );
+typedef WalletGetFeeRateDart =
+    double Function(Pointer<Utf8> electrumAddress, int torPort, int target);
 
-typedef WalletGetServerFeaturesRust = NativeServerFeatures Function(
-    Pointer<Utf8> electrumAddress, Int32 torPort);
-typedef WalletGetServerFeaturesDart = NativeServerFeatures Function(
-    Pointer<Utf8> electrumAddress, int torPort);
+typedef WalletGetServerFeaturesRust =
+    NativeServerFeatures Function(Pointer<Utf8> electrumAddress, Int32 torPort);
+typedef WalletGetServerFeaturesDart =
+    NativeServerFeatures Function(Pointer<Utf8> electrumAddress, int torPort);
 
-typedef WalletGetTransactionsRust = NativeTransactionList Function(
-    Pointer<Uint8> wallet);
-typedef WalletGetTransactionsDart = NativeTransactionList Function(
-    Pointer<Uint8> wallet);
+typedef WalletGetTransactionsRust =
+    NativeTransactionList Function(Pointer<Uint8> wallet);
+typedef WalletGetTransactionsDart =
+    NativeTransactionList Function(Pointer<Uint8> wallet);
 
-typedef WalletBroadcastTxRust = Pointer<Utf8> Function(
-    Pointer<Utf8> electrumAddress, Int32 torPort, Pointer<Utf8> tx);
-typedef WalletBroadcastTxDart = Pointer<Utf8> Function(
-    Pointer<Utf8> electrumAddress, int torPort, Pointer<Utf8> tx);
+typedef WalletBroadcastTxRust =
+    Pointer<Utf8> Function(
+      Pointer<Utf8> electrumAddress,
+      Int32 torPort,
+      Pointer<Utf8> tx,
+    );
+typedef WalletBroadcastTxDart =
+    Pointer<Utf8> Function(
+      Pointer<Utf8> electrumAddress,
+      int torPort,
+      Pointer<Utf8> tx,
+    );
 
-typedef WalletValidateAddressRust = Uint8 Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> address);
-typedef WalletValidateAddressDart = int Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> address);
+typedef WalletValidateAddressRust =
+    Uint8 Function(Pointer<Uint8> wallet, Pointer<Utf8> address);
+typedef WalletValidateAddressDart =
+    int Function(Pointer<Uint8> wallet, Pointer<Utf8> address);
 
 typedef WalletGenerateSeedRust = NativeSeed Function(Uint16 network);
 typedef WalletGenerateSeedDart = NativeSeed Function(int network);
@@ -260,31 +284,35 @@ typedef WalletGenerateSeedDart = NativeSeed Function(int network);
 typedef WalletGetSeedWordsRust = NativeSeed Function(Pointer<Uint8> seed);
 typedef WalletGetSeedWordsDart = NativeSeed Function(Pointer<Uint8> seed);
 
-typedef WalletGetXpubDescKeyRust = Pointer<Utf8> Function(
-    Pointer<Utf8> xprv, Pointer<Utf8> path);
-typedef WalletGetXpubDescKeyDart = Pointer<Utf8> Function(
-    Pointer<Utf8> xprv, Pointer<Utf8> path);
+typedef WalletGetXpubDescKeyRust =
+    Pointer<Utf8> Function(Pointer<Utf8> xprv, Pointer<Utf8> path);
+typedef WalletGetXpubDescKeyDart =
+    Pointer<Utf8> Function(Pointer<Utf8> xprv, Pointer<Utf8> path);
 
-typedef WalletGenerateSeedWithEntropyRust = Pointer<Utf8> Function(
-    Pointer<Uint8> entropy);
-typedef WalletGenerateSeedWithEntropyDart = Pointer<Utf8> Function(
-    Pointer<Uint8> entropy);
+typedef WalletGenerateSeedWithEntropyRust =
+    Pointer<Utf8> Function(Pointer<Uint8> entropy);
+typedef WalletGenerateSeedWithEntropyDart =
+    Pointer<Utf8> Function(Pointer<Uint8> entropy);
 
-typedef WalletSignOfflineRust = Pointer<Utf8> Function(
-    Pointer<Utf8> psbt,
-    Pointer<Utf8> externalDescriptor,
-    Pointer<Utf8> internalDescriptor,
-    Uint16 network);
-typedef WalletSignOfflineDart = Pointer<Utf8> Function(
-    Pointer<Utf8> psbt,
-    Pointer<Utf8> externalDescriptor,
-    Pointer<Utf8> internalDescriptor,
-    int network);
+typedef WalletSignOfflineRust =
+    Pointer<Utf8> Function(
+      Pointer<Utf8> psbt,
+      Pointer<Utf8> externalDescriptor,
+      Pointer<Utf8> internalDescriptor,
+      Uint16 network,
+    );
+typedef WalletSignOfflineDart =
+    Pointer<Utf8> Function(
+      Pointer<Utf8> psbt,
+      Pointer<Utf8> externalDescriptor,
+      Pointer<Utf8> internalDescriptor,
+      int network,
+    );
 
-typedef WalletSignPsbtRust = Pointer<Utf8> Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> psbt);
-typedef WalletSignPsbtDart = Pointer<Utf8> Function(
-    Pointer<Uint8> wallet, Pointer<Utf8> psbt);
+typedef WalletSignPsbtRust =
+    Pointer<Utf8> Function(Pointer<Uint8> wallet, Pointer<Utf8> psbt);
+typedef WalletSignPsbtDart =
+    Pointer<Utf8> Function(Pointer<Uint8> wallet, Pointer<Utf8> psbt);
 
 DynamicLibrary load(name) {
   if (Platform.isAndroid) {
@@ -313,12 +341,13 @@ class Psbt {
 
   factory Psbt.fromNative(rust.Psbt psbt) {
     return Psbt(
-        psbt.sent,
-        psbt.received,
-        psbt.fee,
-        psbt.base64.cast<Utf8>().toDartString(),
-        psbt.txid.cast<Utf8>().toDartString(),
-        psbt.raw_tx.cast<Utf8>().toDartString());
+      psbt.sent,
+      psbt.received,
+      psbt.fee,
+      psbt.base64.cast<Utf8>().toDartString(),
+      psbt.txid.cast<Utf8>().toDartString(),
+      psbt.raw_tx.cast<Utf8>().toDartString(),
+    );
   }
 }
 
@@ -335,18 +364,25 @@ class RawTransaction {
 
     for (var i = 0; i < tx.outputs_len; i++) {
       rust.RawTransactionOutput nativeOutput = (tx.outputs + i).ref;
-      outputs.add(RawTransactionOutput(
+      outputs.add(
+        RawTransactionOutput(
           address: nativeOutput.address.cast<Utf8>().toDartString(),
           amount: nativeOutput.amount,
-          path: TxOutputPath.values[nativeOutput.path]));
+          path: TxOutputPath.values[nativeOutput.path],
+        ),
+      );
     }
 
     for (var i = 0; i < tx.inputs_len; i++) {
       rust.RawTransactionInput nativeInput = (tx.inputs + i).ref;
-      inputs.add(RawTransactionInput(
-          previousOutputHash:
-              nativeInput.previous_output.cast<Utf8>().toDartString(),
-          previousOutputIndex: nativeInput.previous_output_index));
+      inputs.add(
+        RawTransactionInput(
+          previousOutputHash: nativeInput.previous_output
+              .cast<Utf8>()
+              .toDartString(),
+          previousOutputIndex: nativeInput.previous_output_index,
+        ),
+      );
     }
 
     return RawTransaction(tx.version, outputs, inputs);
@@ -357,28 +393,27 @@ class RawTransactionInput {
   final int previousOutputIndex;
   final String previousOutputHash;
 
-  RawTransactionInput(
-      {required this.previousOutputIndex, required this.previousOutputHash});
+  RawTransactionInput({
+    required this.previousOutputIndex,
+    required this.previousOutputHash,
+  });
 
   String get id => "$previousOutputHash:$previousOutputIndex";
 }
 
 /// enum positions matters, this will be mapped to [OutputPath]
-enum TxOutputPath {
-  external,
-  internal,
-  notMine,
-}
+enum TxOutputPath { external, internal, notMine }
 
 class RawTransactionOutput {
   final int amount;
   final String address;
   final TxOutputPath path;
 
-  RawTransactionOutput(
-      {required this.amount,
-      required this.address,
-      this.path = TxOutputPath.notMine});
+  RawTransactionOutput({
+    required this.amount,
+    required this.address,
+    this.path = TxOutputPath.notMine,
+  });
 }
 
 @freezed
@@ -400,26 +435,32 @@ class ElectrumServerFeatures {
 
   final List<int> genesisHash;
 
-  ElectrumServerFeatures(this.serverVersion, this.protocolMin, this.protocolMax,
-      this.pruning, this.genesisHash);
+  ElectrumServerFeatures(
+    this.serverVersion,
+    this.protocolMin,
+    this.protocolMax,
+    this.pruning,
+    this.genesisHash,
+  );
 
   factory ElectrumServerFeatures.fromNative(NativeServerFeatures features) {
     List<int> genesisHash = List.from(features.genesisHash.asTypedList(32));
     //malS().free(features.genesisHash);
 
     return ElectrumServerFeatures(
-        features.serverVersion.cast<Utf8>().toDartString(),
-        features.protocolMin.cast<Utf8>().toDartString(),
-        features.protocolMax.cast<Utf8>().toDartString(),
-        features.pruning,
-        genesisHash);
+      features.serverVersion.cast<Utf8>().toDartString(),
+      features.protocolMin.cast<Utf8>().toDartString(),
+      features.protocolMax.cast<Utf8>().toDartString(),
+      features.pruning,
+      genesisHash,
+    );
   }
 }
 
 // Dummy placeholder wallet for greying out
 class GhostWallet extends Wallet {
   GhostWallet({bool hot = true})
-      : super("", WalletNetwork.Mainnet, "", "", hot: hot);
+    : super("", WalletNetwork.Mainnet, "", "", hot: hot);
 }
 
 @JsonSerializable()
@@ -447,21 +488,23 @@ class Wallet {
   String? publicInternalDescriptor;
 
   @JsonKey(
-      defaultValue: WalletType
-          .witnessPublicKeyHash) // Migration from time when all the Wallets were wpkh
+    defaultValue: WalletType.witnessPublicKeyHash,
+  ) // Migration from time when all the Wallets were wpkh
   final WalletType type;
 
   @JsonKey(
-      defaultValue:
-          WalletNetwork.Mainnet) // Migration from binary main/testnet approach
+    defaultValue: WalletNetwork.Mainnet,
+  ) // Migration from binary main/testnet approach
   final WalletNetwork network;
 
   @JsonKey(
-      defaultValue: false) // Migration from time when all the Wallets were cold
+    defaultValue: false,
+  ) // Migration from time when all the Wallets were cold
   final bool hot;
 
   @JsonKey(
-      defaultValue: false) // Migration from time when all the Wallets were cold
+    defaultValue: false,
+  ) // Migration from time when all the Wallets were cold
   final bool hasPassphrase;
 
   List<Transaction> transactions = [];
@@ -489,8 +532,9 @@ class Wallet {
     String electrumAddress = args["server_address"];
     int torPort = args["tor_port"];
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletSyncRust>>('wallet_sync');
+    final rustFunction = lib.lookup<NativeFunction<WalletSyncRust>>(
+      'wallet_sync',
+    );
     final dartFunction = rustFunction.asFunction<WalletSyncDart>();
 
     bool synced = dartFunction(
@@ -516,20 +560,21 @@ class Wallet {
       "feeRateFast": feeRateFast,
       "feeRateSlow": feeRateSlow,
       "transactions": transactions,
-      "utxos": utxos
+      "utxos": utxos,
     };
   }
 
   static String _getAddress(int walletAddress) {
     DynamicLibrary lib = load(_libName);
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletGetAddressRust>>('wallet_get_address');
+    final rustFunction = lib.lookup<NativeFunction<WalletGetAddressRust>>(
+      'wallet_get_address',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetAddressDart>();
 
-    return dartFunction(Pointer.fromAddress(walletAddress))
-        .cast<Utf8>()
-        .toDartString();
+    return dartFunction(
+      Pointer.fromAddress(walletAddress),
+    ).cast<Utf8>().toDartString();
   }
 
   static String _getChangeAddress(int walletAddress) {
@@ -541,40 +586,51 @@ class Wallet {
   }
 
   Wallet(
-      this.name, this.network, this.externalDescriptor, this.internalDescriptor,
-      {this.hot = false,
-      this.hasPassphrase = false,
-      this.publicExternalDescriptor,
-      this.publicInternalDescriptor,
-      this.type = WalletType.witnessPublicKeyHash});
+    this.name,
+    this.network,
+    this.externalDescriptor,
+    this.internalDescriptor, {
+    this.hot = false,
+    this.hasPassphrase = false,
+    this.publicExternalDescriptor,
+    this.publicInternalDescriptor,
+    this.type = WalletType.witnessPublicKeyHash,
+  });
 
   init(String walletsDirectory) {
     _lib = load(_libName);
 
-    final rustFunction =
-        _lib.lookup<NativeFunction<WalletInitRust>>('wallet_init');
+    final rustFunction = _lib.lookup<NativeFunction<WalletInitRust>>(
+      'wallet_init',
+    );
     final dartFunction = rustFunction.asFunction<WalletInitDart>();
 
     _self = dartFunction(
-        name.toNativeUtf8(),
-        externalDescriptor!.toNativeUtf8(),
-        internalDescriptor!.toNativeUtf8(),
-        (walletsDirectory + name).toNativeUtf8(),
-        network.index);
+      name.toNativeUtf8(),
+      externalDescriptor!.toNativeUtf8(),
+      internalDescriptor!.toNativeUtf8(),
+      (walletsDirectory + name).toNativeUtf8(),
+      network.index,
+    );
 
     if (_self == nullptr) {
       throwRustException(_lib);
     }
   }
 
-  Wallet.fromPointer(this.name, this.network, this.externalDescriptor,
-      this.internalDescriptor, this._self,
-      {this.hot = false,
-      this.hasPassphrase = false,
-      this.publicExternalDescriptor,
-      this.publicInternalDescriptor,
-      this.type = WalletType.witnessPublicKeyHash,
-      required DynamicLibrary lib}) {
+  Wallet.fromPointer(
+    this.name,
+    this.network,
+    this.externalDescriptor,
+    this.internalDescriptor,
+    this._self, {
+    this.hot = false,
+    this.hasPassphrase = false,
+    this.publicExternalDescriptor,
+    this.publicInternalDescriptor,
+    this.type = WalletType.witnessPublicKeyHash,
+    required DynamicLibrary lib,
+  }) {
     _lib = lib;
   }
 
@@ -587,8 +643,9 @@ class Wallet {
       return;
     }
 
-    final rustFunction =
-        _lib.lookup<NativeFunction<WalletDropRust>>('wallet_drop');
+    final rustFunction = _lib.lookup<NativeFunction<WalletDropRust>>(
+      'wallet_drop',
+    );
     final dartFunction = rustFunction.asFunction<WalletDropDart>();
 
     dartFunction(_self);
@@ -677,26 +734,33 @@ class Wallet {
     return listPointer;
   }
 
-  Future<int> getMaxFeeRate(String sendTo, int amount,
-      {List<Utxo>? mustSpendUtxos, List<Utxo>? dontSpendUtxos}) async {
+  Future<int> getMaxFeeRate(
+    String sendTo,
+    int amount, {
+    List<Utxo>? mustSpendUtxos,
+    List<Utxo>? dontSpendUtxos,
+  }) async {
     final walletAddress = getSelf().address;
 
     return Isolate.run(() {
       final lib = load(_libName);
       final native = rust.NativeLibrary(lib);
 
-      Pointer<rust.UtxoList> mustSpendUtxoList =
-          _createUtxoListPointer(mustSpendUtxos);
-      Pointer<rust.UtxoList> dontSpendUtxoList =
-          _createUtxoListPointer(dontSpendUtxos);
+      Pointer<rust.UtxoList> mustSpendUtxoList = _createUtxoListPointer(
+        mustSpendUtxos,
+      );
+      Pointer<rust.UtxoList> dontSpendUtxoList = _createUtxoListPointer(
+        dontSpendUtxos,
+      );
 
       final maxFeeRate = native
           .wallet_get_max_feerate(
-              Pointer.fromAddress(walletAddress),
-              sendTo.toNativeUtf8() as Pointer<Char>,
-              amount,
-              mustSpendUtxoList,
-              dontSpendUtxoList)
+            Pointer.fromAddress(walletAddress),
+            sendTo.toNativeUtf8() as Pointer<Char>,
+            amount,
+            mustSpendUtxoList,
+            dontSpendUtxoList,
+          )
           .toInt();
 
       calloc.free(mustSpendUtxoList);
@@ -710,27 +774,34 @@ class Wallet {
     });
   }
 
-  Future<Psbt> createPsbt(String sendTo, int amount, double feeRate,
-      {required List<Utxo>? mustSpendUtxos,
-      required List<Utxo>? dontSpendUtxos}) async {
+  Future<Psbt> createPsbt(
+    String sendTo,
+    int amount,
+    double feeRate, {
+    required List<Utxo>? mustSpendUtxos,
+    required List<Utxo>? dontSpendUtxos,
+  }) async {
     final walletAddress = getSelf().address;
 
     return Isolate.run(() {
       DynamicLibrary library = load(_libName);
       final lib = rust.NativeLibrary(library);
 
-      Pointer<rust.UtxoList> mustSpendUtxoList =
-          _createUtxoListPointer(mustSpendUtxos);
-      Pointer<rust.UtxoList> dontSpendUtxoList =
-          _createUtxoListPointer(dontSpendUtxos);
+      Pointer<rust.UtxoList> mustSpendUtxoList = _createUtxoListPointer(
+        mustSpendUtxos,
+      );
+      Pointer<rust.UtxoList> dontSpendUtxoList = _createUtxoListPointer(
+        dontSpendUtxos,
+      );
 
       rust.Psbt psbt = lib.wallet_create_psbt(
-          Pointer.fromAddress(walletAddress),
-          sendTo.toNativeUtf8() as Pointer<Char>,
-          amount,
-          feeRate,
-          mustSpendUtxoList,
-          dontSpendUtxoList);
+        Pointer.fromAddress(walletAddress),
+        sendTo.toNativeUtf8() as Pointer<Char>,
+        amount,
+        feeRate,
+        mustSpendUtxoList,
+        dontSpendUtxoList,
+      );
 
       if (psbt.base64 == nullptr) {
         throwRustException(library);
@@ -751,8 +822,9 @@ class Wallet {
       final native = rust.NativeLibrary(lib);
 
       rust.Psbt psbt = native.wallet_decode_psbt(
-          Pointer.fromAddress(walletAddress),
-          base64Psbt.toNativeUtf8() as Pointer<Char>);
+        Pointer.fromAddress(walletAddress),
+        base64Psbt.toNativeUtf8() as Pointer<Char>,
+      );
 
       if (psbt.base64 == nullptr) {
         throwRustException(lib);
@@ -763,20 +835,25 @@ class Wallet {
   }
 
   Future<Psbt> getBumpedPSBT(
-      String txId, double feeRate, List<Utxo>? doNotSpend) async {
+    String txId,
+    double feeRate,
+    List<Utxo>? doNotSpend,
+  ) async {
     final walletAddress = getSelf().address;
 
     return Isolate.run(() {
       final lib = load(_libName);
-      Pointer<rust.UtxoList> doNotSpendPointer =
-          _createUtxoListPointer(doNotSpend);
+      Pointer<rust.UtxoList> doNotSpendPointer = _createUtxoListPointer(
+        doNotSpend,
+      );
       final native = rust.NativeLibrary(lib);
 
       rust.Psbt psbt = native.wallet_get_bumped_psbt(
-          Pointer.fromAddress(walletAddress),
-          txId.toNativeUtf8() as Pointer<Char>,
-          feeRate,
-          doNotSpendPointer);
+        Pointer.fromAddress(walletAddress),
+        txId.toNativeUtf8() as Pointer<Char>,
+        feeRate,
+        doNotSpendPointer,
+      );
 
       if (psbt.base64 == nullptr) {
         throwRustException(lib);
@@ -788,7 +865,9 @@ class Wallet {
 
   ///Decode raw transaction
   Future<RawTransaction> decodeWalletRawTx(
-      String rawTransaction, WalletNetwork network) async {
+    String rawTransaction,
+    WalletNetwork network,
+  ) async {
     final walletAddress = getSelf().address;
 
     return Isolate.run(() {
@@ -796,9 +875,10 @@ class Wallet {
       final lib = rust.NativeLibrary(dynlib);
 
       rust.RawTransaction rawTx = lib.wallet_decode_raw_tx(
-          rawTransaction.toNativeUtf8() as Pointer<Char>,
-          network.index,
-          Pointer.fromAddress(walletAddress));
+        rawTransaction.toNativeUtf8() as Pointer<Char>,
+        network.index,
+        Pointer.fromAddress(walletAddress),
+      );
 
       if (rawTx.version == -1) {
         throwRustException(dynlib);
@@ -809,21 +889,26 @@ class Wallet {
   }
 
   Future<RBFfeeRates> getBumpedPSBTMaxFeeRate(
-      String txId, List<Utxo>? doNotSpend) async {
+    String txId,
+    List<Utxo>? doNotSpend,
+  ) async {
     final walletAddress = getSelf().address;
     return Isolate.run(() {
       final lib = load(_libName);
-      Pointer<rust.UtxoList> doNotSpendPointer =
-          _createUtxoListPointer(doNotSpend);
+      Pointer<rust.UtxoList> doNotSpendPointer = _createUtxoListPointer(
+        doNotSpend,
+      );
       final native = rust.NativeLibrary(lib);
 
       RBFfeeRates feeRates = native.wallet_get_max_bumped_fee_rate(
-          Pointer.fromAddress(walletAddress),
-          txId.toNativeUtf8() as Pointer<Char>,
-          doNotSpendPointer);
+        Pointer.fromAddress(walletAddress),
+        txId.toNativeUtf8() as Pointer<Char>,
+        doNotSpendPointer,
+      );
       if (kDebugMode) {
         print(
-            "Fee rate min: ${feeRates.min_fee_rate} \n Fee rate max: ${feeRates.max_fee_rate}");
+          "Fee rate min: ${feeRates.min_fee_rate} \n Fee rate max: ${feeRates.max_fee_rate}",
+        );
       }
 
       if (feeRates.min_fee_rate <= 1) {
@@ -859,15 +944,18 @@ class Wallet {
   }
 
   static Future<RawTransaction> decodeRawTx(
-      String rawTransaction, WalletNetwork network) async {
+    String rawTransaction,
+    WalletNetwork network,
+  ) async {
     return Isolate.run(() {
       final dynlib = load(_libName);
       final lib = rust.NativeLibrary(dynlib);
 
       rust.RawTransaction rawTx = lib.wallet_decode_raw_tx(
-          rawTransaction.toNativeUtf8() as Pointer<Char>,
-          network.index,
-          nullptr);
+        rawTransaction.toNativeUtf8() as Pointer<Char>,
+        network.index,
+        nullptr,
+      );
 
       if (rawTx.version == -1) {
         throwRustException(dynlib);
@@ -880,8 +968,9 @@ class Wallet {
   static int _getBalance(int walletAddress) {
     DynamicLibrary lib = load(_libName);
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletGetBalanceRust>>('wallet_get_balance');
+    final rustFunction = lib.lookup<NativeFunction<WalletGetBalanceRust>>(
+      'wallet_get_balance',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetBalanceDart>();
 
     return dartFunction(Pointer.fromAddress(walletAddress));
@@ -890,23 +979,28 @@ class Wallet {
   static double _getFeeRate(String electrumAddress, int torPort, int target) {
     DynamicLibrary lib = load(_libName);
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletGetFeeRateRust>>('wallet_get_fee_rate');
+    final rustFunction = lib.lookup<NativeFunction<WalletGetFeeRateRust>>(
+      'wallet_get_fee_rate',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetFeeRateDart>();
 
     return dartFunction(electrumAddress.toNativeUtf8(), torPort, target);
   }
 
   static Future<ElectrumServerFeatures> getServerFeatures(
-      String electrumAddress, int torPort) async {
+    String electrumAddress,
+    int torPort,
+  ) async {
     Map map = {};
     map['server_address'] = electrumAddress;
     map['tor_port'] = torPort;
 
-    return compute(_getServerFeatures, map).then((var features) => features,
-        onError: (e) {
-      throw e;
-    });
+    return compute(_getServerFeatures, map).then(
+      (var features) => features,
+      onError: (e) {
+        throw e;
+      },
+    );
   }
 
   static Future<ElectrumServerFeatures> _getServerFeatures(Map args) async {
@@ -915,13 +1009,16 @@ class Wallet {
     String electrumAddress = args["server_address"];
     int torPort = args["tor_port"];
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletGetServerFeaturesRust>>(
-            'wallet_get_server_features');
+    final rustFunction = lib
+        .lookup<NativeFunction<WalletGetServerFeaturesRust>>(
+          'wallet_get_server_features',
+        );
     final dartFunction = rustFunction.asFunction<WalletGetServerFeaturesDart>();
 
-    NativeServerFeatures features =
-        dartFunction(electrumAddress.toNativeUtf8(), torPort);
+    NativeServerFeatures features = dartFunction(
+      electrumAddress.toNativeUtf8(),
+      torPort,
+    );
 
     if (features.serverVersion == nullptr) {
       throwRustException(lib);
@@ -933,16 +1030,20 @@ class Wallet {
   static List<Utxo> _getUtxos(int walletAddress) {
     final lib = rust.NativeLibrary(load(_libName));
 
-    rust.UtxoList utxoList =
-        lib.wallet_get_utxos(Pointer.fromAddress(walletAddress));
+    rust.UtxoList utxoList = lib.wallet_get_utxos(
+      Pointer.fromAddress(walletAddress),
+    );
 
     List<Utxo> utxos = [];
     for (var i = 0; i < utxoList.utxos_len; i++) {
       rust.Utxo nativeUtxo = (utxoList.utxos + i).ref;
-      utxos.add(Utxo(
+      utxos.add(
+        Utxo(
           txid: nativeUtxo.txid.cast<Utf8>().toDartString(),
           vout: nativeUtxo.vout,
-          value: nativeUtxo.value));
+          value: nativeUtxo.value,
+        ),
+      );
     }
 
     return utxos;
@@ -952,11 +1053,13 @@ class Wallet {
     DynamicLibrary lib = load(_libName);
 
     final rustFunction = lib.lookup<NativeFunction<WalletGetTransactionsRust>>(
-        'wallet_get_transactions');
+      'wallet_get_transactions',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetTransactionsDart>();
 
-    NativeTransactionList txList =
-        dartFunction(Pointer.fromAddress(walletAddress));
+    NativeTransactionList txList = dartFunction(
+      Pointer.fromAddress(walletAddress),
+    );
 
     if (txList.transactions == nullptr) {
       throwRustException(lib);
@@ -965,7 +1068,8 @@ class Wallet {
     List<Transaction> transactions = [];
     for (var i = 0; i < txList.transactionsLen; i++) {
       var tx = (txList.transactions + i).ref;
-      transactions.add(Transaction(
+      transactions.add(
+        Transaction(
           "",
           tx.txid.cast<Utf8>().toDartString(),
           DateTime.fromMillisecondsSinceEpoch(tx.confirmationTime * 1000),
@@ -976,14 +1080,18 @@ class Wallet {
           tx.address.cast<Utf8>().toDartString(),
           outputs: _extractStringList(tx.outputs, tx.outputsLen),
           inputs: _extractStringList(tx.inputs, tx.inputsLen),
-          vsize: tx.vsize));
+          vsize: tx.vsize,
+        ),
+      );
     }
 
     return transactions;
   }
 
   static List<String> _extractStringList(
-      Pointer<Pointer<Uint8>> strings, int stringsLen) {
+    Pointer<Pointer<Uint8>> strings,
+    int stringsLen,
+  ) {
     List<String> ret = [];
     for (var i = 0; i < stringsLen; i++) {
       ret.add((strings + i).value.cast<Utf8>().toDartString());
@@ -993,20 +1101,25 @@ class Wallet {
   }
 
   Future<String> broadcastTx(
-      String electrumAddress, int torPort, String tx) async {
+    String electrumAddress,
+    int torPort,
+    String tx,
+  ) async {
     Future<String> broadcastTx(Map params) async {
       DynamicLibrary lib = load(_libName);
 
       int torPort0 = params['port'];
       String tx0 = params['tx'];
 
-      final rustFunction = lib
-          .lookup<NativeFunction<WalletBroadcastTxRust>>('wallet_broadcast_tx');
+      final rustFunction = lib.lookup<NativeFunction<WalletBroadcastTxRust>>(
+        'wallet_broadcast_tx',
+      );
       final dartFunction = rustFunction.asFunction<WalletBroadcastTxDart>();
       var txid = dartFunction(
-              electrumAddress.toNativeUtf8(), torPort0, tx0.toNativeUtf8())
-          .cast<Utf8>()
-          .toDartString();
+        electrumAddress.toNativeUtf8(),
+        torPort0,
+        tx0.toNativeUtf8(),
+      ).cast<Utf8>().toDartString();
 
       if (txid.isEmpty) {
         throwRustException(lib);
@@ -1022,20 +1135,27 @@ class Wallet {
     return Isolate.run(() async {
       final lib = rust.NativeLibrary(load(_libName));
       return lib.wallet_validate_address(
-          networkIndex, address.toNativeUtf8().cast<Char>());
+        networkIndex,
+        address.toNativeUtf8().cast<Char>(),
+      );
     });
   }
 
-  static String signOffline(String psbt, String externalDescriptor,
-      String internalDescriptor, bool testnet) {
+  static String signOffline(
+    String psbt,
+    String externalDescriptor,
+    String internalDescriptor,
+    bool testnet,
+  ) {
     var lib = NativeLibrary(load(_libName));
 
     return lib
         .wallet_sign_offline(
-            psbt.toNativeUtf8().cast(),
-            externalDescriptor.toNativeUtf8().cast(),
-            internalDescriptor.toNativeUtf8().cast(),
-            testnet ? WalletNetwork.Testnet.index : WalletNetwork.Mainnet.index)
+          psbt.toNativeUtf8().cast(),
+          externalDescriptor.toNativeUtf8().cast(),
+          internalDescriptor.toNativeUtf8().cast(),
+          testnet ? WalletNetwork.Testnet.index : WalletNetwork.Mainnet.index,
+        )
         .raw_tx
         .cast<Utf8>()
         .toDartString();
@@ -1044,12 +1164,14 @@ class Wallet {
   static String generateSeed({bool testnet = false}) {
     final lib = load(_libName);
 
-    final rustFunction = lib
-        .lookup<NativeFunction<WalletGenerateSeedRust>>('wallet_generate_seed');
+    final rustFunction = lib.lookup<NativeFunction<WalletGenerateSeedRust>>(
+      'wallet_generate_seed',
+    );
     final dartFunction = rustFunction.asFunction<WalletGenerateSeedDart>();
 
     NativeSeed seed = dartFunction(
-        testnet ? WalletNetwork.Testnet.index : WalletNetwork.Mainnet.index);
+      testnet ? WalletNetwork.Testnet.index : WalletNetwork.Mainnet.index,
+    );
 
     final words = seed.mnemonic.cast<Utf8>().toDartString();
     return words;
@@ -1061,22 +1183,27 @@ class Wallet {
   }
 
   static Wallet deriveWallet(
-      String seed, String path, String directory, WalletNetwork network,
-      {String? passphrase,
-      bool privateKey = false,
-      bool initWallet = true,
-      required WalletType type}) {
+    String seed,
+    String path,
+    String directory,
+    WalletNetwork network, {
+    String? passphrase,
+    bool privateKey = false,
+    bool initWallet = true,
+    required WalletType type,
+  }) {
     final lib = load(_libName);
     final native = rust.NativeLibrary(lib);
     var wallet = native.wallet_derive(
-        seed.toNativeUtf8().cast(),
-        passphrase != null ? passphrase.toNativeUtf8().cast() : nullptr,
-        path.toNativeUtf8().cast(),
-        network.index,
-        initWallet,
-        directory.toNativeUtf8().cast(),
-        privateKey,
-        type.index);
+      seed.toNativeUtf8().cast(),
+      passphrase != null ? passphrase.toNativeUtf8().cast() : nullptr,
+      path.toNativeUtf8().cast(),
+      network.index,
+      initWallet,
+      directory.toNativeUtf8().cast(),
+      privateKey,
+      type.index,
+    );
 
     if (wallet.name == nullptr) {
       throwRustException(lib);
@@ -1099,21 +1226,27 @@ class Wallet {
         ? wallet.internal_pub_descriptor.cast<Utf8>().toDartString()
         : null;
 
-    return Wallet.fromPointer(name, network, externalDescriptor,
-        internalDescriptor, wallet.bkd_wallet_ptr.cast(),
-        hot: privateKey,
-        hasPassphrase: passphrase != null,
-        publicExternalDescriptor: publicExternalDescriptor,
-        publicInternalDescriptor: publicInternalDescriptor,
-        lib: lib,
-        type: type);
+    return Wallet.fromPointer(
+      name,
+      network,
+      externalDescriptor,
+      internalDescriptor,
+      wallet.bkd_wallet_ptr.cast(),
+      hot: privateKey,
+      hasPassphrase: passphrase != null,
+      publicExternalDescriptor: publicExternalDescriptor,
+      publicInternalDescriptor: publicInternalDescriptor,
+      lib: lib,
+      type: type,
+    );
   }
 
   static String getSeedWords(List<int> binarySeed) {
     final lib = load(_libName);
 
     final rustFunction = lib.lookup<NativeFunction<WalletGetSeedWordsRust>>(
-        'wallet_get_seed_words');
+      'wallet_get_seed_words',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetSeedWordsDart>();
 
     final Pointer<Uint8> messagePointer = malloc.allocate<Uint8>(32);
@@ -1130,22 +1263,25 @@ class Wallet {
     final lib = load(_libName);
 
     final rustFunction = lib.lookup<NativeFunction<WalletGetXpubDescKeyRust>>(
-        'wallet_get_xpub_desc_key');
+      'wallet_get_xpub_desc_key',
+    );
     final dartFunction = rustFunction.asFunction<WalletGetXpubDescKeyDart>();
 
-    return dartFunction(xprv.toNativeUtf8(), path.toNativeUtf8())
-        .cast<Utf8>()
-        .toDartString();
+    return dartFunction(
+      xprv.toNativeUtf8(),
+      path.toNativeUtf8(),
+    ).cast<Utf8>().toDartString();
   }
 
   static String generateXKeyWithEntropy(Uint8List entropy) {
     final lib = load(_libName);
 
-    final rustFunction =
-        lib.lookup<NativeFunction<WalletGenerateSeedWithEntropyRust>>(
-            'wallet_generate_xkey_with_entropy');
-    final dartFunction =
-        rustFunction.asFunction<WalletGenerateSeedWithEntropyDart>();
+    final rustFunction = lib
+        .lookup<NativeFunction<WalletGenerateSeedWithEntropyRust>>(
+          'wallet_generate_xkey_with_entropy',
+        );
+    final dartFunction = rustFunction
+        .asFunction<WalletGenerateSeedWithEntropyDart>();
 
     final Pointer<Uint8> messagePointer = malloc.allocate<Uint8>(32);
     final pointerList = messagePointer.asTypedList(32);
@@ -1158,30 +1294,39 @@ class Wallet {
   }
 
   Future<String> signPsbt(String psbt) async {
-    final rustFunction =
-        _lib.lookup<NativeFunction<WalletSignPsbtRust>>('wallet_sign_psbt');
+    final rustFunction = _lib.lookup<NativeFunction<WalletSignPsbtRust>>(
+      'wallet_sign_psbt',
+    );
     final dartFunction = rustFunction.asFunction<WalletSignPsbtDart>();
 
-    return Future(() => dartFunction(getSelf(), psbt.toNativeUtf8())
-        .cast<Utf8>()
-        .toDartString());
+    return Future(
+      () => dartFunction(
+        getSelf(),
+        psbt.toNativeUtf8(),
+      ).cast<Utf8>().toDartString(),
+    );
   }
 
   Future<Psbt> cancelTx(
-      String txId, List<Utxo>? doNotSpend, double feeRate) async {
+    String txId,
+    List<Utxo>? doNotSpend,
+    double feeRate,
+  ) async {
     final walletAddress = getSelf().address;
 
     return Isolate.run(() {
       final lib = load(_libName);
-      Pointer<rust.UtxoList> doNotSpendPointer =
-          _createUtxoListPointer(doNotSpend);
+      Pointer<rust.UtxoList> doNotSpendPointer = _createUtxoListPointer(
+        doNotSpend,
+      );
       final native = rust.NativeLibrary(lib);
 
       rust.Psbt psbt = native.wallet_cancel_tx(
-          Pointer.fromAddress(walletAddress),
-          txId.toNativeUtf8() as Pointer<Char>,
-          //feeRate,
-          doNotSpendPointer);
+        Pointer.fromAddress(walletAddress),
+        txId.toNativeUtf8() as Pointer<Char>,
+        //feeRate,
+        doNotSpendPointer,
+      );
 
       if (psbt.base64 == nullptr) {
         if (psbt.sent == 1) {
@@ -1202,8 +1347,9 @@ class Wallet {
       final native = rust.NativeLibrary(lib);
 
       final rawHex = native.wallet_get_raw_tx_from_txid(
-          Pointer.fromAddress(walletAddress),
-          txId.toNativeUtf8() as Pointer<Char>);
+        Pointer.fromAddress(walletAddress),
+        txId.toNativeUtf8() as Pointer<Char>,
+      );
 
       if (rawHex == nullptr) {
         throwRustException(lib);

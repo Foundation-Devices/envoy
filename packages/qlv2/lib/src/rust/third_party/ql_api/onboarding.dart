@@ -23,5 +23,4 @@ enum OnboardingState {
   creatingKeycardBackup,
   writingDownSeedWords,
   completed,
-  ;
 }

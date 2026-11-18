@@ -3,22 +3,15 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  file_saver
   file_selector_linux
   flutter_secure_storage_linux
-  file_saver
   rive_native
   url_launcher_linux
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST
   jni
-  rust_lib_backup
-  rust_lib_foundation_api
-  rust_lib_http_tor
-  rust_lib_ngwallet
-  rust_lib_qlv2
-  rust_lib_shards
-  rust_lib_ur
   tor
 )
 

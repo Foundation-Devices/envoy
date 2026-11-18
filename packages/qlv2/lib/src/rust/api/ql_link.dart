@@ -49,8 +49,10 @@ abstract class QlSession implements RustOpaqueInterface {
   static Future<QlSession> default_() =>
       RustLib.instance.api.crateApiQlLinkQlSessionDefault();
 
-  Future<PassportBenchmarkResult> downloadPassportBenchmark(
-      {required int bytes, required int receiveWindow});
+  Future<PassportBenchmarkResult> downloadPassportBenchmark({
+    required int bytes,
+    required int receiveWindow,
+  });
 
   /// Generates a random 16-byte XID.
   static Uint8List generateXid() =>
@@ -63,10 +65,11 @@ abstract class QlSession implements RustOpaqueInterface {
   static Future<QlSession> newInstance() =>
       RustLib.instance.api.crateApiQlLinkQlSessionNew();
 
-  static Future<QlSession> newFromIdentity(
-          {required List<int> identityBytes}) =>
-      RustLib.instance.api
-          .crateApiQlLinkQlSessionNewFromIdentity(identityBytes: identityBytes);
+  static Future<QlSession> newFromIdentity({
+    required List<int> identityBytes,
+  }) => RustLib.instance.api.crateApiQlLinkQlSessionNewFromIdentity(
+    identityBytes: identityBytes,
+  );
 
   /// Returns own PeerBundle as wire bytes. Share this with the remote peer so they
   /// can call `bind_peer()` with it before initiating the handshake.
@@ -81,16 +84,19 @@ abstract class QlSession implements RustOpaqueInterface {
 
   Future<void> provisionRouter();
 
-  Future<ActiveSeedFingerprint> requestPassportActiveSeedFingerprint(
-      {required Empty request});
+  Future<ActiveSeedFingerprint> requestPassportActiveSeedFingerprint({
+    required Empty request,
+  });
 
-  Future<PassportDetailsResponse> requestPassportDetails(
-      {required Empty request});
+  Future<PassportDetailsResponse> requestPassportDetails({
+    required Empty request,
+  });
 
   Future<PassportEchoResult> requestPassportEcho({required String message});
 
-  Future<PeerPermissionsResponse> requestPeerPermissions(
-      {required PeerPermissionsParams request});
+  Future<PeerPermissionsResponse> requestPeerPermissions({
+    required PeerPermissionsParams request,
+  });
 
   Future<PeerPermissionsResponse> requestPermissions();
 
@@ -118,25 +124,31 @@ abstract class QlSession implements RustOpaqueInterface {
 
   Stream<AccountUpdatedEvent> subscribeAccountUpdated({required Empty request});
 
-  Stream<FirmwareInstallEvent> subscribeFirmwareInstallStatus(
-      {required Empty request});
+  Stream<FirmwareInstallEvent> subscribeFirmwareInstallStatus({
+    required Empty request,
+  });
 
-  Stream<MagicBackupRestoreResult> subscribeMagicBackupRestoreCompleted(
-      {required Empty request});
+  Stream<MagicBackupRestoreResult> subscribeMagicBackupRestoreCompleted({
+    required Empty request,
+  });
 
   Stream<OnboardingState> subscribeOnboardingStatus({required Empty request});
 
-  Stream<ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint(
-      {required Empty request});
+  Stream<ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint({
+    required Empty request,
+  });
 
-  Stream<PassportDetailsResponse> subscribePassportDetails(
-      {required Empty request});
+  Stream<PassportDetailsResponse> subscribePassportDetails({
+    required Empty request,
+  });
 
-  Stream<PassportFiatPreferenceEvent> subscribePassportFiatPreference(
-      {required Empty request});
+  Stream<PassportFiatPreferenceEvent> subscribePassportFiatPreference({
+    required Empty request,
+  });
 
-  Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled(
-      {required Empty request});
+  Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled({
+    required Empty request,
+  });
 
   /// Returns the 16-byte XID for this device.
   Future<Uint8List> xid();
@@ -170,10 +182,7 @@ class PassportEchoResult {
   final String message;
   final double milliseconds;
 
-  const PassportEchoResult({
-    required this.message,
-    required this.milliseconds,
-  });
+  const PassportEchoResult({required this.message, required this.milliseconds});
 
   @override
   int get hashCode => message.hashCode ^ milliseconds.hashCode;

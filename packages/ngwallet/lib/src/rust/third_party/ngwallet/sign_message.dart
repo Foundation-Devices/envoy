@@ -18,7 +18,8 @@ class SignedMessage {
   /// The address used for signing.
   final String address;
 
-  /// The base64-encoded signature.
+  /// The base64-encoded signature. BIP-322 signatures carry the `smp`
+  /// variant prefix ahead of the base64 witness.
   final String signature;
 
   const SignedMessage({

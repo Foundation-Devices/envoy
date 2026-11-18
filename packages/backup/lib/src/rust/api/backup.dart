@@ -23,173 +23,211 @@ abstract class StaticSecret implements RustOpaqueInterface {}
 class Backup {
   const Backup();
 
-  static Future<List<(String, String)>> decryptBackup(
-          {required List<int> data, required StaticSecret secret}) =>
-      RustLib.instance.api
-          .crateApiBackupBackupDecryptBackup(data: data, secret: secret);
+  static Future<List<(String, String)>> decryptBackup({
+    required List<int> data,
+    required StaticSecret secret,
+  }) => RustLib.instance.api.crateApiBackupBackupDecryptBackup(
+    data: data,
+    secret: secret,
+  );
 
-  static Future<int> delete(
-          {required String seedWords,
-          required String serverUrl,
-          required int proxyPort}) =>
-      RustLib.instance.api.crateApiBackupBackupDelete(
-          seedWords: seedWords, serverUrl: serverUrl, proxyPort: proxyPort);
+  static Future<int> delete({
+    required String seedWords,
+    required String serverUrl,
+    required int proxyPort,
+  }) => RustLib.instance.api.crateApiBackupBackupDelete(
+    seedWords: seedWords,
+    serverUrl: serverUrl,
+    proxyPort: proxyPort,
+  );
 
-  static Future<Response> deleteBackupAsync(
-          {required String serverUrl,
-          required int proxyPort,
-          required String hash}) =>
-      RustLib.instance.api.crateApiBackupBackupDeleteBackupAsync(
-          serverUrl: serverUrl, proxyPort: proxyPort, hash: hash);
+  static Future<Response> deleteBackupAsync({
+    required String serverUrl,
+    required int proxyPort,
+    required String hash,
+  }) => RustLib.instance.api.crateApiBackupBackupDeleteBackupAsync(
+    serverUrl: serverUrl,
+    proxyPort: proxyPort,
+    hash: hash,
+  );
 
   /// Delete a Prime backup from the v2 server using pre-signed auth.
-  static Future<int> deletePrimeBackupV2(
-          {required String v2ServerUrl,
-          required int proxyPort,
-          required List<int> key,
-          required BigInt timestamp,
-          required List<int> signature}) =>
-      RustLib.instance.api.crateApiBackupBackupDeletePrimeBackupV2(
-          v2ServerUrl: v2ServerUrl,
-          proxyPort: proxyPort,
-          key: key,
-          timestamp: timestamp,
-          signature: signature);
+  static Future<int> deletePrimeBackupV2({
+    required String v2ServerUrl,
+    required int proxyPort,
+    required List<int> key,
+    required BigInt timestamp,
+    required List<int> signature,
+  }) => RustLib.instance.api.crateApiBackupBackupDeletePrimeBackupV2(
+    v2ServerUrl: v2ServerUrl,
+    proxyPort: proxyPort,
+    key: key,
+    timestamp: timestamp,
+    signature: signature,
+  );
 
   /// Delete Envoy's own backup from the v2 server.
-  static Future<int> deleteV2(
-          {required String seedWords,
-          required String v2ServerUrl,
-          required int proxyPort}) =>
-      RustLib.instance.api.crateApiBackupBackupDeleteV2(
-          seedWords: seedWords, v2ServerUrl: v2ServerUrl, proxyPort: proxyPort);
+  static Future<int> deleteV2({
+    required String seedWords,
+    required String v2ServerUrl,
+    required int proxyPort,
+  }) => RustLib.instance.api.crateApiBackupBackupDeleteV2(
+    seedWords: seedWords,
+    v2ServerUrl: v2ServerUrl,
+    proxyPort: proxyPort,
+  );
 
-  static Future<Uint8List> encryptBackup(
-          {required List<(String, String)> files,
-          required StaticSecret secret}) =>
-      RustLib.instance.api
-          .crateApiBackupBackupEncryptBackup(files: files, secret: secret);
+  static Future<Uint8List> encryptBackup({
+    required List<(String, String)> files,
+    required StaticSecret secret,
+  }) => RustLib.instance.api.crateApiBackupBackupEncryptBackup(
+    files: files,
+    secret: secret,
+  );
 
-  static Future<List<(String, String)>> extractBackupData(
-          {required BackupPayload payload}) =>
-      RustLib.instance.api
-          .crateApiBackupBackupExtractBackupData(payload: payload);
+  static Future<List<(String, String)>> extractBackupData({
+    required BackupPayload payload,
+  }) => RustLib.instance.api.crateApiBackupBackupExtractBackupData(
+    payload: payload,
+  );
 
-  static Future<List<(String, String)>> getBackup(
-          {required String seedWords,
-          required String serverUrl,
-          required int proxyPort}) =>
-      RustLib.instance.api.crateApiBackupBackupGetBackup(
-          seedWords: seedWords, serverUrl: serverUrl, proxyPort: proxyPort);
+  static Future<List<(String, String)>> getBackup({
+    required String seedWords,
+    required String serverUrl,
+    required int proxyPort,
+  }) => RustLib.instance.api.crateApiBackupBackupGetBackup(
+    seedWords: seedWords,
+    serverUrl: serverUrl,
+    proxyPort: proxyPort,
+  );
 
-  static Future<List<(String, String)>> getBackupOffline(
-          {required String seedWords, required String filePath}) =>
-      RustLib.instance.api.crateApiBackupBackupGetBackupOffline(
-          seedWords: seedWords, filePath: filePath);
+  static Future<List<(String, String)>> getBackupOffline({
+    required String seedWords,
+    required String filePath,
+  }) => RustLib.instance.api.crateApiBackupBackupGetBackupOffline(
+    seedWords: seedWords,
+    filePath: filePath,
+  );
 
   /// Retrieve Envoy's own backup from the v2 server.
-  static Future<List<(String, String)>> getBackupV2(
-          {required String seedWords,
-          required String v2ServerUrl,
-          required int proxyPort}) =>
-      RustLib.instance.api.crateApiBackupBackupGetBackupV2(
-          seedWords: seedWords, v2ServerUrl: v2ServerUrl, proxyPort: proxyPort);
+  static Future<List<(String, String)>> getBackupV2({
+    required String seedWords,
+    required String v2ServerUrl,
+    required int proxyPort,
+  }) => RustLib.instance.api.crateApiBackupBackupGetBackupV2(
+    seedWords: seedWords,
+    v2ServerUrl: v2ServerUrl,
+    proxyPort: proxyPort,
+  );
 
-  static Future<Uint8List> getPrimeBackup(
-          {required List<int> hash,
-          required String serverUrl,
-          required int proxyPort}) =>
-      RustLib.instance.api.crateApiBackupBackupGetPrimeBackup(
-          hash: hash, serverUrl: serverUrl, proxyPort: proxyPort);
+  static Future<Uint8List> getPrimeBackup({
+    required List<int> hash,
+    required String serverUrl,
+    required int proxyPort,
+  }) => RustLib.instance.api.crateApiBackupBackupGetPrimeBackup(
+    hash: hash,
+    serverUrl: serverUrl,
+    proxyPort: proxyPort,
+  );
 
   /// Retrieve a Prime backup from the v2 server using pre-signed auth.
-  static Future<Uint8List> getPrimeBackupV2(
-          {required String v2ServerUrl,
-          required int proxyPort,
-          required List<int> key,
-          required BigInt timestamp,
-          required List<int> signature}) =>
-      RustLib.instance.api.crateApiBackupBackupGetPrimeBackupV2(
-          v2ServerUrl: v2ServerUrl,
-          proxyPort: proxyPort,
-          key: key,
-          timestamp: timestamp,
-          signature: signature);
+  static Future<Uint8List> getPrimeBackupV2({
+    required String v2ServerUrl,
+    required int proxyPort,
+    required List<int> key,
+    required BigInt timestamp,
+    required List<int> signature,
+  }) => RustLib.instance.api.crateApiBackupBackupGetPrimeBackupV2(
+    v2ServerUrl: v2ServerUrl,
+    proxyPort: proxyPort,
+    key: key,
+    timestamp: timestamp,
+    signature: signature,
+  );
 
-  static Future<Client> getReqwestClient({required int proxyPort}) =>
-      RustLib.instance.api
-          .crateApiBackupBackupGetReqwestClient(proxyPort: proxyPort);
+  static Future<Client> getReqwestClient({required int proxyPort}) => RustLib
+      .instance
+      .api
+      .crateApiBackupBackupGetReqwestClient(proxyPort: proxyPort);
 
   static Future<StaticSecret> getStaticSecret({required String seedWords}) =>
-      RustLib.instance.api
-          .crateApiBackupBackupGetStaticSecret(seedWords: seedWords);
+      RustLib.instance.api.crateApiBackupBackupGetStaticSecret(
+        seedWords: seedWords,
+      );
 
-  static Future<bool> performBackup(
-          {required Map<String, String> payload,
-          required String seedWords,
-          required String serverUrl,
-          required String localBackup,
-          required int proxyPort,
-          required bool performCloud}) =>
-      RustLib.instance.api.crateApiBackupBackupPerformBackup(
-          payload: payload,
-          seedWords: seedWords,
-          serverUrl: serverUrl,
-          localBackup: localBackup,
-          proxyPort: proxyPort,
-          performCloud: performCloud);
+  static Future<bool> performBackup({
+    required Map<String, String> payload,
+    required String seedWords,
+    required String serverUrl,
+    required String localBackup,
+    required int proxyPort,
+    required bool performCloud,
+  }) => RustLib.instance.api.crateApiBackupBackupPerformBackup(
+    payload: payload,
+    seedWords: seedWords,
+    serverUrl: serverUrl,
+    localBackup: localBackup,
+    proxyPort: proxyPort,
+    performCloud: performCloud,
+  );
 
-  static Future<bool> performBackupOffline(
-          {required BackupPayload payload,
-          required String seedWords,
-          required String path}) =>
-      RustLib.instance.api.crateApiBackupBackupPerformBackupOffline(
-          payload: payload, seedWords: seedWords, path: path);
+  static Future<bool> performBackupOffline({
+    required BackupPayload payload,
+    required String seedWords,
+    required String path,
+  }) => RustLib.instance.api.crateApiBackupBackupPerformBackupOffline(
+    payload: payload,
+    seedWords: seedWords,
+    path: path,
+  );
 
   /// Encrypt and upload Envoy's own backup to the v2 server.
-  static Future<bool> performBackupV2(
-          {required Map<String, String> payload,
-          required String seedWords,
-          required String v2ServerUrl,
-          required String localBackup,
-          required int proxyPort,
-          required bool performCloud}) =>
-      RustLib.instance.api.crateApiBackupBackupPerformBackupV2(
-          payload: payload,
-          seedWords: seedWords,
-          v2ServerUrl: v2ServerUrl,
-          localBackup: localBackup,
-          proxyPort: proxyPort,
-          performCloud: performCloud);
+  static Future<bool> performBackupV2({
+    required Map<String, String> payload,
+    required String seedWords,
+    required String v2ServerUrl,
+    required String localBackup,
+    required int proxyPort,
+    required bool performCloud,
+  }) => RustLib.instance.api.crateApiBackupBackupPerformBackupV2(
+    payload: payload,
+    seedWords: seedWords,
+    v2ServerUrl: v2ServerUrl,
+    localBackup: localBackup,
+    proxyPort: proxyPort,
+    performCloud: performCloud,
+  );
 
-  static Future<bool> performPrimeBackup(
-          {required String serverUrl,
-          required int proxyPort,
-          required List<int> seedHash,
-          required List<int> payload}) =>
-      RustLib.instance.api.crateApiBackupBackupPerformPrimeBackup(
-          serverUrl: serverUrl,
-          proxyPort: proxyPort,
-          seedHash: seedHash,
-          payload: payload);
+  static Future<bool> performPrimeBackup({
+    required String serverUrl,
+    required int proxyPort,
+    required List<int> seedHash,
+    required List<int> payload,
+  }) => RustLib.instance.api.crateApiBackupBackupPerformPrimeBackup(
+    serverUrl: serverUrl,
+    proxyPort: proxyPort,
+    seedHash: seedHash,
+    payload: payload,
+  );
 
   /// Upload a pre-signed Prime backup to the v2 server.
-  static Future<bool> performPrimeBackupV2(
-          {required String v2ServerUrl,
-          required int proxyPort,
-          required BigInt timestamp,
-          required List<int> hash,
-          required List<int> pubkey,
-          required List<int> data,
-          required List<int> clientSignature}) =>
-      RustLib.instance.api.crateApiBackupBackupPerformPrimeBackupV2(
-          v2ServerUrl: v2ServerUrl,
-          proxyPort: proxyPort,
-          timestamp: timestamp,
-          hash: hash,
-          pubkey: pubkey,
-          data: data,
-          clientSignature: clientSignature);
+  static Future<bool> performPrimeBackupV2({
+    required String v2ServerUrl,
+    required int proxyPort,
+    required BigInt timestamp,
+    required List<int> hash,
+    required List<int> pubkey,
+    required List<int> data,
+    required List<int> clientSignature,
+  }) => RustLib.instance.api.crateApiBackupBackupPerformPrimeBackupV2(
+    v2ServerUrl: v2ServerUrl,
+    proxyPort: proxyPort,
+    timestamp: timestamp,
+    hash: hash,
+    pubkey: pubkey,
+    data: data,
+    clientSignature: clientSignature,
+  );
 
   @override
   int get hashCode => 0;
@@ -204,10 +242,7 @@ class BackupPayload {
   final int keysNr;
   final List<String> data;
 
-  const BackupPayload({
-    required this.keysNr,
-    required this.data,
-  });
+  const BackupPayload({required this.keysNr, required this.data});
 
   @override
   int get hashCode => keysNr.hashCode ^ data.hashCode;
@@ -233,5 +268,4 @@ enum GetBackupException {
   /// and the client could not heal it. Caller should consider falling back
   /// to the v1 server.
   unauthorized,
-  ;
 }

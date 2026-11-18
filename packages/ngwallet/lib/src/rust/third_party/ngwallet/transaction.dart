@@ -106,11 +106,7 @@ class Input {
           tag == other.tag;
 }
 
-enum KeyChain {
-  external_,
-  internal,
-  ;
-}
+enum KeyChain { external_, internal }
 
 class Output {
   final String txId;
@@ -135,9 +131,8 @@ class Output {
     this.keychain,
   });
 
-  String getId() => RustLib.instance.api.ngwalletTransactionOutputGetId(
-        that: this,
-      );
+  String getId() =>
+      RustLib.instance.api.ngwalletTransactionOutputGetId(that: this);
 
   @override
   int get hashCode =>

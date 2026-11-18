@@ -35,12 +35,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
-  static void initMock({
-    required RustLibApi api,
-  }) {
-    instance.initMockImpl(
-      api: api,
-    );
+  static void initMock({required RustLibApi api}) {
+    instance.initMockImpl(api: api);
   }
 
   /// Dispose flutter_rust_bridge
@@ -74,22 +70,25 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-    stem: 'rust_lib_ur',
-    ioDirectory: 'rust/target/release/',
-    webPrefix: 'pkg/',
-  );
+        stem: 'rust_lib_ur',
+        ioDirectory: 'rust/target/release/',
+        webPrefix: 'pkg/',
+      );
 }
 
 abstract class RustLibApi extends BaseApi {
   UrDecoderWrapper crateApiUrUrDecoderWrapperNew();
 
-  DecoderOutput crateApiUrUrDecoderWrapperReceive(
-      {required UrDecoderWrapper that, required String value});
+  DecoderOutput crateApiUrUrDecoderWrapperReceive({
+    required UrDecoderWrapper that,
+    required String value,
+  });
 
-  UrEncoderWrapper crateApiUrUrEncoderWrapperNew(
-      {required String urType,
-      required List<int> message,
-      required BigInt maxFragmentLen});
+  UrEncoderWrapper crateApiUrUrEncoderWrapperNew({
+    required String urType,
+    required List<int> message,
+    required BigInt maxFragmentLen,
+  });
 
   String crateApiUrUrEncoderWrapperNextPart({required UrEncoderWrapper that});
 
@@ -98,22 +97,22 @@ abstract class RustLibApi extends BaseApi {
   Future<void> crateApiUrInitApp();
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_UrDecoderWrapper;
+  get rust_arc_increment_strong_count_UrDecoderWrapper;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_UrDecoderWrapper;
+  get rust_arc_decrement_strong_count_UrDecoderWrapper;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_UrDecoderWrapperPtr;
+  get rust_arc_decrement_strong_count_UrDecoderWrapperPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_UrEncoderWrapper;
+  get rust_arc_increment_strong_count_UrEncoderWrapper;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_UrEncoderWrapper;
+  get rust_arc_decrement_strong_count_UrEncoderWrapper;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_UrEncoderWrapperPtr;
+  get rust_arc_decrement_strong_count_UrEncoderWrapperPtr;
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -126,47 +125,52 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   UrDecoderWrapper crateApiUrUrDecoderWrapperNew() {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper,
-        decodeErrorData: null,
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUrUrDecoderWrapperNewConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrUrDecoderWrapperNewConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiUrUrDecoderWrapperNewConstMeta =>
-      const TaskConstMeta(
-        debugName: "UrDecoderWrapper_new",
-        argNames: [],
-      );
+      const TaskConstMeta(debugName: "UrDecoderWrapper_new", argNames: []);
 
   @override
-  DecoderOutput crateApiUrUrDecoderWrapperReceive(
-      {required UrDecoderWrapper that, required String value}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-            that, serializer);
-        sse_encode_String(value, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_decoder_output,
-        decodeErrorData: sse_decode_String,
+  DecoderOutput crateApiUrUrDecoderWrapperReceive({
+    required UrDecoderWrapper that,
+    required String value,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+            that,
+            serializer,
+          );
+          sse_encode_String(value, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_decoder_output,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiUrUrDecoderWrapperReceiveConstMeta,
+        argValues: [that, value],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrUrDecoderWrapperReceiveConstMeta,
-      argValues: [that, value],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiUrUrDecoderWrapperReceiveConstMeta =>
@@ -176,27 +180,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  UrEncoderWrapper crateApiUrUrEncoderWrapperNew(
-      {required String urType,
-      required List<int> message,
-      required BigInt maxFragmentLen}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(urType, serializer);
-        sse_encode_list_prim_u_8_loose(message, serializer);
-        sse_encode_usize(maxFragmentLen, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper,
-        decodeErrorData: null,
+  UrEncoderWrapper crateApiUrUrEncoderWrapperNew({
+    required String urType,
+    required List<int> message,
+    required BigInt maxFragmentLen,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(urType, serializer);
+          sse_encode_list_prim_u_8_loose(message, serializer);
+          sse_encode_usize(maxFragmentLen, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUrUrEncoderWrapperNewConstMeta,
+        argValues: [urType, message, maxFragmentLen],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrUrEncoderWrapperNewConstMeta,
-      argValues: [urType, message, maxFragmentLen],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiUrUrEncoderWrapperNewConstMeta =>
@@ -207,21 +214,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   String crateApiUrUrEncoderWrapperNextPart({required UrEncoderWrapper that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUrUrEncoderWrapperNextPartConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrUrEncoderWrapperNextPartConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiUrUrEncoderWrapperNextPartConstMeta =>
@@ -232,110 +243,120 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Uint8List crateApiUrDecodeSinglePart({required String value}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(value, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: sse_decode_String,
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(value, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiUrDecodeSinglePartConstMeta,
+        argValues: [value],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrDecodeSinglePartConstMeta,
-      argValues: [value],
-      apiImpl: this,
-    ));
+    );
   }
 
-  TaskConstMeta get kCrateApiUrDecodeSinglePartConstMeta => const TaskConstMeta(
-        debugName: "decode_single_part",
-        argNames: ["value"],
-      );
+  TaskConstMeta get kCrateApiUrDecodeSinglePartConstMeta =>
+      const TaskConstMeta(debugName: "decode_single_part", argNames: ["value"]);
 
   @override
   Future<void> crateApiUrInitApp() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 6, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUrInitAppConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiUrInitAppConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
-  TaskConstMeta get kCrateApiUrInitAppConstMeta => const TaskConstMeta(
-        debugName: "init_app",
-        argNames: [],
-      );
+  TaskConstMeta get kCrateApiUrInitAppConstMeta =>
+      const TaskConstMeta(debugName: "init_app", argNames: []);
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_UrDecoderWrapper => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper;
+  get rust_arc_increment_strong_count_UrDecoderWrapper => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_UrDecoderWrapper => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper;
+  get rust_arc_decrement_strong_count_UrDecoderWrapper => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_UrEncoderWrapper => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper;
+  get rust_arc_increment_strong_count_UrEncoderWrapper => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_UrEncoderWrapper => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper;
+  get rust_arc_decrement_strong_count_UrEncoderWrapper => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper;
 
   @protected
   UrDecoderWrapper
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   UrEncoderWrapper
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   UrDecoderWrapper
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          dynamic raw) {
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   UrEncoderWrapper
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          dynamic raw) {
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   UrDecoderWrapper
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   UrEncoderWrapper
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
@@ -396,56 +417,74 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   UrDecoderWrapper
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   UrEncoderWrapper
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   UrDecoderWrapper
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   UrEncoderWrapper
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   UrDecoderWrapper
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrDecoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   UrEncoderWrapper
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return UrEncoderWrapperImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
@@ -514,62 +553,80 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          UrDecoderWrapper self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    UrDecoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          UrEncoderWrapper self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    UrEncoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          UrDecoderWrapper self, SseSerializer serializer) {
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    UrDecoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          UrEncoderWrapper self, SseSerializer serializer) {
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    UrEncoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
-          UrDecoderWrapper self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrDecoderWrapper(
+    UrDecoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as UrDecoderWrapperImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
-          UrEncoderWrapper self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerUrEncoderWrapper(
+    UrEncoderWrapper self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as UrEncoderWrapperImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
@@ -593,16 +650,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_prim_u_8_loose(
-      List<int> self, SseSerializer serializer) {
+    List<int> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer
-        .putUint8List(self is Uint8List ? self : Uint8List.fromList(self));
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer) {
+    Uint8List self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
@@ -642,12 +704,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 class UrDecoderWrapperImpl extends RustOpaque implements UrDecoderWrapper {
   // Not to be used by end users
   UrDecoderWrapperImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   UrDecoderWrapperImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -655,7 +718,9 @@ class UrDecoderWrapperImpl extends RustOpaque implements UrDecoderWrapper {
     rustArcDecrementStrongCount:
         RustLib.instance.api.rust_arc_decrement_strong_count_UrDecoderWrapper,
     rustArcDecrementStrongCountPtr: RustLib
-        .instance.api.rust_arc_decrement_strong_count_UrDecoderWrapperPtr,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_UrDecoderWrapperPtr,
   );
 
   DecoderOutput receive({required String value}) => RustLib.instance.api
@@ -666,12 +731,13 @@ class UrDecoderWrapperImpl extends RustOpaque implements UrDecoderWrapper {
 class UrEncoderWrapperImpl extends RustOpaque implements UrEncoderWrapper {
   // Not to be used by end users
   UrEncoderWrapperImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   UrEncoderWrapperImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -679,10 +745,11 @@ class UrEncoderWrapperImpl extends RustOpaque implements UrEncoderWrapper {
     rustArcDecrementStrongCount:
         RustLib.instance.api.rust_arc_decrement_strong_count_UrEncoderWrapper,
     rustArcDecrementStrongCountPtr: RustLib
-        .instance.api.rust_arc_decrement_strong_count_UrEncoderWrapperPtr,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_UrEncoderWrapperPtr,
   );
 
-  String nextPart() => RustLib.instance.api.crateApiUrUrEncoderWrapperNextPart(
-        that: this,
-      );
+  String nextPart() =>
+      RustLib.instance.api.crateApiUrUrEncoderWrapperNextPart(that: this);
 }

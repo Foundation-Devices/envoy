@@ -11,9 +11,7 @@ part 'scv.freezed.dart';
 class ChallengeRequest {
   final Uint8List data;
 
-  const ChallengeRequest({
-    required this.data,
-  });
+  const ChallengeRequest({required this.data});
 
   @override
   int get hashCode => data.hashCode;
@@ -30,27 +28,23 @@ class ChallengeRequest {
 sealed class ChallengeResponseResult with _$ChallengeResponseResult {
   const ChallengeResponseResult._();
 
-  const factory ChallengeResponseResult.success({
-    required Uint8List data,
-  }) = ChallengeResponseResult_Success;
-  const factory ChallengeResponseResult.error({
-    required String error,
-  }) = ChallengeResponseResult_Error;
+  const factory ChallengeResponseResult.success({required Uint8List data}) =
+      ChallengeResponseResult_Success;
+  const factory ChallengeResponseResult.error({required String error}) =
+      ChallengeResponseResult_Error;
 }
 
 @freezed
 sealed class SecurityCheck with _$SecurityCheck {
   const SecurityCheck._();
 
-  const factory SecurityCheck.challengeRequest(
-    ChallengeRequest field0,
-  ) = SecurityCheck_ChallengeRequest;
+  const factory SecurityCheck.challengeRequest(ChallengeRequest field0) =
+      SecurityCheck_ChallengeRequest;
   const factory SecurityCheck.challengeResponse(
     ChallengeResponseResult field0,
   ) = SecurityCheck_ChallengeResponse;
-  const factory SecurityCheck.verificationResult(
-    VerificationResult field0,
-  ) = SecurityCheck_VerificationResult;
+  const factory SecurityCheck.verificationResult(VerificationResult field0) =
+      SecurityCheck_VerificationResult;
 }
 
 @freezed
@@ -58,8 +52,7 @@ sealed class VerificationResult with _$VerificationResult {
   const VerificationResult._();
 
   const factory VerificationResult.success() = VerificationResult_Success;
-  const factory VerificationResult.error({
-    required String error,
-  }) = VerificationResult_Error;
+  const factory VerificationResult.error({required String error}) =
+      VerificationResult_Error;
   const factory VerificationResult.failure() = VerificationResult_Failure;
 }

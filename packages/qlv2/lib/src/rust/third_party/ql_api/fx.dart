@@ -58,9 +58,7 @@ class ExchangeRateHistory {
 class ExchangeRateHistoryParams {
   final String currencyCode;
 
-  const ExchangeRateHistoryParams({
-    required this.currencyCode,
-  });
+  const ExchangeRateHistoryParams({required this.currencyCode});
 
   @override
   int get hashCode => currencyCode.hashCode;
@@ -76,9 +74,7 @@ class ExchangeRateHistoryParams {
 class ExchangeRateParams {
   final String currencyCode;
 
-  const ExchangeRateParams({
-    required this.currencyCode,
-  });
+  const ExchangeRateParams({required this.currencyCode});
 
   @override
   int get hashCode => currencyCode.hashCode;
@@ -95,10 +91,7 @@ class PricePoint {
   final double rate;
   final BigInt timestamp;
 
-  const PricePoint({
-    required this.rate,
-    required this.timestamp,
-  });
+  const PricePoint({required this.rate, required this.timestamp});
 
   @override
   int get hashCode => rate.hashCode ^ timestamp.hashCode;

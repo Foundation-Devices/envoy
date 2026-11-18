@@ -49,27 +49,21 @@ sealed class FirmwareFetchEvent with _$FirmwareFetchEvent {
 
   const factory FirmwareFetchEvent.updateNotAvailable() =
       FirmwareFetchEvent_UpdateNotAvailable;
-  const factory FirmwareFetchEvent.starting(
-    FirmwareUpdateAvailable field0,
-  ) = FirmwareFetchEvent_Starting;
+  const factory FirmwareFetchEvent.starting(FirmwareUpdateAvailable field0) =
+      FirmwareFetchEvent_Starting;
   const factory FirmwareFetchEvent.downloading() =
       FirmwareFetchEvent_Downloading;
-  const factory FirmwareFetchEvent.chunk(
-    FirmwareChunk field0,
-  ) = FirmwareFetchEvent_Chunk;
-  const factory FirmwareFetchEvent.error({
-    required String error,
-  }) = FirmwareFetchEvent_Error;
+  const factory FirmwareFetchEvent.chunk(FirmwareChunk field0) =
+      FirmwareFetchEvent_Chunk;
+  const factory FirmwareFetchEvent.error({required String error}) =
+      FirmwareFetchEvent_Error;
 }
 
 class FirmwareFetchRequest {
   final String currentVersion;
   final BigInt? chunkOffset;
 
-  const FirmwareFetchRequest({
-    required this.currentVersion,
-    this.chunkOffset,
-  });
+  const FirmwareFetchRequest({required this.currentVersion, this.chunkOffset});
 
   @override
   int get hashCode => currentVersion.hashCode ^ chunkOffset.hashCode;
@@ -140,9 +134,7 @@ class FirmwareUpdateAvailable {
 class FirmwareUpdateCheckRequest {
   final String currentVersion;
 
-  const FirmwareUpdateCheckRequest({
-    required this.currentVersion,
-  });
+  const FirmwareUpdateCheckRequest({required this.currentVersion});
 
   @override
   int get hashCode => currentVersion.hashCode;
@@ -166,9 +158,4 @@ sealed class FirmwareUpdateCheckResponse with _$FirmwareUpdateCheckResponse {
       FirmwareUpdateCheckResponse_NotAvailable;
 }
 
-enum InstallErrorStage {
-  download,
-  verify,
-  install,
-  ;
-}
+enum InstallErrorStage { download, verify, install }

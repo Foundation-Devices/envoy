@@ -7,30 +7,31 @@ part of 'wallet.dart';
 // **************************************************************************
 
 Transaction _$TransactionFromJson(Map<String, dynamic> json) => Transaction(
-      json['memo'] as String,
-      json['txId'] as String,
-      DateTime.parse(json['date'] as String),
-      (json['fee'] as num).toInt(),
-      (json['received'] as num).toInt(),
-      (json['sent'] as num).toInt(),
-      (json['blockHeight'] as num).toInt(),
-      json['address'] as String?,
-      type: $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']) ??
-          TransactionType.normal,
-      outputs:
-          (json['outputs'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      inputs:
-          (json['inputs'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      vsize: (json['vsize'] as num?)?.toInt(),
-      pullPaymentId: json['pullPaymentId'] as String?,
-      purchaseViewToken: json['purchaseViewToken'] as String?,
-      currencyAmount: json['currencyAmount'] as String?,
-      currency: json['currency'] as String?,
-      payoutId: json['payoutId'] as String?,
-      btcPayVoucherUri: json['btcPayVoucherUri'] as String?,
-      rampFee: (json['rampFee'] as num?)?.toInt(),
-      rampId: json['rampId'] as String?,
-    );
+  json['memo'] as String,
+  json['txId'] as String,
+  DateTime.parse(json['date'] as String),
+  (json['fee'] as num).toInt(),
+  (json['received'] as num).toInt(),
+  (json['sent'] as num).toInt(),
+  (json['blockHeight'] as num).toInt(),
+  json['address'] as String?,
+  type:
+      $enumDecodeNullable(_$TransactionTypeEnumMap, json['type']) ??
+      TransactionType.normal,
+  outputs: (json['outputs'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  inputs: (json['inputs'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  vsize: (json['vsize'] as num?)?.toInt(),
+  pullPaymentId: json['pullPaymentId'] as String?,
+  purchaseViewToken: json['purchaseViewToken'] as String?,
+  currencyAmount: json['currencyAmount'] as String?,
+  currency: json['currency'] as String?,
+  payoutId: json['payoutId'] as String?,
+  btcPayVoucherUri: json['btcPayVoucherUri'] as String?,
+  rampFee: (json['rampFee'] as num?)?.toInt(),
+  rampId: json['rampId'] as String?,
+);
 
 Map<String, dynamic> _$TransactionToJson(Transaction instance) =>
     <String, dynamic>{
@@ -64,23 +65,26 @@ const _$TransactionTypeEnumMap = {
   TransactionType.ramp: 'ramp',
 };
 
-Wallet _$WalletFromJson(Map<String, dynamic> json) => Wallet(
-      json['name'] as String,
-      $enumDecodeNullable(_$WalletNetworkEnumMap, json['network']) ??
-          WalletNetwork.Mainnet,
-      json['externalDescriptor'] as String?,
-      json['internalDescriptor'] as String?,
-      hot: json['hot'] as bool? ?? false,
-      hasPassphrase: json['hasPassphrase'] as bool? ?? false,
-      publicExternalDescriptor: json['publicExternalDescriptor'] as String?,
-      publicInternalDescriptor: json['publicInternalDescriptor'] as String?,
-      type: $enumDecodeNullable(_$WalletTypeEnumMap, json['type']) ??
-          WalletType.witnessPublicKeyHash,
-    )
+Wallet _$WalletFromJson(Map<String, dynamic> json) =>
+    Wallet(
+        json['name'] as String,
+        $enumDecodeNullable(_$WalletNetworkEnumMap, json['network']) ??
+            WalletNetwork.Mainnet,
+        json['externalDescriptor'] as String?,
+        json['internalDescriptor'] as String?,
+        hot: json['hot'] as bool? ?? false,
+        hasPassphrase: json['hasPassphrase'] as bool? ?? false,
+        publicExternalDescriptor: json['publicExternalDescriptor'] as String?,
+        publicInternalDescriptor: json['publicInternalDescriptor'] as String?,
+        type:
+            $enumDecodeNullable(_$WalletTypeEnumMap, json['type']) ??
+            WalletType.witnessPublicKeyHash,
+      )
       ..transactions = (json['transactions'] as List<dynamic>)
           .map((e) => Transaction.fromJson(e as Map<String, dynamic>))
           .toList()
-      ..utxos = (json['utxos'] as List<dynamic>?)
+      ..utxos =
+          (json['utxos'] as List<dynamic>?)
               ?.map((e) => Utxo.fromJson(e as Map<String, dynamic>))
               .toList() ??
           []
@@ -89,21 +93,21 @@ Wallet _$WalletFromJson(Map<String, dynamic> json) => Wallet(
       ..feeRateSlow = (json['feeRateSlow'] as num).toDouble();
 
 Map<String, dynamic> _$WalletToJson(Wallet instance) => <String, dynamic>{
-      'name': instance.name,
-      'externalDescriptor': instance.externalDescriptor,
-      'internalDescriptor': instance.internalDescriptor,
-      'publicExternalDescriptor': instance.publicExternalDescriptor,
-      'publicInternalDescriptor': instance.publicInternalDescriptor,
-      'type': _$WalletTypeEnumMap[instance.type]!,
-      'network': _$WalletNetworkEnumMap[instance.network]!,
-      'hot': instance.hot,
-      'hasPassphrase': instance.hasPassphrase,
-      'transactions': instance.transactions,
-      'utxos': instance.utxos,
-      'balance': instance.balance,
-      'feeRateFast': instance.feeRateFast,
-      'feeRateSlow': instance.feeRateSlow,
-    };
+  'name': instance.name,
+  'externalDescriptor': instance.externalDescriptor,
+  'internalDescriptor': instance.internalDescriptor,
+  'publicExternalDescriptor': instance.publicExternalDescriptor,
+  'publicInternalDescriptor': instance.publicInternalDescriptor,
+  'type': _$WalletTypeEnumMap[instance.type]!,
+  'network': _$WalletNetworkEnumMap[instance.network]!,
+  'hot': instance.hot,
+  'hasPassphrase': instance.hasPassphrase,
+  'transactions': instance.transactions,
+  'utxos': instance.utxos,
+  'balance': instance.balance,
+  'feeRateFast': instance.feeRateFast,
+  'feeRateSlow': instance.feeRateSlow,
+};
 
 const _$WalletNetworkEnumMap = {
   WalletNetwork.Mainnet: 'Mainnet',
@@ -118,15 +122,14 @@ const _$WalletTypeEnumMap = {
   WalletType.superWallet: 'superWallet',
 };
 
-_$UtxoImpl _$$UtxoImplFromJson(Map<String, dynamic> json) => _$UtxoImpl(
-      txid: json['txid'] as String,
-      vout: (json['vout'] as num).toInt(),
-      value: (json['value'] as num).toInt(),
-    );
+_Utxo _$UtxoFromJson(Map<String, dynamic> json) => _Utxo(
+  txid: json['txid'] as String,
+  vout: (json['vout'] as num).toInt(),
+  value: (json['value'] as num).toInt(),
+);
 
-Map<String, dynamic> _$$UtxoImplToJson(_$UtxoImpl instance) =>
-    <String, dynamic>{
-      'txid': instance.txid,
-      'vout': instance.vout,
-      'value': instance.value,
-    };
+Map<String, dynamic> _$UtxoToJson(_Utxo instance) => <String, dynamic>{
+  'txid': instance.txid,
+  'vout': instance.vout,
+  'value': instance.value,
+};

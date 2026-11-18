@@ -40,9 +40,7 @@ class AppDetails {
 class DownloadAppHeader {
   final String version;
 
-  const DownloadAppHeader({
-    required this.version,
-  });
+  const DownloadAppHeader({required this.version});
 
   @override
   int get hashCode => version.hashCode;
@@ -58,9 +56,7 @@ class DownloadAppHeader {
 class DownloadAppParams {
   final String? version;
 
-  const DownloadAppParams({
-    this.version,
-  });
+  const DownloadAppParams({this.version});
 
   @override
   int get hashCode => version.hashCode;
@@ -88,9 +84,7 @@ class DownloadAppPartHeader {
 class ListAppsResponse {
   final List<AppDetails> apps;
 
-  const ListAppsResponse({
-    required this.apps,
-  });
+  const ListAppsResponse({required this.apps});
 
   @override
   int get hashCode => apps.hashCode;

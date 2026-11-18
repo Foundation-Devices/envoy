@@ -20,12 +20,15 @@ abstract class UrDecoderWrapper implements RustOpaqueInterface {
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<UrEncoderWrapper>>
 abstract class UrEncoderWrapper implements RustOpaqueInterface {
-  factory UrEncoderWrapper(
-          {required String urType,
-          required List<int> message,
-          required BigInt maxFragmentLen}) =>
-      RustLib.instance.api.crateApiUrUrEncoderWrapperNew(
-          urType: urType, message: message, maxFragmentLen: maxFragmentLen);
+  factory UrEncoderWrapper({
+    required String urType,
+    required List<int> message,
+    required BigInt maxFragmentLen,
+  }) => RustLib.instance.api.crateApiUrUrEncoderWrapperNew(
+    urType: urType,
+    message: message,
+    maxFragmentLen: maxFragmentLen,
+  );
 
   String nextPart();
 }
@@ -35,10 +38,7 @@ class DecoderOutput {
   final double progress;
   final Uint8List message;
 
-  const DecoderOutput({
-    required this.progress,
-    required this.message,
-  });
+  const DecoderOutput({required this.progress, required this.message});
 
   @override
   int get hashCode => progress.hashCode ^ message.hashCode;

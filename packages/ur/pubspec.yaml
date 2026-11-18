@@ -8,15 +8,14 @@ version: 0.0.1
 publish_to: 'none'
 
 environment:
-  sdk: ">=3.3.0 <4.0.0"
+  sdk: ">=3.10.0 <4.0.0"
   flutter: ">=3.3.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  rust_lib_ur:
-    path: rust_builder
   flutter_rust_bridge: 2.11.1
+  flutter_rust_bridge_hooks: 2.13.0
 
 dev_dependencies:
   flutter_test:

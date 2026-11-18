@@ -16,12 +16,15 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These functions are ignored because they are not marked as `pub`: `bdk_db_path`, `get_descriptor`, `get_descriptors`, `is_cert_error`, `setup_log_to_console`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`
 
-Future<ServerFeatures> getServerFeatures(
-        {required String server,
-        String? proxy,
-        required bool validateDomain}) =>
-    RustLib.instance.api.crateApiEnvoyWalletGetServerFeatures(
-        server: server, proxy: proxy, validateDomain: validateDomain);
+Future<ServerFeatures> getServerFeatures({
+  required String server,
+  String? proxy,
+  required bool validateDomain,
+}) => RustLib.instance.api.crateApiEnvoyWalletGetServerFeatures(
+  server: server,
+  proxy: proxy,
+  validateDomain: validateDomain,
+);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Arc < Mutex < Option < FullScanRequest < KeychainKind > > > >>>
 abstract class FullScanRequest implements RustOpaqueInterface {}
@@ -34,16 +37,21 @@ abstract class WalletUpdate implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<EnvoyAccountHandler>>
 abstract class EnvoyAccountHandler implements RustOpaqueInterface {
-  static Future<EnvoyAccountHandler> addAccountFromConfig(
-          {required NgAccountConfig config, required String dbPath}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig(
-              config: config, dbPath: dbPath);
+  static Future<EnvoyAccountHandler> addAccountFromConfig({
+    required NgAccountConfig config,
+    required String dbPath,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig(
+        config: config,
+        dbPath: dbPath,
+      );
 
   Future<void> addDescriptor({required NgDescriptor ngDescriptor});
 
-  Future<void> applyUpdate(
-      {required WalletUpdate update, required AddressType addressType});
+  Future<void> applyUpdate({
+    required WalletUpdate update,
+    required AddressType addressType,
+  });
 
   ArcMutexNgAccountConnection get ngAccount;
 
@@ -55,160 +63,180 @@ abstract class EnvoyAccountHandler implements RustOpaqueInterface {
 
   BigInt balance();
 
-  static Future<String> broadcast(
-          {required List<int> psbt,
-          required String electrumServer,
-          int? torPort,
-          bool? validateDomain}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerBroadcast(
-          psbt: psbt,
-          electrumServer: electrumServer,
-          torPort: torPort,
-          validateDomain: validateDomain);
+  static Future<String> broadcast({
+    required List<int> psbt,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerBroadcast(
+    psbt: psbt,
+    electrumServer: electrumServer,
+    torPort: torPort,
+    validateDomain: validateDomain,
+  );
 
-  Future<DraftTransaction> composeCancellationTx(
-      {required BitcoinTransaction bitcoinTransaction});
+  Future<DraftTransaction> composeCancellationTx({
+    required BitcoinTransaction bitcoinTransaction,
+  });
 
-  Future<DraftTransaction> composePsbt(
-      {required TransactionParams transactionParams});
+  Future<DraftTransaction> composePsbt({
+    required TransactionParams transactionParams,
+  });
 
-  Future<DraftTransaction> composeRbfPsbt(
-      {required List<Output> selectedOutputs,
-      required BigInt feeRate,
-      required BitcoinTransaction bitcoinTransaction,
-      String? note,
-      String? tag});
+  Future<DraftTransaction> composeRbfPsbt({
+    required List<Output> selectedOutputs,
+    required BigInt feeRate,
+    required BitcoinTransaction bitcoinTransaction,
+    String? note,
+    String? tag,
+  });
 
   NgAccountConfig config();
 
-  static Future<DraftTransaction> decodePsbt(
-          {required DraftTransaction draftTransaction,
-          required List<int> psbt}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt(
-          draftTransaction: draftTransaction, psbt: psbt);
+  static Future<DraftTransaction> decodePsbt({
+    required DraftTransaction draftTransaction,
+    required List<int> psbt,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt(
+    draftTransaction: draftTransaction,
+    psbt: psbt,
+  );
 
   Future<void> deleteAccount();
 
-  static Future<NgAccountBackup> deserializeBackup(
-          {required String backupJson}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup(
-              backupJson: backupJson);
+  static Future<NgAccountBackup> deserializeBackup({
+    required String backupJson,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup(
+        backupJson: backupJson,
+      );
 
   Future<List<String>> exportBip329Data();
 
-  static Future<BigInt?> fetchElectrumFee(
-          {required String txid,
-          required String electrumServer,
-          int? torPort,
-          bool? validateDomain}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee(
-              txid: txid,
-              electrumServer: electrumServer,
-              torPort: torPort,
-              validateDomain: validateDomain);
+  static Future<BigInt?> fetchElectrumFee({
+    required String txid,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee(
+        txid: txid,
+        electrumServer: electrumServer,
+        torPort: torPort,
+        validateDomain: validateDomain,
+      );
 
-  static Future<EnvoyAccountHandler> fromConfig(
-          {required String dbPath, required NgAccountConfig config}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerFromConfig(
-          dbPath: dbPath, config: config);
+  static Future<EnvoyAccountHandler> fromConfig({
+    required String dbPath,
+    required NgAccountConfig config,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerFromConfig(
+    dbPath: dbPath,
+    config: config,
+  );
 
   Future<String> getAccountBackup();
 
   static NgAccountConfig getConfigFromBackup({required String backupJson}) =>
       RustLib.instance.api
           .crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackup(
-              backupJson: backupJson);
+            backupJson: backupJson,
+          );
 
-  static Future<NgAccountConfig> getConfigFromRemote(
-          {required List<int> remoteUpdate}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote(
-              remoteUpdate: remoteUpdate);
+  static Future<NgAccountConfig> getConfigFromRemote({
+    required List<int> remoteUpdate,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote(
+        remoteUpdate: remoteUpdate,
+      );
 
   String getDirectoryPath();
 
-  Future<TransactionFeeResult> getMaxBumpFeeRates(
-      {required List<Output> selectedOutputs,
-      required BitcoinTransaction bitcoinTransaction});
+  Future<TransactionFeeResult> getMaxBumpFeeRates({
+    required List<Output> selectedOutputs,
+    required BitcoinTransaction bitcoinTransaction,
+  });
 
-  Future<TransactionFeeResult> getMaxFee(
-      {required TransactionParams transactionParams});
+  Future<TransactionFeeResult> getMaxFee({
+    required TransactionParams transactionParams,
+  });
 
   String id();
 
   bool isHot();
 
-  static Future<EnvoyAccountHandler> migrate(
-          {required String name,
-          required String id,
-          String? deviceSerial,
-          String? dateAdded,
-          required AddressType addressType,
-          required String color,
-          required int index,
-          required List<NgDescriptor> descriptors,
-          required String dbPath,
-          required List<String> legacySledDbPath,
-          required Network network}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerMigrate(
-          name: name,
-          id: id,
-          deviceSerial: deviceSerial,
-          dateAdded: dateAdded,
-          addressType: addressType,
-          color: color,
-          index: index,
-          descriptors: descriptors,
-          dbPath: dbPath,
-          legacySledDbPath: legacySledDbPath,
-          network: network);
+  static Future<EnvoyAccountHandler> migrate({
+    required String name,
+    required String id,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required List<String> legacySledDbPath,
+    required Network network,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerMigrate(
+    name: name,
+    id: id,
+    deviceSerial: deviceSerial,
+    dateAdded: dateAdded,
+    addressType: addressType,
+    color: color,
+    index: index,
+    descriptors: descriptors,
+    dbPath: dbPath,
+    legacySledDbPath: legacySledDbPath,
+    network: network,
+  );
 
-  Future<void> migrateMeta(
-      {required Map<String, String> notes,
-      required Map<String, String> tags,
-      required Map<String, bool> doNotSpend});
+  Future<void> migrateMeta({
+    required Map<String, String> notes,
+    required Map<String, String> tags,
+    required Map<String, bool> doNotSpend,
+  });
 
-  static Future<EnvoyAccountHandler> newFromDescriptor(
-          {required String name,
-          String? deviceSerial,
-          String? dateAdded,
-          required AddressType addressType,
-          required String color,
-          required int index,
-          required List<NgDescriptor> descriptors,
-          required String dbPath,
-          required Network network,
-          required String id,
-          required bool seedHasPassphrase}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor(
-              name: name,
-              deviceSerial: deviceSerial,
-              dateAdded: dateAdded,
-              addressType: addressType,
-              color: color,
-              index: index,
-              descriptors: descriptors,
-              dbPath: dbPath,
-              network: network,
-              id: id,
-              seedHasPassphrase: seedHasPassphrase);
+  static Future<EnvoyAccountHandler> newFromDescriptor({
+    required String name,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required Network network,
+    required String id,
+    required bool seedHasPassphrase,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor(
+        name: name,
+        deviceSerial: deviceSerial,
+        dateAdded: dateAdded,
+        addressType: addressType,
+        color: color,
+        index: index,
+        descriptors: descriptors,
+        dbPath: dbPath,
+        network: network,
+        id: id,
+        seedHasPassphrase: seedHasPassphrase,
+      );
 
   Future<List<(String, AddressType)>> nextAddress();
 
   static Future<EnvoyAccountHandler> openAccount({required String dbPath}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount(dbPath: dbPath);
+      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount(
+        dbPath: dbPath,
+      );
 
   /// Get addresses for the given index range without revealing them.
   /// Set `is_change` to true for change addresses, false for receive addresses.
-  Future<List<(int, String)>> peekAddresses(
-      {required AddressType addressType,
-      required int fromIndex,
-      required int toIndex,
-      required bool isChange});
+  Future<List<(int, String)>> peekAddresses({
+    required AddressType addressType,
+    required int fromIndex,
+    required int toIndex,
+    required bool isChange,
+  });
 
   Future<void> renameAccount({required String name});
 
@@ -216,30 +244,32 @@ abstract class EnvoyAccountHandler implements RustOpaqueInterface {
 
   Future<FullScanRequest> requestFullScan({required AddressType addressType});
 
-  static Future<EnvoyAccountHandler> restoreFromBackup(
-          {required NgAccountBackup backup,
-          required String dbPath,
-          String? seed,
-          String? passphrase}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup(
-              backup: backup,
-              dbPath: dbPath,
-              seed: seed,
-              passphrase: passphrase);
+  static Future<EnvoyAccountHandler> restoreFromBackup({
+    required NgAccountBackup backup,
+    required String dbPath,
+    String? seed,
+    String? passphrase,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup(
+        backup: backup,
+        dbPath: dbPath,
+        seed: seed,
+        passphrase: passphrase,
+      );
 
-  static Future<WalletUpdate> scanWallet(
-          {required FullScanRequest scanRequest,
-          required String electrumServer,
-          int? torPort,
-          int? stopGap,
-          bool? validateDomain}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerScanWallet(
-          scanRequest: scanRequest,
-          electrumServer: electrumServer,
-          torPort: torPort,
-          stopGap: stopGap,
-          validateDomain: validateDomain);
+  static Future<WalletUpdate> scanWallet({
+    required FullScanRequest scanRequest,
+    required String electrumServer,
+    int? torPort,
+    int? stopGap,
+    bool? validateDomain,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerScanWallet(
+    scanRequest: scanRequest,
+    electrumServer: electrumServer,
+    torPort: torPort,
+    stopGap: stopGap,
+    validateDomain: validateDomain,
+  );
 
   Future<void> sendUpdate();
 
@@ -249,8 +279,10 @@ abstract class EnvoyAccountHandler implements RustOpaqueInterface {
 
   Future<void> setDoNotSpend({required Output utxo, required bool doNotSpend});
 
-  Future<void> setDoNotSpendMultiple(
-      {required List<Output> utxo, required bool doNotSpend});
+  Future<void> setDoNotSpendMultiple({
+    required List<Output> utxo,
+    required bool doNotSpend,
+  });
 
   Future<bool> setNote({required String txId, required String note});
 
@@ -266,34 +298,41 @@ abstract class EnvoyAccountHandler implements RustOpaqueInterface {
 
   Future<SyncRequest> syncRequest({required AddressType addressType});
 
-  static Future<WalletUpdate> syncWallet(
-          {required SyncRequest syncRequest,
-          required String electrumServer,
-          int? torPort,
-          bool? validateDomain}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet(
-          syncRequest: syncRequest,
-          electrumServer: electrumServer,
-          torPort: torPort,
-          validateDomain: validateDomain);
+  static Future<WalletUpdate> syncWallet({
+    required SyncRequest syncRequest,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet(
+    syncRequest: syncRequest,
+    electrumServer: electrumServer,
+    torPort: torPort,
+    validateDomain: validateDomain,
+  );
 
   Future<Uint8List> toRemoteUpdate();
 
   Future<List<BitcoinTransaction>> transactions();
 
-  Future<void> updateBroadcastState(
-      {required DraftTransaction draftTransaction});
+  Future<void> updateBroadcastState({
+    required DraftTransaction draftTransaction,
+  });
 
-  Future<void> updateTxFee(
-      {required BitcoinTransaction transaction, required BigInt fee});
+  Future<void> updateTxFee({
+    required BitcoinTransaction transaction,
+    required BigInt fee,
+  });
 
   Future<List<Output>> utxo();
 
-  static Future<bool> validateAddress(
-          {required String address, Network? network}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress(
-              address: address, network: network);
+  static Future<bool> validateAddress({
+    required String address,
+    Network? network,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress(
+        address: address,
+        network: network,
+      );
 }
 
 enum Network {
@@ -312,8 +351,7 @@ enum Network {
   signet,
 
   /// Bitcoin's regtest network.
-  regtest,
-  ;
+  regtest;
 
   @override
   String toString() {
