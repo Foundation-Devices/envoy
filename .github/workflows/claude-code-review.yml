@@ -11,7 +11,8 @@ concurrency:
 jobs:
   claude-review:
     # Review every non-draft PR (open / push / reopen / marked ready-for-review).
-    if: github.event.pull_request.draft == false
+    # Dependabot PRs run with a read-only token, so the review couldn't post on them.
+    if: github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
 
     runs-on: ubuntu-latest
     permissions:
@@ -25,7 +26,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
           # Claude can read the checkout, so it must not hold a token.
@@ -46,7 +47,7 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: Setup node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
 
