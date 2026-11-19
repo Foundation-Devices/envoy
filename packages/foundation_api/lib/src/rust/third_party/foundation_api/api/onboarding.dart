@@ -28,5 +28,4 @@ enum OnboardingState {
   connectingWallet,
   walletConected,
   completed,
-  ;
 }

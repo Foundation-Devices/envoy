@@ -5,7 +5,7 @@
 import 'dart:async';
 import 'package:envoy/business/btcpay_voucher.dart';
 import 'package:envoy/util/console.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_dialog.dart';
 
 class BtcPayLoadingModal extends StatefulWidget {

@@ -10,6 +10,16 @@ rootProject.buildDir = '../build'
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
     project.evaluationDependsOn(':app')
+
+    // share_plus 13.3.1 supports built-in Kotlin, but its legacy-KGP fallback
+    // does not register src/main/kotlin when AGP 9 is opted out of built-in
+    // Kotlin. Remove this once qr_code_scanner_plus and rive_native migrate and
+    // Envoy can enable android.builtInKotlin.
+    if (project.name == 'share_plus') {
+        project.afterEvaluate {
+            android.sourceSets.main.java.srcDirs += 'src/main/kotlin'
+        }
+    }
 }
 
 tasks.register("clean", Delete) {

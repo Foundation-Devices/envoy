@@ -17,9 +17,10 @@ abstract class InboundDownloadFirmware implements RustOpaqueInterface {
 
   Future<void> finish();
 
-  Future<void> send(
-      {required DownloadFirmwarePartHeader partHeader,
-      required List<int> data});
+  Future<void> send({
+    required DownloadFirmwarePartHeader partHeader,
+    required List<int> data,
+  });
 
   Future<void> start({required DownloadFirmwareHeader header});
 }

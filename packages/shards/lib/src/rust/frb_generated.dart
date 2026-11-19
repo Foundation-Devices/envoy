@@ -36,12 +36,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
-  static void initMock({
-    required RustLibApi api,
-  }) {
-    instance.initMockImpl(
-      api: api,
-    );
+  static void initMock({required RustLibApi api}) {
+    instance.initMockImpl(api: api);
   }
 
   /// Dispose flutter_rust_bridge
@@ -75,30 +71,35 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-    stem: 'rust_lib_shards',
-    ioDirectory: 'rust/target/release/',
-    webPrefix: 'pkg/',
-  );
+        stem: 'rust_lib_shards',
+        ioDirectory: 'rust/target/release/',
+        webPrefix: 'pkg/',
+      );
 }
 
 abstract class RustLibApi extends BaseApi {
   Future<void> crateApiShardInitApp();
 
-  Future<void> crateApiShardShardBackupFileAddNewShard(
-      {required List<int> shard, required String filePath});
+  Future<void> crateApiShardShardBackupFileAddNewShard({
+    required List<int> shard,
+    required String filePath,
+  });
 
-  Future<List<ShardBackup>> crateApiShardShardBackupFileDecodeBytes(
-      {required List<int> data});
+  Future<List<ShardBackup>> crateApiShardShardBackupFileDecodeBytes({
+    required List<int> data,
+  });
 
   Future<ShardBackupFile> crateApiShardShardBackupFileDefault();
 
-  Future<Uint8List?> crateApiShardShardBackupFileGetShard(
-      {required U8Array32 fingerprint,
-      int? timestamp,
-      required String filePath});
+  Future<Uint8List?> crateApiShardShardBackupFileGetShard({
+    required U8Array32 fingerprint,
+    int? timestamp,
+    required String filePath,
+  });
 
-  Future<ShardBackup> crateApiShardShardBackupFromShard(
-      {required List<int> shard});
+  Future<ShardBackup> crateApiShardShardBackupFromShard({
+    required List<int> shard,
+  });
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -111,46 +112,58 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<void> crateApiShardInitApp() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 1, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 1,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiShardInitAppConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardInitAppConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
-  TaskConstMeta get kCrateApiShardInitAppConstMeta => const TaskConstMeta(
-        debugName: "init_app",
-        argNames: [],
-      );
+  TaskConstMeta get kCrateApiShardInitAppConstMeta =>
+      const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
-  Future<void> crateApiShardShardBackupFileAddNewShard(
-      {required List<int> shard, required String filePath}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(shard, serializer);
-        sse_encode_String(filePath, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 2, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiShardShardBackupFileAddNewShard({
+    required List<int> shard,
+    required String filePath,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(shard, serializer);
+          sse_encode_String(filePath, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 2,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiShardShardBackupFileAddNewShardConstMeta,
+        argValues: [shard, filePath],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardShardBackupFileAddNewShardConstMeta,
-      argValues: [shard, filePath],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiShardShardBackupFileAddNewShardConstMeta =>
@@ -160,23 +173,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<ShardBackup>> crateApiShardShardBackupFileDecodeBytes(
-      {required List<int> data}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(data, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 3, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_shard_backup,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<List<ShardBackup>> crateApiShardShardBackupFileDecodeBytes({
+    required List<int> data,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(data, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_shard_backup,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiShardShardBackupFileDecodeBytesConstMeta,
+        argValues: [data],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardShardBackupFileDecodeBytesConstMeta,
-      argValues: [data],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiShardShardBackupFileDecodeBytesConstMeta =>
@@ -187,50 +207,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<ShardBackupFile> crateApiShardShardBackupFileDefault() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 4, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_shard_backup_file,
-        decodeErrorData: null,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_shard_backup_file,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiShardShardBackupFileDefaultConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardShardBackupFileDefaultConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiShardShardBackupFileDefaultConstMeta =>
-      const TaskConstMeta(
-        debugName: "shard_backup_file_default",
-        argNames: [],
-      );
+      const TaskConstMeta(debugName: "shard_backup_file_default", argNames: []);
 
   @override
-  Future<Uint8List?> crateApiShardShardBackupFileGetShard(
-      {required U8Array32 fingerprint,
-      int? timestamp,
-      required String filePath}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_u_8_array_32(fingerprint, serializer);
-        sse_encode_opt_box_autoadd_u_32(timestamp, serializer);
-        sse_encode_String(filePath, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 5, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
-        decodeErrorData: null,
+  Future<Uint8List?> crateApiShardShardBackupFileGetShard({
+    required U8Array32 fingerprint,
+    int? timestamp,
+    required String filePath,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_8_array_32(fingerprint, serializer);
+          sse_encode_opt_box_autoadd_u_32(timestamp, serializer);
+          sse_encode_String(filePath, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiShardShardBackupFileGetShardConstMeta,
+        argValues: [fingerprint, timestamp, filePath],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardShardBackupFileGetShardConstMeta,
-      argValues: [fingerprint, timestamp, filePath],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiShardShardBackupFileGetShardConstMeta =>
@@ -240,23 +270,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<ShardBackup> crateApiShardShardBackupFromShard(
-      {required List<int> shard}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(shard, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 6, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_shard_backup,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<ShardBackup> crateApiShardShardBackupFromShard({
+    required List<int> shard,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(shard, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_shard_backup,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiShardShardBackupFromShardConstMeta,
+        argValues: [shard],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiShardShardBackupFromShardConstMeta,
-      argValues: [shard],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiShardShardBackupFromShardConstMeta =>
@@ -332,9 +369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final arr = raw as List<dynamic>;
     if (arr.length != 1)
       throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
-    return ShardBackupFile(
-      shards: dco_decode_list_shard_backup(arr[0]),
-    );
+    return ShardBackupFile(shards: dco_decode_list_shard_backup(arr[0]));
   }
 
   @protected
@@ -442,9 +477,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_timestamp = sse_decode_u_64(deserializer);
     var var_shard = sse_decode_list_prim_u_8_strict(deserializer);
     return ShardBackup(
-        fingerprint: var_fingerprint,
-        timestamp: var_timestamp,
-        shard: var_shard);
+      fingerprint: var_fingerprint,
+      timestamp: var_timestamp,
+      shard: var_shard,
+    );
   }
 
   @protected
@@ -498,7 +534,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_AnyhowException(
-      AnyhowException self, SseSerializer serializer) {
+    AnyhowException self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.message, serializer);
   }
@@ -517,16 +555,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_prim_u_8_loose(
-      List<int> self, SseSerializer serializer) {
+    List<int> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer
-        .putUint8List(self is Uint8List ? self : Uint8List.fromList(self));
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer) {
+    Uint8List self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
@@ -534,7 +577,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_shard_backup(
-      List<ShardBackup> self, SseSerializer serializer) {
+    List<ShardBackup> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -554,7 +599,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
-      Uint8List? self, SseSerializer serializer) {
+    Uint8List? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -573,7 +620,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_shard_backup_file(
-      ShardBackupFile self, SseSerializer serializer) {
+    ShardBackupFile self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_shard_backup(self.shards, serializer);
   }

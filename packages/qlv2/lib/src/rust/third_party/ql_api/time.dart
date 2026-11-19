@@ -12,9 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 class CurrentTimeResponse {
   final BigInt serverTimeMillis;
 
-  const CurrentTimeResponse({
-    required this.serverTimeMillis,
-  });
+  const CurrentTimeResponse({required this.serverTimeMillis});
 
   @override
   int get hashCode => serverTimeMillis.hashCode;
@@ -31,10 +29,7 @@ class TimezoneResponse {
   final int offsetMinutes;
   final String zone;
 
-  const TimezoneResponse({
-    required this.offsetMinutes,
-    required this.zone,
-  });
+  const TimezoneResponse({required this.offsetMinutes, required this.zone});
 
   @override
   int get hashCode => offsetMinutes.hashCode ^ zone.hashCode;

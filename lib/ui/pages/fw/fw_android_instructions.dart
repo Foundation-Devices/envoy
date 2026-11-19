@@ -8,7 +8,7 @@ import 'package:envoy/ui/pages/fw/fw_routes.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/widgets/toast/envoy_toast.dart';
 import 'package:envoy/util/bug_report_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'dart:io';
 import 'package:go_router/go_router.dart';

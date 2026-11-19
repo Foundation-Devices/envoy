@@ -40,11 +40,11 @@ class UrEncoder {
   final rust.UrEncoderWrapper _encoder;
 
   UrEncoder(String urType, Uint8List message, int maxFragmentLen)
-      : _encoder = rust.UrEncoderWrapper(
-          urType: urType,
-          message: message,
-          maxFragmentLen: BigInt.from(maxFragmentLen),
-        );
+    : _encoder = rust.UrEncoderWrapper(
+        urType: urType,
+        message: message,
+        maxFragmentLen: BigInt.from(maxFragmentLen),
+      );
 
   String nextPart() {
     return _encoder.nextPart();
@@ -64,7 +64,7 @@ class UrDecoder {
       "crypto-response",
       "crypto-hdkey",
       "crypto-request",
-      "crypto-psbt"
+      "crypto-psbt",
     ];
 
     if (value.startsWith("ur:")) {

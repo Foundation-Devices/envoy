@@ -15,15 +15,11 @@ part 'errors.freezed.dart';
 sealed class BroadcastError with _$BroadcastError implements FrbException {
   const BroadcastError._();
 
-  const factory BroadcastError.networkError(
-    String field0,
-  ) = BroadcastError_NetworkError;
-  const factory BroadcastError.consensusError(
-    String field0,
-  ) = BroadcastError_ConsensusError;
-  const factory BroadcastError.message(
-    String field0,
-  ) = BroadcastError_Message;
+  const factory BroadcastError.networkError(String field0) =
+      BroadcastError_NetworkError;
+  const factory BroadcastError.consensusError(String field0) =
+      BroadcastError_ConsensusError;
+  const factory BroadcastError.message(String field0) = BroadcastError_Message;
 }
 
 @freezed
@@ -32,74 +28,61 @@ sealed class RBFBumpFeeError with _$RBFBumpFeeError implements FrbException {
 
   const factory RBFBumpFeeError.insufficientFunds() =
       RBFBumpFeeError_InsufficientFunds;
-  const factory RBFBumpFeeError.composeBumpTxError(
-    String field0,
-  ) = RBFBumpFeeError_ComposeBumpTxError;
-  const factory RBFBumpFeeError.composeTxError(
-    String field0,
-  ) = RBFBumpFeeError_ComposeTxError;
+  const factory RBFBumpFeeError.composeBumpTxError(String field0) =
+      RBFBumpFeeError_ComposeBumpTxError;
+  const factory RBFBumpFeeError.composeTxError(String field0) =
+      RBFBumpFeeError_ComposeTxError;
   const factory RBFBumpFeeError.changeOutputLocked() =
       RBFBumpFeeError_ChangeOutputLocked;
 
   /// Happens when trying to spend an UTXO that is not in the internal database
-  const factory RBFBumpFeeError.unknownUtxo(
-    String field0,
-  ) = RBFBumpFeeError_UnknownUtxo;
+  const factory RBFBumpFeeError.unknownUtxo(String field0) =
+      RBFBumpFeeError_UnknownUtxo;
 
   /// Thrown when a tx is not found in the internal database
   const factory RBFBumpFeeError.transactionNotFound() =
       RBFBumpFeeError_TransactionNotFound;
 
   /// Happens when trying to bump a transaction that is already confirmed
-  const factory RBFBumpFeeError.transactionConfirmed(
-    String field0,
-  ) = RBFBumpFeeError_TransactionConfirmed;
+  const factory RBFBumpFeeError.transactionConfirmed(String field0) =
+      RBFBumpFeeError_TransactionConfirmed;
 
   /// Trying to replace a tx that has a sequence >= `0xFFFFFFFE`
-  const factory RBFBumpFeeError.irreplaceableTransaction(
-    String field0,
-  ) = RBFBumpFeeError_IrreplaceableTransaction;
+  const factory RBFBumpFeeError.irreplaceableTransaction(String field0) =
+      RBFBumpFeeError_IrreplaceableTransaction;
 
   /// Node doesn't have data to estimate a fee rate
   const factory RBFBumpFeeError.feeRateUnavailable() =
       RBFBumpFeeError_FeeRateUnavailable;
   const factory RBFBumpFeeError.unableToAccessWallet() =
       RBFBumpFeeError_UnableToAccessWallet;
-  const factory RBFBumpFeeError.unableToAddForeignUtxo(
-    String field0,
-  ) = RBFBumpFeeError_UnableToAddForeignUtxo;
+  const factory RBFBumpFeeError.unableToAddForeignUtxo(String field0) =
+      RBFBumpFeeError_UnableToAddForeignUtxo;
   const factory RBFBumpFeeError.walletNotAvailable() =
       RBFBumpFeeError_WalletNotAvailable;
-  const factory RBFBumpFeeError.lockedUtxoSelected(
-    List<String> field0,
-  ) = RBFBumpFeeError_LockedUtxoSelected;
+  const factory RBFBumpFeeError.lockedUtxoSelected(List<String> field0) =
+      RBFBumpFeeError_LockedUtxoSelected;
 }
 
 @freezed
 sealed class TxComposeError with _$TxComposeError implements FrbException {
   const TxComposeError._();
 
-  const factory TxComposeError.coinSelectionError(
-    String field0,
-  ) = TxComposeError_CoinSelectionError;
-  const factory TxComposeError.error(
-    String field0,
-  ) = TxComposeError_Error;
-  const factory TxComposeError.insufficientFunds(
-    String field0,
-  ) = TxComposeError_InsufficientFunds;
-  const factory TxComposeError.insufficientFees(
-    BigInt field0,
-  ) = TxComposeError_InsufficientFees;
-  const factory TxComposeError.insufficientFeeRate(
-    BigInt field0,
-  ) = TxComposeError_InsufficientFeeRate;
-  const factory TxComposeError.lockedUtxoSelected(
-    List<String> field0,
-  ) = TxComposeError_LockedUtxoSelected;
+  const factory TxComposeError.coinSelectionError(String field0) =
+      TxComposeError_CoinSelectionError;
+  const factory TxComposeError.error(String field0) = TxComposeError_Error;
+  const factory TxComposeError.insufficientFunds(String field0) =
+      TxComposeError_InsufficientFunds;
+  const factory TxComposeError.insufficientFees(BigInt field0) =
+      TxComposeError_InsufficientFees;
+  const factory TxComposeError.insufficientFeeRate(BigInt field0) =
+      TxComposeError_InsufficientFeeRate;
+  const factory TxComposeError.lockedUtxoSelected(List<String> field0) =
+      TxComposeError_LockedUtxoSelected;
 
-  static Future<TxComposeError> mapErr(
-          {required TransactionComposeError transactionComposeError}) =>
-      RustLib.instance.api.crateApiErrorsTxComposeErrorMapErr(
-          transactionComposeError: transactionComposeError);
+  static Future<TxComposeError> mapErr({
+    required TransactionComposeError transactionComposeError,
+  }) => RustLib.instance.api.crateApiErrorsTxComposeErrorMapErr(
+    transactionComposeError: transactionComposeError,
+  );
 }

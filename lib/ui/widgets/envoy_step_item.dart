@@ -6,7 +6,7 @@
 import 'package:envoy/ui/components/envoy_loaders.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 
 //TODO: add more concrete states based on bluetooth implementation

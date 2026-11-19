@@ -12,9 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 class DownloadBenchmarkHeader {
   final Uint8List hash;
 
-  const DownloadBenchmarkHeader({
-    required this.hash,
-  });
+  const DownloadBenchmarkHeader({required this.hash});
 
   @override
   int get hashCode => hash.hashCode;
@@ -30,9 +28,7 @@ class DownloadBenchmarkHeader {
 class DownloadBenchmarkParams {
   final BigInt length;
 
-  const DownloadBenchmarkParams({
-    required this.length,
-  });
+  const DownloadBenchmarkParams({required this.length});
 
   @override
   int get hashCode => length.hashCode;
@@ -60,9 +56,7 @@ class DownloadBenchmarkPartHeader {
 class EchoParams {
   final String message;
 
-  const EchoParams({
-    required this.message,
-  });
+  const EchoParams({required this.message});
 
   @override
   int get hashCode => message.hashCode;
@@ -78,9 +72,7 @@ class EchoParams {
 class EchoResponse {
   final String message;
 
-  const EchoResponse({
-    required this.message,
-  });
+  const EchoResponse({required this.message});
 
   @override
   int get hashCode => message.hashCode;

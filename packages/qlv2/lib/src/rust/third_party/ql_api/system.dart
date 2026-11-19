@@ -10,11 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AppActivityEvent`, `AttachRouterResponse`, `InstallPeerBundlesParams`, `InstallPeerBundlesResponse`, `PassportFiatPreferenceResponse`, `RequestAttachRouter`, `RequestInstallPeerBundles`, `RequestPassportDetails`, `RequestPassportFiatPreference`, `RequestPeerPermissions`, `SubscribeAppActivity`, `SubscribePassportDetails`, `SubscribePassportFiatPreference`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `key`, `key`, `key`, `key`, `key`, `key`, `key`, `key`
 
-enum PassportColor {
-  light,
-  dark,
-  ;
-}
+enum PassportColor { light, dark }
 
 class PassportDetailsResponse {
   final String deviceName;
@@ -58,9 +54,7 @@ class PassportDetailsResponse {
 class PassportFiatPreferenceEvent {
   final String currencyCode;
 
-  const PassportFiatPreferenceEvent({
-    required this.currencyCode,
-  });
+  const PassportFiatPreferenceEvent({required this.currencyCode});
 
   @override
   int get hashCode => currencyCode.hashCode;
@@ -76,9 +70,7 @@ class PassportFiatPreferenceEvent {
 class PassportFirmwareVersion {
   final String field0;
 
-  const PassportFirmwareVersion({
-    required this.field0,
-  });
+  const PassportFirmwareVersion({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;
@@ -91,19 +83,12 @@ class PassportFirmwareVersion {
           field0 == other.field0;
 }
 
-enum PassportModel {
-  gen1,
-  gen2,
-  prime,
-  ;
-}
+enum PassportModel { gen1, gen2, prime }
 
 class PassportSerial {
   final String field0;
 
-  const PassportSerial({
-    required this.field0,
-  });
+  const PassportSerial({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;
@@ -119,9 +104,7 @@ class PassportSerial {
 class PeerPermissionsParams {
   final PeerPermissions field0;
 
-  const PeerPermissionsParams({
-    required this.field0,
-  });
+  const PeerPermissionsParams({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;
@@ -134,8 +117,4 @@ class PeerPermissionsParams {
           field0 == other.field0;
 }
 
-enum PeerPermissionsResponse {
-  updated,
-  denied,
-  ;
-}
+enum PeerPermissionsResponse { updated, denied }

@@ -72,9 +72,8 @@ class PassportMessage {
 sealed class QuantumLinkMessage with _$QuantumLinkMessage {
   const QuantumLinkMessage._();
 
-  const factory QuantumLinkMessage.exchangeRate(
-    ExchangeRate field0,
-  ) = QuantumLinkMessage_ExchangeRate;
+  const factory QuantumLinkMessage.exchangeRate(ExchangeRate field0) =
+      QuantumLinkMessage_ExchangeRate;
   const factory QuantumLinkMessage.exchangeRateHistory(
     ExchangeRateHistory field0,
   ) = QuantumLinkMessage_ExchangeRateHistory;
@@ -93,36 +92,27 @@ sealed class QuantumLinkMessage with _$QuantumLinkMessage {
   const factory QuantumLinkMessage.firmwareInstallEvent(
     FirmwareInstallEvent field0,
   ) = QuantumLinkMessage_FirmwareInstallEvent;
-  const factory QuantumLinkMessage.deviceStatus(
-    DeviceStatus field0,
-  ) = QuantumLinkMessage_DeviceStatus;
-  const factory QuantumLinkMessage.envoyStatus(
-    EnvoyStatus field0,
-  ) = QuantumLinkMessage_EnvoyStatus;
-  const factory QuantumLinkMessage.pairingRequest(
-    PairingRequest field0,
-  ) = QuantumLinkMessage_PairingRequest;
-  const factory QuantumLinkMessage.pairingResponse(
-    PairingResponse field0,
-  ) = QuantumLinkMessage_PairingResponse;
-  const factory QuantumLinkMessage.securityCheck(
-    SecurityCheck field0,
-  ) = QuantumLinkMessage_SecurityCheck;
-  const factory QuantumLinkMessage.onboardingState(
-    OnboardingState field0,
-  ) = QuantumLinkMessage_OnboardingState;
-  const factory QuantumLinkMessage.signPsbt(
-    SignPsbt field0,
-  ) = QuantumLinkMessage_SignPsbt;
+  const factory QuantumLinkMessage.deviceStatus(DeviceStatus field0) =
+      QuantumLinkMessage_DeviceStatus;
+  const factory QuantumLinkMessage.envoyStatus(EnvoyStatus field0) =
+      QuantumLinkMessage_EnvoyStatus;
+  const factory QuantumLinkMessage.pairingRequest(PairingRequest field0) =
+      QuantumLinkMessage_PairingRequest;
+  const factory QuantumLinkMessage.pairingResponse(PairingResponse field0) =
+      QuantumLinkMessage_PairingResponse;
+  const factory QuantumLinkMessage.securityCheck(SecurityCheck field0) =
+      QuantumLinkMessage_SecurityCheck;
+  const factory QuantumLinkMessage.onboardingState(OnboardingState field0) =
+      QuantumLinkMessage_OnboardingState;
+  const factory QuantumLinkMessage.signPsbt(SignPsbt field0) =
+      QuantumLinkMessage_SignPsbt;
   const factory QuantumLinkMessage.broadcastTransaction(
     BroadcastTransaction field0,
   ) = QuantumLinkMessage_BroadcastTransaction;
-  const factory QuantumLinkMessage.accountUpdate(
-    AccountUpdate field0,
-  ) = QuantumLinkMessage_AccountUpdate;
-  const factory QuantumLinkMessage.applyPassphrase(
-    ApplyPassphrase field0,
-  ) = QuantumLinkMessage_ApplyPassphrase;
+  const factory QuantumLinkMessage.accountUpdate(AccountUpdate field0) =
+      QuantumLinkMessage_AccountUpdate;
+  const factory QuantumLinkMessage.applyPassphrase(ApplyPassphrase field0) =
+      QuantumLinkMessage_ApplyPassphrase;
   const factory QuantumLinkMessage.envoyMagicBackupEnabledRequest(
     EnvoyMagicBackupEnabledRequest field0,
   ) = QuantumLinkMessage_EnvoyMagicBackupEnabledRequest;
@@ -165,24 +155,18 @@ sealed class QuantumLinkMessage with _$QuantumLinkMessage {
   const factory QuantumLinkMessage.restoreMagicBackupResult(
     RestoreMagicBackupResult field0,
   ) = QuantumLinkMessage_RestoreMagicBackupResult;
-  const factory QuantumLinkMessage.heartbeat(
-    Heartbeat field0,
-  ) = QuantumLinkMessage_Heartbeat;
-  const factory QuantumLinkMessage.timezoneRequest(
-    TimezoneRequest field0,
-  ) = QuantumLinkMessage_TimezoneRequest;
-  const factory QuantumLinkMessage.timezoneResponse(
-    TimezoneResponse field0,
-  ) = QuantumLinkMessage_TimezoneResponse;
-  const factory QuantumLinkMessage.unpairingRequest(
-    UnpairingRequest field0,
-  ) = QuantumLinkMessage_UnpairingRequest;
-  const factory QuantumLinkMessage.unpairingResponse(
-    UnpairingResponse field0,
-  ) = QuantumLinkMessage_UnpairingResponse;
-  const factory QuantumLinkMessage.deviceNameUpdate(
-    DeviceNameUpdate field0,
-  ) = QuantumLinkMessage_DeviceNameUpdate;
+  const factory QuantumLinkMessage.heartbeat(Heartbeat field0) =
+      QuantumLinkMessage_Heartbeat;
+  const factory QuantumLinkMessage.timezoneRequest(TimezoneRequest field0) =
+      QuantumLinkMessage_TimezoneRequest;
+  const factory QuantumLinkMessage.timezoneResponse(TimezoneResponse field0) =
+      QuantumLinkMessage_TimezoneResponse;
+  const factory QuantumLinkMessage.unpairingRequest(UnpairingRequest field0) =
+      QuantumLinkMessage_UnpairingRequest;
+  const factory QuantumLinkMessage.unpairingResponse(UnpairingResponse field0) =
+      QuantumLinkMessage_UnpairingResponse;
+  const factory QuantumLinkMessage.deviceNameUpdate(DeviceNameUpdate field0) =
+      QuantumLinkMessage_DeviceNameUpdate;
   const factory QuantumLinkMessage.magicBackupRequestV2(
     MagicBackupRequestV2 field0,
   ) = QuantumLinkMessage_MagicBackupRequestV2;

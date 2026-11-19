@@ -7,7 +7,7 @@ import 'dart:async';
 
 import 'package:envoy/channels/ql_connection.dart';
 import 'package:envoy/util/console.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:foundation_api/foundation_api.dart' as api;
 
 /// Handler for incoming `api.QuantumLinkMessage`.

@@ -7,7 +7,7 @@ import 'dart:async';
 import 'package:envoy/account/accounts_manager.dart';
 import 'package:envoy/business/azteco_voucher.dart';
 import 'package:envoy/ui/envoy_colors.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ngwallet/ngwallet.dart';
 
 class AztecoLoadingModal extends StatefulWidget {

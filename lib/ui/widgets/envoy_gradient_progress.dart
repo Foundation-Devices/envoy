@@ -4,7 +4,7 @@
 
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/util/easing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class EnvoyGradientProgress extends StatefulWidget {
   final List<Color> colors;

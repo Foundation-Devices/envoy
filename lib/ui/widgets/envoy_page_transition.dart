@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2025 Foundation Devices Inc.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Used by [PageTransitionsTheme] to define a vertical [MaterialPageRoute] page
 /// transition animation that looks like the default page transition

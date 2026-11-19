@@ -24,9 +24,10 @@ String greet({required String name}) =>
 Future<ArcMutexDecoder> getQrDecoder() =>
     RustLib.instance.api.crateApiQrGetQrDecoder();
 
-Future<QrDecoderStatus> decodeQr(
-        {required String qr, required ArcMutexDecoder decoder}) =>
-    RustLib.instance.api.crateApiQrDecodeQr(qr: qr, decoder: decoder);
+Future<QrDecoderStatus> decodeQr({
+  required String qr,
+  required ArcMutexDecoder decoder,
+}) => RustLib.instance.api.crateApiQrDecodeQr(qr: qr, decoder: decoder);
 
 Future<PassportMessage> decodeBleMessage({required List<int> data}) =>
     RustLib.instance.api.crateApiQrDecodeBleMessage(data: data);
@@ -38,10 +39,7 @@ class QrDecoderStatus {
   final double progress;
   final XidDocument? payload;
 
-  const QrDecoderStatus({
-    required this.progress,
-    this.payload,
-  });
+  const QrDecoderStatus({required this.progress, this.payload});
 
   @override
   int get hashCode => progress.hashCode ^ payload.hashCode;

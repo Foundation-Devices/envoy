@@ -4,7 +4,7 @@
 
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/onboard/manual/widgets/wordlist.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 
 enum SeedLength { mnemonic_12, mnemonic_24 }

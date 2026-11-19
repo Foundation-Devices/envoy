@@ -4,7 +4,7 @@
 
 import 'package:envoy/ui/pages/scv/scv_intro.dart';
 import 'package:envoy/ui/routes/accounts_router.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'package:envoy/generated/l10n.dart';

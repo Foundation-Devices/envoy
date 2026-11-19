@@ -7,7 +7,7 @@ import 'package:envoy/ui/onboard/prime/state/prime_onboarding_controller.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:stupid_simple_sheet/stupid_simple_sheet.dart';
 
@@ -84,8 +84,7 @@ class PrimeChangelog extends StatelessWidget {
     final changelogHeadingStyle = EnvoyTypography.subheading.copyWith(
       color: EnvoyColors.textSecondary,
     );
-    final markdownStyleSheet =
-        MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+    final markdownStyleSheet = MarkdownStyleSheet().copyWith(
       h2: changelogHeadingStyle,
       h3: changelogHeadingStyle,
       p: changelogTextStyle,

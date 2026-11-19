@@ -11,10 +11,7 @@ class PairingRequest {
   final Uint8List xidDocument;
   final String deviceName;
 
-  const PairingRequest({
-    required this.xidDocument,
-    required this.deviceName,
-  });
+  const PairingRequest({required this.xidDocument, required this.deviceName});
 
   @override
   int get hashCode => xidDocument.hashCode ^ deviceName.hashCode;
@@ -82,9 +79,7 @@ class UnpairingRequest {
 class UnpairingResponse {
   final bool success;
 
-  const UnpairingResponse({
-    required this.success,
-  });
+  const UnpairingResponse({required this.success});
 
   @override
   int get hashCode => success.hashCode;

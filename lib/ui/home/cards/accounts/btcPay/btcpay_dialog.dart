@@ -8,7 +8,7 @@ import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_fail.dart';
 import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_loading_payout.dart';
 import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_reedem_success.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/ui/widgets/expandable_page_view.dart';
 import 'package:envoy/ui/home/cards/accounts/btcPay/btcpay_loading.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';

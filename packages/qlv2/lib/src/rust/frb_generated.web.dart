@@ -45,579 +45,669 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   });
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_ArcStreamSinkInboundRpcPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc;
+  get rust_arc_decrement_strong_count_ArcStreamSinkInboundRpcPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_BtpDechunkerPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker;
+  get rust_arc_decrement_strong_count_BtpDechunkerPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundDownloadAppPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp;
+  get rust_arc_decrement_strong_count_InboundDownloadAppPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundDownloadBenchmarkPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark;
+  get rust_arc_decrement_strong_count_InboundDownloadBenchmarkPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundDownloadFirmwarePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware;
+  get rust_arc_decrement_strong_count_InboundDownloadFirmwarePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundDownloadMagicBackupPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup;
+  get rust_arc_decrement_strong_count_InboundDownloadMagicBackupPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestBackupShardPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard;
+  get rust_arc_decrement_strong_count_InboundRequestBackupShardPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestBroadcastTransactionPtr =>
-          wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction;
+  get rust_arc_decrement_strong_count_InboundRequestBroadcastTransactionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestCheckFirmwareUpdatePtr =>
-          wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate;
+  get rust_arc_decrement_strong_count_InboundRequestCheckFirmwareUpdatePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestCurrentTimePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime;
+  get rust_arc_decrement_strong_count_InboundRequestCurrentTimePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestEchoPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho;
+  get rust_arc_decrement_strong_count_InboundRequestEchoPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestExchangeRateHistoryPtr =>
-          wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory;
+  get rust_arc_decrement_strong_count_InboundRequestExchangeRateHistoryPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestListAppsPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps;
+  get rust_arc_decrement_strong_count_InboundRequestListAppsPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestPassportMagicBackupStatusPtr =>
-          wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus;
+  get rust_arc_decrement_strong_count_InboundRequestPassportMagicBackupStatusPtr =>
+      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestRestoreShardPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard;
+  get rust_arc_decrement_strong_count_InboundRequestRestoreShardPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRequestTimezonePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone;
+  get rust_arc_decrement_strong_count_InboundRequestTimezonePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundRunSecurityCheckPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck;
+  get rust_arc_decrement_strong_count_InboundRunSecurityCheckPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundSubscribeExchangeRatePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate;
+  get rust_arc_decrement_strong_count_InboundSubscribeExchangeRatePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_InboundUploadMagicBackupPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup;
+  get rust_arc_decrement_strong_count_InboundUploadMagicBackupPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_OutBoundWritePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite;
+  get rust_arc_decrement_strong_count_OutBoundWritePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_PeerPermissionsPtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions;
-
-  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_QlSessionPtr =>
-      wire.rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession;
+  get rust_arc_decrement_strong_count_PeerPermissionsPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_RouterStatePtr => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState;
+  get rust_arc_decrement_strong_count_QlSessionPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession;
+
+  CrossPlatformFinalizerArg
+  get rust_arc_decrement_strong_count_RouterStatePtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState;
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);
 
   @protected
   ArcStreamSinkInboundRpc
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    dynamic raw,
+  );
 
   @protected
   BtpDechunker
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadApp
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadBenchmark
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadFirmware
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBackupShard
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCurrentTime
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestEcho
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestListApps
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestRestoreShard
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestTimezone
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    dynamic raw,
+  );
 
   @protected
   InboundRunSecurityCheck
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    dynamic raw,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    dynamic raw,
+  );
 
   @protected
   InboundUploadMagicBackup
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   OutBoundWrite
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    dynamic raw,
+  );
 
   @protected
   PeerPermissions
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    dynamic raw,
+  );
 
   @protected
   QlSession
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    dynamic raw,
+  );
 
   @protected
   RouterState
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          dynamic raw);
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    dynamic raw,
+  );
 
   @protected
   BtpDechunker
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadApp
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadBenchmark
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadFirmware
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBackupShard
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCurrentTime
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestEcho
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestListApps
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestRestoreShard
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestTimezone
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    dynamic raw,
+  );
 
   @protected
   InboundRunSecurityCheck
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    dynamic raw,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    dynamic raw,
+  );
 
   @protected
   InboundUploadMagicBackup
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   OutBoundWrite
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    dynamic raw,
+  );
 
   @protected
   RouterState
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          dynamic raw);
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadApp
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadBenchmark
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadFirmware
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBackupShard
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCurrentTime
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestEcho
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestListApps
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestRestoreShard
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestTimezone
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    dynamic raw,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    dynamic raw,
+  );
 
   @protected
   InboundUploadMagicBackup
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   OutBoundWrite
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    dynamic raw,
+  );
 
   @protected
   QlSession
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    dynamic raw,
+  );
 
   @protected
   RouterState
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          dynamic raw);
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    dynamic raw,
+  );
 
   @protected
   ArcStreamSinkInboundRpc
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    dynamic raw,
+  );
 
   @protected
   BtpDechunker
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadApp
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadBenchmark
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadFirmware
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    dynamic raw,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBackupShard
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestCurrentTime
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestEcho
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestListApps
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestRestoreShard
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    dynamic raw,
+  );
 
   @protected
   InboundRequestTimezone
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    dynamic raw,
+  );
 
   @protected
   InboundRunSecurityCheck
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    dynamic raw,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    dynamic raw,
+  );
 
   @protected
   InboundUploadMagicBackup
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    dynamic raw,
+  );
 
   @protected
   OutBoundWrite
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    dynamic raw,
+  );
 
   @protected
   PeerPermissions
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    dynamic raw,
+  );
 
   @protected
   QlSession
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    dynamic raw,
+  );
 
   @protected
   RouterState
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          dynamic raw);
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    dynamic raw,
+  );
 
   @protected
   RustStreamSink<OutBoundWrite>
-      dco_decode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
-          dynamic raw);
+  dco_decode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
+    dynamic raw,
+  );
 
   @protected
   RustStreamSink<AccountUpdatedEvent>
-      dco_decode_StreamSink_account_updated_event_Sse(dynamic raw);
+  dco_decode_StreamSink_account_updated_event_Sse(dynamic raw);
 
   @protected
   RustStreamSink<ActiveSeedFingerprint>
-      dco_decode_StreamSink_active_seed_fingerprint_Sse(dynamic raw);
+  dco_decode_StreamSink_active_seed_fingerprint_Sse(dynamic raw);
 
   @protected
   RustStreamSink<FirmwareInstallEvent>
-      dco_decode_StreamSink_firmware_install_event_Sse(dynamic raw);
+  dco_decode_StreamSink_firmware_install_event_Sse(dynamic raw);
 
   @protected
   RustStreamSink<InboundRpc> dco_decode_StreamSink_inbound_rpc_Sse(dynamic raw);
 
   @protected
   RustStreamSink<MagicBackupRestoreResult>
-      dco_decode_StreamSink_magic_backup_restore_result_Sse(dynamic raw);
+  dco_decode_StreamSink_magic_backup_restore_result_Sse(dynamic raw);
 
   @protected
   RustStreamSink<OnboardingState> dco_decode_StreamSink_onboarding_state_Sse(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RustStreamSink<PassportDetailsResponse>
-      dco_decode_StreamSink_passport_details_response_Sse(dynamic raw);
+  dco_decode_StreamSink_passport_details_response_Sse(dynamic raw);
 
   @protected
   RustStreamSink<PassportFiatPreferenceEvent>
-      dco_decode_StreamSink_passport_fiat_preference_event_Sse(dynamic raw);
+  dco_decode_StreamSink_passport_fiat_preference_event_Sse(dynamic raw);
 
   @protected
   RustStreamSink<PassportMagicBackupEnabled>
-      dco_decode_StreamSink_passport_magic_backup_enabled_Sse(dynamic raw);
+  dco_decode_StreamSink_passport_magic_backup_enabled_Sse(dynamic raw);
 
   @protected
   RustStreamSink<PeerStatusEvent> dco_decode_StreamSink_peer_status_event_Sse(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RustStreamSink<RunSecurityCheckInitiatorEvent>
-      dco_decode_StreamSink_run_security_check_initiator_event_Sse(dynamic raw);
+  dco_decode_StreamSink_run_security_check_initiator_event_Sse(dynamic raw);
 
   @protected
   RustStreamSink<RustLogEntry> dco_decode_StreamSink_rust_log_entry_Sse(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RustStreamSink<UploadMagicBackupStreamItem>
-      dco_decode_StreamSink_upload_magic_backup_stream_item_Sse(dynamic raw);
+  dco_decode_StreamSink_upload_magic_backup_stream_item_Sse(dynamic raw);
 
   @protected
   String dco_decode_String(dynamic raw);
@@ -651,14 +741,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BroadcastTransactionResponse
-      dco_decode_box_autoadd_broadcast_transaction_response(dynamic raw);
+  dco_decode_box_autoadd_broadcast_transaction_response(dynamic raw);
 
   @protected
   ChallengeRequest dco_decode_box_autoadd_challenge_request(dynamic raw);
 
   @protected
   ChallengeResponseResult dco_decode_box_autoadd_challenge_response_result(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   CurrentTimeResponse dco_decode_box_autoadd_current_time_response(dynamic raw);
@@ -668,27 +759,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DownloadAppPartHeader dco_decode_box_autoadd_download_app_part_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadBenchmarkHeader dco_decode_box_autoadd_download_benchmark_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadBenchmarkPartHeader
-      dco_decode_box_autoadd_download_benchmark_part_header(dynamic raw);
+  dco_decode_box_autoadd_download_benchmark_part_header(dynamic raw);
 
   @protected
   DownloadFirmwareHeader dco_decode_box_autoadd_download_firmware_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadFirmwarePartHeader
-      dco_decode_box_autoadd_download_firmware_part_header(dynamic raw);
+  dco_decode_box_autoadd_download_firmware_part_header(dynamic raw);
 
   @protected
   DownloadMagicBackupHeader dco_decode_box_autoadd_download_magic_backup_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   EchoResponse dco_decode_box_autoadd_echo_response(dynamic raw);
@@ -704,34 +799,38 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   FirmwareUpdateAvailable dco_decode_box_autoadd_firmware_update_available(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   FirmwareUpdateCheckResponse
-      dco_decode_box_autoadd_firmware_update_check_response(dynamic raw);
+  dco_decode_box_autoadd_firmware_update_check_response(dynamic raw);
 
   @protected
   ListAppsResponse dco_decode_box_autoadd_list_apps_response(dynamic raw);
 
   @protected
   PassportMagicBackupStatusResponse
-      dco_decode_box_autoadd_passport_magic_backup_status_response(dynamic raw);
+  dco_decode_box_autoadd_passport_magic_backup_status_response(dynamic raw);
 
   @protected
   PeerPermissionsParams dco_decode_box_autoadd_peer_permissions_params(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   PeerPermissionsResponse dco_decode_box_autoadd_peer_permissions_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RestoreShardResponse dco_decode_box_autoadd_restore_shard_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RunSecurityCheckResponderEvent
-      dco_decode_box_autoadd_run_security_check_responder_event(dynamic raw);
+  dco_decode_box_autoadd_run_security_check_responder_event(dynamic raw);
 
   @protected
   Shard dco_decode_box_autoadd_shard(dynamic raw);
@@ -750,22 +849,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UploadMagicBackupPartHeader
-      dco_decode_box_autoadd_upload_magic_backup_part_header(dynamic raw);
+  dco_decode_box_autoadd_upload_magic_backup_part_header(dynamic raw);
 
   @protected
   UploadMagicBackupResponse dco_decode_box_autoadd_upload_magic_backup_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   VerificationResult dco_decode_box_autoadd_verification_result(dynamic raw);
 
   @protected
   BroadcastTransactionParams dco_decode_broadcast_transaction_params(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   BroadcastTransactionResponse dco_decode_broadcast_transaction_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   ChallengeRequest dco_decode_challenge_request(dynamic raw);
@@ -799,7 +901,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DownloadBenchmarkPartHeader dco_decode_download_benchmark_part_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadFirmwareHeader dco_decode_download_firmware_header(dynamic raw);
@@ -809,15 +912,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   DownloadFirmwarePartHeader dco_decode_download_firmware_part_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadMagicBackupHeader dco_decode_download_magic_backup_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   DownloadMagicBackupParams dco_decode_download_magic_backup_params(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   EchoParams dco_decode_echo_params(dynamic raw);
@@ -836,7 +942,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ExchangeRateHistoryParams dco_decode_exchange_rate_history_params(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   ExchangeRateParams dco_decode_exchange_rate_params(dynamic raw);
@@ -855,11 +962,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   FirmwareUpdateCheckParams dco_decode_firmware_update_check_params(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   FirmwareUpdateCheckResponse dco_decode_firmware_update_check_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   int dco_decode_i_32(dynamic raw);
@@ -902,7 +1011,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PeerPermissionsResponse? dco_decode_opt_box_autoadd_peer_permissions_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
@@ -927,22 +1037,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PassportFiatPreferenceEvent dco_decode_passport_fiat_preference_event(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   PassportFirmwareVersion dco_decode_passport_firmware_version(dynamic raw);
 
   @protected
   PassportMagicBackupEnabled dco_decode_passport_magic_backup_enabled(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   PassportMagicBackupStatusParams
-      dco_decode_passport_magic_backup_status_params(dynamic raw);
+  dco_decode_passport_magic_backup_status_params(dynamic raw);
 
   @protected
   PassportMagicBackupStatusResponse
-      dco_decode_passport_magic_backup_status_response(dynamic raw);
+  dco_decode_passport_magic_backup_status_response(dynamic raw);
 
   @protected
   PassportModel dco_decode_passport_model(dynamic raw);
@@ -970,11 +1082,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   RunSecurityCheckInitiatorEvent dco_decode_run_security_check_initiator_event(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RunSecurityCheckResponderEvent dco_decode_run_security_check_responder_event(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   RustLogEntry dco_decode_rust_log_entry(dynamic raw);
@@ -1017,15 +1131,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UploadMagicBackupPartHeader dco_decode_upload_magic_backup_part_header(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   UploadMagicBackupResponse dco_decode_upload_magic_backup_response(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   UploadMagicBackupStreamItem dco_decode_upload_magic_backup_stream_item(
-      dynamic raw);
+    dynamic raw,
+  );
 
   @protected
   BigInt dco_decode_usize(dynamic raw);
@@ -1038,505 +1155,604 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ArcStreamSinkInboundRpc
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    SseDeserializer deserializer,
+  );
 
   @protected
   BtpDechunker
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadApp
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadBenchmark
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadFirmware
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBackupShard
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCurrentTime
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestEcho
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestListApps
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestRestoreShard
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestTimezone
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRunSecurityCheck
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundUploadMagicBackup
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OutBoundWrite
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerPermissions
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    SseDeserializer deserializer,
+  );
 
   @protected
   QlSession
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RouterState
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    SseDeserializer deserializer,
+  );
 
   @protected
   BtpDechunker
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadApp
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadBenchmark
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadFirmware
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBackupShard
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCurrentTime
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestEcho
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestListApps
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestRestoreShard
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestTimezone
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRunSecurityCheck
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundUploadMagicBackup
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OutBoundWrite
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RouterState
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          SseDeserializer deserializer);
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadApp
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadBenchmark
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadFirmware
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBackupShard
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCurrentTime
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestEcho
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestListApps
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestRestoreShard
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestTimezone
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundUploadMagicBackup
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OutBoundWrite
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    SseDeserializer deserializer,
+  );
 
   @protected
   QlSession
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RouterState
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          SseDeserializer deserializer);
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ArcStreamSinkInboundRpc
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    SseDeserializer deserializer,
+  );
 
   @protected
   BtpDechunker
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadApp
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadBenchmark
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadFirmware
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundDownloadMagicBackup
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBackupShard
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestBroadcastTransaction
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCheckFirmwareUpdate
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestCurrentTime
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestEcho
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestExchangeRateHistory
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestListApps
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestPassportMagicBackupStatus
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestRestoreShard
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRequestTimezone
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundRunSecurityCheck
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundSubscribeExchangeRate
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    SseDeserializer deserializer,
+  );
 
   @protected
   InboundUploadMagicBackup
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    SseDeserializer deserializer,
+  );
 
   @protected
   OutBoundWrite
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerPermissions
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    SseDeserializer deserializer,
+  );
 
   @protected
   QlSession
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RouterState
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          SseDeserializer deserializer);
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<OutBoundWrite>
-      sse_decode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<AccountUpdatedEvent>
-      sse_decode_StreamSink_account_updated_event_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_account_updated_event_Sse(SseDeserializer deserializer);
 
   @protected
   RustStreamSink<ActiveSeedFingerprint>
-      sse_decode_StreamSink_active_seed_fingerprint_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_active_seed_fingerprint_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<FirmwareInstallEvent>
-      sse_decode_StreamSink_firmware_install_event_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_firmware_install_event_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<InboundRpc> sse_decode_StreamSink_inbound_rpc_Sse(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<MagicBackupRestoreResult>
-      sse_decode_StreamSink_magic_backup_restore_result_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_magic_backup_restore_result_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<OnboardingState> sse_decode_StreamSink_onboarding_state_Sse(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<PassportDetailsResponse>
-      sse_decode_StreamSink_passport_details_response_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_passport_details_response_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<PassportFiatPreferenceEvent>
-      sse_decode_StreamSink_passport_fiat_preference_event_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_passport_fiat_preference_event_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<PassportMagicBackupEnabled>
-      sse_decode_StreamSink_passport_magic_backup_enabled_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_passport_magic_backup_enabled_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<PeerStatusEvent> sse_decode_StreamSink_peer_status_event_Sse(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<RunSecurityCheckInitiatorEvent>
-      sse_decode_StreamSink_run_security_check_initiator_event_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_run_security_check_initiator_event_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<RustLogEntry> sse_decode_StreamSink_rust_log_entry_Sse(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustStreamSink<UploadMagicBackupStreamItem>
-      sse_decode_StreamSink_upload_magic_backup_stream_item_Sse(
-          SseDeserializer deserializer);
+  sse_decode_StreamSink_upload_magic_backup_stream_item_Sse(
+    SseDeserializer deserializer,
+  );
 
   @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
   AccountUpdatedEvent sse_decode_account_updated_event(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ActiveSeedFingerprint sse_decode_active_seed_fingerprint(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   AppDetails sse_decode_app_details(SseDeserializer deserializer);
@@ -1546,130 +1762,158 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BackupShardParams sse_decode_backup_shard_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BackupShardResponse sse_decode_backup_shard_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
   BackupMetadata sse_decode_box_autoadd_backup_metadata(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BackupShardResponse sse_decode_box_autoadd_backup_shard_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BroadcastTransactionResponse
-      sse_decode_box_autoadd_broadcast_transaction_response(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_broadcast_transaction_response(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ChallengeRequest sse_decode_box_autoadd_challenge_request(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ChallengeResponseResult sse_decode_box_autoadd_challenge_response_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   CurrentTimeResponse sse_decode_box_autoadd_current_time_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadAppHeader sse_decode_box_autoadd_download_app_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadAppPartHeader sse_decode_box_autoadd_download_app_part_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadBenchmarkHeader sse_decode_box_autoadd_download_benchmark_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadBenchmarkPartHeader
-      sse_decode_box_autoadd_download_benchmark_part_header(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_download_benchmark_part_header(
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadFirmwareHeader sse_decode_box_autoadd_download_firmware_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadFirmwarePartHeader
-      sse_decode_box_autoadd_download_firmware_part_header(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_download_firmware_part_header(
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadMagicBackupHeader sse_decode_box_autoadd_download_magic_backup_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   EchoResponse sse_decode_box_autoadd_echo_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   Empty sse_decode_box_autoadd_empty(SseDeserializer deserializer);
 
   @protected
   ExchangeRate sse_decode_box_autoadd_exchange_rate(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ExchangeRateHistory sse_decode_box_autoadd_exchange_rate_history(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   FirmwareUpdateAvailable sse_decode_box_autoadd_firmware_update_available(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   FirmwareUpdateCheckResponse
-      sse_decode_box_autoadd_firmware_update_check_response(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_firmware_update_check_response(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ListAppsResponse sse_decode_box_autoadd_list_apps_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportMagicBackupStatusResponse
-      sse_decode_box_autoadd_passport_magic_backup_status_response(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_passport_magic_backup_status_response(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerPermissionsParams sse_decode_box_autoadd_peer_permissions_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerPermissionsResponse sse_decode_box_autoadd_peer_permissions_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RestoreShardResponse sse_decode_box_autoadd_restore_shard_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RunSecurityCheckResponderEvent
-      sse_decode_box_autoadd_run_security_check_responder_event(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_run_security_check_responder_event(
+    SseDeserializer deserializer,
+  );
 
   @protected
   Shard sse_decode_box_autoadd_shard(SseDeserializer deserializer);
 
   @protected
   SignPsbtParams sse_decode_box_autoadd_sign_psbt_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   TimezoneResponse sse_decode_box_autoadd_timezone_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
@@ -1679,85 +1923,103 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UploadMagicBackupPartHeader
-      sse_decode_box_autoadd_upload_magic_backup_part_header(
-          SseDeserializer deserializer);
+  sse_decode_box_autoadd_upload_magic_backup_part_header(
+    SseDeserializer deserializer,
+  );
 
   @protected
   UploadMagicBackupResponse sse_decode_box_autoadd_upload_magic_backup_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   VerificationResult sse_decode_box_autoadd_verification_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BroadcastTransactionParams sse_decode_broadcast_transaction_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BroadcastTransactionResponse sse_decode_broadcast_transaction_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ChallengeRequest sse_decode_challenge_request(SseDeserializer deserializer);
 
   @protected
   ChallengeResponseResult sse_decode_challenge_response_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ConnectionStatus sse_decode_connection_status(SseDeserializer deserializer);
 
   @protected
   CurrentTimeResponse sse_decode_current_time_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DecoderStatus sse_decode_decoder_status(SseDeserializer deserializer);
 
   @protected
   DownloadAppHeader sse_decode_download_app_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadAppParams sse_decode_download_app_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadAppPartHeader sse_decode_download_app_part_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadBenchmarkHeader sse_decode_download_benchmark_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadBenchmarkParams sse_decode_download_benchmark_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadBenchmarkPartHeader sse_decode_download_benchmark_part_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadFirmwareHeader sse_decode_download_firmware_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadFirmwareParams sse_decode_download_firmware_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadFirmwarePartHeader sse_decode_download_firmware_part_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadMagicBackupHeader sse_decode_download_magic_backup_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   DownloadMagicBackupParams sse_decode_download_magic_backup_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   EchoParams sse_decode_echo_params(SseDeserializer deserializer);
@@ -1773,15 +2035,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ExchangeRateHistory sse_decode_exchange_rate_history(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ExchangeRateHistoryParams sse_decode_exchange_rate_history_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   ExchangeRateParams sse_decode_exchange_rate_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   double sse_decode_f_32(SseDeserializer deserializer);
@@ -1791,19 +2056,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   FirmwareInstallEvent sse_decode_firmware_install_event(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   FirmwareUpdateAvailable sse_decode_firmware_update_available(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   FirmwareUpdateCheckParams sse_decode_firmware_update_check_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   FirmwareUpdateCheckResponse sse_decode_firmware_update_check_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   int sse_decode_i_32(SseDeserializer deserializer);
@@ -1816,7 +2085,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   InstallErrorStage sse_decode_install_error_stage(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<AppDetails> sse_decode_list_app_details(SseDeserializer deserializer);
@@ -1826,7 +2096,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<Uint8List> sse_decode_list_list_prim_u_8_strict(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<PricePoint> sse_decode_list_price_point(SseDeserializer deserializer);
@@ -1839,7 +2110,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MagicBackupRestoreResult sse_decode_magic_backup_restore_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   OnboardingState sse_decode_onboarding_state(SseDeserializer deserializer);
@@ -1849,7 +2121,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PeerPermissionsResponse? sse_decode_opt_box_autoadd_peer_permissions_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
@@ -1862,40 +2135,46 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PassportBenchmarkResult sse_decode_passport_benchmark_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportColor sse_decode_passport_color(SseDeserializer deserializer);
 
   @protected
   PassportDetailsResponse sse_decode_passport_details_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportEchoResult sse_decode_passport_echo_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportFiatPreferenceEvent sse_decode_passport_fiat_preference_event(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportFirmwareVersion sse_decode_passport_firmware_version(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportMagicBackupEnabled sse_decode_passport_magic_backup_enabled(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportMagicBackupStatusParams
-      sse_decode_passport_magic_backup_status_params(
-          SseDeserializer deserializer);
+  sse_decode_passport_magic_backup_status_params(SseDeserializer deserializer);
 
   @protected
   PassportMagicBackupStatusResponse
-      sse_decode_passport_magic_backup_status_response(
-          SseDeserializer deserializer);
+  sse_decode_passport_magic_backup_status_response(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PassportModel sse_decode_passport_model(SseDeserializer deserializer);
@@ -1905,11 +2184,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PeerPermissionsParams sse_decode_peer_permissions_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerPermissionsResponse sse_decode_peer_permissions_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   PeerStatusEvent sse_decode_peer_status_event(SseDeserializer deserializer);
@@ -1919,19 +2200,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   RestoreShardParams sse_decode_restore_shard_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RestoreShardResponse sse_decode_restore_shard_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RunSecurityCheckInitiatorEvent sse_decode_run_security_check_initiator_event(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RunSecurityCheckResponderEvent sse_decode_run_security_check_responder_event(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   RustLogEntry sse_decode_rust_log_entry(SseDeserializer deserializer);
@@ -1971,659 +2256,918 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   UploadMagicBackupParams sse_decode_upload_magic_backup_params(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   UploadMagicBackupPartHeader sse_decode_upload_magic_backup_part_header(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   UploadMagicBackupResponse sse_decode_upload_magic_backup_response(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   UploadMagicBackupStreamItem sse_decode_upload_magic_backup_stream_item(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
 
   @protected
   VerificationResult sse_decode_verification_result(
-      SseDeserializer deserializer);
+    SseDeserializer deserializer,
+  );
 
   @protected
   void sse_encode_AnyhowException(
-      AnyhowException self, SseSerializer serializer);
+    AnyhowException self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          ArcStreamSinkInboundRpc self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    ArcStreamSinkInboundRpc self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          BtpDechunker self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    BtpDechunker self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          InboundDownloadApp self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    InboundDownloadApp self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          InboundDownloadBenchmark self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    InboundDownloadBenchmark self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          InboundDownloadFirmware self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    InboundDownloadFirmware self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          InboundDownloadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    InboundDownloadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          InboundRequestBackupShard self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    InboundRequestBackupShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          InboundRequestBroadcastTransaction self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    InboundRequestBroadcastTransaction self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          InboundRequestCheckFirmwareUpdate self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    InboundRequestCheckFirmwareUpdate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          InboundRequestCurrentTime self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    InboundRequestCurrentTime self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          InboundRequestEcho self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    InboundRequestEcho self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          InboundRequestExchangeRateHistory self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    InboundRequestExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          InboundRequestListApps self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    InboundRequestListApps self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          InboundRequestPassportMagicBackupStatus self,
-          SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    InboundRequestPassportMagicBackupStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          InboundRequestRestoreShard self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    InboundRequestRestoreShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          InboundRequestTimezone self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    InboundRequestTimezone self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          InboundRunSecurityCheck self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    InboundRunSecurityCheck self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          InboundSubscribeExchangeRate self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    InboundSubscribeExchangeRate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          InboundUploadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    InboundUploadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          OutBoundWrite self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    OutBoundWrite self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          PeerPermissions self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    PeerPermissions self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          QlSession self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    QlSession self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          RouterState self, SseSerializer serializer);
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    RouterState self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          BtpDechunker self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    BtpDechunker self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          InboundDownloadApp self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    InboundDownloadApp self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          InboundDownloadBenchmark self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    InboundDownloadBenchmark self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          InboundDownloadFirmware self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    InboundDownloadFirmware self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          InboundDownloadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    InboundDownloadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          InboundRequestBackupShard self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    InboundRequestBackupShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          InboundRequestBroadcastTransaction self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    InboundRequestBroadcastTransaction self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          InboundRequestCheckFirmwareUpdate self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    InboundRequestCheckFirmwareUpdate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          InboundRequestCurrentTime self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    InboundRequestCurrentTime self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          InboundRequestEcho self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    InboundRequestEcho self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          InboundRequestExchangeRateHistory self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    InboundRequestExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          InboundRequestListApps self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    InboundRequestListApps self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          InboundRequestPassportMagicBackupStatus self,
-          SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    InboundRequestPassportMagicBackupStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          InboundRequestRestoreShard self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    InboundRequestRestoreShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          InboundRequestTimezone self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    InboundRequestTimezone self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          InboundRunSecurityCheck self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    InboundRunSecurityCheck self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          InboundSubscribeExchangeRate self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    InboundSubscribeExchangeRate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          InboundUploadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    InboundUploadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          OutBoundWrite self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    OutBoundWrite self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          RouterState self, SseSerializer serializer);
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    RouterState self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          InboundDownloadApp self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    InboundDownloadApp self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          InboundDownloadBenchmark self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    InboundDownloadBenchmark self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          InboundDownloadFirmware self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    InboundDownloadFirmware self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          InboundDownloadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    InboundDownloadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          InboundRequestBackupShard self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    InboundRequestBackupShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          InboundRequestBroadcastTransaction self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    InboundRequestBroadcastTransaction self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          InboundRequestCheckFirmwareUpdate self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    InboundRequestCheckFirmwareUpdate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          InboundRequestCurrentTime self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    InboundRequestCurrentTime self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          InboundRequestEcho self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    InboundRequestEcho self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          InboundRequestExchangeRateHistory self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    InboundRequestExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          InboundRequestListApps self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    InboundRequestListApps self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          InboundRequestPassportMagicBackupStatus self,
-          SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    InboundRequestPassportMagicBackupStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          InboundRequestRestoreShard self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    InboundRequestRestoreShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          InboundRequestTimezone self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    InboundRequestTimezone self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          InboundSubscribeExchangeRate self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    InboundSubscribeExchangeRate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          InboundUploadMagicBackup self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    InboundUploadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          OutBoundWrite self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    OutBoundWrite self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          QlSession self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    QlSession self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          RouterState self, SseSerializer serializer);
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    RouterState self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          ArcStreamSinkInboundRpc self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    ArcStreamSinkInboundRpc self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          BtpDechunker self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    BtpDechunker self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          InboundDownloadApp self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    InboundDownloadApp self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          InboundDownloadBenchmark self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    InboundDownloadBenchmark self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          InboundDownloadFirmware self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    InboundDownloadFirmware self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          InboundDownloadMagicBackup self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    InboundDownloadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          InboundRequestBackupShard self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    InboundRequestBackupShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          InboundRequestBroadcastTransaction self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    InboundRequestBroadcastTransaction self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          InboundRequestCheckFirmwareUpdate self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    InboundRequestCheckFirmwareUpdate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          InboundRequestCurrentTime self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    InboundRequestCurrentTime self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          InboundRequestEcho self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    InboundRequestEcho self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          InboundRequestExchangeRateHistory self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    InboundRequestExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          InboundRequestListApps self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    InboundRequestListApps self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          InboundRequestPassportMagicBackupStatus self,
-          SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    InboundRequestPassportMagicBackupStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          InboundRequestRestoreShard self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    InboundRequestRestoreShard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          InboundRequestTimezone self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    InboundRequestTimezone self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          InboundRunSecurityCheck self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    InboundRunSecurityCheck self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          InboundSubscribeExchangeRate self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    InboundSubscribeExchangeRate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          InboundUploadMagicBackup self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    InboundUploadMagicBackup self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          OutBoundWrite self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    OutBoundWrite self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          PeerPermissions self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    PeerPermissions self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          QlSession self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    QlSession self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          RouterState self, SseSerializer serializer);
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    RouterState self,
+    SseSerializer serializer,
+  );
 
   @protected
   void
-      sse_encode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
-          RustStreamSink<OutBoundWrite> self, SseSerializer serializer);
+  sse_encode_StreamSink_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite_Sse(
+    RustStreamSink<OutBoundWrite> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_account_updated_event_Sse(
-      RustStreamSink<AccountUpdatedEvent> self, SseSerializer serializer);
+    RustStreamSink<AccountUpdatedEvent> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_active_seed_fingerprint_Sse(
-      RustStreamSink<ActiveSeedFingerprint> self, SseSerializer serializer);
+    RustStreamSink<ActiveSeedFingerprint> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_firmware_install_event_Sse(
-      RustStreamSink<FirmwareInstallEvent> self, SseSerializer serializer);
+    RustStreamSink<FirmwareInstallEvent> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_inbound_rpc_Sse(
-      RustStreamSink<InboundRpc> self, SseSerializer serializer);
+    RustStreamSink<InboundRpc> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_magic_backup_restore_result_Sse(
-      RustStreamSink<MagicBackupRestoreResult> self, SseSerializer serializer);
+    RustStreamSink<MagicBackupRestoreResult> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_onboarding_state_Sse(
-      RustStreamSink<OnboardingState> self, SseSerializer serializer);
+    RustStreamSink<OnboardingState> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_passport_details_response_Sse(
-      RustStreamSink<PassportDetailsResponse> self, SseSerializer serializer);
+    RustStreamSink<PassportDetailsResponse> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_passport_fiat_preference_event_Sse(
-      RustStreamSink<PassportFiatPreferenceEvent> self,
-      SseSerializer serializer);
+    RustStreamSink<PassportFiatPreferenceEvent> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_passport_magic_backup_enabled_Sse(
-      RustStreamSink<PassportMagicBackupEnabled> self,
-      SseSerializer serializer);
+    RustStreamSink<PassportMagicBackupEnabled> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_peer_status_event_Sse(
-      RustStreamSink<PeerStatusEvent> self, SseSerializer serializer);
+    RustStreamSink<PeerStatusEvent> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_run_security_check_initiator_event_Sse(
-      RustStreamSink<RunSecurityCheckInitiatorEvent> self,
-      SseSerializer serializer);
+    RustStreamSink<RunSecurityCheckInitiatorEvent> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_rust_log_entry_Sse(
-      RustStreamSink<RustLogEntry> self, SseSerializer serializer);
+    RustStreamSink<RustLogEntry> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_StreamSink_upload_magic_backup_stream_item_Sse(
-      RustStreamSink<UploadMagicBackupStreamItem> self,
-      SseSerializer serializer);
+    RustStreamSink<UploadMagicBackupStreamItem> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
   void sse_encode_account_updated_event(
-      AccountUpdatedEvent self, SseSerializer serializer);
+    AccountUpdatedEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_active_seed_fingerprint(
-      ActiveSeedFingerprint self, SseSerializer serializer);
+    ActiveSeedFingerprint self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_app_details(AppDetails self, SseSerializer serializer);
 
   @protected
   void sse_encode_backup_metadata(
-      BackupMetadata self, SseSerializer serializer);
+    BackupMetadata self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_backup_shard_params(
-      BackupShardParams self, SseSerializer serializer);
+    BackupShardParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_backup_shard_response(
-      BackupShardResponse self, SseSerializer serializer);
+    BackupShardResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_backup_metadata(
-      BackupMetadata self, SseSerializer serializer);
+    BackupMetadata self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_backup_shard_response(
-      BackupShardResponse self, SseSerializer serializer);
+    BackupShardResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_broadcast_transaction_response(
-      BroadcastTransactionResponse self, SseSerializer serializer);
+    BroadcastTransactionResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_challenge_request(
-      ChallengeRequest self, SseSerializer serializer);
+    ChallengeRequest self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_challenge_response_result(
-      ChallengeResponseResult self, SseSerializer serializer);
+    ChallengeResponseResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_current_time_response(
-      CurrentTimeResponse self, SseSerializer serializer);
+    CurrentTimeResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_app_header(
-      DownloadAppHeader self, SseSerializer serializer);
+    DownloadAppHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_app_part_header(
-      DownloadAppPartHeader self, SseSerializer serializer);
+    DownloadAppPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_benchmark_header(
-      DownloadBenchmarkHeader self, SseSerializer serializer);
+    DownloadBenchmarkHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_benchmark_part_header(
-      DownloadBenchmarkPartHeader self, SseSerializer serializer);
+    DownloadBenchmarkPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_firmware_header(
-      DownloadFirmwareHeader self, SseSerializer serializer);
+    DownloadFirmwareHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_firmware_part_header(
-      DownloadFirmwarePartHeader self, SseSerializer serializer);
+    DownloadFirmwarePartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_download_magic_backup_header(
-      DownloadMagicBackupHeader self, SseSerializer serializer);
+    DownloadMagicBackupHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_echo_response(
-      EchoResponse self, SseSerializer serializer);
+    EchoResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_empty(Empty self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_exchange_rate(
-      ExchangeRate self, SseSerializer serializer);
+    ExchangeRate self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_exchange_rate_history(
-      ExchangeRateHistory self, SseSerializer serializer);
+    ExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_firmware_update_available(
-      FirmwareUpdateAvailable self, SseSerializer serializer);
+    FirmwareUpdateAvailable self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_firmware_update_check_response(
-      FirmwareUpdateCheckResponse self, SseSerializer serializer);
+    FirmwareUpdateCheckResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_list_apps_response(
-      ListAppsResponse self, SseSerializer serializer);
+    ListAppsResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_passport_magic_backup_status_response(
-      PassportMagicBackupStatusResponse self, SseSerializer serializer);
+    PassportMagicBackupStatusResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_peer_permissions_params(
-      PeerPermissionsParams self, SseSerializer serializer);
+    PeerPermissionsParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_peer_permissions_response(
-      PeerPermissionsResponse self, SseSerializer serializer);
+    PeerPermissionsResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_restore_shard_response(
-      RestoreShardResponse self, SseSerializer serializer);
+    RestoreShardResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_run_security_check_responder_event(
-      RunSecurityCheckResponderEvent self, SseSerializer serializer);
+    RunSecurityCheckResponderEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_shard(Shard self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_sign_psbt_params(
-      SignPsbtParams self, SseSerializer serializer);
+    SignPsbtParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_timezone_response(
-      TimezoneResponse self, SseSerializer serializer);
+    TimezoneResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
@@ -2633,86 +3177,126 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_upload_magic_backup_part_header(
-      UploadMagicBackupPartHeader self, SseSerializer serializer);
+    UploadMagicBackupPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_upload_magic_backup_response(
-      UploadMagicBackupResponse self, SseSerializer serializer);
+    UploadMagicBackupResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_verification_result(
-      VerificationResult self, SseSerializer serializer);
+    VerificationResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_broadcast_transaction_params(
-      BroadcastTransactionParams self, SseSerializer serializer);
+    BroadcastTransactionParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_broadcast_transaction_response(
-      BroadcastTransactionResponse self, SseSerializer serializer);
+    BroadcastTransactionResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_challenge_request(
-      ChallengeRequest self, SseSerializer serializer);
+    ChallengeRequest self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_challenge_response_result(
-      ChallengeResponseResult self, SseSerializer serializer);
+    ChallengeResponseResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_connection_status(
-      ConnectionStatus self, SseSerializer serializer);
+    ConnectionStatus self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_current_time_response(
-      CurrentTimeResponse self, SseSerializer serializer);
+    CurrentTimeResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_decoder_status(DecoderStatus self, SseSerializer serializer);
 
   @protected
   void sse_encode_download_app_header(
-      DownloadAppHeader self, SseSerializer serializer);
+    DownloadAppHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_app_params(
-      DownloadAppParams self, SseSerializer serializer);
+    DownloadAppParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_app_part_header(
-      DownloadAppPartHeader self, SseSerializer serializer);
+    DownloadAppPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_benchmark_header(
-      DownloadBenchmarkHeader self, SseSerializer serializer);
+    DownloadBenchmarkHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_benchmark_params(
-      DownloadBenchmarkParams self, SseSerializer serializer);
+    DownloadBenchmarkParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_benchmark_part_header(
-      DownloadBenchmarkPartHeader self, SseSerializer serializer);
+    DownloadBenchmarkPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_firmware_header(
-      DownloadFirmwareHeader self, SseSerializer serializer);
+    DownloadFirmwareHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_firmware_params(
-      DownloadFirmwareParams self, SseSerializer serializer);
+    DownloadFirmwareParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_firmware_part_header(
-      DownloadFirmwarePartHeader self, SseSerializer serializer);
+    DownloadFirmwarePartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_magic_backup_header(
-      DownloadMagicBackupHeader self, SseSerializer serializer);
+    DownloadMagicBackupHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_download_magic_backup_params(
-      DownloadMagicBackupParams self, SseSerializer serializer);
+    DownloadMagicBackupParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_echo_params(EchoParams self, SseSerializer serializer);
@@ -2728,15 +3312,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_exchange_rate_history(
-      ExchangeRateHistory self, SseSerializer serializer);
+    ExchangeRateHistory self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_exchange_rate_history_params(
-      ExchangeRateHistoryParams self, SseSerializer serializer);
+    ExchangeRateHistoryParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_exchange_rate_params(
-      ExchangeRateParams self, SseSerializer serializer);
+    ExchangeRateParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_f_32(double self, SseSerializer serializer);
@@ -2746,19 +3336,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_firmware_install_event(
-      FirmwareInstallEvent self, SseSerializer serializer);
+    FirmwareInstallEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_firmware_update_available(
-      FirmwareUpdateAvailable self, SseSerializer serializer);
+    FirmwareUpdateAvailable self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_firmware_update_check_params(
-      FirmwareUpdateCheckParams self, SseSerializer serializer);
+    FirmwareUpdateCheckParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_firmware_update_check_response(
-      FirmwareUpdateCheckResponse self, SseSerializer serializer);
+    FirmwareUpdateCheckResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
@@ -2771,45 +3369,63 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_install_error_stage(
-      InstallErrorStage self, SseSerializer serializer);
+    InstallErrorStage self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_app_details(
-      List<AppDetails> self, SseSerializer serializer);
+    List<AppDetails> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_apps_response(
-      ListAppsResponse self, SseSerializer serializer);
+    ListAppsResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_list_prim_u_8_strict(
-      List<Uint8List> self, SseSerializer serializer);
+    List<Uint8List> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_price_point(
-      List<PricePoint> self, SseSerializer serializer);
+    List<PricePoint> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer);
+    Uint8List self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_magic_backup_restore_result(
-      MagicBackupRestoreResult self, SseSerializer serializer);
+    MagicBackupRestoreResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_onboarding_state(
-      OnboardingState self, SseSerializer serializer);
+    OnboardingState self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_peer_permissions_response(
-      PeerPermissionsResponse? self, SseSerializer serializer);
+    PeerPermissionsResponse? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
@@ -2819,106 +3435,150 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
-      Uint8List? self, SseSerializer serializer);
+    Uint8List? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_benchmark_result(
-      PassportBenchmarkResult self, SseSerializer serializer);
+    PassportBenchmarkResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_color(PassportColor self, SseSerializer serializer);
 
   @protected
   void sse_encode_passport_details_response(
-      PassportDetailsResponse self, SseSerializer serializer);
+    PassportDetailsResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_echo_result(
-      PassportEchoResult self, SseSerializer serializer);
+    PassportEchoResult self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_fiat_preference_event(
-      PassportFiatPreferenceEvent self, SseSerializer serializer);
+    PassportFiatPreferenceEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_firmware_version(
-      PassportFirmwareVersion self, SseSerializer serializer);
+    PassportFirmwareVersion self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_magic_backup_enabled(
-      PassportMagicBackupEnabled self, SseSerializer serializer);
+    PassportMagicBackupEnabled self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_magic_backup_status_params(
-      PassportMagicBackupStatusParams self, SseSerializer serializer);
+    PassportMagicBackupStatusParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_magic_backup_status_response(
-      PassportMagicBackupStatusResponse self, SseSerializer serializer);
+    PassportMagicBackupStatusResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_passport_model(PassportModel self, SseSerializer serializer);
 
   @protected
   void sse_encode_passport_serial(
-      PassportSerial self, SseSerializer serializer);
+    PassportSerial self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_peer_permissions_params(
-      PeerPermissionsParams self, SseSerializer serializer);
+    PeerPermissionsParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_peer_permissions_response(
-      PeerPermissionsResponse self, SseSerializer serializer);
+    PeerPermissionsResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_peer_status_event(
-      PeerStatusEvent self, SseSerializer serializer);
+    PeerStatusEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_price_point(PricePoint self, SseSerializer serializer);
 
   @protected
   void sse_encode_restore_shard_params(
-      RestoreShardParams self, SseSerializer serializer);
+    RestoreShardParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_restore_shard_response(
-      RestoreShardResponse self, SseSerializer serializer);
+    RestoreShardResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_run_security_check_initiator_event(
-      RunSecurityCheckInitiatorEvent self, SseSerializer serializer);
+    RunSecurityCheckInitiatorEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_run_security_check_responder_event(
-      RunSecurityCheckResponderEvent self, SseSerializer serializer);
+    RunSecurityCheckResponderEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_rust_log_entry(RustLogEntry self, SseSerializer serializer);
 
   @protected
   void sse_encode_seed_fingerprint(
-      SeedFingerprint self, SseSerializer serializer);
+    SeedFingerprint self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_shard(Shard self, SseSerializer serializer);
 
   @protected
   void sse_encode_sign_psbt_params(
-      SignPsbtParams self, SseSerializer serializer);
+    SignPsbtParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_sign_psbt_response(
-      SignPsbtResponse self, SseSerializer serializer);
+    SignPsbtResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_subscription_error(
-      SubscriptionError self, SseSerializer serializer);
+    SubscriptionError self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_timezone_response(
-      TimezoneResponse self, SseSerializer serializer);
+    TimezoneResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
@@ -2937,26 +3597,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_upload_magic_backup_params(
-      UploadMagicBackupParams self, SseSerializer serializer);
+    UploadMagicBackupParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_upload_magic_backup_part_header(
-      UploadMagicBackupPartHeader self, SseSerializer serializer);
+    UploadMagicBackupPartHeader self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_upload_magic_backup_response(
-      UploadMagicBackupResponse self, SseSerializer serializer);
+    UploadMagicBackupResponse self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_upload_magic_backup_stream_item(
-      UploadMagicBackupStreamItem self, SseSerializer serializer);
+    UploadMagicBackupStreamItem self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
 
   @protected
   void sse_encode_verification_result(
-      VerificationResult self, SseSerializer serializer);
+    VerificationResult self,
+    SseSerializer serializer,
+  );
 }
 
 // Section: wire_class
@@ -2964,281 +3634,373 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+        ptr,
+      );
 
-  void rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          int ptr) =>
-      wasmModule
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-              ptr);
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+        ptr,
+      );
 
-  void rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          int ptr) =>
-      wasmModule
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-              ptr);
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+        ptr,
+      );
 }
 
 @JS('wasm_bindgen')
@@ -3248,186 +4010,232 @@ external RustLibWasmModule get wasmModule;
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadFirmware(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadMagicBackup(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBackupShard(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestBroadcastTransaction(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCheckFirmwareUpdate(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRunSecurityCheck(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundSubscribeExchangeRate(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundUploadMagicBackup(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOutBoundWrite(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPeerPermissions(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+    int ptr,
+  );
 
   external void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          int ptr);
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    int ptr,
+  );
 
   external void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-          int ptr);
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
+    int ptr,
+  );
 }

@@ -7,7 +7,7 @@ import 'dart:async';
 import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/channels/bluetooth_channel.dart';
 import 'package:envoy/channels/ql_connection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qlv2/qlv2.dart' as qlv2;
 
 enum _Qlv2Diagnostic { echo, benchmark }

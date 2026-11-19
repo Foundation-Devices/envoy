@@ -10,9 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 class DeviceNameUpdate {
   final String deviceName;
 
-  const DeviceNameUpdate({
-    required this.deviceName,
-  });
+  const DeviceNameUpdate({required this.deviceName});
 
   @override
   int get hashCode => deviceName.hashCode;
@@ -29,10 +27,7 @@ class DeviceStatus {
   final String version;
   final int batteryLevel;
 
-  const DeviceStatus({
-    required this.version,
-    required this.batteryLevel,
-  });
+  const DeviceStatus({required this.version, required this.batteryLevel});
 
   @override
   int get hashCode => version.hashCode ^ batteryLevel.hashCode;
@@ -49,9 +44,7 @@ class DeviceStatus {
 class EnvoyStatus {
   final String version;
 
-  const EnvoyStatus({
-    required this.version,
-  });
+  const EnvoyStatus({required this.version});
 
   @override
   int get hashCode => version.hashCode;
@@ -68,10 +61,7 @@ class Heartbeat {
   final U8Array16? requestId;
   final BigInt? timestampMs;
 
-  const Heartbeat({
-    this.requestId,
-    this.timestampMs,
-  });
+  const Heartbeat({this.requestId, this.timestampMs});
 
   @override
   int get hashCode => requestId.hashCode ^ timestampMs.hashCode;
@@ -101,10 +91,7 @@ class TimezoneResponse {
   final int offsetMinutes;
   final String zone;
 
-  const TimezoneResponse({
-    required this.offsetMinutes,
-    required this.zone,
-  });
+  const TimezoneResponse({required this.offsetMinutes, required this.zone});
 
   @override
   int get hashCode => offsetMinutes.hashCode ^ zone.hashCode;

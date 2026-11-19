@@ -5,7 +5,7 @@
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/home/settings/beta_channels_page.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:url_launcher/url_launcher_string.dart';

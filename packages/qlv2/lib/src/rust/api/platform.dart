@@ -23,13 +23,7 @@ abstract class OutBoundWrite implements RustOpaqueInterface {
 }
 
 /// Mirror of `PeerStatus`
-enum ConnectionStatus {
-  disconnected,
-  unpair,
-  initiator,
-  connected,
-  ;
-}
+enum ConnectionStatus { disconnected, unpair, initiator, connected }
 
 /// A peer-status change event delivered to Flutter.
 class PeerStatusEvent {

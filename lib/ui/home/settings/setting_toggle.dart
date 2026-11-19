@@ -5,7 +5,7 @@
 import 'dart:async';
 
 import 'package:envoy/ui/envoy_colors.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class SettingToggle extends StatefulWidget {
   final Function(bool) setter;

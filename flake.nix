@@ -44,7 +44,12 @@
             pkgs.flutterPackages.mkFlutter (
               flutterData
               // {
-                inherit (pkgs.flutter347.unwrapped) patches;
+                patches = builtins.filter (
+                  patch:
+                  !(lib.hasSuffix "disable-auto-update.patch" (toString patch))
+                  && !(lib.hasSuffix "override-host-platform-base.patch" (toString patch))
+                  && !(lib.hasSuffix "gradle-flutter-tools-wrapper.patch" (toString patch))
+                ) pkgs.flutter347.unwrapped.patches;
               }
             )
           );
@@ -182,14 +187,14 @@
           exec ${pkgs.nodejs}/bin/npx @localazy/cli "$@"
         '';
 
-        # Fake rustup shim so Cargokit doesn't explode on CI.
+        # Fake rustup shim for the Nix-managed Rust toolchain.
         #
-        # Cargokit (the Flutter<->Rust bridge build tool) hardcodes calls to
-        # `rustup` everywhere: resolving the binary, listing toolchains/targets,
-        # and running builds via `rustup run <toolchain> cargo build ...`.
+        # Native Assets and legacy Cargokit hardcode calls to `rustup` for
+        # resolving the toolchain and running cross-platform Cargo builds.
         # Since we use fenix (Nix-managed Rust), there's no real rustup.
         #
         # This shim pretends to be rustup just enough to keep Cargokit happy:
+        #   - "show active-toolchain" -> reports the Nix-provided toolchain
         #   - "toolchain list/install" -> reports "stable" as installed
         #   - "target list --installed" -> discovers targets from the Nix sysroot
         #   - "target add / component add" -> no-ops (Nix already has everything)
@@ -197,6 +202,13 @@
         #     just execs the command directly with Nix-provided tools
         rustup-shim = pkgs.writeShellScriptBin "rustup" ''
           case "''${1:-}" in
+            show)
+              if [ "''${2:-}" = "active-toolchain" ]; then
+                echo "1.91.0 (default)"
+                exit 0
+              fi
+              ;;
+
             # Cargokit calls `rustup toolchain list` to discover installed
             # toolchains, then filters for lines starting with
             # "stable|beta|nightly". We report "stable" so it's satisfied.
@@ -291,12 +303,15 @@
             unset CC CXX LD AR AS NM RANLIB STRIP OBJCOPY OBJDUMP SIZE
           fi
 
-          exec ${flutterPinned}/bin/flutter "$@"
+          # The SDK is pinned by Nix, whose normalized Git timestamp would make
+          # Flutter report a false 57-year-old installation and update a
+          # read-only version-check stamp.
+          exec ${flutterPinned}/bin/flutter --no-version-check "$@"
         '';
 
         reproducibleFlutterWrapper = pkgs.writeShellScriptBin "flutter" ''
           ${writableFlutterRoot}
-          exec ${flutterPinned}/bin/flutter "$@"
+          exec ${flutterPinned}/bin/flutter --no-version-check "$@"
         '';
 
         # rive_native invokes the BSD/macOS-style `shasum -a 512` command
@@ -511,7 +526,7 @@
             echo "Envoy Development Environment"
             echo "==========================================="
             echo "Rust: $(rustc --version)"
-            echo "Flutter: $(flutter --version | head -1)"
+            echo "Flutter: ${flutterVersion}"
             echo "Dart: $(dart --version)"
             echo "Java: $(java --version)"
 
@@ -523,7 +538,7 @@
             # Android SDK and NDK configuration
             export ANDROID_SDK_ROOT="${androidComposition.androidsdk}/libexec/android-sdk"
             export ANDROID_HOME="$ANDROID_SDK_ROOT"
-            export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/25.1.8937393"
+            export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/28.2.13676358"
             export NDK_HOME="$ANDROID_NDK_ROOT"
 
             # Add Android tools to PATH

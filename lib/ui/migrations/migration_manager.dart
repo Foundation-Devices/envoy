@@ -16,7 +16,7 @@ import 'package:envoy/ui/storage/coins_repository.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ngwallet/ngwallet.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart';

@@ -4,7 +4,7 @@
 
 //import 'dart:io';
 //import 'package:http_tor/http_tor.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 //import 'package:path_provider/path_provider.dart';
 //import 'package:tor/tor.dart';
 

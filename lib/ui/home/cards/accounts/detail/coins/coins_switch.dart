@@ -4,7 +4,7 @@
 
 import 'package:envoy/ui/envoy_colors.dart';
 import 'package:envoy/util/haptics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class CoinTagSwitch extends StatefulWidget {
