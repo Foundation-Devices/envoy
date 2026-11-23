@@ -25,9 +25,24 @@ jobs:
       resolve: ${{ steps.review.outputs.resolve }}
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # This job can mint a claude[bot] token, so no code from the pull request runs here:
+      # the review script and policy come from the default branch, and the PR is only read.
+      - name: Check out the review script from the default branch
+        uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: bot
+          persist-credentials: false
+          # The policy and any Markdown file it points to.
+          sparse-checkout: |
+            .github/scripts/claude-review
+            *.md
+          sparse-checkout-cone-mode: false
+
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 1
           # Claude can read the checkout, so it must not hold a token.
           persist-credentials: false
@@ -53,11 +68,12 @@ jobs:
 
       - name: Install the review script's dependencies
         # This step can mint federation tokens too, so no install script may run.
-        run: npm ci --prefix .github/scripts/claude-review --no-audit --no-fund --ignore-scripts
+        run: npm ci --prefix bot/.github/scripts/claude-review --no-audit --no-fund --ignore-scripts
 
       # Calls the Claude API directly, authenticated through workload identity federation.
       - name: Review the pull request
         id: review
+        working-directory: pr
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -70,7 +86,7 @@ jobs:
           ANTHROPIC_ORGANIZATION_ID: 7ee86a7f-c9d9-40fa-976f-e24a276b2304
           ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Y91Wv6zqbHTiXh35fDtp2R
           ANTHROPIC_WORKSPACE_ID: wrkspc_01EiiuMX1KKJqpjsUDsZyAgS
-        run: node .github/scripts/claude-review/review.mjs
+        run: node ../bot/.github/scripts/claude-review/review.mjs
 
   # Resolving a review thread needs contents: write, which the job that reads PR code never gets.
   resolve-threads:
@@ -80,12 +96,29 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write
     steps:
       - name: Resolve the review bot's fixed threads
         env:
           GH_TOKEN: ${{ github.token }}
           THREADS: ${{ needs.claude-review.outputs.resolve }}
         run: |
+          # Resolve as the official Claude app when Anthropic's token exchange allows it,
+          # else as github-actions. Resolving needs contents: write; this job never reads PR code.
+          oidc=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=claude-code-github-action" | jq -r .value) || oidc=
+          reply=$(curl -sS --max-time 30 -X POST https://api.anthropic.com/api/github/github-app-token-exchange \
+            -H "Authorization: Bearer $oidc" -H 'Content-Type: application/json' \
+            -d '{"permissions":{"contents":"write","pull_requests":"write"}}') || reply='{}'
+          app=$(jq -r '.token // .app_token // empty' <<< "$reply" 2>/dev/null) || app=
+          if [ -n "$app" ]; then
+            echo "::add-mask::$app"
+            export GH_TOKEN="$app"
+            echo "Resolving as claude[bot]."
+          else
+            echo "Resolving as github-actions[bot]: $(jq -r '.error.message // .message // "no token"' <<< "$reply" 2>/dev/null)"
+          fi
+
           # A failed resolve stays a warning: the review is posted, and a failed run
           # would make the next push review the same commits again.
           for id in $(jq -r '.[]' <<< "$THREADS"); do
@@ -96,3 +129,7 @@ jobs:
               echo "::warning::Could not resolve $id; the next review can try again."
             fi
           done
+
+          if [ -n "$app" ]; then
+            curl -sS -X DELETE -H "Authorization: Bearer $app" https://api.github.com/installation/token > /dev/null || true
+          fi
