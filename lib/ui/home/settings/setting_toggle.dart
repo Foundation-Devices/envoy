@@ -83,18 +83,13 @@ class EnvoySwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Merge the label into the switch's own semantics instead of excluding
-    // them, so screen readers keep the toggle state and tap action.
-    return MergeSemantics(
-      child: Semantics(
-        label: semanticsLabel,
-        child: CupertinoSwitch(
-          activeTrackColor: EnvoyColors.darkTeal,
-          thumbColor: EnvoyColors.whitePrint,
-          inactiveTrackColor: EnvoyColors.grey15,
-          value: value,
-          onChanged: onChanged,
-        ),
+    return ExcludeSemantics(
+      child: CupertinoSwitch(
+        activeTrackColor: EnvoyColors.darkTeal,
+        thumbColor: EnvoyColors.whitePrint,
+        inactiveTrackColor: EnvoyColors.grey15,
+        value: value,
+        onChanged: onChanged,
       ),
     );
   }

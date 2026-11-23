@@ -53,11 +53,7 @@ class BackupSectionTitle extends StatelessWidget {
             ],
           ),
         ),
-        EnvoySwitch(
-          value: switchValue,
-          onChanged: onSwitch,
-          semanticsLabel: title,
-        ),
+        EnvoySwitch(value: switchValue, onChanged: onSwitch),
       ],
     );
   }
