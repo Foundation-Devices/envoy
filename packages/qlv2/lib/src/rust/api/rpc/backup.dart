@@ -5,8 +5,7 @@
 
 import '../../frb_generated.dart';
 import '../../lib.dart';
-import '../../third_party/ql_api/backup.dart';
-import '../../third_party/ql_api/codec.dart';
+import '../../third_party/backup_rpc.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'backup.freezed.dart';
@@ -21,7 +20,7 @@ abstract class InboundDownloadMagicBackup implements RustOpaqueInterface {
 
   Future<void> finish();
 
-  Future<void> send({required Empty partHeader, required List<int> data});
+  Future<void> send({required List<int> data});
 
   Future<void> start({required DownloadMagicBackupHeader header});
 }
@@ -69,9 +68,8 @@ abstract class InboundUploadMagicBackup implements RustOpaqueInterface {
 sealed class UploadMagicBackupStreamItem with _$UploadMagicBackupStreamItem {
   const UploadMagicBackupStreamItem._();
 
-  const factory UploadMagicBackupStreamItem.partHeader(
-    UploadMagicBackupPartHeader field0,
-  ) = UploadMagicBackupStreamItem_PartHeader;
+  const factory UploadMagicBackupStreamItem.partHeader() =
+      UploadMagicBackupStreamItem_PartHeader;
   const factory UploadMagicBackupStreamItem.partChunk(Uint8List field0) =
       UploadMagicBackupStreamItem_PartChunk;
 }

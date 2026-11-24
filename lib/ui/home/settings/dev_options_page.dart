@@ -298,6 +298,10 @@ class _DevOptionsPageState extends State<DevOptionsPage> {
               ),
               value: Settings().skipPrimeSecurityCheck,
               onChanged: (enabled) {
+                kPrint(
+                  "[PrimeOnboarding] qlv2_scv: skip setting changed "
+                  "enabled=$enabled",
+                );
                 setState(() {
                   Settings().skipPrimeSecurityCheck = enabled;
                 });

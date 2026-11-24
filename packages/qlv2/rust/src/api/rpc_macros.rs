@@ -5,10 +5,10 @@
 macro_rules! assert_inbound_route {
     ($route:ident) => {
         const _: () = {
-            struct Assert<T: ql_rpc::Route<Key = ql_api::ServiceRouteKey>>(
+            struct Assert<T: ql_rpc::Route<Key = ql_keyos::ServiceRouteKey>>(
                 std::marker::PhantomData<T>,
             );
-            let _ = Assert::<ql_api::$route>(std::marker::PhantomData);
+            let _ = Assert::<$route>(std::marker::PhantomData);
         };
     };
 }
@@ -16,20 +16,28 @@ macro_rules! assert_inbound_route {
 macro_rules! assert_outbound_route {
     ($route:ident) => {
         const _: () = {
-            struct Assert<T: ql_rpc::Route<Key = ql_api::AppRouteKey>>(std::marker::PhantomData<T>);
-            let _ = Assert::<ql_api::$route>(std::marker::PhantomData);
+            struct Assert<T: ql_rpc::Route<Key = ql_keyos::AppRouteKey>>(
+                std::marker::PhantomData<T>,
+            );
+            let _ = Assert::<$route>(std::marker::PhantomData);
         };
     };
 }
 
 macro_rules! rpc_request {
+    ($variant:ident, direction = inbound, route = $route:ident, params = (), response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_request!(@inbound $variant, $route, (), $response, _payload, [], []);
+    };
     ($variant:ident, direction = inbound, route = $route:ident, params = $params:ty, response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_request!(@inbound $variant, $route, $params, $response, payload, [pub payload: $params,], [payload,]);
+    };
+    (@inbound $variant:ident, $route:ident, $params:ty, $response:ty, $payload:ident, [$($field:tt)*], [$($init:tt)*]) => {
         paste::paste! {
             $crate::api::rpc_macros::assert_inbound_route!($route);
 
             #[flutter_rust_bridge::frb(opaque)]
             pub struct [<Inbound $route>] {
-                pub payload: $params,
+                $($field)*
                 response: ql_rpc::request::Response<$response, ql_runtime::StreamWriter>,
             }
 
@@ -46,32 +54,38 @@ macro_rules! rpc_request {
                 }
             }
 
-            impl ql_rpc::request::RequestHandler<ql_api::$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
+            impl ql_rpc::request::RequestHandler<$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
                 async fn handle(
                     self,
                     _:ql_rpc::Context,
-                    payload: $params,
+                    $payload: $params,
                     response: ql_rpc::request::Response<$response, ql_runtime::StreamWriter>,
                 ) {
                     let _ = self.inner
                         .add($crate::api::rpc::InboundRpc::$variant([<Inbound $route>] {
-                            payload,
+                            $($init)*
                             response,
                         }));
                 }
             }
         }
     };
+    ($variant:ident, direction = outbound, route = $route:ident, params = (), response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_request!(@outbound $route, $response, [], ());
+    };
     ($variant:ident, direction = outbound, route = $route:ident, params = $params:ty, response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_request!(@outbound $route, $response, [request: $params,], request);
+    };
+    (@outbound $route:ident, $response:ty, [$($argument:tt)*], $request:expr) => {
         paste::paste! {
             $crate::api::rpc_macros::assert_outbound_route!($route);
 
             impl $crate::api::ql_link::QLSession {
                 pub async fn [<$route:snake>](
                     &self,
-                    request: $params,
+                    $($argument)*
                 ) -> anyhow::Result<$response> {
-                    Ok(self.handle.rpc().request::<ql_api::$route>(&request,Default::default()).await?)
+                    Ok(self.handle.rpc().request::<$route>(&$request,Default::default()).await?)
                 }
             }
         }
@@ -119,7 +133,7 @@ macro_rules! rpc_subscription {
                 }
             }
 
-            impl ql_rpc::subscription::SubscriptionHandler<ql_api::$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
+            impl ql_rpc::subscription::SubscriptionHandler<$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
                 async fn handle(
                     self,
                     _:ql_rpc::Context,
@@ -135,21 +149,27 @@ macro_rules! rpc_subscription {
             }
         }
     };
+    ($variant:ident, direction = outbound, route = $route:ident, params = (), event = $event:ty) => {
+        $crate::api::rpc_macros::rpc_subscription!(@outbound $route, $event, [], ());
+    };
     ($variant:ident, direction = outbound, route = $route:ident, params = $params:ty, event = $event:ty) => {
+        $crate::api::rpc_macros::rpc_subscription!(@outbound $route, $event, [request: $params,], request);
+    };
+    (@outbound $route:ident, $event:ty, [$($argument:tt)*], $request:expr) => {
         paste::paste! {
             $crate::api::rpc_macros::assert_outbound_route!($route);
 
             impl $crate::api::ql_link::QLSession {
                 pub async fn [<$route:snake>](
                     &self,
-                    request: $params,
+                    $($argument)*
                     sink: $crate::frb_generated::StreamSink<$event>,
                 ) -> Result<(), $crate::api::rpc::SubscriptionError> {
                     log::info!("opening {} subscription", stringify!($route));
                     let mut subscription = match self
                         .handle
                         .rpc()
-                        .subscribe::<ql_api::$route>(&request, Default::default())
+                        .subscribe::<$route>(&$request, Default::default())
                         .await
                     {
                         Ok(subscription) => subscription,
@@ -211,13 +231,19 @@ macro_rules! rpc_subscription {
 }
 
 macro_rules! rpc_upload {
+    ($variant:ident, direction = inbound, route = $route:ident, params = $params:ty, part_header = (), response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_upload!(@inbound $variant, $route, $params, (), $response, [PartHeader], []);
+    };
     ($variant:ident, direction = inbound, route = $route:ident, params = $params:ty, part_header = $part_header:ty, response = $response:ty) => {
+        $crate::api::rpc_macros::rpc_upload!(@inbound $variant, $route, $params, $part_header, $response, [PartHeader($part_header)], [(_part_header)]);
+    };
+    (@inbound $variant:ident, $route:ident, $params:ty, $part_header:ty, $response:ty, [$($header_variant:tt)*], [$($header_value:tt)*]) => {
         paste::paste! {
             $crate::api::rpc_macros::assert_inbound_route!($route);
 
             #[flutter_rust_bridge::frb(non_opaque)]
             pub enum [<$route StreamItem>] {
-                PartHeader($part_header),
+                $($header_variant)*,
                 PartChunk(Vec<u8>),
             }
 
@@ -240,9 +266,9 @@ macro_rules! rpc_upload {
                     tokio::spawn(async move {
                         loop {
                             match reader.next_part().await {
-                                Ok(Some((part_header, mut part))) => {
+                                Ok(Some((_part_header, mut part))) => {
                                     if sink
-                                        .add([<$route StreamItem>]::PartHeader(part_header))
+                                        .add([<$route StreamItem>]::PartHeader $($header_value)*)
                                         .is_err()
                                     {
                                         return;
@@ -295,7 +321,7 @@ macro_rules! rpc_upload {
                 }
             }
 
-            impl ql_rpc::upload::UploadHandler<ql_api::$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
+            impl ql_rpc::upload::UploadHandler<$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
                 async fn handle(
                     self,
                     _:ql_rpc::Context,
@@ -319,7 +345,7 @@ macro_rules! rpc_upload {
 
             #[flutter_rust_bridge::frb(opaque)]
             pub struct [<$route Call>] {
-                inner: Option<ql_rpc::upload::UploadCall<ql_api::$route,ql_runtime::StreamWriter,ql_runtime::StreamReader>>,
+                inner: Option<ql_rpc::upload::UploadCall<$route,ql_runtime::StreamWriter,ql_runtime::StreamReader>>,
             }
 
             impl $crate::api::ql_link::QLSession {
@@ -327,7 +353,7 @@ macro_rules! rpc_upload {
                     &self,
                     request: $params,
                 ) -> anyhow::Result<[<$route Call>]> {
-                    let upload = self.handle.rpc().upload::<ql_api::$route>(&request,Default::default()).await?;
+                    let upload = self.handle.rpc().upload::<$route>(&request,Default::default()).await?;
                     Ok([<$route Call>] {
                         inner: Some(upload),
                     })
@@ -411,15 +437,21 @@ macro_rules! rpc_upload {
 }
 
 macro_rules! rpc_download {
+    ($variant:ident, direction = inbound, route = $route:ident, params = $params:ty, header = $header:ty, part_header = ()) => {
+        $crate::api::rpc_macros::rpc_download!(@inbound $variant, $route, $params, $header, [], ());
+    };
     ($variant:ident, direction = inbound, route = $route:ident, params = $params:ty, header = $header:ty, part_header = $part_header:ty) => {
+        $crate::api::rpc_macros::rpc_download!(@inbound $variant, $route, $params, $header, [part_header: $part_header,], part_header);
+    };
+    (@inbound $variant:ident, $route:ident, $params:ty, $header:ty, [$($argument:tt)*], $part_header:expr) => {
         paste::paste! {
             $crate::api::rpc_macros::assert_inbound_route!($route);
 
             #[flutter_rust_bridge::frb(opaque)]
             pub struct [<Inbound $route>] {
                 pub request: $params,
-                responder: Option<ql_rpc::download::DownloadStart<ql_api::$route, ql_runtime::StreamWriter>>,
-                writer: Option<ql_rpc::download::DownloadWriter<ql_api::$route, ql_runtime::StreamWriter>>,
+                responder: Option<ql_rpc::download::DownloadStart<$route, ql_runtime::StreamWriter>>,
+                writer: Option<ql_rpc::download::DownloadWriter<$route, ql_runtime::StreamWriter>>,
             }
 
             impl [<Inbound $route>] {
@@ -438,7 +470,7 @@ macro_rules! rpc_download {
 
                 pub async fn send(
                     &mut self,
-                    part_header: $part_header,
+                    $($argument)*
                     data: Vec<u8>,
                 ) -> anyhow::Result<()> {
                     let writer = self
@@ -446,7 +478,7 @@ macro_rules! rpc_download {
                         .as_mut()
                         .ok_or_else(|| anyhow::anyhow!("Send after finished"))?;
                     let mut part = writer
-                        .start_part(part_header)
+                        .start_part($part_header)
                         .await
                         .map_err(|e| anyhow::anyhow!("Start part failed ${e:?}"))?;
                     part
@@ -472,13 +504,13 @@ macro_rules! rpc_download {
                 }
             }
 
-            impl ql_rpc::download::DownloadHandler<ql_api::$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
+            impl ql_rpc::download::DownloadHandler<$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
                 async fn handle(
                     self,
                           _:ql_rpc::Context,
 
                     request: $params,
-                    responder: ql_rpc::download::DownloadStart<ql_api::$route, ql_runtime::StreamWriter>,
+                    responder: ql_rpc::download::DownloadStart<$route, ql_runtime::StreamWriter>,
                 ) {
                     let _ = self.inner.add($crate::api::rpc::InboundRpc::$variant([<Inbound $route>] {
                         request,
@@ -505,7 +537,7 @@ macro_rules! rpc_download {
                     request: $params,
                     sink: $crate::frb_generated::StreamSink<[<$route StreamItem>]>,
                 ) -> anyhow::Result<$header> {
-                    let download = self.handle.rpc().download::<ql_api::$route>(&request).await?;
+                    let download = self.handle.rpc().download::<$route>(&request).await?;
                     let (header, mut reader) = download.start().await?;
                     tokio::spawn(async move {
                         loop {
@@ -619,17 +651,33 @@ macro_rules! rpc_duplex {
                 }
             }
 
-            impl ql_rpc::duplex::DuplexHandler<ql_api::$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
+            impl ql_rpc::duplex::DuplexHandler<$route, ql_runtime::QlStream> for $crate::api::rpc::RouterState {
                 async fn handle(
                     self,
                 _:ql_rpc::Context,
-                    peer: ql_rpc::duplex::DuplexPeer<ql_api::$route, ql_runtime::StreamWriter, ql_runtime::StreamReader>,
+                    peer: ql_rpc::duplex::DuplexPeer<$route, ql_runtime::StreamWriter, ql_runtime::StreamReader>,
                 ) {
-                    let _ = self.inner
+                    log::info!(
+                        "QL inbound duplex {} dispatching to Dart",
+                        stringify!($route)
+                    );
+                    if self.inner
                         .add($crate::api::rpc::InboundRpc::$variant([<Inbound $route>] {
                             sender: Some(peer.sender),
                             receiver: Some(peer.receiver),
-                        }));
+                        }))
+                        .is_err()
+                    {
+                        log::error!(
+                            "QL inbound duplex {} failed dispatching to Dart",
+                            stringify!($route)
+                        );
+                    } else {
+                        log::info!(
+                            "QL inbound duplex {} dispatched to Dart",
+                            stringify!($route)
+                        );
+                    }
                 }
             }
         }
@@ -646,7 +694,7 @@ macro_rules! rpc_duplex {
 
             impl $crate::api::ql_link::QLSession {
                 pub async fn [<$route:snake>](&self) -> anyhow::Result<[<$route Call>]> {
-                    let duplex = self.handle.rpc().duplex::<ql_api::$route>().await?;
+                    let duplex = self.handle.rpc().duplex::<$route>().await?;
                     Ok([<$route Call>] {
                         sender: Some(duplex.sender),
                         receiver: Some(duplex.receiver),

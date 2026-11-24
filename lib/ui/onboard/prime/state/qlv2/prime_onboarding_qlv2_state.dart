@@ -23,11 +23,13 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
   final QLConnection device;
   final QLV2ProtocolHandler handler;
   final bool isSettingsUpdate;
+  final bool isRepair;
 
   Qlv2PrimeOnboardingAdapter({
     required this.device,
     required this.handler,
     this.isSettingsUpdate = false,
+    this.isRepair = false,
   });
 
   final _subscriptions = <StreamSubscription<dynamic>>[];
@@ -38,6 +40,7 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
   bool _onboardingSubscriptionOpen = false;
 
   bool get _isAttached => !_disposed && _controller != null;
+  bool get _handlesOnboarding => !isSettingsUpdate && !isRepair;
 
   void _update(void Function(PrimeOnboardingController controller) update) {
     final controller = _controller;
@@ -62,14 +65,24 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
     _controller = controller;
     _disposed = false;
     controller.setSettingsFirmwareUpdate(isSettingsUpdate);
-    if (!isSettingsUpdate) {
+    if (_handlesOnboarding) {
+      final skipSecurityCheck = Settings().skipPrimeSecurityCheck;
+      kPrint(
+        "[PrimeOnboarding] qlv2_scv: registering route "
+        "skipSecurityCheck=$skipSecurityCheck",
+      );
       handler.sessionController.registerScope(
         QLV2RouteScopes.primeOnboarding,
         buildPrimeOnboardingQlv2Router(
           controller,
-          skipSecurityCheck: Settings().skipPrimeSecurityCheck,
+          skipSecurityCheck: skipSecurityCheck,
           shouldHandle: () => _isAttached,
         ),
+      );
+    } else {
+      kPrint(
+        "[PrimeOnboarding] QL v2 ${isRepair ? 'repair' : 'settings update'}: "
+        "onboarding routes disabled",
       );
     }
     controller.updateBleConnection(
@@ -160,7 +173,7 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
       ),
     );
 
-    if (!isSettingsUpdate) {
+    if (_handlesOnboarding) {
       _subscriptions.add(
         handler.accountUpdateEvents.status.listen(
           (state) => _update((controller) {
@@ -175,7 +188,8 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
       );
     } else {
       kPrint(
-        "[PrimeOnboarding] QL v2 settings update: account routing disabled",
+        "[PrimeOnboarding] QL v2 ${isRepair ? 'repair' : 'settings update'}: "
+        "account routing disabled",
       );
     }
 
@@ -250,7 +264,7 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
         active ? EnvoyStepState.FINISHED : EnvoyStepState.LOADING,
       ),
     );
-    if (active && !isSettingsUpdate) {
+    if (active && _handlesOnboarding) {
       _subscribeToOnboardingStatus();
     } else {
       _onboardingSubscriptionOpen = false;
@@ -271,7 +285,7 @@ class Qlv2PrimeOnboardingAdapter implements PrimeOnboardingAdapter {
       QLV2RouteScopes.primeOnboarding,
     );
     handler.firmwareEvents.reset();
-    if (handler.isActive && !isSettingsUpdate) {
+    if (handler.isActive && _handlesOnboarding) {
       scheduleMicrotask(_subscribeToOnboardingStatus);
     }
   }
@@ -296,6 +310,7 @@ Future<void> setOnboardingPrimeQlv2Session({
   required QLConnection device,
   required QLV2ProtocolHandler handler,
   bool isSettingsUpdate = false,
+  bool isRepair = false,
 }) async {
   device.v2Handler = handler;
   container.read(onboardingDeviceProvider.notifier).state = device;
@@ -304,6 +319,7 @@ Future<void> setOnboardingPrimeQlv2Session({
           device: device,
           handler: handler,
           isSettingsUpdate: isSettingsUpdate,
+          isRepair: isRepair,
         ),
       );
 }

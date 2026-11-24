@@ -2,62 +2,72 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use backup_rpc::{
+    BackupShardParams, BackupShardResponse, DownloadMagicBackup, DownloadMagicBackupHeader,
+    DownloadMagicBackupParams, MagicBackupRestoreResult, PassportMagicBackupEnabled,
+    PassportMagicBackupStatusParams, PassportMagicBackupStatusResponse, RequestBackupShard,
+    RequestPassportMagicBackupStatus, RequestRestoreShard, RestoreShardParams,
+    RestoreShardResponse, SubscribeMagicBackupRestoreCompleted,
+    SubscribePassportMagicBackupEnabled, UploadMagicBackup, UploadMagicBackupParams,
+    UploadMagicBackupResponse,
+};
+
 use crate::api::rpc_macros::{rpc_download, rpc_request, rpc_subscription, rpc_upload};
 
 rpc_request!(
     BackupShard,
     direction = inbound,
     route = RequestBackupShard,
-    params = ql_api::BackupShardParams,
-    response = ql_api::BackupShardResponse
+    params = BackupShardParams,
+    response = BackupShardResponse
 );
 
 rpc_request!(
     RestoreShard,
     direction = inbound,
     route = RequestRestoreShard,
-    params = ql_api::RestoreShardParams,
-    response = ql_api::RestoreShardResponse
+    params = RestoreShardParams,
+    response = RestoreShardResponse
 );
 
 rpc_subscription!(
     PassportMagicBackupEnabled,
     direction = outbound,
     route = SubscribePassportMagicBackupEnabled,
-    params = ql_api::Empty,
-    event = ql_api::PassportMagicBackupEnabled
+    params = (),
+    event = PassportMagicBackupEnabled
 );
 
 rpc_request!(
     PassportMagicBackupStatus,
     direction = inbound,
     route = RequestPassportMagicBackupStatus,
-    params = ql_api::PassportMagicBackupStatusParams,
-    response = ql_api::PassportMagicBackupStatusResponse
+    params = PassportMagicBackupStatusParams,
+    response = PassportMagicBackupStatusResponse
 );
 
 rpc_upload!(
     UploadMagicBackup,
     direction = inbound,
     route = UploadMagicBackup,
-    params = ql_api::UploadMagicBackupParams,
-    part_header = ql_api::UploadMagicBackupPartHeader,
-    response = ql_api::UploadMagicBackupResponse
+    params = UploadMagicBackupParams,
+    part_header = (),
+    response = UploadMagicBackupResponse
 );
 
 rpc_download!(
     DownloadMagicBackup,
     direction = inbound,
     route = DownloadMagicBackup,
-    params = ql_api::DownloadMagicBackupParams,
-    header = ql_api::DownloadMagicBackupHeader,
-    part_header = ql_api::Empty
+    params = DownloadMagicBackupParams,
+    header = DownloadMagicBackupHeader,
+    part_header = ()
 );
 
 rpc_subscription!(
     RestoreMagicBackupComplete,
     direction = outbound,
     route = SubscribeMagicBackupRestoreCompleted,
-    params = ql_api::Empty,
-    event = ql_api::MagicBackupRestoreResult
+    params = (),
+    event = MagicBackupRestoreResult
 );

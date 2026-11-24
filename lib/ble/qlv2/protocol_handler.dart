@@ -75,6 +75,7 @@ abstract interface class QLV2SessionDriver {
     String accountId,
     List<int> psbt,
   );
+  Stream<qlv2.AppActivityEventKind> subscribeAppActivity();
   Stream<qlv2.AccountUpdatedEvent> subscribeAccountUpdated();
   Stream<qlv2.ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint();
   Stream<qlv2.FirmwareInstallEvent> subscribeFirmwareInstallStatus();
@@ -92,6 +93,20 @@ class QLV2ProtocolError {
   final String message;
   final Object error;
   final StackTrace stackTrace;
+}
+
+class _QLV2AppActivityHandler
+    implements QLV2SessionEventHandler<qlv2.AppActivityEventKind> {
+  const _QLV2AppActivityHandler(this._handle);
+
+  final Future<void> Function(qlv2.AppActivityEventKind event) _handle;
+
+  @override
+  Future<void> handleEvent(
+    qlv2.AppActivityEventKind event,
+    QLConnection device,
+  ) =>
+      _handle(event);
 }
 
 class QLV2ProtocolHandler {
@@ -154,6 +169,7 @@ class QLV2ProtocolHandler {
   Timer? _qlRetryTimer;
   Timer? _permissionRetryTimer;
   Timer? _globalSubscriptionsRetryTimer;
+  Timer? _bitcoinSubscriptionsRetryTimer;
   bool _started = false;
   bool _disposed = false;
   bool _isActive = false;
@@ -163,6 +179,7 @@ class QLV2ProtocolHandler {
   bool _qlConnectRequested = false;
   bool _qlConnectInFlight = false;
   bool _routerSetupInFlight = false;
+  bool _bitcoinAppOpen = false;
   qlv2.PeerPermissionsResponse? _permissionStatus;
 
   Stream<qlv2.PeerStatusEvent> get peerStatusStream =>
@@ -328,6 +345,7 @@ class QLV2ProtocolHandler {
     _permissionResolved = _permissionStatus != null;
     _cancelPermissionRetryTimer();
     _session.setRouterEnabled(false);
+    _stopBitcoinSubscriptions();
     _sessionController.disposeSubscriptions(QLV2RouteScopes.global);
     _cancelQlRetryTimer();
     _cancelGlobalSubscriptionsRetryTimer();
@@ -340,6 +358,7 @@ class QLV2ProtocolHandler {
     _cancelQlRetryTimer();
     _cancelPermissionRetryTimer();
     _cancelGlobalSubscriptionsRetryTimer();
+    _stopBitcoinSubscriptions();
     _session.setRouterEnabled(false);
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
@@ -511,6 +530,7 @@ class QLV2ProtocolHandler {
       }
     } else {
       if (wasActive) {
+        _stopBitcoinSubscriptions();
         _sessionController.disposeSubscriptions(QLV2RouteScopes.global);
       }
       _cancelGlobalSubscriptionsRetryTimer();
@@ -539,21 +559,17 @@ class QLV2ProtocolHandler {
     if (_disposed) return;
     final device = _device;
     if (device == null) return;
+    _stopBitcoinSubscriptions();
     _cancelGlobalSubscriptionsRetryTimer();
     kPrint('[$deviceId] QL v2 registering global subscriptions');
     var retryFiatPreferenceOnDone = true;
     _sessionController.registerSubscriptions(QLV2RouteScopes.global, [
       _listenSessionEvent(
-        _session.subscribeAccountUpdated(),
-        QLV2AccountUpdateHandler(accountUpdateEvents),
-        'account update',
+        _session.subscribeAppActivity(),
+        _QLV2AppActivityHandler(_handleAppActivity),
+        'app activity',
         device,
-      ),
-      _listenSessionEvent(
-        _session.subscribePassportActiveSeedFingerprint(),
-        QLV2PassportActiveSeedFingerprintHandler(),
-        'active seed fingerprint',
-        device,
+        onInterrupted: _stopBitcoinSubscriptions,
       ),
       _listenSessionEvent(
         _session.subscribeFirmwareInstallStatus(),
@@ -609,8 +625,11 @@ class QLV2ProtocolHandler {
     Stream<T> stream,
     QLV2SessionEventHandler<T> handler,
     String label,
-    QLConnection device,
-  ) {
+    QLConnection device, {
+    void Function()? scheduleRetry,
+    void Function()? onInterrupted,
+    bool retryUnsupported = false,
+  }) {
     kPrint('[$deviceId] QL v2 subscribing to $label');
     var retryOnDone = true;
     return stream.listen(
@@ -624,28 +643,102 @@ class QLV2ProtocolHandler {
         );
       },
       onError: (Object error, StackTrace stack) {
-        retryOnDone = _shouldRetrySubscription(label, error, stack);
+        onInterrupted?.call();
+        retryOnDone = _shouldRetrySubscription(
+          label,
+          error,
+          stack,
+          retryUnsupported: retryUnsupported,
+        );
         if (retryOnDone) {
-          _scheduleGlobalSubscriptionsRetry();
+          (scheduleRetry ?? _scheduleGlobalSubscriptionsRetry)();
         }
       },
       onDone: () {
+        onInterrupted?.call();
         kPrint('[$deviceId] QL v2 $label stream ended');
         if (retryOnDone) {
-          _scheduleGlobalSubscriptionsRetry();
+          (scheduleRetry ?? _scheduleGlobalSubscriptionsRetry)();
         }
       },
     );
   }
 
+  Future<void> _handleAppActivity(qlv2.AppActivityEventKind event) async {
+    switch (event) {
+      case qlv2.AppActivityEventKind.bitcoinOpened:
+        if (_bitcoinAppOpen) return;
+        _bitcoinAppOpen = true;
+        _registerBitcoinSubscriptions();
+      case qlv2.AppActivityEventKind.bitcoinClosed:
+        if (!_bitcoinAppOpen) return;
+        _stopBitcoinSubscriptions();
+      case qlv2.AppActivityEventKind.other:
+        return;
+    }
+  }
+
+  void _registerBitcoinSubscriptions() {
+    if (_disposed || !_isActive || !_bitcoinAppOpen) return;
+    final device = _device;
+    if (device == null) return;
+    _cancelBitcoinSubscriptionsRetryTimer();
+    _sessionController.registerSubscriptions(QLV2RouteScopes.bitcoinApp, [
+      _listenSessionEvent(
+        _session.subscribeAccountUpdated(),
+        QLV2AccountUpdateHandler(accountUpdateEvents),
+        'account update',
+        device,
+        scheduleRetry: _scheduleBitcoinSubscriptionsRetry,
+        retryUnsupported: true,
+      ),
+      _listenSessionEvent(
+        _session.subscribePassportActiveSeedFingerprint(),
+        QLV2PassportActiveSeedFingerprintHandler(),
+        'active seed fingerprint',
+        device,
+        scheduleRetry: _scheduleBitcoinSubscriptionsRetry,
+        retryUnsupported: true,
+      ),
+    ]);
+  }
+
+  void _stopBitcoinSubscriptions() {
+    _bitcoinAppOpen = false;
+    _cancelBitcoinSubscriptionsRetryTimer();
+    _sessionController.disposeSubscriptions(QLV2RouteScopes.bitcoinApp);
+  }
+
+  void _scheduleBitcoinSubscriptionsRetry() {
+    if (_disposed ||
+        !_isActive ||
+        !_bitcoinAppOpen ||
+        _bitcoinSubscriptionsRetryTimer != null) {
+      return;
+    }
+    _bitcoinSubscriptionsRetryTimer = Timer(_qlRetryInterval, () {
+      _bitcoinSubscriptionsRetryTimer = null;
+      _registerBitcoinSubscriptions();
+    });
+  }
+
+  void _cancelBitcoinSubscriptionsRetryTimer() {
+    _bitcoinSubscriptionsRetryTimer?.cancel();
+    _bitcoinSubscriptionsRetryTimer = null;
+  }
+
   bool _shouldRetrySubscription(
     String label,
     Object error,
-    StackTrace stack,
-  ) {
+    StackTrace stack, {
+    bool retryUnsupported = false,
+  }) {
     if (qlv2.isUnsupportedSubscriptionError(error)) {
-      kPrint('[$deviceId] QL v2 $label subscription is not supported');
-      return false;
+      kPrint(
+        '[$deviceId] QL v2 $label subscription is not available'
+        '${retryUnsupported ? '; retrying' : ''}',
+      );
+      return retryUnsupported;
     }
     _reportError('QL v2 $label stream failed', error, stack);
     return true;
@@ -892,7 +985,7 @@ class _RustQLV2SessionDriver implements QLV2SessionDriver {
       );
   @override
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
-      _session.requestPassportDetails(request: const qlv2.Empty());
+      _session.requestPassportDetails();
   @override
   Future<qlv2.SignPsbtResponse> requestSignPsbt(
     String accountId,
@@ -905,37 +998,35 @@ class _RustQLV2SessionDriver implements QLV2SessionDriver {
         ),
       );
   @override
+  Stream<qlv2.AppActivityEventKind> subscribeAppActivity() => _session
+      .subscribeAppActivity()
+      .map((event) => qlv2.appActivityEventKind(event: event));
+  @override
   Stream<qlv2.AccountUpdatedEvent> subscribeAccountUpdated() =>
-      _session.subscribeAccountUpdated(request: const qlv2.Empty());
+      _session.subscribeAccountUpdated();
   @override
   Stream<qlv2.ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint() =>
-      _session.subscribePassportActiveSeedFingerprint(
-        request: const qlv2.Empty(),
-      );
+      _session.subscribePassportActiveSeedFingerprint();
   @override
   Stream<qlv2.FirmwareInstallEvent> subscribeFirmwareInstallStatus() =>
-      _session.subscribeFirmwareInstallStatus(request: const qlv2.Empty());
+      _session.subscribeFirmwareInstallStatus();
   @override
   Stream<qlv2.MagicBackupRestoreResult>
       subscribeMagicBackupRestoreCompleted() =>
-          _session.subscribeMagicBackupRestoreCompleted(
-            request: const qlv2.Empty(),
-          );
+          _session.subscribeMagicBackupRestoreCompleted();
   @override
   Stream<qlv2.OnboardingState> subscribeOnboardingStatus() =>
-      _session.subscribeOnboardingStatus(request: const qlv2.Empty());
+      _session.subscribeOnboardingStatus();
   @override
   Stream<qlv2.PassportDetailsResponse> subscribePassportDetails() =>
-      _session.subscribePassportDetails(request: const qlv2.Empty());
+      _session.subscribePassportDetails();
   @override
   Stream<qlv2.PassportFiatPreferenceEvent> subscribePassportFiatPreference() =>
-      _session.subscribePassportFiatPreference(request: const qlv2.Empty());
+      _session.subscribePassportFiatPreference();
   @override
   Stream<qlv2.PassportMagicBackupEnabled>
       subscribePassportMagicBackupEnabled() =>
-          _session.subscribePassportMagicBackupEnabled(
-            request: const qlv2.Empty(),
-          );
+          _session.subscribePassportMagicBackupEnabled();
   @override
   Stream<qlv2.InboundRpc> setUpRouter() => _session.setUpRouter();
   @override

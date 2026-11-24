@@ -888,6 +888,11 @@ void _recordFirmwareInstallEvent(
   qlv2.FirmwareInstallEvent event, {
   required bool subscriptionInitial,
 }) {
+  if (event is qlv2.FirmwareInstallEvent_Unknown) {
+    _logQlv2Firmware("install_status: ignoring unknown event");
+    return;
+  }
+
   if (events._recordInstallEvent(
     event,
     subscriptionInitial: subscriptionInitial,
@@ -932,6 +937,7 @@ void _recordFirmwareInstallEvent(
       _logQlv2Firmware("install_status: error ${event.error}");
       events.emitUpdateStep(PrimeFwUpdateStep.error);
     },
+    unknown: (_) {},
   );
 }
 

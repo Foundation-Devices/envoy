@@ -2,29 +2,35 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use update_rpc::{
+    DownloadFirmware, DownloadFirmwareHeader, DownloadFirmwareParams, DownloadFirmwarePartHeader,
+    FirmwareInstallEvent, FirmwareUpdateCheckParams, FirmwareUpdateCheckResponse,
+    RequestCheckFirmwareUpdate, SubscribeFirmwareInstallStatus,
+};
+
 use crate::api::rpc_macros::{rpc_download, rpc_request, rpc_subscription};
 
 rpc_request!(
     FirmwareUpdateCheck,
     direction = inbound,
     route = RequestCheckFirmwareUpdate,
-    params = ql_api::FirmwareUpdateCheckParams,
-    response = ql_api::FirmwareUpdateCheckResponse
+    params = FirmwareUpdateCheckParams,
+    response = FirmwareUpdateCheckResponse
 );
 
 rpc_download!(
     FirmwareDownload,
     direction = inbound,
     route = DownloadFirmware,
-    params = ql_api::DownloadFirmwareParams,
-    header = ql_api::DownloadFirmwareHeader,
-    part_header = ql_api::DownloadFirmwarePartHeader
+    params = DownloadFirmwareParams,
+    header = DownloadFirmwareHeader,
+    part_header = DownloadFirmwarePartHeader
 );
 
 rpc_subscription!(
     FirmwareInstallStatus,
     direction = outbound,
     route = SubscribeFirmwareInstallStatus,
-    params = ql_api::Empty,
-    event = ql_api::FirmwareInstallEvent
+    params = (),
+    event = FirmwareInstallEvent
 );

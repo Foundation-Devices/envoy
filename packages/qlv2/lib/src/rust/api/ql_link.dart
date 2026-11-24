@@ -5,16 +5,14 @@
 
 import '../frb_generated.dart';
 import '../lib.dart';
-import '../third_party/ql_api/backup.dart';
-import '../third_party/ql_api/bitcoin.dart';
-import '../third_party/ql_api/codec.dart';
-import '../third_party/ql_api/firmware.dart';
-import '../third_party/ql_api/onboarding.dart';
-import '../third_party/ql_api/system.dart';
+import '../third_party/backup_rpc.dart';
+import '../third_party/bitcoin_rpc.dart';
+import '../third_party/onboarding_rpc.dart';
+import '../third_party/system_rpc.dart';
+import '../third_party/update_rpc.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'platform.dart';
 import 'rpc.dart';
-import 'rpc/app_store.dart';
 import 'rpc/backup.dart';
 import 'rpc/benchmark.dart';
 import 'rpc/bitcoin.dart';
@@ -84,13 +82,9 @@ abstract class QlSession implements RustOpaqueInterface {
 
   Future<void> provisionRouter();
 
-  Future<ActiveSeedFingerprint> requestPassportActiveSeedFingerprint({
-    required Empty request,
-  });
+  Future<ActiveSeedFingerprint> requestPassportActiveSeedFingerprint();
 
-  Future<PassportDetailsResponse> requestPassportDetails({
-    required Empty request,
-  });
+  Future<PassportDetailsResponse> requestPassportDetails();
 
   Future<PassportEchoResult> requestPassportEcho({required String message});
 
@@ -122,33 +116,23 @@ abstract class QlSession implements RustOpaqueInterface {
   /// Stream of peer-status change events. Call once and `.listen()` in Dart.
   Stream<PeerStatusEvent> streamPeerStatus();
 
-  Stream<AccountUpdatedEvent> subscribeAccountUpdated({required Empty request});
+  Stream<AccountUpdatedEvent> subscribeAccountUpdated();
 
-  Stream<FirmwareInstallEvent> subscribeFirmwareInstallStatus({
-    required Empty request,
-  });
+  Stream<AppActivityEvent> subscribeAppActivity();
 
-  Stream<MagicBackupRestoreResult> subscribeMagicBackupRestoreCompleted({
-    required Empty request,
-  });
+  Stream<FirmwareInstallEvent> subscribeFirmwareInstallStatus();
 
-  Stream<OnboardingState> subscribeOnboardingStatus({required Empty request});
+  Stream<MagicBackupRestoreResult> subscribeMagicBackupRestoreCompleted();
 
-  Stream<ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint({
-    required Empty request,
-  });
+  Stream<OnboardingState> subscribeOnboardingStatus();
 
-  Stream<PassportDetailsResponse> subscribePassportDetails({
-    required Empty request,
-  });
+  Stream<ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint();
 
-  Stream<PassportFiatPreferenceEvent> subscribePassportFiatPreference({
-    required Empty request,
-  });
+  Stream<PassportDetailsResponse> subscribePassportDetails();
 
-  Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled({
-    required Empty request,
-  });
+  Stream<PassportFiatPreferenceEvent> subscribePassportFiatPreference();
+
+  Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled();
 
   /// Returns the 16-byte XID for this device.
   Future<Uint8List> xid();

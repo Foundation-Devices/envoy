@@ -3,14 +3,22 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
-import '../../lib.dart';
+import '../frb_generated.dart';
+import '../lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
+part 'system_rpc.freezed.dart';
 
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AppActivityEvent`, `AttachRouterResponse`, `InstallPeerBundlesParams`, `InstallPeerBundlesResponse`, `PassportFiatPreferenceResponse`, `RequestAttachRouter`, `RequestInstallPeerBundles`, `RequestPassportDetails`, `RequestPassportFiatPreference`, `RequestPeerPermissions`, `SubscribeAppActivity`, `SubscribePassportDetails`, `SubscribePassportFiatPreference`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `key`, `key`, `key`, `key`, `key`, `key`, `key`, `key`
+@freezed
+sealed class AppActivityEvent with _$AppActivityEvent {
+  const AppActivityEvent._();
 
-enum PassportColor { light, dark }
+  const factory AppActivityEvent.opened(AppId field0) = AppActivityEvent_Opened;
+  const factory AppActivityEvent.closed(AppId field0) = AppActivityEvent_Closed;
+  const factory AppActivityEvent.unknown() = AppActivityEvent_Unknown;
+}
+
+enum PassportColor { light, dark, unknown }
 
 class PassportDetailsResponse {
   final String deviceName;
@@ -83,7 +91,7 @@ class PassportFirmwareVersion {
           field0 == other.field0;
 }
 
-enum PassportModel { gen1, gen2, prime }
+enum PassportModel { gen1, gen2, prime, unknown }
 
 class PassportSerial {
   final String field0;

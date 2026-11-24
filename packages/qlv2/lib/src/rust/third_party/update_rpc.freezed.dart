@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'firmware.dart';
+part of 'update_rpc.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -385,14 +385,15 @@ extension FirmwareInstallEventPatterns on FirmwareInstallEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FirmwareInstallEvent_Installing value)?  installing,TResult Function( FirmwareInstallEvent_Rebooting value)?  rebooting,TResult Function( FirmwareInstallEvent_Success value)?  success,TResult Function( FirmwareInstallEvent_Error value)?  error,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FirmwareInstallEvent_Installing value)?  installing,TResult Function( FirmwareInstallEvent_Rebooting value)?  rebooting,TResult Function( FirmwareInstallEvent_Success value)?  success,TResult Function( FirmwareInstallEvent_Error value)?  error,TResult Function( FirmwareInstallEvent_Unknown value)?  unknown,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing() when installing != null:
 return installing(_that);case FirmwareInstallEvent_Rebooting() when rebooting != null:
 return rebooting(_that);case FirmwareInstallEvent_Success() when success != null:
 return success(_that);case FirmwareInstallEvent_Error() when error != null:
-return error(_that);case _:
+return error(_that);case FirmwareInstallEvent_Unknown() when unknown != null:
+return unknown(_that);case _:
   return orElse();
 
 }
@@ -410,14 +411,15 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FirmwareInstallEvent_Installing value)  installing,required TResult Function( FirmwareInstallEvent_Rebooting value)  rebooting,required TResult Function( FirmwareInstallEvent_Success value)  success,required TResult Function( FirmwareInstallEvent_Error value)  error,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FirmwareInstallEvent_Installing value)  installing,required TResult Function( FirmwareInstallEvent_Rebooting value)  rebooting,required TResult Function( FirmwareInstallEvent_Success value)  success,required TResult Function( FirmwareInstallEvent_Error value)  error,required TResult Function( FirmwareInstallEvent_Unknown value)  unknown,}){
 final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing():
 return installing(_that);case FirmwareInstallEvent_Rebooting():
 return rebooting(_that);case FirmwareInstallEvent_Success():
 return success(_that);case FirmwareInstallEvent_Error():
-return error(_that);}
+return error(_that);case FirmwareInstallEvent_Unknown():
+return unknown(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -431,14 +433,15 @@ return error(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FirmwareInstallEvent_Installing value)?  installing,TResult? Function( FirmwareInstallEvent_Rebooting value)?  rebooting,TResult? Function( FirmwareInstallEvent_Success value)?  success,TResult? Function( FirmwareInstallEvent_Error value)?  error,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FirmwareInstallEvent_Installing value)?  installing,TResult? Function( FirmwareInstallEvent_Rebooting value)?  rebooting,TResult? Function( FirmwareInstallEvent_Success value)?  success,TResult? Function( FirmwareInstallEvent_Error value)?  error,TResult? Function( FirmwareInstallEvent_Unknown value)?  unknown,}){
 final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing() when installing != null:
 return installing(_that);case FirmwareInstallEvent_Rebooting() when rebooting != null:
 return rebooting(_that);case FirmwareInstallEvent_Success() when success != null:
 return success(_that);case FirmwareInstallEvent_Error() when error != null:
-return error(_that);case _:
+return error(_that);case FirmwareInstallEvent_Unknown() when unknown != null:
+return unknown(_that);case _:
   return null;
 
 }
@@ -455,13 +458,14 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  installing,TResult Function()?  rebooting,TResult Function( String installedVersion)?  success,TResult Function( String error,  InstallErrorStage stage)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  installing,TResult Function()?  rebooting,TResult Function( String installedVersion)?  success,TResult Function( String error,  InstallErrorStage stage)?  error,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing() when installing != null:
 return installing();case FirmwareInstallEvent_Rebooting() when rebooting != null:
 return rebooting();case FirmwareInstallEvent_Success() when success != null:
 return success(_that.installedVersion);case FirmwareInstallEvent_Error() when error != null:
-return error(_that.error,_that.stage);case _:
+return error(_that.error,_that.stage);case FirmwareInstallEvent_Unknown() when unknown != null:
+return unknown();case _:
   return orElse();
 
 }
@@ -479,13 +483,14 @@ return error(_that.error,_that.stage);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  installing,required TResult Function()  rebooting,required TResult Function( String installedVersion)  success,required TResult Function( String error,  InstallErrorStage stage)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  installing,required TResult Function()  rebooting,required TResult Function( String installedVersion)  success,required TResult Function( String error,  InstallErrorStage stage)  error,required TResult Function()  unknown,}) {final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing():
 return installing();case FirmwareInstallEvent_Rebooting():
 return rebooting();case FirmwareInstallEvent_Success():
 return success(_that.installedVersion);case FirmwareInstallEvent_Error():
-return error(_that.error,_that.stage);}
+return error(_that.error,_that.stage);case FirmwareInstallEvent_Unknown():
+return unknown();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -499,13 +504,14 @@ return error(_that.error,_that.stage);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  installing,TResult? Function()?  rebooting,TResult? Function( String installedVersion)?  success,TResult? Function( String error,  InstallErrorStage stage)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  installing,TResult? Function()?  rebooting,TResult? Function( String installedVersion)?  success,TResult? Function( String error,  InstallErrorStage stage)?  error,TResult? Function()?  unknown,}) {final _that = this;
 switch (_that) {
 case FirmwareInstallEvent_Installing() when installing != null:
 return installing();case FirmwareInstallEvent_Rebooting() when rebooting != null:
 return rebooting();case FirmwareInstallEvent_Success() when success != null:
 return success(_that.installedVersion);case FirmwareInstallEvent_Error() when error != null:
-return error(_that.error,_that.stage);case _:
+return error(_that.error,_that.stage);case FirmwareInstallEvent_Unknown() when unknown != null:
+return unknown();case _:
   return null;
 
 }
@@ -710,6 +716,38 @@ as InstallErrorStage,
 
 
 }
+
+/// @nodoc
+
+
+class FirmwareInstallEvent_Unknown extends FirmwareInstallEvent {
+  const FirmwareInstallEvent_Unknown(): super._();
+
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FirmwareInstallEvent_Unknown);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'FirmwareInstallEvent.unknown()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 mixin _$FirmwareUpdateCheckResponse {

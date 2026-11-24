@@ -32,6 +32,7 @@ class PrimeOnboardingQlv2OnboardingStatusHandler
     QLConnection device,
   ) async {
     if (!_shouldHandle()) return;
+    if (event == qlv2.OnboardingState.unknown) return;
     kPrint("[PrimeOnboarding] qlv2_onboarding: ${event.name}");
     final step = mapQlv2OnboardingStep(event);
     if (step == PrimeOnboardingStep.completed) {
@@ -120,5 +121,7 @@ PrimeOnboardingStep mapQlv2OnboardingStep(
     qlv2.OnboardingState.writingDownSeedWords =>
       PrimeOnboardingStep.writingDownSeedWords,
     qlv2.OnboardingState.completed => PrimeOnboardingStep.completed,
+    qlv2.OnboardingState.unknown =>
+      throw StateError('Unknown QL v2 onboarding state'),
   };
 }
