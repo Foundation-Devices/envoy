@@ -15,8 +15,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify-build-bump:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/bot/bump-build-number' &&
+        github.actor == 'github-actions[bot]') ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft &&
+        github.head_ref == 'bot/bump-build-number' && github.base_ref == 'main' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login == 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version-only: ${{ steps.verify.outputs.version-only }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify the build-number increment
+        id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$head" --jq '.merge_base_commit.sha')
+          if [[ "$(git rev-list --parents -1 HEAD)" == "$head $base" &&
+                "$(git diff --numstat "$base" HEAD)" == $'1\t1\tpubspec.yaml' &&
+                -z "$(git diff --summary "$base" HEAD)" ]] &&
+             git show "$base:pubspec.yaml" | \
+               perl -pe 's/^(version:\s+\d+\.\d+\.\d+\+)(\d{1,9})$/$1.($2+1)/e' | \
+               cmp -s - pubspec.yaml; then
+            echo 'version-only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'The commit is not a build-number-only increment. Running full CI.'
+          fi
+
   nix-check:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    needs: verify-build-bump
+    # A skipped nix-check still satisfies the required check for a verified bump.
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'pull_request' || github.event.pull_request.draft == false) &&
+      !(needs.verify-build-bump.result == 'success' &&
+        needs.verify-build-bump.outputs.version-only == 'true')
     runs-on: [ self-hosted, Linux, X64 ]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -100,9 +146,6 @@ jobs:
           '
         name: Build Rust libs
 
-      - run: nix develop --command flutter build apk --debug --target-platform android-arm64
-        name: Build Android app (Gradle and AGP)
-
       - run: nix develop --command flutter test
         name: Run Dart tests
 
@@ -119,3 +162,6 @@ jobs:
           nix develop --command cargo test
           nix develop --command cargo test --manifest-path packages/qlv2/rust/Cargo.toml
         name: Run Rust tests
+
+      - run: nix develop --command flutter build apk --debug --target-platform android-arm64
+        name: Build Android app (Gradle and AGP)
