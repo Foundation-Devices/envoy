@@ -252,7 +252,8 @@ void main() {
     await session.close();
   });
 
-  test('retries Bitcoin subscriptions while its app remains open', () async {
+  test('retries only the failed Bitcoin subscription while its app is open',
+      () async {
     final transport = _FakeTransport();
     final session = _FakeSessionDriver();
     final handler = QLV2ProtocolHandler.createForTransportTest(
@@ -279,7 +280,7 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
     expect(session.accountUpdateSubscriptions, 2);
-    expect(session.activeSeedFingerprintSubscriptions, 2);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
     expect(session.accountUpdates.hasListener, isTrue);
     expect(session.activeSeedFingerprints.hasListener, isTrue);
 
@@ -287,6 +288,46 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(session.accountUpdates.hasListener, isFalse);
     expect(session.activeSeedFingerprints.hasListener, isFalse);
+
+    handler.dispose();
+    await session.close();
+  });
+
+  test('caps unsupported Bitcoin subscription retries', () async {
+    final transport = _FakeTransport();
+    final session = _FakeSessionDriver()
+      ..accountUpdateUnsupportedSubscriptionsRemaining = 10;
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: transport,
+      sessionDriver: session,
+      device: _FakeQLConnection(),
+    );
+    final active = handler.activeStream.firstWhere((value) => value);
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(
+        status: qlv2.ConnectionStatus.connected,
+      ),
+    );
+    await active;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
+    expect(session.accountUpdateSubscriptions, 6);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+    expect(session.activeSeedFingerprints.hasListener, isTrue);
+
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(session.accountUpdateSubscriptions, 6);
+
+    session.accountUpdateUnsupportedSubscriptionsRemaining = 1;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
+    await Future<void>.delayed(Duration.zero);
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(session.accountUpdateSubscriptions, 8);
+    expect(session.activeSeedFingerprintSubscriptions, 2);
 
     handler.dispose();
     await session.close();
@@ -584,6 +625,7 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   var onboardingSubscriptions = 0;
   var appActivitySubscriptions = 0;
   var accountUpdateSubscriptions = 0;
+  var accountUpdateUnsupportedSubscriptionsRemaining = 0;
   var activeSeedFingerprintSubscriptions = 0;
   var routerEnabled = false;
   var disposed = false;
@@ -701,6 +743,12 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   @override
   Stream<qlv2.AccountUpdatedEvent> subscribeAccountUpdated() {
     accountUpdateSubscriptions++;
+    if (accountUpdateUnsupportedSubscriptionsRemaining > 0) {
+      accountUpdateUnsupportedSubscriptionsRemaining--;
+      return Stream.error(
+        AnyhowException('qlv2.unsupported_subscription'),
+      );
+    }
     return accountUpdates.stream;
   }
 

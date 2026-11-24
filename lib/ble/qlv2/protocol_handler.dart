@@ -109,10 +109,16 @@ class _QLV2AppActivityHandler
       _handle(event);
 }
 
+class _QLV2SubscriptionRetryState {
+  Timer? timer;
+  int unsupportedRetries = 0;
+}
+
 class QLV2ProtocolHandler {
   static const _defaultQlRetryInterval = Duration(seconds: 2);
   static const _defaultQlHandshakeTimeout = Duration(seconds: 7);
   static const _defaultBleReadyTimeout = Duration(seconds: 3);
+  static const _maxUnsupportedBitcoinSubscriptionRetries = 5;
 
   QLV2ProtocolHandler._({
     required QLBleTransport transport,
@@ -169,7 +175,8 @@ class QLV2ProtocolHandler {
   Timer? _qlRetryTimer;
   Timer? _permissionRetryTimer;
   Timer? _globalSubscriptionsRetryTimer;
-  Timer? _bitcoinSubscriptionsRetryTimer;
+  final _accountUpdatesRetry = _QLV2SubscriptionRetryState();
+  final _activeSeedFingerprintRetry = _QLV2SubscriptionRetryState();
   bool _started = false;
   bool _disposed = false;
   bool _isActive = false;
@@ -626,12 +633,20 @@ class QLV2ProtocolHandler {
     QLV2SessionEventHandler<T> handler,
     String label,
     QLConnection device, {
-    void Function()? scheduleRetry,
+    void Function(bool unsupported)? scheduleRetry,
     void Function()? onInterrupted,
     bool retryUnsupported = false,
   }) {
     kPrint('[$deviceId] QL v2 subscribing to $label');
     var retryOnDone = true;
+    void schedule(bool unsupported) {
+      if (scheduleRetry case final retry?) {
+        retry(unsupported);
+      } else {
+        _scheduleGlobalSubscriptionsRetry();
+      }
+    }
+
     return stream.listen(
       (event) {
         kPrint('[$deviceId] QL v2 $label event received');
@@ -644,6 +659,7 @@ class QLV2ProtocolHandler {
       },
       onError: (Object error, StackTrace stack) {
         onInterrupted?.call();
+        final unsupported = qlv2.isUnsupportedSubscriptionError(error);
         retryOnDone = _shouldRetrySubscription(
           label,
           error,
@@ -651,14 +667,15 @@ class QLV2ProtocolHandler {
           retryUnsupported: retryUnsupported,
         );
         if (retryOnDone) {
-          (scheduleRetry ?? _scheduleGlobalSubscriptionsRetry)();
+          schedule(unsupported);
         }
+        retryOnDone = false;
       },
       onDone: () {
         onInterrupted?.call();
         kPrint('[$deviceId] QL v2 $label stream ended');
         if (retryOnDone) {
-          (scheduleRetry ?? _scheduleGlobalSubscriptionsRetry)();
+          schedule(false);
         }
       },
     );
@@ -680,51 +697,109 @@ class QLV2ProtocolHandler {
 
   void _registerBitcoinSubscriptions() {
     if (_disposed || !_isActive || !_bitcoinAppOpen) return;
+    _resetBitcoinSubscriptionRetries();
+    _registerAccountUpdatesSubscription();
+    _registerActiveSeedFingerprintSubscription();
+  }
+
+  void _registerAccountUpdatesSubscription() {
+    if (_disposed || !_isActive || !_bitcoinAppOpen) return;
     final device = _device;
     if (device == null) return;
-    _cancelBitcoinSubscriptionsRetryTimer();
-    _sessionController.registerSubscriptions(QLV2RouteScopes.bitcoinApp, [
-      _listenSessionEvent(
-        _session.subscribeAccountUpdated(),
-        QLV2AccountUpdateHandler(accountUpdateEvents),
-        'account update',
-        device,
-        scheduleRetry: _scheduleBitcoinSubscriptionsRetry,
-        retryUnsupported: true,
-      ),
-      _listenSessionEvent(
-        _session.subscribePassportActiveSeedFingerprint(),
-        QLV2PassportActiveSeedFingerprintHandler(),
-        'active seed fingerprint',
-        device,
-        scheduleRetry: _scheduleBitcoinSubscriptionsRetry,
-        retryUnsupported: true,
-      ),
-    ]);
+    _cancelRetryTimer(_accountUpdatesRetry);
+    _sessionController.registerSubscriptions(
+      QLV2RouteScopes.bitcoinAccountUpdates,
+      [
+        _listenSessionEvent(
+          _session.subscribeAccountUpdated(),
+          QLV2AccountUpdateHandler(accountUpdateEvents),
+          'account update',
+          device,
+          scheduleRetry: (unsupported) => _scheduleBitcoinSubscriptionRetry(
+            retry: _accountUpdatesRetry,
+            unsupported: unsupported,
+            label: 'account update',
+            register: _registerAccountUpdatesSubscription,
+          ),
+          retryUnsupported: true,
+        ),
+      ],
+    );
+  }
+
+  void _registerActiveSeedFingerprintSubscription() {
+    if (_disposed || !_isActive || !_bitcoinAppOpen) return;
+    final device = _device;
+    if (device == null) return;
+    _cancelRetryTimer(_activeSeedFingerprintRetry);
+    _sessionController.registerSubscriptions(
+      QLV2RouteScopes.bitcoinActiveSeedFingerprint,
+      [
+        _listenSessionEvent(
+          _session.subscribePassportActiveSeedFingerprint(),
+          QLV2PassportActiveSeedFingerprintHandler(),
+          'active seed fingerprint',
+          device,
+          scheduleRetry: (unsupported) => _scheduleBitcoinSubscriptionRetry(
+            retry: _activeSeedFingerprintRetry,
+            unsupported: unsupported,
+            label: 'active seed fingerprint',
+            register: _registerActiveSeedFingerprintSubscription,
+          ),
+          retryUnsupported: true,
+        ),
+      ],
+    );
   }
 
   void _stopBitcoinSubscriptions() {
     _bitcoinAppOpen = false;
-    _cancelBitcoinSubscriptionsRetryTimer();
-    _sessionController.disposeSubscriptions(QLV2RouteScopes.bitcoinApp);
+    _resetBitcoinSubscriptionRetries();
+    _sessionController.disposeSubscriptions(
+      QLV2RouteScopes.bitcoinAccountUpdates,
+    );
+    _sessionController.disposeSubscriptions(
+      QLV2RouteScopes.bitcoinActiveSeedFingerprint,
+    );
   }
 
-  void _scheduleBitcoinSubscriptionsRetry() {
-    if (_disposed ||
-        !_isActive ||
-        !_bitcoinAppOpen ||
-        _bitcoinSubscriptionsRetryTimer != null) {
+  void _scheduleBitcoinSubscriptionRetry({
+    required _QLV2SubscriptionRetryState retry,
+    required bool unsupported,
+    required String label,
+    required void Function() register,
+  }) {
+    if (_disposed || !_isActive || !_bitcoinAppOpen || retry.timer != null) {
       return;
     }
-    _bitcoinSubscriptionsRetryTimer = Timer(_qlRetryInterval, () {
-      _bitcoinSubscriptionsRetryTimer = null;
-      _registerBitcoinSubscriptions();
+    if (unsupported &&
+        retry.unsupportedRetries >= _maxUnsupportedBitcoinSubscriptionRetries) {
+      kPrint(
+        '[$deviceId] QL v2 $label subscription retry limit reached; '
+        'waiting for Bitcoin to reopen',
+      );
+      return;
+    }
+    if (unsupported) retry.unsupportedRetries++;
+    retry.timer = Timer(_qlRetryInterval, () {
+      retry.timer = null;
+      register();
     });
   }
 
-  void _cancelBitcoinSubscriptionsRetryTimer() {
-    _bitcoinSubscriptionsRetryTimer?.cancel();
-    _bitcoinSubscriptionsRetryTimer = null;
+  void _cancelRetryTimer(_QLV2SubscriptionRetryState retry) {
+    retry.timer?.cancel();
+    retry.timer = null;
+  }
+
+  void _resetBitcoinSubscriptionRetries() {
+    for (final retry in [
+      _accountUpdatesRetry,
+      _activeSeedFingerprintRetry,
+    ]) {
+      _cancelRetryTimer(retry);
+      retry.unsupportedRetries = 0;
+    }
   }
 
   bool _shouldRetrySubscription(
