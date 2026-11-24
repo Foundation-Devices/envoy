@@ -14,22 +14,22 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UploadMagicBackupStreamItem {
 
- Object get field0;
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UploadMagicBackupStreamItem&&const DeepCollectionEquality().equals(other.field0, field0));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UploadMagicBackupStreamItem);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UploadMagicBackupStreamItem(field0: $field0)';
+  return 'UploadMagicBackupStreamItem()';
 }
 
 
@@ -119,10 +119,10 @@ return partChunk(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( UploadMagicBackupPartHeader field0)?  partHeader,TResult Function( Uint8List field0)?  partChunk,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  partHeader,TResult Function( Uint8List field0)?  partChunk,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UploadMagicBackupStreamItem_PartHeader() when partHeader != null:
-return partHeader(_that.field0);case UploadMagicBackupStreamItem_PartChunk() when partChunk != null:
+return partHeader();case UploadMagicBackupStreamItem_PartChunk() when partChunk != null:
 return partChunk(_that.field0);case _:
   return orElse();
 
@@ -141,10 +141,10 @@ return partChunk(_that.field0);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( UploadMagicBackupPartHeader field0)  partHeader,required TResult Function( Uint8List field0)  partChunk,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  partHeader,required TResult Function( Uint8List field0)  partChunk,}) {final _that = this;
 switch (_that) {
 case UploadMagicBackupStreamItem_PartHeader():
-return partHeader(_that.field0);case UploadMagicBackupStreamItem_PartChunk():
+return partHeader();case UploadMagicBackupStreamItem_PartChunk():
 return partChunk(_that.field0);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -159,10 +159,10 @@ return partChunk(_that.field0);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( UploadMagicBackupPartHeader field0)?  partHeader,TResult? Function( Uint8List field0)?  partChunk,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  partHeader,TResult? Function( Uint8List field0)?  partChunk,}) {final _that = this;
 switch (_that) {
 case UploadMagicBackupStreamItem_PartHeader() when partHeader != null:
-return partHeader(_that.field0);case UploadMagicBackupStreamItem_PartChunk() when partChunk != null:
+return partHeader();case UploadMagicBackupStreamItem_PartChunk() when partChunk != null:
 return partChunk(_that.field0);case _:
   return null;
 
@@ -175,67 +175,33 @@ return partChunk(_that.field0);case _:
 
 
 class UploadMagicBackupStreamItem_PartHeader extends UploadMagicBackupStreamItem {
-  const UploadMagicBackupStreamItem_PartHeader(this.field0): super._();
+  const UploadMagicBackupStreamItem_PartHeader(): super._();
 
 
-@override final  UploadMagicBackupPartHeader field0;
 
-/// Create a copy of UploadMagicBackupStreamItem
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$UploadMagicBackupStreamItem_PartHeaderCopyWith<UploadMagicBackupStreamItem_PartHeader> get copyWith => _$UploadMagicBackupStreamItem_PartHeaderCopyWithImpl<UploadMagicBackupStreamItem_PartHeader>(this, _$identity);
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UploadMagicBackupStreamItem_PartHeader&&(identical(other.field0, field0) || other.field0 == field0));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UploadMagicBackupStreamItem_PartHeader);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'UploadMagicBackupStreamItem.partHeader(field0: $field0)';
+  return 'UploadMagicBackupStreamItem.partHeader()';
 }
 
 
 }
 
-/// @nodoc
-abstract mixin class $UploadMagicBackupStreamItem_PartHeaderCopyWith<$Res> implements $UploadMagicBackupStreamItemCopyWith<$Res> {
-  factory $UploadMagicBackupStreamItem_PartHeaderCopyWith(UploadMagicBackupStreamItem_PartHeader value, $Res Function(UploadMagicBackupStreamItem_PartHeader) _then) = _$UploadMagicBackupStreamItem_PartHeaderCopyWithImpl;
-@useResult
-$Res call({
- UploadMagicBackupPartHeader field0
-});
 
 
-
-
-}
-/// @nodoc
-class _$UploadMagicBackupStreamItem_PartHeaderCopyWithImpl<$Res>
-    implements $UploadMagicBackupStreamItem_PartHeaderCopyWith<$Res> {
-  _$UploadMagicBackupStreamItem_PartHeaderCopyWithImpl(this._self, this._then);
-
-  final UploadMagicBackupStreamItem_PartHeader _self;
-  final $Res Function(UploadMagicBackupStreamItem_PartHeader) _then;
-
-/// Create a copy of UploadMagicBackupStreamItem
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? field0 = null,}) {
-  return _then(UploadMagicBackupStreamItem_PartHeader(
-null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
-as UploadMagicBackupPartHeader,
-  ));
-}
-
-
-}
 
 /// @nodoc
 
@@ -244,7 +210,7 @@ class UploadMagicBackupStreamItem_PartChunk extends UploadMagicBackupStreamItem 
   const UploadMagicBackupStreamItem_PartChunk(this.field0): super._();
 
 
-@override final  Uint8List field0;
+ final  Uint8List field0;
 
 /// Create a copy of UploadMagicBackupStreamItem
 /// with the given fields replaced by the non-null parameter values.

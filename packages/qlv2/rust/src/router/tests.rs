@@ -110,8 +110,8 @@ async fn shares_one_connection_and_reattaches_after_tcp_loss() {
                 let (mut tcp, _) = listener.accept().await.unwrap();
                 let request = protocol::read_frame(&mut tcp).await.unwrap().unwrap();
                 let (header, request) =
-                    ql_wire::decode_record::<QlHandshakeRecord, _>(request.payload()).unwrap();
-                let QlHandshakeRecord::Ik1(request) = request else {
+                    ql_wire::decode_record::<QlHandshakeRecord>(request.payload()).unwrap();
+                let QlHandshakeRecord::Ik1(request) = request.into_owned() else {
                     panic!("expected transport handshake")
                 };
                 let mut handshake = IkHandshake::new_ik_responder(

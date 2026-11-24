@@ -32,6 +32,14 @@ Future<void> saveCompletedQlv2PassportDevice({
           ? "Passport Prime"
           : passportDetails.deviceName.trim());
   final peripheralId = device.lastDeviceStatus.peripheralId;
+  final deviceType = _mapQlv2PassportModel(
+    passportDetails.model,
+    fallback: existingDevice?.type,
+  );
+  final deviceColor = _mapQlv2PassportColor(
+    passportDetails.color,
+    fallback: existingDevice?.deviceColor,
+  );
 
   kPrint(
     "[PrimeOnboarding] qlv2_device_storage: saving device "
@@ -43,7 +51,7 @@ Future<void> saveCompletedQlv2PassportDevice({
   await Devices().add(
     Device(
       deviceName,
-      _mapQlv2PassportModel(passportDetails.model),
+      deviceType,
       serial,
       existingDevice?.datePaired ?? DateTime.now(),
       passportDetails.firmwareVersion.field0,
@@ -53,9 +61,7 @@ Future<void> saveCompletedQlv2PassportDevice({
       peripheralId: peripheralId == null || peripheralId.isEmpty
           ? device.deviceId
           : peripheralId,
-      deviceColor: passportDetails.color == qlv2.PassportColor.dark
-          ? DeviceColor.dark
-          : DeviceColor.light,
+      deviceColor: deviceColor,
       qlv2Identity: identityBytes,
       qlv2PeerBundle: peerBundleBytes,
       protocol: PrimeConnectionProtocol.qlV2,
@@ -86,10 +92,25 @@ Future<bool> prepareQlv2PassportDeviceAfterPairing({
   return true;
 }
 
-DeviceType _mapQlv2PassportModel(qlv2.PassportModel model) {
+DeviceType _mapQlv2PassportModel(
+  qlv2.PassportModel model, {
+  DeviceType? fallback,
+}) {
   return switch (model) {
     qlv2.PassportModel.gen1 => DeviceType.passportGen1,
     qlv2.PassportModel.gen2 => DeviceType.passportGen12,
     qlv2.PassportModel.prime => DeviceType.passportPrime,
+    qlv2.PassportModel.unknown => fallback ?? DeviceType.passportPrime,
+  };
+}
+
+DeviceColor _mapQlv2PassportColor(
+  qlv2.PassportColor color, {
+  DeviceColor? fallback,
+}) {
+  return switch (color) {
+    qlv2.PassportColor.light => DeviceColor.light,
+    qlv2.PassportColor.dark => DeviceColor.dark,
+    qlv2.PassportColor.unknown => fallback ?? DeviceColor.light,
   };
 }

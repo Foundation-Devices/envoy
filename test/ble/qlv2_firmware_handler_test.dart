@@ -125,6 +125,19 @@ void main() {
 
     expect(events.lastUpdateStep, PrimeFwUpdateStep.error);
   });
+
+  test('ignores unknown firmware install events', () async {
+    final events = QLV2FirmwareEvents();
+    addTearDown(events.dispose);
+    events.emitUpdateStep(PrimeFwUpdateStep.downloading);
+
+    await QLV2FirmwareInstallStatusHandler(events).handleEvent(
+      const qlv2.FirmwareInstallEvent.unknown(),
+      _MockQLConnection(),
+    );
+
+    expect(events.lastUpdateStep, PrimeFwUpdateStep.downloading);
+  });
 }
 
 class _MockQLConnection extends Mock implements QLConnection {

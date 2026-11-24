@@ -7,7 +7,6 @@ import '../frb_generated.dart';
 import '../lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
-import 'rpc/app_store.dart';
 import 'rpc/backup.dart';
 import 'rpc/benchmark.dart';
 import 'rpc/bitcoin.dart';
@@ -31,10 +30,6 @@ abstract class RouterState implements RustOpaqueInterface {
 sealed class InboundRpc with _$InboundRpc {
   const InboundRpc._();
 
-  const factory InboundRpc.listApps(InboundRequestListApps field0) =
-      InboundRpc_ListApps;
-  const factory InboundRpc.appDownload(InboundDownloadApp field0) =
-      InboundRpc_AppDownload;
   const factory InboundRpc.timezone(InboundRequestTimezone field0) =
       InboundRpc_Timezone;
   const factory InboundRpc.securityCheck(InboundRunSecurityCheck field0) =

@@ -586,10 +586,14 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         handler.dispose();
         return;
       }
+      kPrint(
+        "[PrimeOnboarding] QL v2 QR mode: repair=$onboardingCompleted",
+      );
       await setOnboardingPrimeQlv2Session(
         container: ProviderScope.containerOf(context),
         device: device,
         handler: handler,
+        isRepair: onboardingCompleted,
       );
       await handler.pair(invite);
       await _waitForQlv2Active(handler);

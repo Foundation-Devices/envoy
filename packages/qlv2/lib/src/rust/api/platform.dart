@@ -4,12 +4,12 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
-import '../third_party/ql_api/system.dart';
+import '../third_party/system_rpc.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `new`, `parked_deadline`, `random_array`
+// These functions are ignored because they are not marked as `pub`: `parked_deadline`, `random_array`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Channels`, `LinkPlatform`, `PlatformInbound`, `TokioTimer`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `aes256_gcm_decrypt`, `aes256_gcm_encrypt`, `crypto`, `fill_random_bytes`, `handle_inbound`, `handle_peer_status`, `handle_recv_error`, `inbound`, `mlkem_decapsulate`, `mlkem_encapsulate`, `mlkem_generate_keypair`, `persist_peer`, `poll_recv`, `poll_wait`, `set_deadline`, `sha256`, `timer`, `write_message`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `aes256_gcm_decrypt`, `aes256_gcm_encrypt`, `crypto`, `fill_random_bytes`, `handle_inbound`, `handle_peer_status`, `handle_recv_error`, `inbound`, `mlkem_decapsulate`, `mlkem_encapsulate`, `mlkem_generate_keypair`, `now`, `persist_peer`, `poll_recv`, `poll_wait`, `set_deadline`, `sha256`, `timer`, `write_message`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<OutBoundWrite>>
 abstract class OutBoundWrite implements RustOpaqueInterface {

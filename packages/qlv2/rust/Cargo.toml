@@ -2,6 +2,26 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+[workspace]
+resolver = "2"
+
+[workspace.dependencies]
+ql-btp = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-wire = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-router = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-common = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-fsm = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-keyos = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-runtime = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+ql-codec = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9", features = ["derive"] }
+ql-rpc = { git = "https://github.com/Foundation-Devices/quantum-link.git", rev = "b5e82ee125806441f47db084a47590a04914afe9" }
+system-rpc = { path = "vendor/keyos/system-rpc" }
+onboarding-rpc = { path = "vendor/keyos/onboarding-rpc" }
+backup-rpc = { path = "vendor/keyos/backup-rpc" }
+update-rpc = { path = "vendor/keyos/update-rpc" }
+bitcoin-rpc = { path = "vendor/keyos/bitcoin-rpc" }
+flutter_rust_bridge = { version = "=2.11.1" }
+
 [package]
 name = "rust_lib_qlv2"
 version = "0.1.0"
@@ -14,21 +34,25 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-flutter_rust_bridge = "=2.11.1"
+system-rpc = { workspace = true }
+onboarding-rpc = { workspace = true }
+backup-rpc = { workspace = true }
+update-rpc = { workspace = true }
+bitcoin-rpc = { workspace = true }
+flutter_rust_bridge = { workspace = true }
 bytes = "1"
-ql-btp = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-wire = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-router = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871", features = ["tokio"] }
-ql-common = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-fsm = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-keyos = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-runtime = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871", features = ["rpc", "log"] }
-ql-codec = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-rpc = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871" }
-ql-api = { git = "https://github.com/Foundation-Devices/quantum-link", rev = "2f609a550132e62a5e51d6c835234941ada2f871", features = ["frb"] }
-tokio = { version = "1.48", features = ["rt", "time", "sync", "macros", "net"] }
-libcrux-aesgcm = "0.0.7"
-libcrux-ml-kem = "0.0.7"
+ql-btp = { workspace = true }
+ql-wire = { workspace = true }
+ql-router = { workspace = true, features = ["tokio"] }
+ql-common = { workspace = true }
+ql-fsm = { workspace = true }
+ql-keyos = { workspace = true }
+ql-runtime = { workspace = true, features = ["rpc", "log"] }
+ql-codec = { workspace = true }
+ql-rpc = { workspace = true }
+tokio = { version = "1.51", features = ["rt", "time", "sync", "macros", "net"] }
+libcrux-aes = "0.0.9"
+libcrux-ml-kem = "0.0.10"
 sha2 = "0.10"
 rand = "0.10"
 anyhow = "1"
@@ -40,3 +64,9 @@ paste = "1"
 oslog = "0.2.0"
 [target.'cfg(target_os = "macos")'.dependencies]
 oslog = "0.2.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+debug = true
+incremental = false

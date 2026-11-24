@@ -7,13 +7,12 @@ use std::{
     pin::Pin,
     sync::{Arc, Mutex},
     task::{Context, Poll},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use flutter_rust_bridge::frb;
-use libcrux_aesgcm::AesGcm256Key;
+use libcrux_aes::AesGcm256Key;
 use libcrux_ml_kem::mlkem1024;
-use ql_api::PeerPermissionsResponse;
 use ql_common::{StreamInfo, QID};
 use ql_fsm::PeerStatus;
 use ql_runtime::{QlInbound, QlPlatform, QlStream, QlTimer};
@@ -22,6 +21,7 @@ use ql_wire::{
     QlHash, QlKem, QlRandom, SessionKey,
 };
 use sha2::{Digest, Sha256};
+use system_rpc::PeerPermissionsResponse;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 
@@ -80,7 +80,9 @@ pub(crate) struct Channels {
 
 // ─── LinkPlatform ─────────────────────────────────────────────────────────────
 
+#[frb(ignore)]
 pub(crate) struct LinkPlatform {
+    pub epoch: Instant,
     pub(crate) channels: Arc<Channels>,
     pub(crate) inbound_channel: Option<mpsc::Receiver<Vec<u8>>>,
 }
@@ -97,6 +99,10 @@ impl QlPlatform for LinkPlatform {
     type Crypto = Self;
     type Timer = TokioTimer;
     type WriteMessageFut<'a> = Pin<Box<dyn Future<Output = bool> + Send + 'a>>;
+
+    fn now(&self) -> Duration {
+        self.epoch.elapsed()
+    }
 
     fn crypto(&self) -> &Self::Crypto {
         self
@@ -131,7 +137,10 @@ impl QlPlatform for LinkPlatform {
     }
 
     fn timer(&self) -> Self::Timer {
-        TokioTimer::new()
+        TokioTimer {
+            epoch: self.epoch,
+            sleep: Box::pin(tokio::time::sleep_until(parked_deadline())),
+        }
     }
 
     fn persist_peer(&self, peer: PeerBundle) {
@@ -187,6 +196,7 @@ impl QlInbound for PlatformInbound {
 // ─── TokioTimer ───────────────────────────────────────────────────────────────
 
 pub(crate) struct TokioTimer {
+    epoch: Instant,
     sleep: Pin<Box<tokio::time::Sleep>>,
 }
 
@@ -194,17 +204,11 @@ fn parked_deadline() -> tokio::time::Instant {
     tokio::time::Instant::now() + Duration::from_secs(60 * 60 * 24 * 365 * 100)
 }
 
-impl TokioTimer {
-    pub(crate) fn new() -> Self {
-        Self {
-            sleep: Box::pin(tokio::time::sleep_until(parked_deadline())),
-        }
-    }
-}
-
 impl QlTimer for TokioTimer {
-    fn set_deadline(mut self: Pin<&mut Self>, deadline: Option<std::time::Instant>) {
-        let deadline = deadline.map_or_else(parked_deadline, tokio::time::Instant::from_std);
+    fn set_deadline(mut self: Pin<&mut Self>, deadline: Option<Duration>) {
+        let deadline = deadline.map_or_else(parked_deadline, |deadline| {
+            tokio::time::Instant::from_std(self.epoch + deadline)
+        });
         self.sleep.as_mut().reset(deadline);
     }
 

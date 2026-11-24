@@ -10,13 +10,13 @@ import 'api/btp.dart';
 import 'api/platform.dart';
 import 'api/ql_link.dart';
 import 'api/rpc.dart';
-import 'api/rpc/app_store.dart';
 import 'api/rpc/backup.dart';
 import 'api/rpc/benchmark.dart';
 import 'api/rpc/bitcoin.dart';
 import 'api/rpc/firmware.dart';
 import 'api/rpc/fx.dart';
 import 'api/rpc/security_check.dart';
+import 'api/rpc/status.dart';
 import 'api/rpc/timezone.dart';
 import 'api/rust_log.dart';
 import 'dart:async';
@@ -24,17 +24,15 @@ import 'dart:convert';
 import 'frb_generated.dart';
 import 'lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
-import 'third_party/ql_api/app_store.dart';
-import 'third_party/ql_api/backup.dart';
-import 'third_party/ql_api/bitcoin.dart';
-import 'third_party/ql_api/codec.dart';
-import 'third_party/ql_api/debug.dart';
-import 'third_party/ql_api/firmware.dart';
-import 'third_party/ql_api/fx.dart';
-import 'third_party/ql_api/onboarding.dart';
-import 'third_party/ql_api/scv.dart';
-import 'third_party/ql_api/system.dart';
-import 'third_party/ql_api/time.dart';
+import 'third_party/backup_rpc.dart';
+import 'third_party/bitcoin_rpc.dart';
+import 'third_party/bitcoin_rpc/exchange_rates.dart';
+import 'third_party/onboarding_rpc.dart';
+import 'third_party/onboarding_rpc/scv.dart';
+import 'third_party/system_rpc.dart';
+import 'third_party/system_rpc/debug.dart';
+import 'third_party/system_rpc/time.dart';
+import 'third_party/update_rpc.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -44,6 +42,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     required super.portManager,
   });
 
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_AppIdPtr => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId;
+
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_ArcStreamSinkInboundRpcPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc;
@@ -51,10 +52,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_BtpDechunkerPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker;
-
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_InboundDownloadAppPtr => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_InboundDownloadBenchmarkPtr => wire
@@ -91,10 +88,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_InboundRequestExchangeRateHistoryPtr => wire
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory;
-
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_InboundRequestListAppsPtr => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps;
 
   CrossPlatformFinalizerArg
   get rust_arc_decrement_strong_count_InboundRequestPassportMagicBackupStatusPtr =>
@@ -140,6 +133,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AnyhowException dco_decode_AnyhowException(dynamic raw);
 
   @protected
+  AppId
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    dynamic raw,
+  );
+
+  @protected
   ArcStreamSinkInboundRpc
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     dynamic raw,
@@ -148,12 +147,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BtpDechunker
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-    dynamic raw,
-  );
-
-  @protected
-  InboundDownloadApp
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     dynamic raw,
   );
 
@@ -208,12 +201,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestExchangeRateHistory
   dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-    dynamic raw,
-  );
-
-  @protected
-  InboundRequestListApps
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
     dynamic raw,
   );
 
@@ -284,12 +271,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundDownloadApp
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    dynamic raw,
-  );
-
-  @protected
   InboundDownloadBenchmark
   dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
     dynamic raw,
@@ -326,12 +307,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestCurrentTime
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    dynamic raw,
-  );
-
-  @protected
   InboundRequestEcho
   dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     dynamic raw,
@@ -344,12 +319,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestListApps
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    dynamic raw,
-  );
-
-  @protected
   InboundRequestPassportMagicBackupStatus
   dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     dynamic raw,
@@ -358,12 +327,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestRestoreShard
   dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-    dynamic raw,
-  );
-
-  @protected
-  InboundRequestTimezone
-  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
     dynamic raw,
   );
 
@@ -394,12 +357,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   RouterState
   dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-    dynamic raw,
-  );
-
-  @protected
-  InboundDownloadApp
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     dynamic raw,
   );
 
@@ -440,12 +397,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestCurrentTime
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    dynamic raw,
-  );
-
-  @protected
   InboundRequestEcho
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     dynamic raw,
@@ -458,12 +409,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestListApps
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    dynamic raw,
-  );
-
-  @protected
   InboundRequestPassportMagicBackupStatus
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     dynamic raw,
@@ -472,12 +417,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestRestoreShard
   dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-    dynamic raw,
-  );
-
-  @protected
-  InboundRequestTimezone
-  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
     dynamic raw,
   );
 
@@ -512,6 +451,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  AppId
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    dynamic raw,
+  );
+
+  @protected
   ArcStreamSinkInboundRpc
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     dynamic raw,
@@ -520,12 +465,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BtpDechunker
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-    dynamic raw,
-  );
-
-  @protected
-  InboundDownloadApp
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     dynamic raw,
   );
 
@@ -580,12 +519,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestExchangeRateHistory
   dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-    dynamic raw,
-  );
-
-  @protected
-  InboundRequestListApps
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
     dynamic raw,
   );
 
@@ -664,6 +597,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   dco_decode_StreamSink_active_seed_fingerprint_Sse(dynamic raw);
 
   @protected
+  RustStreamSink<AppActivityEvent> dco_decode_StreamSink_app_activity_event_Sse(
+    dynamic raw,
+  );
+
+  @protected
   RustStreamSink<FirmwareInstallEvent>
   dco_decode_StreamSink_firmware_install_event_Sse(dynamic raw);
 
@@ -719,7 +657,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ActiveSeedFingerprint dco_decode_active_seed_fingerprint(dynamic raw);
 
   @protected
-  AppDetails dco_decode_app_details(dynamic raw);
+  AppActivityEvent dco_decode_app_activity_event(dynamic raw);
+
+  @protected
+  AppActivityEventKind dco_decode_app_activity_event_kind(dynamic raw);
 
   @protected
   BackupMetadata dco_decode_backup_metadata(dynamic raw);
@@ -732,6 +673,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   bool dco_decode_bool(dynamic raw);
+
+  @protected
+  AppActivityEvent dco_decode_box_autoadd_app_activity_event(dynamic raw);
 
   @protected
   BackupMetadata dco_decode_box_autoadd_backup_metadata(dynamic raw);
@@ -755,21 +699,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CurrentTimeResponse dco_decode_box_autoadd_current_time_response(dynamic raw);
 
   @protected
-  DownloadAppHeader dco_decode_box_autoadd_download_app_header(dynamic raw);
-
-  @protected
-  DownloadAppPartHeader dco_decode_box_autoadd_download_app_part_header(
-    dynamic raw,
-  );
-
-  @protected
   DownloadBenchmarkHeader dco_decode_box_autoadd_download_benchmark_header(
     dynamic raw,
   );
-
-  @protected
-  DownloadBenchmarkPartHeader
-  dco_decode_box_autoadd_download_benchmark_part_header(dynamic raw);
 
   @protected
   DownloadFirmwareHeader dco_decode_box_autoadd_download_firmware_header(
@@ -789,9 +721,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   EchoResponse dco_decode_box_autoadd_echo_response(dynamic raw);
 
   @protected
-  Empty dco_decode_box_autoadd_empty(dynamic raw);
-
-  @protected
   ExchangeRate dco_decode_box_autoadd_exchange_rate(dynamic raw);
 
   @protected
@@ -805,9 +734,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   FirmwareUpdateCheckResponse
   dco_decode_box_autoadd_firmware_update_check_response(dynamic raw);
-
-  @protected
-  ListAppsResponse dco_decode_box_autoadd_list_apps_response(dynamic raw);
 
   @protected
   PassportMagicBackupStatusResponse
@@ -848,10 +774,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_u_64(dynamic raw);
 
   @protected
-  UploadMagicBackupPartHeader
-  dco_decode_box_autoadd_upload_magic_backup_part_header(dynamic raw);
-
-  @protected
   UploadMagicBackupResponse dco_decode_box_autoadd_upload_magic_backup_response(
     dynamic raw,
   );
@@ -885,24 +807,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DecoderStatus dco_decode_decoder_status(dynamic raw);
 
   @protected
-  DownloadAppHeader dco_decode_download_app_header(dynamic raw);
-
-  @protected
-  DownloadAppParams dco_decode_download_app_params(dynamic raw);
-
-  @protected
-  DownloadAppPartHeader dco_decode_download_app_part_header(dynamic raw);
-
-  @protected
   DownloadBenchmarkHeader dco_decode_download_benchmark_header(dynamic raw);
 
   @protected
   DownloadBenchmarkParams dco_decode_download_benchmark_params(dynamic raw);
-
-  @protected
-  DownloadBenchmarkPartHeader dco_decode_download_benchmark_part_header(
-    dynamic raw,
-  );
 
   @protected
   DownloadFirmwareHeader dco_decode_download_firmware_header(dynamic raw);
@@ -930,9 +838,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EchoResponse dco_decode_echo_response(dynamic raw);
-
-  @protected
-  Empty dco_decode_empty(dynamic raw);
 
   @protected
   ExchangeRate dco_decode_exchange_rate(dynamic raw);
@@ -983,12 +888,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstallErrorStage dco_decode_install_error_stage(dynamic raw);
 
   @protected
-  List<AppDetails> dco_decode_list_app_details(dynamic raw);
-
-  @protected
-  ListAppsResponse dco_decode_list_apps_response(dynamic raw);
-
-  @protected
   List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -1005,9 +904,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   OnboardingState dco_decode_onboarding_state(dynamic raw);
-
-  @protected
-  String? dco_decode_opt_String(dynamic raw);
 
   @protected
   PeerPermissionsResponse? dco_decode_opt_box_autoadd_peer_permissions_response(
@@ -1130,11 +1026,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   UploadMagicBackupParams dco_decode_upload_magic_backup_params(dynamic raw);
 
   @protected
-  UploadMagicBackupPartHeader dco_decode_upload_magic_backup_part_header(
-    dynamic raw,
-  );
-
-  @protected
   UploadMagicBackupResponse dco_decode_upload_magic_backup_response(
     dynamic raw,
   );
@@ -1154,6 +1045,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
   @protected
+  AppId
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ArcStreamSinkInboundRpc
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     SseDeserializer deserializer,
@@ -1162,12 +1059,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BtpDechunker
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundDownloadApp
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     SseDeserializer deserializer,
   );
 
@@ -1222,12 +1113,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestExchangeRateHistory
   sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundRequestListApps
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
     SseDeserializer deserializer,
   );
 
@@ -1298,12 +1183,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundDownloadApp
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   InboundDownloadBenchmark
   sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
     SseDeserializer deserializer,
@@ -1340,12 +1219,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestCurrentTime
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   InboundRequestEcho
   sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     SseDeserializer deserializer,
@@ -1358,12 +1231,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestListApps
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   InboundRequestPassportMagicBackupStatus
   sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     SseDeserializer deserializer,
@@ -1372,12 +1239,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestRestoreShard
   sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundRequestTimezone
-  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
     SseDeserializer deserializer,
   );
 
@@ -1408,12 +1269,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   RouterState
   sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundDownloadApp
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     SseDeserializer deserializer,
   );
 
@@ -1454,12 +1309,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestCurrentTime
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   InboundRequestEcho
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     SseDeserializer deserializer,
@@ -1472,12 +1321,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  InboundRequestListApps
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   InboundRequestPassportMagicBackupStatus
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     SseDeserializer deserializer,
@@ -1486,12 +1329,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestRestoreShard
   sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundRequestTimezone
-  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
     SseDeserializer deserializer,
   );
 
@@ -1526,6 +1363,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  AppId
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ArcStreamSinkInboundRpc
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     SseDeserializer deserializer,
@@ -1534,12 +1377,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BtpDechunker
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundDownloadApp
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     SseDeserializer deserializer,
   );
 
@@ -1594,12 +1431,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   InboundRequestExchangeRateHistory
   sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  InboundRequestListApps
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
     SseDeserializer deserializer,
   );
 
@@ -1680,6 +1511,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  RustStreamSink<AppActivityEvent> sse_decode_StreamSink_app_activity_event_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   RustStreamSink<FirmwareInstallEvent>
   sse_decode_StreamSink_firmware_install_event_Sse(
     SseDeserializer deserializer,
@@ -1755,7 +1591,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  AppDetails sse_decode_app_details(SseDeserializer deserializer);
+  AppActivityEvent sse_decode_app_activity_event(SseDeserializer deserializer);
+
+  @protected
+  AppActivityEventKind sse_decode_app_activity_event_kind(
+    SseDeserializer deserializer,
+  );
 
   @protected
   BackupMetadata sse_decode_backup_metadata(SseDeserializer deserializer);
@@ -1772,6 +1613,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  AppActivityEvent sse_decode_box_autoadd_app_activity_event(
+    SseDeserializer deserializer,
+  );
 
   @protected
   BackupMetadata sse_decode_box_autoadd_backup_metadata(
@@ -1805,23 +1651,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  DownloadAppHeader sse_decode_box_autoadd_download_app_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DownloadAppPartHeader sse_decode_box_autoadd_download_app_part_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   DownloadBenchmarkHeader sse_decode_box_autoadd_download_benchmark_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DownloadBenchmarkPartHeader
-  sse_decode_box_autoadd_download_benchmark_part_header(
     SseDeserializer deserializer,
   );
 
@@ -1847,9 +1677,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  Empty sse_decode_box_autoadd_empty(SseDeserializer deserializer);
-
-  @protected
   ExchangeRate sse_decode_box_autoadd_exchange_rate(
     SseDeserializer deserializer,
   );
@@ -1867,11 +1694,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   FirmwareUpdateCheckResponse
   sse_decode_box_autoadd_firmware_update_check_response(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  ListAppsResponse sse_decode_box_autoadd_list_apps_response(
     SseDeserializer deserializer,
   );
 
@@ -1922,12 +1744,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer);
 
   @protected
-  UploadMagicBackupPartHeader
-  sse_decode_box_autoadd_upload_magic_backup_part_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   UploadMagicBackupResponse sse_decode_box_autoadd_upload_magic_backup_response(
     SseDeserializer deserializer,
   );
@@ -1967,32 +1783,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   DecoderStatus sse_decode_decoder_status(SseDeserializer deserializer);
 
   @protected
-  DownloadAppHeader sse_decode_download_app_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DownloadAppParams sse_decode_download_app_params(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DownloadAppPartHeader sse_decode_download_app_part_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   DownloadBenchmarkHeader sse_decode_download_benchmark_header(
     SseDeserializer deserializer,
   );
 
   @protected
   DownloadBenchmarkParams sse_decode_download_benchmark_params(
-    SseDeserializer deserializer,
-  );
-
-  @protected
-  DownloadBenchmarkPartHeader sse_decode_download_benchmark_part_header(
     SseDeserializer deserializer,
   );
 
@@ -2026,9 +1822,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   EchoResponse sse_decode_echo_response(SseDeserializer deserializer);
-
-  @protected
-  Empty sse_decode_empty(SseDeserializer deserializer);
 
   @protected
   ExchangeRate sse_decode_exchange_rate(SseDeserializer deserializer);
@@ -2089,12 +1882,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<AppDetails> sse_decode_list_app_details(SseDeserializer deserializer);
-
-  @protected
-  ListAppsResponse sse_decode_list_apps_response(SseDeserializer deserializer);
-
-  @protected
   List<Uint8List> sse_decode_list_list_prim_u_8_strict(
     SseDeserializer deserializer,
   );
@@ -2115,9 +1902,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   OnboardingState sse_decode_onboarding_state(SseDeserializer deserializer);
-
-  @protected
-  String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
   PeerPermissionsResponse? sse_decode_opt_box_autoadd_peer_permissions_response(
@@ -2260,11 +2044,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  UploadMagicBackupPartHeader sse_decode_upload_magic_backup_part_header(
-    SseDeserializer deserializer,
-  );
-
-  @protected
   UploadMagicBackupResponse sse_decode_upload_magic_backup_response(
     SseDeserializer deserializer,
   );
@@ -2290,6 +2069,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    AppId self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     ArcStreamSinkInboundRpc self,
     SseSerializer serializer,
@@ -2299,13 +2085,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
     BtpDechunker self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    InboundDownloadApp self,
     SseSerializer serializer,
   );
 
@@ -2369,13 +2148,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
     InboundRequestExchangeRateHistory self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    InboundRequestListApps self,
     SseSerializer serializer,
   );
 
@@ -2458,13 +2230,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    InboundDownloadApp self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadBenchmark(
     InboundDownloadBenchmark self,
     SseSerializer serializer,
@@ -2507,13 +2272,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    InboundRequestCurrentTime self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     InboundRequestEcho self,
     SseSerializer serializer,
@@ -2528,13 +2286,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    InboundRequestListApps self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     InboundRequestPassportMagicBackupStatus self,
     SseSerializer serializer,
@@ -2544,13 +2295,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
     InboundRequestRestoreShard self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-    InboundRequestTimezone self,
     SseSerializer serializer,
   );
 
@@ -2586,13 +2330,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerRouterState(
     RouterState self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    InboundDownloadApp self,
     SseSerializer serializer,
   );
 
@@ -2640,13 +2377,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestCurrentTime(
-    InboundRequestCurrentTime self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestEcho(
     InboundRequestEcho self,
     SseSerializer serializer,
@@ -2661,13 +2391,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    InboundRequestListApps self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestPassportMagicBackupStatus(
     InboundRequestPassportMagicBackupStatus self,
     SseSerializer serializer,
@@ -2677,13 +2400,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestRestoreShard(
     InboundRequestRestoreShard self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestTimezone(
-    InboundRequestTimezone self,
     SseSerializer serializer,
   );
 
@@ -2724,6 +2440,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    AppId self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     ArcStreamSinkInboundRpc self,
     SseSerializer serializer,
@@ -2733,13 +2456,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
     BtpDechunker self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    InboundDownloadApp self,
     SseSerializer serializer,
   );
 
@@ -2803,13 +2519,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
   sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
     InboundRequestExchangeRateHistory self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    InboundRequestListApps self,
     SseSerializer serializer,
   );
 
@@ -2903,6 +2612,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_StreamSink_app_activity_event_Sse(
+    RustStreamSink<AppActivityEvent> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_StreamSink_firmware_install_event_Sse(
     RustStreamSink<FirmwareInstallEvent> self,
     SseSerializer serializer,
@@ -2984,7 +2699,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_app_details(AppDetails self, SseSerializer serializer);
+  void sse_encode_app_activity_event(
+    AppActivityEvent self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_app_activity_event_kind(
+    AppActivityEventKind self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_backup_metadata(
@@ -3006,6 +2730,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_app_activity_event(
+    AppActivityEvent self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_backup_metadata(
@@ -3044,26 +2774,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_box_autoadd_download_app_header(
-    DownloadAppHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_box_autoadd_download_app_part_header(
-    DownloadAppPartHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_box_autoadd_download_benchmark_header(
     DownloadBenchmarkHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_box_autoadd_download_benchmark_part_header(
-    DownloadBenchmarkPartHeader self,
     SseSerializer serializer,
   );
 
@@ -3092,9 +2804,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_box_autoadd_empty(Empty self, SseSerializer serializer);
-
-  @protected
   void sse_encode_box_autoadd_exchange_rate(
     ExchangeRate self,
     SseSerializer serializer,
@@ -3115,12 +2824,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_firmware_update_check_response(
     FirmwareUpdateCheckResponse self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_box_autoadd_list_apps_response(
-    ListAppsResponse self,
     SseSerializer serializer,
   );
 
@@ -3176,12 +2879,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer);
 
   @protected
-  void sse_encode_box_autoadd_upload_magic_backup_part_header(
-    UploadMagicBackupPartHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_box_autoadd_upload_magic_backup_response(
     UploadMagicBackupResponse self,
     SseSerializer serializer,
@@ -3233,24 +2930,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_decoder_status(DecoderStatus self, SseSerializer serializer);
 
   @protected
-  void sse_encode_download_app_header(
-    DownloadAppHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_download_app_params(
-    DownloadAppParams self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_download_app_part_header(
-    DownloadAppPartHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_download_benchmark_header(
     DownloadBenchmarkHeader self,
     SseSerializer serializer,
@@ -3259,12 +2938,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_download_benchmark_params(
     DownloadBenchmarkParams self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_download_benchmark_part_header(
-    DownloadBenchmarkPartHeader self,
     SseSerializer serializer,
   );
 
@@ -3303,9 +2976,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_echo_response(EchoResponse self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_empty(Empty self, SseSerializer serializer);
 
   @protected
   void sse_encode_exchange_rate(ExchangeRate self, SseSerializer serializer);
@@ -3374,18 +3044,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_app_details(
-    List<AppDetails> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_apps_response(
-    ListAppsResponse self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_list_list_prim_u_8_strict(
     List<Uint8List> self,
     SseSerializer serializer,
@@ -3417,9 +3075,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     OnboardingState self,
     SseSerializer serializer,
   );
-
-  @protected
-  void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_peer_permissions_response(
@@ -3602,12 +3257,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_upload_magic_backup_part_header(
-    UploadMagicBackupPartHeader self,
-    SseSerializer serializer,
-  );
-
-  @protected
   void sse_encode_upload_magic_backup_response(
     UploadMagicBackupResponse self,
     SseSerializer serializer,
@@ -3633,6 +3282,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
 class RustLibWire implements BaseWire {
   RustLibWire.fromExternalLibrary(ExternalLibrary lib);
+
+  void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr,
+      );
+
+  void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    int ptr,
+  ) => wasmModule
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr,
+      );
 
   void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
@@ -3663,22 +3328,6 @@ class RustLibWire implements BaseWire {
     int ptr,
   ) => wasmModule
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-        ptr,
-      );
-
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-        ptr,
-      );
-
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
         ptr,
       );
 
@@ -3823,22 +3472,6 @@ class RustLibWire implements BaseWire {
     int ptr,
   ) => wasmModule
       .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-        ptr,
-      );
-
-  void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-        ptr,
-      );
-
-  void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    int ptr,
-  ) => wasmModule
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
         ptr,
       );
 
@@ -4010,6 +3643,16 @@ external RustLibWasmModule get wasmModule;
 @anonymous
 extension type RustLibWasmModule._(JSObject _) implements JSObject {
   external void
+  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    int ptr,
+  );
+
+  external void
+  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    int ptr,
+  );
+
+  external void
   rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
     int ptr,
   );
@@ -4026,16 +3669,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
 
   external void
   rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBtpDechunker(
-    int ptr,
-  );
-
-  external void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-    int ptr,
-  );
-
-  external void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
     int ptr,
   );
 
@@ -4126,16 +3759,6 @@ extension type RustLibWasmModule._(JSObject _) implements JSObject {
 
   external void
   rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestExchangeRateHistory(
-    int ptr,
-  );
-
-  external void
-  rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-    int ptr,
-  );
-
-  external void
-  rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
     int ptr,
   );
 

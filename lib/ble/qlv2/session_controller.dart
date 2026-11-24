@@ -8,6 +8,8 @@ import 'package:envoy/ble/qlv2/rpc_dispatcher.dart';
 
 abstract final class QLV2RouteScopes {
   static const global = 'global';
+  static const bitcoinAccountUpdates = 'bitcoin_account_updates';
+  static const bitcoinActiveSeedFingerprint = 'bitcoin_active_seed_fingerprint';
   static const primeOnboarding = 'prime_onboarding';
   static const spend = 'spend';
 }

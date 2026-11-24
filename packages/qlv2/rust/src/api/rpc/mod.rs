@@ -13,7 +13,6 @@ use crate::frb_generated::StreamSink;
 
 const UNSUPPORTED_SUBSCRIPTION_STREAM_ERROR: &str = "qlv2.unsupported_subscription";
 
-pub mod app_store;
 pub mod backup;
 pub mod benchmark;
 pub mod bitcoin;
@@ -24,13 +23,11 @@ pub mod security_check;
 pub mod status;
 pub mod timezone;
 
-pub use app_store::*;
 pub use backup::*;
 pub use benchmark::*;
 pub use bitcoin::*;
 pub use firmware::*;
 pub use fx::*;
-pub use ql_api::*;
 pub use security_check::*;
 pub use timezone::*;
 
@@ -60,8 +57,8 @@ impl std::fmt::Display for SubscriptionError {
 
 impl std::error::Error for SubscriptionError {}
 
-impl From<RpcError<ql_api::Error, QlStreamError>> for SubscriptionError {
-    fn from(error: RpcError<ql_api::Error, QlStreamError>) -> Self {
+impl From<RpcError<QlStreamError>> for SubscriptionError {
+    fn from(error: RpcError<QlStreamError>) -> Self {
         match error {
             RpcError::Transport(QlStreamError::StreamReset { code, .. })
                 if code == ResetCode::UNKNOWN_ROUTE =>
@@ -75,10 +72,6 @@ impl From<RpcError<ql_api::Error, QlStreamError>> for SubscriptionError {
 
 #[frb(non_opaque)]
 pub enum InboundRpc {
-    // App store
-    ListApps(InboundRequestListApps),
-    AppDownload(InboundDownloadApp),
-
     // Passport details and setup
     Timezone(InboundRequestTimezone),
 

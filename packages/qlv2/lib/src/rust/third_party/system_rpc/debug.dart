@@ -6,9 +6,6 @@
 import '../../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `DownloadBenchmark`, `DownloadPassportBenchmark`, `RequestEcho`, `RequestPassportEcho`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `decode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `encode_value`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `key`, `key`, `key`, `key`
-
 class DownloadBenchmarkHeader {
   final Uint8List hash;
 
@@ -39,18 +36,6 @@ class DownloadBenchmarkParams {
       other is DownloadBenchmarkParams &&
           runtimeType == other.runtimeType &&
           length == other.length;
-}
-
-class DownloadBenchmarkPartHeader {
-  const DownloadBenchmarkPartHeader();
-
-  @override
-  int get hashCode => 0;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is DownloadBenchmarkPartHeader && runtimeType == other.runtimeType;
 }
 
 class EchoParams {
