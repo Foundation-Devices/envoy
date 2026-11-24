@@ -8,9 +8,6 @@ import 'package:envoy/ui/components/address_widget.dart';
 
 void main() {
   testWidgets('AddressWidget', (tester) async {
-    tester.view.physicalSize = const Size(800, 600);
-    tester.view.devicePixelRatio = 1.0;
-
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
