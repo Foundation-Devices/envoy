@@ -22,8 +22,8 @@ jobs:
     runs-on: [ self-hosted, macOS, ARM64 ]
 
     steps:
-      - uses: extractions/setup-just@v1
-      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@69d82fb0233557aec017ef13706851d0694e0f1d # v1.6.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Check connected Android device
         run: |
@@ -44,7 +44,7 @@ jobs:
 
       - name: Upload failure videos
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: maestro-failure-videos
           path: fail-videos/
@@ -56,8 +56,8 @@ jobs:
     runs-on: [ self-hosted, macOS, ARM64 ]
 
     steps:
-      - uses: extractions/setup-just@v1
-      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@69d82fb0233557aec017ef13706851d0694e0f1d # v1.6.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Run Maestro iOS Tests (builds and installs app)
         run: just maestroqaios
