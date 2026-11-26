@@ -1,5 +1,5 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'intl/messages_all.dart';
 
@@ -56,14 +56,9 @@ class S {
 
   // skipped getter for the ':' key
 
-  /// `https://blockstream.info/api/`
+  /// `6:15`
   String get _ {
-    return Intl.message(
-      'https://blockstream.info/api/',
-      name: '_',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('6:15', name: '_', desc: '', args: []);
   }
 
   /// `App Version`
@@ -1151,6 +1146,36 @@ class S {
     );
   }
 
+  /// `Where should the Bitcoin be sent?`
+  String get buy_bitcoin_accountSelection_heading {
+    return Intl.message(
+      'Where should the Bitcoin be sent?',
+      name: 'buy_bitcoin_accountSelection_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leaving Envoy`
+  String get buy_bitcoin_accountSelection_modal_heading {
+    return Intl.message(
+      'Leaving Envoy',
+      name: 'buy_bitcoin_accountSelection_modal_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are about to leave Envoy for our partner service to purchase Bitcoin. Foundation never learns any purchase information.`
+  String get buy_bitcoin_accountSelection_modal_subheading {
+    return Intl.message(
+      'You are about to leave Envoy for our partner service to purchase Bitcoin. Foundation never learns any purchase information.',
+      name: 'buy_bitcoin_accountSelection_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Your Bitcoin will be sent to this address:`
   String get buy_bitcoin_accountSelection_subheading {
     return Intl.message(
@@ -1178,6 +1203,498 @@ class S {
       name: 'buy_bitcoin_accountSelection_verify_modal_heading',
       desc: '',
       args: [AccountName],
+    );
+  }
+
+  /// `How would you like to buy?`
+  String get buy_bitcoin_buyOptions_atms_heading {
+    return Intl.message(
+      'How would you like to buy?',
+      name: 'buy_bitcoin_buyOptions_atms_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Opening Hours:`
+  String get buy_bitcoin_buyOptions_atms_map_modal_openingHours {
+    return Intl.message(
+      'Opening Hours:',
+      name: 'buy_bitcoin_buyOptions_atms_map_modal_openingHours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Different ATM providers require varying amounts of personal information. This info is never shared with Foundation.`
+  String get buy_bitcoin_buyOptions_atms_modal_subheading {
+    return Intl.message(
+      'Different ATM providers require varying amounts of personal information. This info is never shared with Foundation.',
+      name: 'buy_bitcoin_buyOptions_atms_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Find a Bitcoin ATM in your local area to purchase Bitcoin with cash.`
+  String get buy_bitcoin_buyOptions_atms_subheading {
+    return Intl.message(
+      'Find a Bitcoin ATM in your local area to purchase Bitcoin with cash.',
+      name: 'buy_bitcoin_buyOptions_atms_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ATMs`
+  String get buy_bitcoin_buyOptions_card_atms {
+    return Intl.message(
+      'ATMs',
+      name: 'buy_bitcoin_buyOptions_card_atms',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Coming soon in your area.`
+  String get buy_bitcoin_buyOptions_card_commingSoon {
+    return Intl.message(
+      'Coming soon in your area.',
+      name: 'buy_bitcoin_buyOptions_card_commingSoon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disabled in settings.`
+  String get buy_bitcoin_buyOptions_card_disabledInSettings {
+    return Intl.message(
+      'Disabled in settings.',
+      name: 'buy_bitcoin_buyOptions_card_disabledInSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy in Envoy`
+  String get buy_bitcoin_buyOptions_card_inEnvoy_heading {
+    return Intl.message(
+      'Buy in Envoy',
+      name: 'buy_bitcoin_buyOptions_card_inEnvoy_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy Bitcoin in seconds, directly to your Passport accounts or mobile wallet.`
+  String get buy_bitcoin_buyOptions_card_inEnvoy_subheading {
+    return Intl.message(
+      'Buy Bitcoin in seconds, directly to your Passport accounts or mobile wallet.',
+      name: 'buy_bitcoin_buyOptions_card_inEnvoy_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Peer to Peer`
+  String get buy_bitcoin_buyOptions_card_peerToPeer {
+    return Intl.message(
+      'Peer to Peer',
+      name: 'buy_bitcoin_buyOptions_card_peerToPeer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Vouchers`
+  String get buy_bitcoin_buyOptions_card_vouchers {
+    return Intl.message(
+      'Vouchers',
+      name: 'buy_bitcoin_buyOptions_card_vouchers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How would you like to buy?`
+  String get buy_bitcoin_buyOptions_inEnvoy_heading {
+    return Intl.message(
+      'How would you like to buy?',
+      name: 'buy_bitcoin_buyOptions_inEnvoy_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Info shared with Ramp when you purchase Bitcoin using this method. This info is never shared with Foundation.`
+  String get buy_bitcoin_buyOptions_inEnvoy_modal_subheading {
+    return Intl.message(
+      'Info shared with Ramp when you purchase Bitcoin using this method. This info is never shared with Foundation.',
+      name: 'buy_bitcoin_buyOptions_inEnvoy_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy with credit card, Apple Pay, Google Pay or bank transfer, directly into your Passport accounts or mobile wallet.`
+  String get buy_bitcoin_buyOptions_inEnvoy_subheading {
+    return Intl.message(
+      'Buy with credit card, Apple Pay, Google Pay or bank transfer, directly into your Passport accounts or mobile wallet.',
+      name: 'buy_bitcoin_buyOptions_inEnvoy_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get buy_bitcoin_buyOptions_modal_address {
+    return Intl.message(
+      'Address',
+      name: 'buy_bitcoin_buyOptions_modal_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Banking Info`
+  String get buy_bitcoin_buyOptions_modal_bankingInfo {
+    return Intl.message(
+      'Banking Info',
+      name: 'buy_bitcoin_buyOptions_modal_bankingInfo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email`
+  String get buy_bitcoin_buyOptions_modal_email {
+    return Intl.message(
+      'Email',
+      name: 'buy_bitcoin_buyOptions_modal_email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Identification`
+  String get buy_bitcoin_buyOptions_modal_identification {
+    return Intl.message(
+      'Identification',
+      name: 'buy_bitcoin_buyOptions_modal_identification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Powered by `
+  String get buy_bitcoin_buyOptions_modal_poweredBy {
+    return Intl.message(
+      'Powered by ',
+      name: 'buy_bitcoin_buyOptions_modal_poweredBy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check out these other ways to purchase Bitcoin.`
+  String get buy_bitcoin_buyOptions_notSupported_subheading {
+    return Intl.message(
+      'Check out these other ways to purchase Bitcoin.',
+      name: 'buy_bitcoin_buyOptions_notSupported_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Most trades require no info sharing, but your trade partner may learn your banking info. This info is never shared with Foundation.`
+  String get buy_bitcoin_buyOptions_peerToPeer_modal_subheading {
+    return Intl.message(
+      'Most trades require no info sharing, but your trade partner may learn your banking info. This info is never shared with Foundation.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `AgoraDesk`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk {
+    return Intl.message(
+      'AgoraDesk',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-custodial, peer-to-peer Bitcoin purchases.`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk_subheading {
+    return Intl.message(
+      'Non-custodial, peer-to-peer Bitcoin purchases.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bisq`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_bisq {
+    return Intl.message(
+      'Bisq',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_bisq',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-custodial, peer-to-peer Bitcoin purchases.`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_bisq_subheading {
+    return Intl.message(
+      'Non-custodial, peer-to-peer Bitcoin purchases.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_bisq_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hodl Hodl`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl {
+    return Intl.message(
+      'Hodl Hodl',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-custodial, peer-to-peer Bitcoin purchases.`
+  String
+  get buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl_subheading {
+    return Intl.message(
+      'Non-custodial, peer-to-peer Bitcoin purchases.',
+      name:
+          'buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select an option`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_heading {
+    return Intl.message(
+      'Select an option',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Peach`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_peach {
+    return Intl.message(
+      'Peach',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_peach',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-custodial, peer-to-peer Bitcoin purchases.`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_peach_subheading {
+    return Intl.message(
+      'Non-custodial, peer-to-peer Bitcoin purchases.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_peach_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Robosats`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_robosats {
+    return Intl.message(
+      'Robosats',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_robosats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Non-custodial, Lightning native, peer-to-peer Bitcoin purchases.`
+  String get buy_bitcoin_buyOptions_peerToPeer_options_robosats_subheading {
+    return Intl.message(
+      'Non-custodial, Lightning native, peer-to-peer Bitcoin purchases.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_options_robosats_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy Bitcoin outside of Envoy, without middlemen. Requires more steps, but can be more private.`
+  String get buy_bitcoin_buyOptions_peerToPeer_subheading {
+    return Intl.message(
+      'Buy Bitcoin outside of Envoy, without middlemen. Requires more steps, but can be more private.',
+      name: 'buy_bitcoin_buyOptions_peerToPeer_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Different vendors will require varying amounts of personal information. This info is never shared with Foundation.`
+  String get buy_bitcoin_buyOptions_vouchers_modal_subheading {
+    return Intl.message(
+      'Different vendors will require varying amounts of personal information. This info is never shared with Foundation.',
+      name: 'buy_bitcoin_buyOptions_vouchers_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase Bitcoin vouchers online or in person. Redeem using the scanner inside any account.`
+  String get buy_bitcoin_buyOptions_vouchers_subheading {
+    return Intl.message(
+      'Purchase Bitcoin vouchers online or in person. Redeem using the scanner inside any account.',
+      name: 'buy_bitcoin_buyOptions_vouchers_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your Region`
+  String get buy_bitcoin_defineLocation_heading {
+    return Intl.message(
+      'Your Region',
+      name: 'buy_bitcoin_defineLocation_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select your region so Envoy can display the purchase options available to you.  This info will never leave Envoy.`
+  String get buy_bitcoin_defineLocation_subheading {
+    return Intl.message(
+      'Select your region so Envoy can display the purchase options available to you.  This info will never leave Envoy.',
+      name: 'buy_bitcoin_defineLocation_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EDIT REGION`
+  String get buy_bitcoin_details_menu_editRegion {
+    return Intl.message(
+      'EDIT REGION',
+      name: 'buy_bitcoin_details_menu_editRegion',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel Buying Process`
+  String get buy_bitcoin_exit_modal_heading {
+    return Intl.message(
+      'Cancel Buying Process',
+      name: 'buy_bitcoin_exit_modal_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are about to cancel the buying process. Are you sure?`
+  String get buy_bitcoin_exit_modal_subheading {
+    return Intl.message(
+      'You are about to cancel the buying process. Are you sure?',
+      name: 'buy_bitcoin_exit_modal_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load map`
+  String get buy_bitcoin_mapLoadingError_header {
+    return Intl.message(
+      'Couldn\'t load map',
+      name: 'buy_bitcoin_mapLoadingError_header',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Envoy is currently unable to load map data. Check your connection or try again later.`
+  String get buy_bitcoin_mapLoadingError_subheader {
+    return Intl.message(
+      'Envoy is currently unable to load map data. Check your connection or try again later.',
+      name: 'buy_bitcoin_mapLoadingError_subheader',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase Complete`
+  String get buy_bitcoin_purchaseComplete_heading {
+    return Intl.message(
+      'Purchase Complete',
+      name: 'buy_bitcoin_purchaseComplete_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Finalization may take some time depending on payment method and network congestion.`
+  String get buy_bitcoin_purchaseComplete_subheading {
+    return Intl.message(
+      'Finalization may take some time depending on payment method and network congestion.',
+      name: 'buy_bitcoin_purchaseComplete_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please contact Ramp for support.`
+  String get buy_bitcoin_purchaseError_contactRamp {
+    return Intl.message(
+      'Please contact Ramp for support.',
+      name: 'buy_bitcoin_purchaseError_contactRamp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please contact Stripe for support.`
+  String get buy_bitcoin_purchaseError_contactStripe {
+    return Intl.message(
+      'Please contact Stripe for support.',
+      name: 'buy_bitcoin_purchaseError_contactStripe',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something Went Wrong`
+  String get buy_bitcoin_purchaseError_heading {
+    return Intl.message(
+      'Something Went Wrong',
+      name: 'buy_bitcoin_purchaseError_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Purchase ID:`
+  String get buy_bitcoin_purchaseError_purchaseID {
+    return Intl.message(
+      'Purchase ID:',
+      name: 'buy_bitcoin_purchaseError_purchaseID',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select State`
+  String get buy_defineLocation_selectState {
+    return Intl.message(
+      'Select State',
+      name: 'buy_defineLocation_selectState',
+      desc: '',
+      args: [],
     );
   }
 
@@ -2076,6 +2593,26 @@ class S {
     );
   }
 
+  /// `Stripe Fees`
+  String get coindetails_overlay_stripeFee {
+    return Intl.message(
+      'Stripe Fees',
+      name: 'coindetails_overlay_stripeFee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stripe ID`
+  String get coindetails_overlay_stripeID {
+    return Intl.message(
+      'Stripe ID',
+      name: 'coindetails_overlay_stripeID',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Tag`
   String get coindetails_overlay_tag {
     return Intl.message(
@@ -2451,6 +2988,16 @@ class S {
     return Intl.message(
       'Contact Ramp for support',
       name: 'contactRampForSupport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact Stripe for support`
+  String get contactStripeForSupport {
+    return Intl.message(
+      'Contact Stripe for support',
+      name: 'contactStripeForSupport',
       desc: '',
       args: [],
     );
@@ -3056,6 +3603,16 @@ class S {
     );
   }
 
+  /// `Yes! From v1.7.0 you can now purchase Bitcoin within Envoy and have it automatically deposited to your mobile account, or any connected Passport accounts. Just click on the buy button from the main Accounts screen.`
+  String get envoy_faq_answer_24 {
+    return Intl.message(
+      'Yes! From v1.7.0 you can now purchase Bitcoin within Envoy and have it automatically deposited to your mobile account, or any connected Passport accounts. Just click on the buy button from the main Accounts screen.',
+      name: 'envoy_faq_answer_24',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Envoy is a simple Bitcoin wallet with powerful account management and privacy features, including Magic Backups.Use Envoy alongside your Passport hardware wallet for setup, firmware updates, and more.`
   String get envoy_faq_answer_3 {
     return Intl.message(
@@ -3321,6 +3878,16 @@ class S {
     return Intl.message(
       'Does Envoy allow custom miner fee selection?',
       name: 'envoy_faq_question_23',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can I buy Bitcoin in Envoy?`
+  String get envoy_faq_question_24 {
+    return Intl.message(
+      'Can I buy Bitcoin in Envoy?',
+      name: 'envoy_faq_question_24',
       desc: '',
       args: [],
     );
@@ -3811,6 +4378,26 @@ class S {
     return Intl.message(
       'This security check will ensure your Passport has not been tampered with during shipping.',
       name: 'envoy_scv_intro_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unable to Connect`
+  String get envoy_scv_result_error_heading {
+    return Intl.message(
+      'Unable to Connect',
+      name: 'envoy_scv_result_error_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Envoy couldn't reach the security check server. Check your connection and try again.`
+  String get envoy_scv_result_error_subheading {
+    return Intl.message(
+      'Envoy couldn\'t reach the security check server. Check your connection and try again.',
+      name: 'envoy_scv_result_error_subheading',
       desc: '',
       args: [],
     );
@@ -4836,6 +5423,16 @@ class S {
     );
   }
 
+  /// `Buy Bitcoin`
+  String get header_buyBitcoin {
+    return Intl.message(
+      'Buy Bitcoin',
+      name: 'header_buyBitcoin',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `CHOOSE ACCOUNT`
   String get header_chooseAccount {
     return Intl.message(
@@ -4868,7 +5465,7 @@ class S {
 
   /// `Tap any of the above cards to receive Bitcoin.`
   String
-      get hot_wallet_accounts_creation_done_text_explainer_more_than_1_accnt {
+  get hot_wallet_accounts_creation_done_text_explainer_more_than_1_accnt {
     return Intl.message(
       'Tap any of the above cards to receive Bitcoin.',
       name:
@@ -5800,7 +6397,7 @@ class S {
 
   /// `Envoy is unable to verify your seed. Please confirm that you correctly recorded your seed and try again.`
   String
-      get manual_setup_generate_seed_verify_seed_quiz_fail_warning_modal_subheading {
+  get manual_setup_generate_seed_verify_seed_quiz_fail_warning_modal_subheading {
     return Intl.message(
       'Envoy is unable to verify your seed. Please confirm that you correctly recorded your seed and try again.',
       name:
@@ -6092,7 +6689,7 @@ class S {
 
   /// `If you continue without a backup file, your wallet settings, additional accounts, Tags and Notes will not be restored.`
   String
-      get manual_setup_recovery_import_backup_modal_fail_connectivity_subheading {
+  get manual_setup_recovery_import_backup_modal_fail_connectivity_subheading {
     return Intl.message(
       'If you continue without a backup file, your wallet settings, additional accounts, Tags and Notes will not be restored.',
       name:
@@ -6154,7 +6751,7 @@ class S {
 
   /// `Carefully re-type your passphrase so Envoy can open your Envoy Backup File.`
   String
-      get manual_setup_recovery_import_backup_re_enter_passphrase_subheading {
+  get manual_setup_recovery_import_backup_re_enter_passphrase_subheading {
     return Intl.message(
       'Carefully re-type your passphrase so Envoy can open your Envoy Backup File.',
       name:
@@ -6246,7 +6843,7 @@ class S {
 
   /// `Passphrases are case and space sensitive. Enter with care.`
   String
-      get manual_setup_verify_seed_12_words_enter_passphrase_modal_subheading {
+  get manual_setup_verify_seed_12_words_enter_passphrase_modal_subheading {
     return Intl.message(
       'Passphrases are case and space sensitive. Enter with care.',
       name:
@@ -6258,7 +6855,7 @@ class S {
 
   /// `[[Passphrases]] are an advanced feature.`
   String
-      get manual_setup_verify_seed_12_words_passphrase_warning_modal_heading_2 {
+  get manual_setup_verify_seed_12_words_passphrase_warning_modal_heading_2 {
     return Intl.message(
       '[[Passphrases]] are an advanced feature.',
       name:
@@ -6270,7 +6867,7 @@ class S {
 
   /// `If you do not understand the implications of using one, close this box and continue without one.\n\nFoundation has no way to recover a lost or incorrect passphrase.`
   String
-      get manual_setup_verify_seed_12_words_passphrase_warning_modal_subheading {
+  get manual_setup_verify_seed_12_words_passphrase_warning_modal_subheading {
     return Intl.message(
       'If you do not understand the implications of using one, close this box and continue without one.\n\nFoundation has no way to recover a lost or incorrect passphrase.',
       name:
@@ -6292,7 +6889,7 @@ class S {
 
   /// `Please carefully re-enter your passphrase.`
   String
-      get manual_setup_verify_seed_12_words_verify_passphrase_modal_subheading {
+  get manual_setup_verify_seed_12_words_verify_passphrase_modal_subheading {
     return Intl.message(
       'Please carefully re-enter your passphrase.',
       name:
@@ -6454,7 +7051,7 @@ class S {
 
   /// `Pending Android Auto Backup (once daily)`
   String
-      get manual_toggle_on_seed_not_backedup_pending_android_seed_pending_backup {
+  get manual_toggle_on_seed_not_backedup_pending_android_seed_pending_backup {
     return Intl.message(
       'Pending Android Auto Backup (once daily)',
       name:
@@ -6466,7 +7063,7 @@ class S {
 
   /// `Pending backup to iCloud Keychain`
   String
-      get manual_toggle_on_seed_not_backedup_pending_iOS_seed_pending_backup {
+  get manual_toggle_on_seed_not_backedup_pending_iOS_seed_pending_backup {
     return Intl.message(
       'Pending backup to iCloud Keychain',
       name:
@@ -8406,6 +9003,26 @@ class S {
     );
   }
 
+  /// `Transactions Removed`
+  String get replaceByFee_modal_deletedInactiveTX_stripe_heading {
+    return Intl.message(
+      'Transactions Removed',
+      name: 'replaceByFee_modal_deletedInactiveTX_stripe_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incomplete purchases with the following Stripe IDs were removed from activity after 5 days.`
+  String get replaceByFee_modal_deletedInactiveTX_stripe_subheading {
+    return Intl.message(
+      'Incomplete purchases with the following Stripe IDs were removed from activity after 5 days.',
+      name: 'replaceByFee_modal_deletedInactiveTX_stripe_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `New Transaction Fee `
   String get replaceByFee_newFee_modal_heading {
     return Intl.message(
@@ -8441,6 +9058,26 @@ class S {
     return Intl.message(
       'Incomplete purchases will be automatically removed after 5 days',
       name: 'replaceByFee_ramp_incompleteTransactionAutodeleteWarning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Unable to apply this coin selection.`
+  String get replaceByFee_toastCoinSelection_failed {
+    return Intl.message(
+      'Unable to apply this coin selection.',
+      name: 'replaceByFee_toastCoinSelection_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error: Transaction Confirmed.`
+  String get replaceByFee_toastError_TxConfirmed {
+    return Intl.message(
+      'Error: Transaction Confirmed.',
+      name: 'replaceByFee_toastError_TxConfirmed',
       desc: '',
       args: [],
     );
@@ -9535,7 +10172,7 @@ class S {
 
   /// `Please ensure sure the connected node is able to broadcast transactions containing  sub-sat fee rates.`
   String
-      get stalls_before_sending_tx_scanning_broadcasting_fail_subsat_subheading {
+  get stalls_before_sending_tx_scanning_broadcasting_fail_subsat_subheading {
     return Intl.message(
       'Please ensure sure the connected node is able to broadcast transactions containing  sub-sat fee rates.',
       name:
@@ -9580,6 +10217,26 @@ class S {
     return Intl.message(
       'This might take a few seconds',
       name: 'stalls_before_sending_tx_scanning_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stripe Purchase`
+  String get stripe_note {
+    return Intl.message(
+      'Stripe Purchase',
+      name: 'stripe_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pending Stripe Purchase`
+  String get stripe_pendingVoucher {
+    return Intl.message(
+      'Pending Stripe Purchase',
+      name: 'stripe_pendingVoucher',
       desc: '',
       args: [],
     );
@@ -9875,6 +10532,16 @@ class S {
     );
   }
 
+  /// `Unable to load video`
+  String get video_unableToLoad {
+    return Intl.message(
+      'Unable to load video',
+      name: 'video_unableToLoad',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Envoy securely and automatically backs up your mobile wallet seed with [[Android Auto Backup]].\n\nYour seed is always end-to-end encrypted and is never visible to Google.`
   String get wallet_security_modal_1_4_android_subheading {
     return Intl.message(
@@ -10074,6 +10741,7 @@ class AppLocalizationDelegate extends LocalizationsDelegate<S> {
       Locale.fromSubtags(languageCode: 'en'),
       Locale.fromSubtags(languageCode: 'ca'),
       Locale.fromSubtags(languageCode: 'es'),
+      Locale.fromSubtags(languageCode: 'fr'),
       Locale.fromSubtags(languageCode: 'ko-KR'),
       Locale.fromSubtags(languageCode: 'pt'),
     ];
