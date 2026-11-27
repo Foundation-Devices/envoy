@@ -4,20 +4,68 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
   workflow_dispatch:
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   NIX_CONFIG: access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
+  verify-build-bump:
+    if: >-
+      (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/bot/bump-build-number' &&
+        github.actor == 'github-actions[bot]') ||
+      (github.event_name == 'pull_request' && !github.event.pull_request.draft &&
+        github.head_ref == 'bot/bump-build-number' && github.base_ref == 'main' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login == 'github-actions[bot]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version-only: ${{ steps.verify.outputs.version-only }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify the build-number increment
+        id: verify
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          base=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$head" --jq '.merge_base_commit.sha')
+          if [[ "$(git rev-list --parents -1 HEAD)" == "$head $base" &&
+                "$(git diff --numstat "$base" HEAD)" == $'1\t1\tpubspec.yaml' &&
+                -z "$(git diff --summary "$base" HEAD)" ]] &&
+             git show "$base:pubspec.yaml" | \
+               perl -pe 's/^(version:\s+\d+\.\d+\.\d+\+)(\d{1,9})$/$1.($2+1)/e' | \
+               cmp -s - pubspec.yaml; then
+            echo 'version-only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'The commit is not a build-number-only increment. Running full CI.'
+          fi
+
   nix-check:
+    needs: verify-build-bump
+    # A skipped nix-check still satisfies the required check for a verified bump.
+    if: >-
+      !cancelled() &&
+      (github.event_name != 'pull_request' || github.event.pull_request.draft == false) &&
+      !(needs.verify-build-bump.result == 'success' &&
+        needs.verify-build-bump.outputs.version-only == 'true')
     runs-on: [ self-hosted, Linux, X64 ]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Check if Nix is installed
         id: check-nix
@@ -39,23 +87,17 @@ jobs:
 
       - name: Setup Nix
         if: steps.check-nix.outputs.installed == 'false'
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
-#      - uses: actions/cache@v4
-#        id: cache-cargo
-#        with:
-#          path: |
-#            ~/.cargo/registry/index/
-#            ~/.cargo/registry/cache/
-#            ~/.cargo/git/db/
-#            target/
-#          key: ${{ github.workflow }}-cache-${{ hashFiles('rust-toolchain.toml') }}-${{ hashFiles('Cargo.lock') }}
-#          restore-keys: |
-#            ${{ github.workflow }}-cache-${{ hashFiles('rust-toolchain.toml') }}
-#        name: Cache cargo registry and target
-
-#      - run: mkdir -p ~/.cargo/registry ~/.cargo/git
-#        name: Make sure cache directories exist
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            target/
+            .dart_tool/hooks_runner/shared/
+          key: ${{ runner.os }}-cargo-native-assets-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'pubspec.lock', 'packages/*/rust/Cargo.toml', 'packages/*/rust/rust-toolchain.toml', 'packages/*/hook/build.dart') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-native-assets-
+        name: Cache Rust and Native Assets outputs
 
       - name: Debug - Check user and Nix daemon
         run: |
@@ -91,13 +133,16 @@ jobs:
         name: Analyze HTTP Tor package
         working-directory: packages/http_tor
 
-      - run: nix develop --command cargo fmt --all --check
+      - run: |
+          nix develop --command cargo fmt --all --check
+          nix develop --command cargo fmt --manifest-path packages/qlv2/rust/Cargo.toml --all --check
         name: Check Rust formatting
 
       - run: |
           nix develop --command bash -c '
             git config --global url."https://${GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/";
             cargo build
+            cargo build --manifest-path packages/qlv2/rust/Cargo.toml
           '
         name: Build Rust libs
 
@@ -108,11 +153,15 @@ jobs:
         name: Run HTTP Tor Dart tests
         working-directory: packages/http_tor
 
-      - run: nix develop --command cargo clippy -- -Dwarnings -A clippy::missing_safety_doc
+      - run: |
+          nix develop --command cargo clippy -- -Dwarnings -A clippy::missing_safety_doc
+          nix develop --command cargo clippy --manifest-path packages/qlv2/rust/Cargo.toml -- -Dwarnings -A clippy::missing_safety_doc
         name: Run Clippy
 
-      - run: nix develop --command cargo test
+      - run: |
+          nix develop --command cargo test
+          nix develop --command cargo test --manifest-path packages/qlv2/rust/Cargo.toml
         name: Run Rust tests
 
-      - run: nix develop --command flutter build apk --profile --target-platform android-arm64 --no-pub
+      - run: nix develop --command flutter build apk --debug --target-platform android-arm64 --no-pub
         name: Build Android app (Gradle and AGP)

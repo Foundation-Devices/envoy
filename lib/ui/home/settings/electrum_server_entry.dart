@@ -87,11 +87,9 @@ class _ElectrumStatusCache {
       confirmCertificate: () async => throw const _CertificateConsentRequired(),
     );
     _entries[key] = (result: result, expiresAt: null);
-    void complete({bool requiresConsent = false}) {
+    void complete(bool succeeded) {
       if (_entries[key]?.result != result) return;
-      if (requiresConsent ||
-          !isCurrent() ||
-          key != _statusKey(address, viaTor)) {
+      if (!succeeded || !isCurrent() || key != _statusKey(address, viaTor)) {
         _entries.remove(key);
       } else {
         _entries[key] = (
@@ -102,9 +100,8 @@ class _ElectrumStatusCache {
     }
 
     unawaited(result.then<void>(
-      (_) => complete(),
-      onError: (Object error) =>
-          complete(requiresConsent: error is _CertificateConsentRequired),
+      (features) => complete(features != null),
+      onError: (Object error) => complete(false),
     ));
     return result;
   }
