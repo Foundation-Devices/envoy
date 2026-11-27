@@ -76,4 +76,70 @@ void main() {
       });
     }
   });
+
+  group('migrateCertificateExceptions', () {
+    const implicit = 'ssl://electrum.bitaroo.net:50002';
+    const accepted = 'ssl://node.example.com:50002';
+
+    for (final (name, json, keep, expected) in [
+      (
+        'drops the implicit exception from the old key',
+        {
+          'skipCertValidationServers': [implicit, accepted]
+        },
+        <String>[],
+        [accepted],
+      ),
+      (
+        'drops it in another spelling',
+        {
+          'skipCertValidationServers': ['Electrum.Bitaroo.net:50002']
+        },
+        <String>[],
+        <String>[],
+      ),
+      (
+        'leaves an accepted implicit exception under the new key',
+        {
+          'skipCertValidationServers': [implicit],
+          certificateExceptionsKey: [implicit],
+        },
+        <String>[],
+        [implicit],
+      ),
+      (
+        'keeps exceptions accepted before a restore',
+        {
+          'skipCertValidationServers': [implicit, accepted]
+        },
+        [implicit],
+        [accepted, implicit],
+      ),
+      ('no saved exceptions', <String, dynamic>{}, <String>[], <String>[]),
+      (
+        'malformed old value',
+        {'skipCertValidationServers': 'not a list'},
+        <String>[],
+        <String>[],
+      ),
+      (
+        'skips non-string entries',
+        {
+          'skipCertValidationServers': [accepted, 1, null],
+        },
+        <String>[],
+        [accepted],
+      ),
+    ]) {
+      test(name, () {
+        final saved = Map<String, dynamic>.of(json);
+        migrateCertificateExceptions(
+          saved,
+          implicitException: implicit,
+          keep: keep,
+        );
+        expect(saved[certificateExceptionsKey], expected);
+      });
+    }
+  });
 }

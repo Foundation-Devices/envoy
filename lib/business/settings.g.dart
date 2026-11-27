@@ -16,10 +16,10 @@ Settings _$SettingsFromJson(Map<String, dynamic> json) => Settings()
       json['usingDefaultElectrumServer'] as bool? ?? true
   ..subSatFeeEnabled = json['subSatFeeEnabled'] as bool? ?? false
   ..skipCertValidationServers =
-      (json['skipCertValidationServers'] as List<dynamic>?)
+      (json['certificateExceptions'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
-          ['ssl://electrum.bitaroo.net:50002']
+          []
   ..personalElectrumAddress = json['personalElectrumAddress'] as String? ?? ''
   ..usingTor = json['usingTor'] as bool
   ..syncToCloudSetting = json['syncToCloudSetting'] as bool? ?? true
@@ -43,7 +43,7 @@ Map<String, dynamic> _$SettingsToJson(Settings instance) => <String, dynamic>{
       'selectedElectrumAddress': instance.selectedElectrumAddress,
       'usingDefaultElectrumServer': instance.usingDefaultElectrumServer,
       'subSatFeeEnabled': instance.subSatFeeEnabled,
-      'skipCertValidationServers': instance.skipCertValidationServers,
+      'certificateExceptions': instance.skipCertValidationServers,
       'personalElectrumAddress': instance.personalElectrumAddress,
       'usingTor': instance.usingTor,
       'syncToCloudSetting': instance.syncToCloudSetting,

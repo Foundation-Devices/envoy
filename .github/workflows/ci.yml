@@ -163,5 +163,5 @@ jobs:
           nix develop --command cargo test --manifest-path packages/qlv2/rust/Cargo.toml
         name: Run Rust tests
 
-      - run: nix develop --command flutter build apk --debug --target-platform android-arm64
+      - run: nix develop --command flutter build apk --debug --target-platform android-arm64 --no-pub
         name: Build Android app (Gradle and AGP)

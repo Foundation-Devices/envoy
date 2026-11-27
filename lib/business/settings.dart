@@ -226,8 +226,10 @@ class Settings extends ChangeNotifier {
     store();
   }
 
-  void useDefaultElectrumServer(bool enabled) {
-    currentDefaultServer = selectRandomServerFrom(defaultServers);
+  void useDefaultElectrumServer(bool enabled, {bool rotateServer = true}) {
+    if (rotateServer) {
+      currentDefaultServer = selectRandomServerFrom(defaultServers);
+    }
     usingDefaultElectrumServer = enabled;
     notifyListeners();
     store();
@@ -237,25 +239,45 @@ class Settings extends ChangeNotifier {
     return !usingDefaultElectrumServer;
   }
 
-  @JsonKey(defaultValue: ["ssl://electrum.bitaroo.net:50002"])
-  List<String> skipCertValidationServers = [PublicServer.bitaroo.address];
+  final _electrumNodeChecks = <bool Function()>{};
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  bool get electrumNodeCheckInProgress =>
+      _electrumNodeChecks.any((isCurrent) => isCurrent());
+
+  Future<T> duringElectrumNodeCheck<T>(
+    bool Function() isCurrent,
+    Future<T> Function() check,
+  ) async {
+    _electrumNodeChecks.add(isCurrent);
+    try {
+      return await check();
+    } finally {
+      _electrumNodeChecks.remove(isCurrent);
+    }
+  }
+
+  // A new key, so restore() can tell settings saved before the Bitaroo fix.
+  @JsonKey(name: certificateExceptionsKey, defaultValue: [])
+  List<String> skipCertValidationServers = [];
+
+  bool hasCertificateException(String server) {
+    return hasElectrumCertificateException(
+      server: server,
+      exceptions: skipCertValidationServers,
+    );
+  }
 
   bool validateDomain(String server, {required bool viaTor}) {
     return shouldValidateElectrumCertificate(
       server: server,
       viaTor: viaTor,
-      hasCertificateException: hasElectrumCertificateException(
-        server: server,
-        exceptions: skipCertValidationServers,
-      ),
+      hasCertificateException: hasCertificateException(server),
     );
   }
 
   void addSkipCertValidation(String server) {
-    if (!hasElectrumCertificateException(
-      server: server,
-      exceptions: skipCertValidationServers,
-    )) {
+    if (!hasCertificateException(server)) {
       skipCertValidationServers.add(
         normalizeElectrumCertificateServer(server),
       );
@@ -609,15 +631,23 @@ class Settings extends ChangeNotifier {
         json["usingDefaultElectrumServer"] = true;
       }
 
-      if (fromBackup) {
-        if (Settings().nodeChangedInAdvanced ||
-            Settings().torChangedInAdvanced) {
-          json["usingTor"] = Settings().usingTor;
-          json["usingDefaultElectrumServer"] =
-              Settings().usingDefaultElectrumServer;
-          json["selectedElectrumAddress"] = Settings().selectedElectrumAddress;
-          json["personalElectrumAddress"] = Settings().personalElectrumAddress;
-        }
+      final keepCurrentNode = fromBackup &&
+          (Settings().nodeChangedInAdvanced || Settings().torChangedInAdvanced);
+
+      // Older versions exempted Bitaroo without asking. A node kept from
+      // Advanced settings keeps the exception the user accepted for it.
+      migrateCertificateExceptions(
+        json,
+        implicitException: PublicServer.bitaroo.address,
+        keep: keepCurrentNode ? Settings().skipCertValidationServers : const [],
+      );
+
+      if (keepCurrentNode) {
+        json["usingTor"] = Settings().usingTor;
+        json["usingDefaultElectrumServer"] =
+            Settings().usingDefaultElectrumServer;
+        json["selectedElectrumAddress"] = Settings().selectedElectrumAddress;
+        json["personalElectrumAddress"] = Settings().personalElectrumAddress;
       }
       Settings.fromJson(json);
     }

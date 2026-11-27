@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import 'package:envoy/business/connectivity_manager.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/background.dart';
@@ -42,7 +41,6 @@ class _AdvancedSettingsOptionsState
     extends ConsumerState<AdvancedSettingsOptions> {
   final ScrollController _scrollController = ScrollController();
   bool _betterPerformance = !Settings().torEnabled();
-  bool _showPersonalNodeTextField = getInitialElectrumDropdownIndex() == 1;
   bool _showPersonalExplorerTextField = !Settings().usingDefaultBlockExplorer;
 
   @override
@@ -323,62 +321,7 @@ class _AdvancedSettingsOptionsState
                                     icon: EnvoyIcons.node,
                                   ),
                                   const SizedBox(height: EnvoySpacing.medium2),
-                                  Material(
-                                    color: Colors.transparent,
-                                    child: EnvoyDropdown(
-                                      openAbove: true,
-                                      initialIndex:
-                                          getInitialElectrumDropdownIndex(),
-                                      options: [
-                                        EnvoyDropdownOption(
-                                          label: S()
-                                              .privacy_node_nodeType_foundation,
-                                          value: "foundation",
-                                        ),
-                                        EnvoyDropdownOption(
-                                          label: S()
-                                              .privacy_node_nodeType_personal,
-                                          value: "personalNode",
-                                        ),
-                                        EnvoyDropdownOption(
-                                          label: S()
-                                              .privacy_node_nodeType_publicServers,
-                                          value: "break",
-                                          type: EnvoyDropdownOptionType
-                                              .sectionBreak,
-                                        ),
-                                        EnvoyDropdownOption(
-                                          label: PublicServer.blockstream.label,
-                                          value: "blockStream",
-                                        ),
-                                        EnvoyDropdownOption(
-                                          label: PublicServer.diyNodes.label,
-                                          value: "diyNodes",
-                                        ),
-                                        EnvoyDropdownOption(
-                                          label: PublicServer.bitaroo.label,
-                                          value: "bitaroo",
-                                        ),
-                                      ],
-                                      onOptionChanged: (selectedOption) {
-                                        if (selectedOption != null) {
-                                          _handleDropdownChange(selectedOption);
-                                        }
-                                      },
-                                    ),
-                                  ),
-                                  if (_showPersonalNodeTextField)
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        top: EnvoySpacing.medium1,
-                                      ),
-                                      child: SingleChildScrollView(
-                                        child: ElectrumServerEntry(
-                                          s.getPersonalElectrumAddress,
-                                          s.setPersonalElectrumAddress,
-                                        ),
-                                      ),
-                                    ),
+                                  const ElectrumNodeSelector(advanced: true),
                                   buildDivider(),
                                   SettingsHeader(
                                     title: S().privacy_explorer_title,
@@ -477,43 +420,6 @@ class _AdvancedSettingsOptionsState
         _showPersonalExplorerTextField = true;
       });
       Settings().setUsingDefaultBlockExplorer(false);
-      return;
-    }
-  }
-
-  Future<void> _handleDropdownChange(EnvoyDropdownOption newOption) async {
-    setState(() {
-      _showPersonalNodeTextField = newOption.value == "personalNode";
-    });
-
-    if (newOption.value == "break") {
-      return;
-    }
-
-    Settings().nodeChangedInAdvanced = true;
-    if (newOption.value == "foundation") {
-      Settings().useDefaultElectrumServer(true);
-      return;
-    }
-    if (newOption.value == "personalNode") {
-      Settings().useDefaultElectrumServer(false);
-
-      final personalNode = Settings().getPersonalElectrumAddress();
-      if (personalNode.isNotEmpty) {
-        Settings().setCustomElectrumAddress(personalNode);
-      }
-      return;
-    }
-    if (newOption.value == "blockStream") {
-      Settings().setCustomElectrumAddress(PublicServer.blockstream.address);
-      return;
-    }
-    if (newOption.value == "diyNodes") {
-      Settings().setCustomElectrumAddress(PublicServer.diyNodes.address);
-      return;
-    }
-    if (newOption.value == "bitaroo") {
-      Settings().setCustomElectrumAddress(PublicServer.bitaroo.address);
       return;
     }
   }

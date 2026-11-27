@@ -21,6 +21,7 @@ class EnvoyTextField extends StatefulWidget {
     this.errorText,
     this.isError = false,
     this.isLoading,
+    this.readOnly = false,
     required this.controller,
     this.infoContent,
   });
@@ -34,6 +35,7 @@ class EnvoyTextField extends StatefulWidget {
   final void Function(String) onChanged;
   final bool isError;
   final bool? isLoading;
+  final bool readOnly;
   final TextEditingController controller;
   final String? infoContent;
 
@@ -90,7 +92,9 @@ class _EnvoyTextFieldState extends State<EnvoyTextField> {
                   onChanged: (text) {
                     widget.onChanged(text);
                   },
-                  onEditingComplete: widget.onEditingComplete,
+                  onEditingComplete:
+                      widget.readOnly ? null : widget.onEditingComplete,
+                  readOnly: widget.readOnly,
                   style: EnvoyTypography.body,
                   controller: widget.controller,
                   focusNode: _focus,
@@ -138,26 +142,29 @@ class _EnvoyTextFieldState extends State<EnvoyTextField> {
                       padding:
                           const EdgeInsets.only(left: EnvoySpacing.medium1),
                       child: GestureDetector(
+                        onTap: widget.readOnly ? null : widget.onQrScan,
                         child: const EnvoyIcon(EnvoyIcons.scan),
-                        onTap: () {
-                          widget.onQrScan!();
-                        },
                       ),
                     ),
                     Padding(
                       padding:
                           const EdgeInsets.only(left: EnvoySpacing.medium1),
                       child: GestureDetector(
+                        onTap: widget.readOnly
+                            ? null
+                            : () async {
+                                final cdata = await Clipboard.getData(
+                                  Clipboard.kTextPlain,
+                                );
+                                final text = cdata?.text;
+                                if (mounted &&
+                                    !widget.readOnly &&
+                                    text != null) {
+                                  widget.controller.text = text;
+                                  widget.onChanged(text);
+                                }
+                              },
                         child: const EnvoyIcon(EnvoyIcons.clipboard),
-                        onTap: () async {
-                          final cdata =
-                              await Clipboard.getData(Clipboard.kTextPlain);
-                          final text = cdata?.text;
-                          if (text != null) {
-                            widget.controller.text = text;
-                            widget.onChanged(text);
-                          }
-                        },
                       ),
                     ),
                   ],
@@ -186,7 +193,10 @@ class _EnvoyTextFieldState extends State<EnvoyTextField> {
               ),
             if (widget.infoContent != null)
               Padding(
-                padding: const EdgeInsets.only(top: EnvoySpacing.xs),
+                padding: const EdgeInsetsDirectional.only(
+                  top: EnvoySpacing.xs,
+                  start: EnvoySpacing.medium1,
+                ),
                 child: Text(
                   widget.infoContent!,
                   style: EnvoyTypography.info.copyWith(
