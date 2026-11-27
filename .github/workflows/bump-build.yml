@@ -26,6 +26,8 @@ jobs:
       !github.event.deleted &&
       !startsWith(github.event.head_commit.message, 'chore: bump build number')
     runs-on: ubuntu-latest
+    outputs:
+      bumped_sha: ${{ steps.bumped-commit.outputs.sha }}
     permissions:
       contents: write
       # Main only: open the bump PR and start its CI.
@@ -43,7 +45,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           # The branch tip, not the pushed commit: one run covers every merge
           # that landed while it was queued.
@@ -115,3 +117,15 @@ jobs:
           done
           echo "::error::could not push the build-number bump to ${BRANCH}"
           exit 1
+
+      - name: Export the bumped commit
+        id: bumped-commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  android-build:
+    name: Android build
+    needs: bump-version
+    uses: ./.github/workflows/android-nix.yml
+    with:
+      ref: ${{ needs.bump-version.outputs.bumped_sha }}
+    secrets: inherit

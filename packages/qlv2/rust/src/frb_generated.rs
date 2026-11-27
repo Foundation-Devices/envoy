@@ -28,7 +28,6 @@
 use crate::api::btp::*;
 use crate::api::platform::*;
 use crate::api::ql_link::*;
-use crate::api::rpc::app_store::*;
 use crate::api::rpc::backup::*;
 use crate::api::rpc::benchmark::*;
 use crate::api::rpc::bitcoin::*;
@@ -54,7 +53,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1482422522;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -2034973956;
 
 // Section: executor
 
@@ -62,284 +61,6 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__rpc__app_store__InboundDownloadApp_auto_accessor_get_request_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundDownloadApp_auto_accessor_get_request",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, false,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                        _ => unreachable!(),
-                    }
-                }
-                let api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok(api_that_guard.request.clone())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundDownloadApp_auto_accessor_set_request_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundDownloadApp_auto_accessor_set_request",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
-            >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::app_store::DownloadAppParams>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, true,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
-                        _ => unreachable!(),
-                    }
-                }
-                let mut api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok({
-                    {
-                        api_that_guard.request = api_request;
-                    };
-                })?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundDownloadApp_finish_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundDownloadApp_finish",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| async move {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || async move {
-                        let mut api_that_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_that, 0, true,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => {
-                                    api_that_guard =
-                                        Some(api_that.lockable_decode_async_ref_mut().await)
-                                }
-                                _ => unreachable!(),
-                            }
-                        }
-                        let mut api_that_guard = api_that_guard.unwrap();
-                        let output_ok = crate::api::rpc::app_store::InboundDownloadApp::finish(
-                            &mut *api_that_guard,
-                        )
-                        .await?;
-                        Ok(output_ok)
-                    })()
-                    .await,
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundDownloadApp_send_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundDownloadApp_send",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
-            >>::sse_decode(&mut deserializer);
-            let api_part_header =
-                <ql_api::app_store::DownloadAppPartHeader>::sse_decode(&mut deserializer);
-            let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| async move {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || async move {
-                        let mut api_that_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_that, 0, true,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => {
-                                    api_that_guard =
-                                        Some(api_that.lockable_decode_async_ref_mut().await)
-                                }
-                                _ => unreachable!(),
-                            }
-                        }
-                        let mut api_that_guard = api_that_guard.unwrap();
-                        let output_ok = crate::api::rpc::app_store::InboundDownloadApp::send(
-                            &mut *api_that_guard,
-                            api_part_header,
-                            api_data,
-                        )
-                        .await?;
-                        Ok(output_ok)
-                    })()
-                    .await,
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundDownloadApp_start_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundDownloadApp_start",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
-            >>::sse_decode(&mut deserializer);
-            let api_header = <ql_api::app_store::DownloadAppHeader>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| async move {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || async move {
-                        let mut api_that_guard = None;
-                        let decode_indices_ =
-                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
-                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                                    &api_that, 0, true,
-                                )],
-                            );
-                        for i in decode_indices_ {
-                            match i {
-                                0 => {
-                                    api_that_guard =
-                                        Some(api_that.lockable_decode_async_ref_mut().await)
-                                }
-                                _ => unreachable!(),
-                            }
-                        }
-                        let mut api_that_guard = api_that_guard.unwrap();
-                        let output_ok = crate::api::rpc::app_store::InboundDownloadApp::start(
-                            &mut *api_that_guard,
-                            api_header,
-                        )
-                        .await?;
-                        Ok(output_ok)
-                    })()
-                    .await,
-                )
-            }
-        },
-    )
-}
 fn wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_get_request_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -411,7 +132,7 @@ fn wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_set_
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadBenchmark>,
             >>::sse_decode(&mut deserializer);
             let api_request =
-                <ql_api::debug::DownloadBenchmarkParams>::sse_decode(&mut deserializer);
+                <system_rpc::debug::DownloadBenchmarkParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -522,8 +243,6 @@ fn wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_send_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadBenchmark>,
             >>::sse_decode(&mut deserializer);
-            let api_part_header =
-                <ql_api::debug::DownloadBenchmarkPartHeader>::sse_decode(&mut deserializer);
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
@@ -548,7 +267,6 @@ fn wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_send_impl(
                         let mut api_that_guard = api_that_guard.unwrap();
                         let output_ok = crate::api::rpc::benchmark::InboundDownloadBenchmark::send(
                             &mut *api_that_guard,
-                            api_part_header,
                             api_data,
                         )
                         .await?;
@@ -586,7 +304,7 @@ fn wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_start_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadBenchmark>,
             >>::sse_decode(&mut deserializer);
             let api_header =
-                <ql_api::debug::DownloadBenchmarkHeader>::sse_decode(&mut deserializer);
+                <system_rpc::debug::DownloadBenchmarkHeader>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -692,8 +410,7 @@ fn wire__crate__api__rpc__firmware__InboundDownloadFirmware_auto_accessor_set_re
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadFirmware>,
             >>::sse_decode(&mut deserializer);
-            let api_request =
-                <ql_api::firmware::DownloadFirmwareParams>::sse_decode(&mut deserializer);
+            let api_request = <update_rpc::DownloadFirmwareParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -804,7 +521,7 @@ fn wire__crate__api__rpc__firmware__InboundDownloadFirmware_send_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadFirmware>,
             >>::sse_decode(&mut deserializer);
             let api_part_header =
-                <ql_api::firmware::DownloadFirmwarePartHeader>::sse_decode(&mut deserializer);
+                <update_rpc::DownloadFirmwarePartHeader>::sse_decode(&mut deserializer);
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
@@ -866,8 +583,7 @@ fn wire__crate__api__rpc__firmware__InboundDownloadFirmware_start_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadFirmware>,
             >>::sse_decode(&mut deserializer);
-            let api_header =
-                <ql_api::firmware::DownloadFirmwareHeader>::sse_decode(&mut deserializer);
+            let api_header = <update_rpc::DownloadFirmwareHeader>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -973,7 +689,7 @@ fn wire__crate__api__rpc__backup__InboundDownloadMagicBackup_auto_accessor_set_r
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadMagicBackup>,
             >>::sse_decode(&mut deserializer);
             let api_request =
-                <ql_api::backup::DownloadMagicBackupParams>::sse_decode(&mut deserializer);
+                <backup_rpc::DownloadMagicBackupParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -1084,7 +800,6 @@ fn wire__crate__api__rpc__backup__InboundDownloadMagicBackup_send_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadMagicBackup>,
             >>::sse_decode(&mut deserializer);
-            let api_part_header = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_data = <Vec<u8>>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
@@ -1109,7 +824,6 @@ fn wire__crate__api__rpc__backup__InboundDownloadMagicBackup_send_impl(
                         let mut api_that_guard = api_that_guard.unwrap();
                         let output_ok = crate::api::rpc::backup::InboundDownloadMagicBackup::send(
                             &mut *api_that_guard,
-                            api_part_header,
                             api_data,
                         )
                         .await?;
@@ -1146,8 +860,7 @@ fn wire__crate__api__rpc__backup__InboundDownloadMagicBackup_start_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadMagicBackup>,
             >>::sse_decode(&mut deserializer);
-            let api_header =
-                <ql_api::backup::DownloadMagicBackupHeader>::sse_decode(&mut deserializer);
+            let api_header = <backup_rpc::DownloadMagicBackupHeader>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1252,7 +965,7 @@ fn wire__crate__api__rpc__backup__InboundRequestBackupShard_auto_accessor_set_pa
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestBackupShard>,
             >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::backup::BackupShardParams>::sse_decode(&mut deserializer);
+            let api_payload = <backup_rpc::BackupShardParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -1302,7 +1015,7 @@ fn wire__crate__api__rpc__backup__InboundRequestBackupShard_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestBackupShard>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::backup::BackupShardResponse>::sse_decode(&mut deserializer);
+            let api_response = <backup_rpc::BackupShardResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1396,7 +1109,7 @@ fn wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_auto_acces
                 >,
             >>::sse_decode(&mut deserializer);
             let api_payload =
-                <ql_api::bitcoin::BroadcastTransactionParams>::sse_decode(&mut deserializer);
+                <bitcoin_rpc::BroadcastTransactionParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -1447,7 +1160,7 @@ fn wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_respond_im
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestBroadcastTransaction>::sse_decode(&mut deserializer);
             let api_response =
-                <ql_api::bitcoin::BroadcastTransactionResponse>::sse_decode(&mut deserializer);
+                <bitcoin_rpc::BroadcastTransactionResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1541,7 +1254,7 @@ fn wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_auto_acces
                 >,
             >>::sse_decode(&mut deserializer);
             let api_payload =
-                <ql_api::firmware::FirmwareUpdateCheckParams>::sse_decode(&mut deserializer);
+                <update_rpc::FirmwareUpdateCheckParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -1592,7 +1305,7 @@ fn wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_respond_im
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestCheckFirmwareUpdate>::sse_decode(&mut deserializer);
             let api_response =
-                <ql_api::firmware::FirmwareUpdateCheckResponse>::sse_decode(&mut deserializer);
+                <update_rpc::FirmwareUpdateCheckResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1608,103 +1321,6 @@ fn wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_respond_im
                     .await,
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__rpc__timezone__InboundRequestCurrentTime_auto_accessor_get_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestCurrentTime_auto_accessor_get_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestCurrentTime>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, false,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                        _ => unreachable!(),
-                    }
-                }
-                let api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok(api_that_guard.payload.clone())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__timezone__InboundRequestCurrentTime_auto_accessor_set_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestCurrentTime_auto_accessor_set_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestCurrentTime>,
-            >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, true,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
-                        _ => unreachable!(),
-                    }
-                }
-                let mut api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok({
-                    {
-                        api_that_guard.payload = api_payload;
-                    };
-                })?;
-                Ok(output_ok)
-            })())
         },
     )
 }
@@ -1731,7 +1347,8 @@ fn wire__crate__api__rpc__timezone__InboundRequestCurrentTime_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestCurrentTime>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::time::CurrentTimeResponse>::sse_decode(&mut deserializer);
+            let api_response =
+                <system_rpc::time::CurrentTimeResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1820,7 +1437,7 @@ fn wire__crate__api__rpc__benchmark__InboundRequestEcho_auto_accessor_set_payloa
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestEcho>,
             >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::debug::EchoParams>::sse_decode(&mut deserializer);
+            let api_payload = <system_rpc::debug::EchoParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -1870,7 +1487,7 @@ fn wire__crate__api__rpc__benchmark__InboundRequestEcho_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestEcho>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::debug::EchoResponse>::sse_decode(&mut deserializer);
+            let api_response = <system_rpc::debug::EchoResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -1962,8 +1579,9 @@ fn wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_auto_accessor_se
                     InboundRequestExchangeRateHistory,
                 >,
             >>::sse_decode(&mut deserializer);
-            let api_payload =
-                <ql_api::fx::ExchangeRateHistoryParams>::sse_decode(&mut deserializer);
+            let api_payload = <bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams>::sse_decode(
+                &mut deserializer,
+            );
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -2013,152 +1631,14 @@ fn wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestExchangeRateHistory>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::fx::ExchangeRateHistory>::sse_decode(&mut deserializer);
+            let api_response =
+                <bitcoin_rpc::exchange_rates::ExchangeRateHistory>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || async move {
                         let output_ok =
                             crate::api::rpc::fx::InboundRequestExchangeRateHistory::respond(
-                                api_that,
-                                api_response,
-                            )
-                            .await?;
-                        Ok(output_ok)
-                    })()
-                    .await,
-                )
-            }
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundRequestListApps_auto_accessor_get_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestListApps_auto_accessor_get_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, false,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                        _ => unreachable!(),
-                    }
-                }
-                let api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok(api_that_guard.payload.clone())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundRequestListApps_auto_accessor_set_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestListApps_auto_accessor_set_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
-            >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, true,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
-                        _ => unreachable!(),
-                    }
-                }
-                let mut api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok({
-                    {
-                        api_that_guard.payload = api_payload;
-                    };
-                })?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__app_store__InboundRequestListApps_respond_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestListApps_respond",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <InboundRequestListApps>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::app_store::ListAppsResponse>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| async move {
-                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
-                    (move || async move {
-                        let output_ok =
-                            crate::api::rpc::app_store::InboundRequestListApps::respond(
                                 api_that,
                                 api_response,
                             )
@@ -2246,7 +1726,7 @@ fn wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_auto_a
                 >,
             >>::sse_decode(&mut deserializer);
             let api_payload =
-                <ql_api::backup::PassportMagicBackupStatusParams>::sse_decode(&mut deserializer);
+                <backup_rpc::PassportMagicBackupStatusParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -2279,11 +1759,11 @@ fn wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_respon
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "InboundRequestPassportMagicBackupStatus_respond", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "InboundRequestPassportMagicBackupStatus_respond", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestPassportMagicBackupStatus>::sse_decode(&mut deserializer);
-let api_response = <ql_api::backup::PassportMagicBackupStatusResponse>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+let api_response = <backup_rpc::PassportMagicBackupStatusResponse>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
                     transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>((move || async move {
                          let output_ok = crate::api::rpc::backup::InboundRequestPassportMagicBackupStatus::respond(api_that, api_response).await?;   Ok(output_ok)
                     })().await)
@@ -2359,7 +1839,7 @@ fn wire__crate__api__rpc__backup__InboundRequestRestoreShard_auto_accessor_set_p
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestRestoreShard>,
             >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::backup::RestoreShardParams>::sse_decode(&mut deserializer);
+            let api_payload = <backup_rpc::RestoreShardParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -2409,8 +1889,7 @@ fn wire__crate__api__rpc__backup__InboundRequestRestoreShard_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestRestoreShard>::sse_decode(&mut deserializer);
-            let api_response =
-                <ql_api::backup::RestoreShardResponse>::sse_decode(&mut deserializer);
+            let api_response = <backup_rpc::RestoreShardResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -2426,103 +1905,6 @@ fn wire__crate__api__rpc__backup__InboundRequestRestoreShard_respond_impl(
                     .await,
                 )
             }
-        },
-    )
-}
-fn wire__crate__api__rpc__timezone__InboundRequestTimezone_auto_accessor_get_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestTimezone_auto_accessor_get_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestTimezone>,
-            >>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, false,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
-                        _ => unreachable!(),
-                    }
-                }
-                let api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok(api_that_guard.payload.clone())?;
-                Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__rpc__timezone__InboundRequestTimezone_auto_accessor_set_payload_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "InboundRequestTimezone_auto_accessor_set_payload",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<
-                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestTimezone>,
-            >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let mut api_that_guard = None;
-                let decode_indices_ =
-                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
-                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
-                            &api_that, 0, true,
-                        ),
-                    ]);
-                for i in decode_indices_ {
-                    match i {
-                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
-                        _ => unreachable!(),
-                    }
-                }
-                let mut api_that_guard = api_that_guard.unwrap();
-                let output_ok = Result::<_, ()>::Ok({
-                    {
-                        api_that_guard.payload = api_payload;
-                    };
-                })?;
-                Ok(output_ok)
-            })())
         },
     )
 }
@@ -2549,7 +1931,7 @@ fn wire__crate__api__rpc__timezone__InboundRequestTimezone_respond_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <InboundRequestTimezone>::sse_decode(&mut deserializer);
-            let api_response = <ql_api::time::TimezoneResponse>::sse_decode(&mut deserializer);
+            let api_response = <system_rpc::time::TimezoneResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -2652,7 +2034,7 @@ fn wire__crate__api__rpc__security_check__InboundRunSecurityCheck_listen_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRunSecurityCheck>,
             >>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::scv::RunSecurityCheckInitiatorEvent,
+                onboarding_rpc::scv::RunSecurityCheckInitiatorEvent,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -2715,8 +2097,9 @@ fn wire__crate__api__rpc__security_check__InboundRunSecurityCheck_send_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRunSecurityCheck>,
             >>::sse_decode(&mut deserializer);
-            let api_event =
-                <ql_api::scv::RunSecurityCheckResponderEvent>::sse_decode(&mut deserializer);
+            let api_event = <onboarding_rpc::scv::RunSecurityCheckResponderEvent>::sse_decode(
+                &mut deserializer,
+            );
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -2826,7 +2209,8 @@ fn wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_auto_accessor_set_pay
                     InboundSubscribeExchangeRate,
                 >,
             >>::sse_decode(&mut deserializer);
-            let api_payload = <ql_api::fx::ExchangeRateParams>::sse_decode(&mut deserializer);
+            let api_payload =
+                <bitcoin_rpc::exchange_rates::ExchangeRateParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -2940,7 +2324,8 @@ fn wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_send_impl(
                     InboundSubscribeExchangeRate,
                 >,
             >>::sse_decode(&mut deserializer);
-            let api_event = <ql_api::fx::ExchangeRate>::sse_decode(&mut deserializer);
+            let api_event =
+                <bitcoin_rpc::exchange_rates::ExchangeRate>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -3045,8 +2430,7 @@ fn wire__crate__api__rpc__backup__InboundUploadMagicBackup_auto_accessor_set_req
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundUploadMagicBackup>,
             >>::sse_decode(&mut deserializer);
-            let api_request =
-                <ql_api::backup::UploadMagicBackupParams>::sse_decode(&mut deserializer);
+            let api_request = <backup_rpc::UploadMagicBackupParams>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let mut api_that_guard = None;
@@ -3162,7 +2546,7 @@ fn wire__crate__api__rpc__backup__InboundUploadMagicBackup_respond_impl(
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundUploadMagicBackup>,
             >>::sse_decode(&mut deserializer);
             let api_response =
-                <ql_api::backup::UploadMagicBackupResponse>::sse_decode(&mut deserializer);
+                <backup_rpc::UploadMagicBackupResponse>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -4025,11 +3409,10 @@ fn wire__crate__api__ql_link__QlSession_request_passport_active_seed_fingerprint
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_request_passport_active_seed_fingerprint", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_request_passport_active_seed_fingerprint", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);
-let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+            let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
                     transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>((move || async move {
                         let mut api_that_guard = None;
 let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
@@ -4040,7 +3423,7 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
             }
         }
         let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::ql_link:: QLSession::request_passport_active_seed_fingerprint(&*api_that_guard, api_request).await?;   Ok(output_ok)
+ let output_ok = crate::api::ql_link:: QLSession::request_passport_active_seed_fingerprint(&*api_that_guard).await?;   Ok(output_ok)
                     })().await)
                 } })
 }
@@ -4069,7 +3452,6 @@ fn wire__crate__api__ql_link__QlSession_request_passport_details_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -4093,7 +3475,6 @@ fn wire__crate__api__ql_link__QlSession_request_passport_details_impl(
                         let api_that_guard = api_that_guard.unwrap();
                         let output_ok = crate::api::ql_link::QLSession::request_passport_details(
                             &*api_that_guard,
-                            api_request,
                         )
                         .await?;
                         Ok(output_ok)
@@ -4189,8 +3570,7 @@ fn wire__crate__api__ql_link__QlSession_request_peer_permissions_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request =
-                <ql_api::system::PeerPermissionsParams>::sse_decode(&mut deserializer);
+            let api_request = <system_rpc::PeerPermissionsParams>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -4307,7 +3687,7 @@ fn wire__crate__api__ql_link__QlSession_request_sign_psbt_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::bitcoin::SignPsbtParams>::sse_decode(&mut deserializer);
+            let api_request = <bitcoin_rpc::SignPsbtParams>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| async move {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
@@ -4640,7 +4020,7 @@ fn wire__crate__api__ql_link__QlSession_stream_outgoing_messages_impl(
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_stream_outgoing_messages", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_stream_outgoing_messages", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);
@@ -4749,9 +4129,8 @@ fn wire__crate__api__ql_link__QlSession_subscribe_account_updated_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::bitcoin::AccountUpdatedEvent,
+                bitcoin_rpc::AccountUpdatedEvent,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -4777,7 +4156,69 @@ fn wire__crate__api__ql_link__QlSession_subscribe_account_updated_impl(
                         let api_that_guard = api_that_guard.unwrap();
                         let output_ok = crate::api::ql_link::QLSession::subscribe_account_updated(
                             &*api_that_guard,
-                            api_request,
+                            api_sink,
+                        )
+                        .await?;
+                        Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
+fn wire__crate__api__ql_link__QlSession_subscribe_app_activity_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "QlSession_subscribe_app_activity",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
+            >>::sse_decode(&mut deserializer);
+            let api_sink = <StreamSink<
+                system_rpc::AppActivityEvent,
+                flutter_rust_bridge::for_generated::SseCodec,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, crate::api::rpc::SubscriptionError>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::ql_link::QLSession::subscribe_app_activity(
+                            &*api_that_guard,
                             api_sink,
                         )
                         .await?;
@@ -4814,9 +4255,8 @@ fn wire__crate__api__ql_link__QlSession_subscribe_firmware_install_status_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::firmware::FirmwareInstallEvent,
+                update_rpc::FirmwareInstallEvent,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -4843,7 +4283,6 @@ fn wire__crate__api__ql_link__QlSession_subscribe_firmware_install_status_impl(
                         let output_ok =
                             crate::api::ql_link::QLSession::subscribe_firmware_install_status(
                                 &*api_that_guard,
-                                api_request,
                                 api_sink,
                             )
                             .await?;
@@ -4861,12 +4300,11 @@ fn wire__crate__api__ql_link__QlSession_subscribe_magic_backup_restore_completed
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_magic_backup_restore_completed", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_magic_backup_restore_completed", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);
-let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink<ql_api::backup::MagicBackupRestoreResult,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+let api_sink = <StreamSink<backup_rpc::MagicBackupRestoreResult,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
                     transform_result_sse::<_, crate::api::rpc::SubscriptionError>((move || async move {
                         let mut api_that_guard = None;
 let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
@@ -4877,7 +4315,7 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
             }
         }
         let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::ql_link:: QLSession::subscribe_magic_backup_restore_completed(&*api_that_guard, api_request, api_sink).await?;   Ok(output_ok)
+ let output_ok = crate::api::ql_link:: QLSession::subscribe_magic_backup_restore_completed(&*api_that_guard, api_sink).await?;   Ok(output_ok)
                     })().await)
                 } })
 }
@@ -4906,9 +4344,8 @@ fn wire__crate__api__ql_link__QlSession_subscribe_onboarding_status_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::onboarding::OnboardingState,
+                onboarding_rpc::OnboardingState,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -4935,7 +4372,6 @@ fn wire__crate__api__ql_link__QlSession_subscribe_onboarding_status_impl(
                         let output_ok =
                             crate::api::ql_link::QLSession::subscribe_onboarding_status(
                                 &*api_that_guard,
-                                api_request,
                                 api_sink,
                             )
                             .await?;
@@ -4953,12 +4389,11 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_active_seed_fingerpri
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_passport_active_seed_fingerprint", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_passport_active_seed_fingerprint", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);
-let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink<ql_api::bitcoin::ActiveSeedFingerprint,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+let api_sink = <StreamSink<bitcoin_rpc::ActiveSeedFingerprint,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
                     transform_result_sse::<_, crate::api::rpc::SubscriptionError>((move || async move {
                         let mut api_that_guard = None;
 let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
@@ -4969,7 +4404,7 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
             }
         }
         let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::ql_link:: QLSession::subscribe_passport_active_seed_fingerprint(&*api_that_guard, api_request, api_sink).await?;   Ok(output_ok)
+ let output_ok = crate::api::ql_link:: QLSession::subscribe_passport_active_seed_fingerprint(&*api_that_guard, api_sink).await?;   Ok(output_ok)
                     })().await)
                 } })
 }
@@ -4998,9 +4433,8 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_details_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::system::PassportDetailsResponse,
+                system_rpc::PassportDetailsResponse,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -5026,7 +4460,6 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_details_impl(
                         let api_that_guard = api_that_guard.unwrap();
                         let output_ok = crate::api::ql_link::QLSession::subscribe_passport_details(
                             &*api_that_guard,
-                            api_request,
                             api_sink,
                         )
                         .await?;
@@ -5063,9 +4496,8 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_fiat_preference_impl(
             let api_that = <RustOpaqueMoi<
                 flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
             >>::sse_decode(&mut deserializer);
-            let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
-                ql_api::system::PassportFiatPreferenceEvent,
+                system_rpc::PassportFiatPreferenceEvent,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -5092,7 +4524,6 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_fiat_preference_impl(
                         let output_ok =
                             crate::api::ql_link::QLSession::subscribe_passport_fiat_preference(
                                 &*api_that_guard,
-                                api_request,
                                 api_sink,
                             )
                             .await?;
@@ -5110,12 +4541,11 @@ fn wire__crate__api__ql_link__QlSession_subscribe_passport_magic_backup_enabled_
     rust_vec_len_: i32,
     data_len_: i32,
 ) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_passport_magic_backup_enabled", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || { 
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec,_,_,_>(flutter_rust_bridge::for_generated::TaskInfo{ debug_name: "QlSession_subscribe_passport_magic_backup_enabled", port: Some(port_), mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal }, move || {
             let message = unsafe { flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_that = <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>>>::sse_decode(&mut deserializer);
-let api_request = <ql_api::codec::Empty>::sse_decode(&mut deserializer);
-let api_sink = <StreamSink<ql_api::backup::PassportMagicBackupEnabled,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
+let api_sink = <StreamSink<backup_rpc::PassportMagicBackupEnabled,flutter_rust_bridge::for_generated::SseCodec>>::sse_decode(&mut deserializer);deserializer.end(); move |context| async move {
                     transform_result_sse::<_, crate::api::rpc::SubscriptionError>((move || async move {
                         let mut api_that_guard = None;
 let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_that, 0, false)]);
@@ -5126,7 +4556,7 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
             }
         }
         let api_that_guard = api_that_guard.unwrap();
- let output_ok = crate::api::ql_link:: QLSession::subscribe_passport_magic_backup_enabled(&*api_that_guard, api_request, api_sink).await?;   Ok(output_ok)
+ let output_ok = crate::api::ql_link:: QLSession::subscribe_passport_magic_backup_enabled(&*api_that_guard, api_sink).await?;   Ok(output_ok)
                     })().await)
                 } })
 }
@@ -5277,6 +4707,38 @@ fn wire__crate__api__rpc__RouterState_auto_accessor_set_inner_impl(
         },
     )
 }
+fn wire__crate__api__rpc__status__app_activity_event_kind_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "app_activity_event_kind",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_event = <system_rpc::AppActivityEvent>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::rpc::status::app_activity_event_kind(api_event),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__btp__decode_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5330,38 +4792,6 @@ fn wire__crate__api__btp__decode_impl(
                         Ok(output_ok)
                     })(),
                 )
-            }
-        },
-    )
-}
-fn wire__ql_api__codec__empty_default_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "empty_default",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Result::<_, ()>::Ok(ql_api::codec::Empty::default())?;
-                    Ok(output_ok)
-                })())
             }
         },
     )
@@ -5576,164 +5006,148 @@ fn wire__crate__api__rust_log__stream_rust_logs_impl(
 #[allow(clippy::unnecessary_literal_unwrap)]
 const _: fn() = || {
     {
-        let AccountUpdatedEvent = None::<ql_api::bitcoin::AccountUpdatedEvent>.unwrap();
+        let AccountUpdatedEvent = None::<bitcoin_rpc::AccountUpdatedEvent>.unwrap();
         let _: String = AccountUpdatedEvent.account_id;
         let _: Vec<u8> = AccountUpdatedEvent.update;
     }
     {
-        let ActiveSeedFingerprint = None::<ql_api::bitcoin::ActiveSeedFingerprint>.unwrap();
+        let ActiveSeedFingerprint = None::<bitcoin_rpc::ActiveSeedFingerprint>.unwrap();
         let _: String = ActiveSeedFingerprint.fingerprint;
         let _: bool = ActiveSeedFingerprint.has_passphrase;
     }
-    {
-        let AppDetails = None::<ql_api::app_store::AppDetails>.unwrap();
-        let _: String = AppDetails.name;
-        let _: String = AppDetails.icon;
-        let _: Vec<u8> = AppDetails.developer_id;
-        let _: Vec<u8> = AppDetails.app_id;
+    match None::<system_rpc::AppActivityEvent>.unwrap() {
+        system_rpc::AppActivityEvent::Opened(field0) => {
+            let _: AppId = field0;
+        }
+        system_rpc::AppActivityEvent::Closed(field0) => {
+            let _: AppId = field0;
+        }
+        system_rpc::AppActivityEvent::Unknown => {}
     }
     {
-        let BackupMetadata = None::<ql_api::backup::BackupMetadata>.unwrap();
+        let BackupMetadata = None::<backup_rpc::BackupMetadata>.unwrap();
         let _: Option<u64> = BackupMetadata.total_size;
     }
     {
-        let BackupShardParams = None::<ql_api::backup::BackupShardParams>.unwrap();
-        let _: ql_api::backup::Shard = BackupShardParams.shard;
+        let BackupShardParams = None::<backup_rpc::BackupShardParams>.unwrap();
+        let _: backup_rpc::Shard = BackupShardParams.shard;
     }
-    match None::<ql_api::backup::BackupShardResponse>.unwrap() {
-        ql_api::backup::BackupShardResponse::Success => {}
-        ql_api::backup::BackupShardResponse::Error { error } => {
+    match None::<backup_rpc::BackupShardResponse>.unwrap() {
+        backup_rpc::BackupShardResponse::Success => {}
+        backup_rpc::BackupShardResponse::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let BroadcastTransactionParams =
-            None::<ql_api::bitcoin::BroadcastTransactionParams>.unwrap();
+        let BroadcastTransactionParams = None::<bitcoin_rpc::BroadcastTransactionParams>.unwrap();
         let _: String = BroadcastTransactionParams.account_id;
         let _: Vec<u8> = BroadcastTransactionParams.psbt;
     }
-    match None::<ql_api::bitcoin::BroadcastTransactionResponse>.unwrap() {
-        ql_api::bitcoin::BroadcastTransactionResponse::Broadcast { txid } => {
+    match None::<bitcoin_rpc::BroadcastTransactionResponse>.unwrap() {
+        bitcoin_rpc::BroadcastTransactionResponse::Broadcast { txid } => {
             let _: String = txid;
         }
-        ql_api::bitcoin::BroadcastTransactionResponse::Error { error } => {
+        bitcoin_rpc::BroadcastTransactionResponse::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let ChallengeRequest = None::<ql_api::scv::ChallengeRequest>.unwrap();
+        let ChallengeRequest = None::<onboarding_rpc::scv::ChallengeRequest>.unwrap();
         let _: Vec<u8> = ChallengeRequest.data;
     }
-    match None::<ql_api::scv::ChallengeResponseResult>.unwrap() {
-        ql_api::scv::ChallengeResponseResult::Success { data } => {
+    match None::<onboarding_rpc::scv::ChallengeResponseResult>.unwrap() {
+        onboarding_rpc::scv::ChallengeResponseResult::Success { data } => {
             let _: Vec<u8> = data;
         }
-        ql_api::scv::ChallengeResponseResult::Error { error } => {
+        onboarding_rpc::scv::ChallengeResponseResult::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let CurrentTimeResponse = None::<ql_api::time::CurrentTimeResponse>.unwrap();
+        let CurrentTimeResponse = None::<system_rpc::time::CurrentTimeResponse>.unwrap();
         let _: u64 = CurrentTimeResponse.server_time_millis;
     }
     {
-        let DownloadAppHeader = None::<ql_api::app_store::DownloadAppHeader>.unwrap();
-        let _: String = DownloadAppHeader.version;
-    }
-    {
-        let DownloadAppParams = None::<ql_api::app_store::DownloadAppParams>.unwrap();
-        let _: Option<String> = DownloadAppParams.version;
-    }
-    {
-        let DownloadAppPartHeader = None::<ql_api::app_store::DownloadAppPartHeader>.unwrap();
-    }
-    {
-        let DownloadBenchmarkHeader = None::<ql_api::debug::DownloadBenchmarkHeader>.unwrap();
+        let DownloadBenchmarkHeader = None::<system_rpc::debug::DownloadBenchmarkHeader>.unwrap();
         let _: Vec<u8> = DownloadBenchmarkHeader.hash;
     }
     {
-        let DownloadBenchmarkParams = None::<ql_api::debug::DownloadBenchmarkParams>.unwrap();
+        let DownloadBenchmarkParams = None::<system_rpc::debug::DownloadBenchmarkParams>.unwrap();
         let _: u64 = DownloadBenchmarkParams.length;
     }
-    {
-        let DownloadBenchmarkPartHeader =
-            None::<ql_api::debug::DownloadBenchmarkPartHeader>.unwrap();
-    }
-    match None::<ql_api::firmware::DownloadFirmwareHeader>.unwrap() {
-        ql_api::firmware::DownloadFirmwareHeader::Available(field0) => {
-            let _: ql_api::firmware::FirmwareUpdateAvailable = field0;
+    match None::<update_rpc::DownloadFirmwareHeader>.unwrap() {
+        update_rpc::DownloadFirmwareHeader::Available(field0) => {
+            let _: update_rpc::FirmwareUpdateAvailable = field0;
         }
-        ql_api::firmware::DownloadFirmwareHeader::NotAvailable => {}
-        ql_api::firmware::DownloadFirmwareHeader::Error { error } => {
+        update_rpc::DownloadFirmwareHeader::NotAvailable => {}
+        update_rpc::DownloadFirmwareHeader::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let DownloadFirmwareParams = None::<ql_api::firmware::DownloadFirmwareParams>.unwrap();
+        let DownloadFirmwareParams = None::<update_rpc::DownloadFirmwareParams>.unwrap();
         let _: String = DownloadFirmwareParams.current_version;
     }
     {
-        let DownloadFirmwarePartHeader =
-            None::<ql_api::firmware::DownloadFirmwarePartHeader>.unwrap();
+        let DownloadFirmwarePartHeader = None::<update_rpc::DownloadFirmwarePartHeader>.unwrap();
         let _: String = DownloadFirmwarePartHeader.patch_name;
         let _: u64 = DownloadFirmwarePartHeader.size_bytes;
     }
-    match None::<ql_api::backup::DownloadMagicBackupHeader>.unwrap() {
-        ql_api::backup::DownloadMagicBackupHeader::Found(field0) => {
-            let _: ql_api::backup::BackupMetadata = field0;
+    match None::<backup_rpc::DownloadMagicBackupHeader>.unwrap() {
+        backup_rpc::DownloadMagicBackupHeader::Found(field0) => {
+            let _: backup_rpc::BackupMetadata = field0;
         }
-        ql_api::backup::DownloadMagicBackupHeader::NotFound => {}
-        ql_api::backup::DownloadMagicBackupHeader::Error { error } => {
+        backup_rpc::DownloadMagicBackupHeader::NotFound => {}
+        backup_rpc::DownloadMagicBackupHeader::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let DownloadMagicBackupParams = None::<ql_api::backup::DownloadMagicBackupParams>.unwrap();
-        let _: ql_api::backup::SeedFingerprint = DownloadMagicBackupParams.seed_fingerprint;
+        let DownloadMagicBackupParams = None::<backup_rpc::DownloadMagicBackupParams>.unwrap();
+        let _: backup_rpc::SeedFingerprint = DownloadMagicBackupParams.seed_fingerprint;
     }
     {
-        let EchoParams = None::<ql_api::debug::EchoParams>.unwrap();
+        let EchoParams = None::<system_rpc::debug::EchoParams>.unwrap();
         let _: String = EchoParams.message;
     }
     {
-        let EchoResponse = None::<ql_api::debug::EchoResponse>.unwrap();
+        let EchoResponse = None::<system_rpc::debug::EchoResponse>.unwrap();
         let _: String = EchoResponse.message;
     }
     {
-        let Empty = None::<ql_api::codec::Empty>.unwrap();
-    }
-    {
-        let ExchangeRate = None::<ql_api::fx::ExchangeRate>.unwrap();
+        let ExchangeRate = None::<bitcoin_rpc::exchange_rates::ExchangeRate>.unwrap();
         let _: String = ExchangeRate.currency_code;
         let _: f32 = ExchangeRate.rate;
         let _: u64 = ExchangeRate.timestamp;
     }
     {
-        let ExchangeRateHistory = None::<ql_api::fx::ExchangeRateHistory>.unwrap();
-        let _: Vec<ql_api::fx::PricePoint> = ExchangeRateHistory.history;
+        let ExchangeRateHistory = None::<bitcoin_rpc::exchange_rates::ExchangeRateHistory>.unwrap();
+        let _: Vec<bitcoin_rpc::exchange_rates::PricePoint> = ExchangeRateHistory.history;
         let _: String = ExchangeRateHistory.currency_code;
     }
     {
-        let ExchangeRateHistoryParams = None::<ql_api::fx::ExchangeRateHistoryParams>.unwrap();
+        let ExchangeRateHistoryParams =
+            None::<bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams>.unwrap();
         let _: String = ExchangeRateHistoryParams.currency_code;
     }
     {
-        let ExchangeRateParams = None::<ql_api::fx::ExchangeRateParams>.unwrap();
+        let ExchangeRateParams = None::<bitcoin_rpc::exchange_rates::ExchangeRateParams>.unwrap();
         let _: String = ExchangeRateParams.currency_code;
     }
-    match None::<ql_api::firmware::FirmwareInstallEvent>.unwrap() {
-        ql_api::firmware::FirmwareInstallEvent::Installing => {}
-        ql_api::firmware::FirmwareInstallEvent::Rebooting => {}
-        ql_api::firmware::FirmwareInstallEvent::Success { installed_version } => {
+    match None::<update_rpc::FirmwareInstallEvent>.unwrap() {
+        update_rpc::FirmwareInstallEvent::Installing => {}
+        update_rpc::FirmwareInstallEvent::Rebooting => {}
+        update_rpc::FirmwareInstallEvent::Success { installed_version } => {
             let _: String = installed_version;
         }
-        ql_api::firmware::FirmwareInstallEvent::Error { error, stage } => {
+        update_rpc::FirmwareInstallEvent::Error { error, stage } => {
             let _: String = error;
-            let _: ql_api::firmware::InstallErrorStage = stage;
+            let _: update_rpc::InstallErrorStage = stage;
         }
+        update_rpc::FirmwareInstallEvent::Unknown => {}
     }
     {
-        let FirmwareUpdateAvailable = None::<ql_api::firmware::FirmwareUpdateAvailable>.unwrap();
+        let FirmwareUpdateAvailable = None::<update_rpc::FirmwareUpdateAvailable>.unwrap();
         let _: String = FirmwareUpdateAvailable.version;
         let _: String = FirmwareUpdateAvailable.changelog;
         let _: u32 = FirmwareUpdateAvailable.timestamp;
@@ -5741,164 +5155,153 @@ const _: fn() = || {
         let _: u8 = FirmwareUpdateAvailable.patch_count;
     }
     {
-        let FirmwareUpdateCheckParams =
-            None::<ql_api::firmware::FirmwareUpdateCheckParams>.unwrap();
+        let FirmwareUpdateCheckParams = None::<update_rpc::FirmwareUpdateCheckParams>.unwrap();
         let _: String = FirmwareUpdateCheckParams.current_version;
     }
-    match None::<ql_api::firmware::FirmwareUpdateCheckResponse>.unwrap() {
-        ql_api::firmware::FirmwareUpdateCheckResponse::Available(field0) => {
-            let _: ql_api::firmware::FirmwareUpdateAvailable = field0;
+    match None::<update_rpc::FirmwareUpdateCheckResponse>.unwrap() {
+        update_rpc::FirmwareUpdateCheckResponse::Available(field0) => {
+            let _: update_rpc::FirmwareUpdateAvailable = field0;
         }
-        ql_api::firmware::FirmwareUpdateCheckResponse::NotAvailable => {}
+        update_rpc::FirmwareUpdateCheckResponse::NotAvailable => {}
     }
-    {
-        let ListAppsResponse = None::<ql_api::app_store::ListAppsResponse>.unwrap();
-        let _: Vec<ql_api::app_store::AppDetails> = ListAppsResponse.apps;
-    }
-    match None::<ql_api::backup::MagicBackupRestoreResult>.unwrap() {
-        ql_api::backup::MagicBackupRestoreResult::Success => {}
-        ql_api::backup::MagicBackupRestoreResult::Error { error } => {
+    match None::<backup_rpc::MagicBackupRestoreResult>.unwrap() {
+        backup_rpc::MagicBackupRestoreResult::Success => {}
+        backup_rpc::MagicBackupRestoreResult::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let PassportDetailsResponse = None::<ql_api::system::PassportDetailsResponse>.unwrap();
+        let PassportDetailsResponse = None::<system_rpc::PassportDetailsResponse>.unwrap();
         let _: String = PassportDetailsResponse.device_name;
-        let _: ql_api::system::PassportModel = PassportDetailsResponse.model;
-        let _: ql_api::system::PassportFirmwareVersion = PassportDetailsResponse.firmware_version;
-        let _: ql_api::system::PassportSerial = PassportDetailsResponse.serial;
-        let _: ql_api::system::PassportColor = PassportDetailsResponse.color;
+        let _: system_rpc::PassportModel = PassportDetailsResponse.model;
+        let _: system_rpc::PassportFirmwareVersion = PassportDetailsResponse.firmware_version;
+        let _: system_rpc::PassportSerial = PassportDetailsResponse.serial;
+        let _: system_rpc::PassportColor = PassportDetailsResponse.color;
         let _: bool = PassportDetailsResponse.onboarding_complete;
     }
     {
-        let PassportFiatPreferenceEvent =
-            None::<ql_api::system::PassportFiatPreferenceEvent>.unwrap();
+        let PassportFiatPreferenceEvent = None::<system_rpc::PassportFiatPreferenceEvent>.unwrap();
         let _: String = PassportFiatPreferenceEvent.currency_code;
     }
     {
-        let PassportFirmwareVersion_ = None::<ql_api::system::PassportFirmwareVersion>.unwrap();
+        let PassportFirmwareVersion_ = None::<system_rpc::PassportFirmwareVersion>.unwrap();
         let _: String = PassportFirmwareVersion_.0;
     }
     {
-        let PassportMagicBackupEnabled =
-            None::<ql_api::backup::PassportMagicBackupEnabled>.unwrap();
+        let PassportMagicBackupEnabled = None::<backup_rpc::PassportMagicBackupEnabled>.unwrap();
         let _: bool = PassportMagicBackupEnabled.enabled;
-        let _: ql_api::backup::SeedFingerprint = PassportMagicBackupEnabled.seed_fingerprint;
+        let _: backup_rpc::SeedFingerprint = PassportMagicBackupEnabled.seed_fingerprint;
     }
     {
         let PassportMagicBackupStatusParams =
-            None::<ql_api::backup::PassportMagicBackupStatusParams>.unwrap();
-        let _: ql_api::backup::SeedFingerprint = PassportMagicBackupStatusParams.seed_fingerprint;
+            None::<backup_rpc::PassportMagicBackupStatusParams>.unwrap();
+        let _: backup_rpc::SeedFingerprint = PassportMagicBackupStatusParams.seed_fingerprint;
         let _: Option<u32> = PassportMagicBackupStatusParams.timestamp;
     }
     {
         let PassportMagicBackupStatusResponse =
-            None::<ql_api::backup::PassportMagicBackupStatusResponse>.unwrap();
+            None::<backup_rpc::PassportMagicBackupStatusResponse>.unwrap();
         let _: bool = PassportMagicBackupStatusResponse.shard_backup_found;
     }
     {
-        let PassportSerial_ = None::<ql_api::system::PassportSerial>.unwrap();
+        let PassportSerial_ = None::<system_rpc::PassportSerial>.unwrap();
         let _: String = PassportSerial_.0;
     }
     {
-        let PeerPermissionsParams_ = None::<ql_api::system::PeerPermissionsParams>.unwrap();
+        let PeerPermissionsParams_ = None::<system_rpc::PeerPermissionsParams>.unwrap();
         let _: PeerPermissions = PeerPermissionsParams_.0;
     }
     {
-        let PricePoint = None::<ql_api::fx::PricePoint>.unwrap();
+        let PricePoint = None::<bitcoin_rpc::exchange_rates::PricePoint>.unwrap();
         let _: f32 = PricePoint.rate;
         let _: u64 = PricePoint.timestamp;
     }
     {
-        let RestoreShardParams = None::<ql_api::backup::RestoreShardParams>.unwrap();
-        let _: ql_api::backup::SeedFingerprint = RestoreShardParams.seed_fingerprint;
+        let RestoreShardParams = None::<backup_rpc::RestoreShardParams>.unwrap();
+        let _: backup_rpc::SeedFingerprint = RestoreShardParams.seed_fingerprint;
         let _: Option<u32> = RestoreShardParams.timestamp;
     }
-    match None::<ql_api::backup::RestoreShardResponse>.unwrap() {
-        ql_api::backup::RestoreShardResponse::Success { shard } => {
-            let _: ql_api::backup::Shard = shard;
+    match None::<backup_rpc::RestoreShardResponse>.unwrap() {
+        backup_rpc::RestoreShardResponse::Success { shard } => {
+            let _: backup_rpc::Shard = shard;
         }
-        ql_api::backup::RestoreShardResponse::Error { error } => {
+        backup_rpc::RestoreShardResponse::Error { error } => {
             let _: String = error;
         }
-        ql_api::backup::RestoreShardResponse::NotFound => {}
+        backup_rpc::RestoreShardResponse::NotFound => {}
     }
-    match None::<ql_api::scv::RunSecurityCheckInitiatorEvent>.unwrap() {
-        ql_api::scv::RunSecurityCheckInitiatorEvent::Start => {}
-        ql_api::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
-            let _: ql_api::scv::ChallengeResponseResult = field0;
+    match None::<onboarding_rpc::scv::RunSecurityCheckInitiatorEvent>.unwrap() {
+        onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::Start => {}
+        onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
+            let _: onboarding_rpc::scv::ChallengeResponseResult = field0;
         }
     }
-    match None::<ql_api::scv::RunSecurityCheckResponderEvent>.unwrap() {
-        ql_api::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
-            let _: ql_api::scv::ChallengeRequest = field0;
+    match None::<onboarding_rpc::scv::RunSecurityCheckResponderEvent>.unwrap() {
+        onboarding_rpc::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
+            let _: onboarding_rpc::scv::ChallengeRequest = field0;
         }
-        ql_api::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
-            let _: ql_api::scv::VerificationResult = field0;
+        onboarding_rpc::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
+            let _: onboarding_rpc::scv::VerificationResult = field0;
         }
     }
     {
-        let SeedFingerprint_ = None::<ql_api::backup::SeedFingerprint>.unwrap();
+        let SeedFingerprint_ = None::<backup_rpc::SeedFingerprint>.unwrap();
         let _: [u8; 32] = SeedFingerprint_.0;
     }
     {
-        let Shard_ = None::<ql_api::backup::Shard>.unwrap();
+        let Shard_ = None::<backup_rpc::Shard>.unwrap();
         let _: Vec<u8> = Shard_.0;
     }
     {
-        let SignPsbtParams = None::<ql_api::bitcoin::SignPsbtParams>.unwrap();
+        let SignPsbtParams = None::<bitcoin_rpc::SignPsbtParams>.unwrap();
         let _: String = SignPsbtParams.account_id;
         let _: Vec<u8> = SignPsbtParams.psbt;
     }
-    match None::<ql_api::bitcoin::SignPsbtResponse>.unwrap() {
-        ql_api::bitcoin::SignPsbtResponse::Signed { psbt } => {
+    match None::<bitcoin_rpc::SignPsbtResponse>.unwrap() {
+        bitcoin_rpc::SignPsbtResponse::Signed { psbt } => {
             let _: Vec<u8> = psbt;
         }
-        ql_api::bitcoin::SignPsbtResponse::Rejected => {}
-        ql_api::bitcoin::SignPsbtResponse::Error { error } => {
+        bitcoin_rpc::SignPsbtResponse::Rejected => {}
+        bitcoin_rpc::SignPsbtResponse::Error { error } => {
             let _: String = error;
         }
     }
     {
-        let TimezoneResponse = None::<ql_api::time::TimezoneResponse>.unwrap();
+        let TimezoneResponse = None::<system_rpc::time::TimezoneResponse>.unwrap();
         let _: i32 = TimezoneResponse.offset_minutes;
         let _: String = TimezoneResponse.zone;
     }
     {
-        let UploadMagicBackupParams = None::<ql_api::backup::UploadMagicBackupParams>.unwrap();
-        let _: ql_api::backup::SeedFingerprint = UploadMagicBackupParams.seed_fingerprint;
+        let UploadMagicBackupParams = None::<backup_rpc::UploadMagicBackupParams>.unwrap();
+        let _: backup_rpc::SeedFingerprint = UploadMagicBackupParams.seed_fingerprint;
         let _: Option<u64> = UploadMagicBackupParams.total_size;
         let _: [u8; 32] = UploadMagicBackupParams.hash;
     }
-    {
-        let UploadMagicBackupPartHeader =
-            None::<ql_api::backup::UploadMagicBackupPartHeader>.unwrap();
-    }
-    match None::<ql_api::backup::UploadMagicBackupResponse>.unwrap() {
-        ql_api::backup::UploadMagicBackupResponse::Success => {}
-        ql_api::backup::UploadMagicBackupResponse::Error { error } => {
+    match None::<backup_rpc::UploadMagicBackupResponse>.unwrap() {
+        backup_rpc::UploadMagicBackupResponse::Success => {}
+        backup_rpc::UploadMagicBackupResponse::Error { error } => {
             let _: String = error;
         }
     }
-    match None::<ql_api::scv::VerificationResult>.unwrap() {
-        ql_api::scv::VerificationResult::Success => {}
-        ql_api::scv::VerificationResult::Error { error } => {
+    match None::<onboarding_rpc::scv::VerificationResult>.unwrap() {
+        onboarding_rpc::scv::VerificationResult::Success => {}
+        onboarding_rpc::scv::VerificationResult::Error { error } => {
             let _: String = error;
         }
-        ql_api::scv::VerificationResult::Failure => {}
+        onboarding_rpc::scv::VerificationResult::Failure => {}
     }
 };
 
 // Section: related_funcs
 
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Arc<StreamSink<InboundRpc>>>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>
-);
-flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
-    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadBenchmark>
@@ -5926,9 +5329,6 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestExchangeRateHistory>
-);
-flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
-    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<
@@ -5973,6 +5373,16 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
     }
 }
 
+impl SseDecode for AppId {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for Arc<StreamSink<InboundRpc>> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5988,16 +5398,6 @@ impl SseDecode for BtpDechunker {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <RustOpaqueMoi<
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
-    }
-}
-
-impl SseDecode for InboundDownloadApp {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
     }
@@ -6094,16 +5494,6 @@ impl SseDecode for InboundRequestExchangeRateHistory {
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<
                 InboundRequestExchangeRateHistory,
             >,
-        >>::sse_decode(deserializer);
-        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
-    }
-}
-
-impl SseDecode for InboundRequestListApps {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
     }
@@ -6211,6 +5601,14 @@ impl SseDecode for RouterState {
     }
 }
 
+impl SseDecode for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
 impl SseDecode
     for RustOpaqueMoi<
         flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Arc<StreamSink<InboundRpc>>>,
@@ -6225,16 +5623,6 @@ impl SseDecode
 
 impl SseDecode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>>
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <usize>::sse_decode(deserializer);
-        return decode_rust_opaque_moi(inner);
-    }
-}
-
-impl SseDecode
-    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6340,18 +5728,6 @@ impl SseDecode
 impl SseDecode
     for RustOpaqueMoi<
         flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestExchangeRateHistory>,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <usize>::sse_decode(deserializer);
-        return decode_rust_opaque_moi(inner);
-    }
-}
-
-impl SseDecode
-    for RustOpaqueMoi<
-        flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
     >
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -6484,10 +5860,7 @@ impl SseDecode for StreamSink<OutBoundWrite, flutter_rust_bridge::for_generated:
 }
 
 impl SseDecode
-    for StreamSink<
-        ql_api::bitcoin::AccountUpdatedEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<bitcoin_rpc::AccountUpdatedEvent, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6497,10 +5870,7 @@ impl SseDecode
 }
 
 impl SseDecode
-    for StreamSink<
-        ql_api::bitcoin::ActiveSeedFingerprint,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<bitcoin_rpc::ActiveSeedFingerprint, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6510,10 +5880,17 @@ impl SseDecode
 }
 
 impl SseDecode
-    for StreamSink<
-        ql_api::firmware::FirmwareInstallEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<system_rpc::AppActivityEvent, flutter_rust_bridge::for_generated::SseCodec>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<update_rpc::FirmwareInstallEvent, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6534,7 +5911,30 @@ impl SseDecode
 
 impl SseDecode
     for StreamSink<
-        ql_api::backup::MagicBackupRestoreResult,
+        backup_rpc::MagicBackupRestoreResult,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<onboarding_rpc::OnboardingState, flutter_rust_bridge::for_generated::SseCodec>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);
+    }
+}
+
+impl SseDecode
+    for StreamSink<
+        system_rpc::PassportDetailsResponse,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -6547,7 +5947,7 @@ impl SseDecode
 
 impl SseDecode
     for StreamSink<
-        ql_api::onboarding::OnboardingState,
+        system_rpc::PassportFiatPreferenceEvent,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -6560,33 +5960,7 @@ impl SseDecode
 
 impl SseDecode
     for StreamSink<
-        ql_api::system::PassportDetailsResponse,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
-impl SseDecode
-    for StreamSink<
-        ql_api::system::PassportFiatPreferenceEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
-impl SseDecode
-    for StreamSink<
-        ql_api::backup::PassportMagicBackupEnabled,
+        backup_rpc::PassportMagicBackupEnabled,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -6612,7 +5986,7 @@ impl SseDecode
 
 impl SseDecode
     for StreamSink<
-        ql_api::scv::RunSecurityCheckInitiatorEvent,
+        onboarding_rpc::scv::RunSecurityCheckInitiatorEvent,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -6654,75 +6028,95 @@ impl SseDecode for String {
     }
 }
 
-impl SseDecode for ql_api::bitcoin::AccountUpdatedEvent {
+impl SseDecode for bitcoin_rpc::AccountUpdatedEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_accountId = <String>::sse_decode(deserializer);
         let mut var_update = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::bitcoin::AccountUpdatedEvent {
+        return bitcoin_rpc::AccountUpdatedEvent {
             account_id: var_accountId,
             update: var_update,
         };
     }
 }
 
-impl SseDecode for ql_api::bitcoin::ActiveSeedFingerprint {
+impl SseDecode for bitcoin_rpc::ActiveSeedFingerprint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_fingerprint = <String>::sse_decode(deserializer);
         let mut var_hasPassphrase = <bool>::sse_decode(deserializer);
-        return ql_api::bitcoin::ActiveSeedFingerprint {
+        return bitcoin_rpc::ActiveSeedFingerprint {
             fingerprint: var_fingerprint,
             has_passphrase: var_hasPassphrase,
         };
     }
 }
 
-impl SseDecode for ql_api::app_store::AppDetails {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_name = <String>::sse_decode(deserializer);
-        let mut var_icon = <String>::sse_decode(deserializer);
-        let mut var_developerId = <Vec<u8>>::sse_decode(deserializer);
-        let mut var_appId = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::app_store::AppDetails {
-            name: var_name,
-            icon: var_icon,
-            developer_id: var_developerId,
-            app_id: var_appId,
-        };
-    }
-}
-
-impl SseDecode for ql_api::backup::BackupMetadata {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_totalSize = <Option<u64>>::sse_decode(deserializer);
-        return ql_api::backup::BackupMetadata {
-            total_size: var_totalSize,
-        };
-    }
-}
-
-impl SseDecode for ql_api::backup::BackupShardParams {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_shard = <ql_api::backup::Shard>::sse_decode(deserializer);
-        return ql_api::backup::BackupShardParams { shard: var_shard };
-    }
-}
-
-impl SseDecode for ql_api::backup::BackupShardResponse {
+impl SseDecode for system_rpc::AppActivityEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::backup::BackupShardResponse::Success;
+                let mut var_field0 = <AppId>::sse_decode(deserializer);
+                return system_rpc::AppActivityEvent::Opened(var_field0);
+            }
+            1 => {
+                let mut var_field0 = <AppId>::sse_decode(deserializer);
+                return system_rpc::AppActivityEvent::Closed(var_field0);
+            }
+            2 => {
+                return system_rpc::AppActivityEvent::Unknown;
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
+    }
+}
+
+impl SseDecode for crate::api::rpc::status::AppActivityEventKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::rpc::status::AppActivityEventKind::BitcoinOpened,
+            1 => crate::api::rpc::status::AppActivityEventKind::BitcoinClosed,
+            2 => crate::api::rpc::status::AppActivityEventKind::Other,
+            _ => unreachable!("Invalid variant for AppActivityEventKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for backup_rpc::BackupMetadata {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_totalSize = <Option<u64>>::sse_decode(deserializer);
+        return backup_rpc::BackupMetadata {
+            total_size: var_totalSize,
+        };
+    }
+}
+
+impl SseDecode for backup_rpc::BackupShardParams {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_shard = <backup_rpc::Shard>::sse_decode(deserializer);
+        return backup_rpc::BackupShardParams { shard: var_shard };
+    }
+}
+
+impl SseDecode for backup_rpc::BackupShardResponse {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut tag_ = <i32>::sse_decode(deserializer);
+        match tag_ {
+            0 => {
+                return backup_rpc::BackupShardResponse::Success;
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::backup::BackupShardResponse::Error { error: var_error };
+                return backup_rpc::BackupShardResponse::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -6738,30 +6132,30 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for ql_api::bitcoin::BroadcastTransactionParams {
+impl SseDecode for bitcoin_rpc::BroadcastTransactionParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_accountId = <String>::sse_decode(deserializer);
         let mut var_psbt = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::bitcoin::BroadcastTransactionParams {
+        return bitcoin_rpc::BroadcastTransactionParams {
             account_id: var_accountId,
             psbt: var_psbt,
         };
     }
 }
 
-impl SseDecode for ql_api::bitcoin::BroadcastTransactionResponse {
+impl SseDecode for bitcoin_rpc::BroadcastTransactionResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
                 let mut var_txid = <String>::sse_decode(deserializer);
-                return ql_api::bitcoin::BroadcastTransactionResponse::Broadcast { txid: var_txid };
+                return bitcoin_rpc::BroadcastTransactionResponse::Broadcast { txid: var_txid };
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::bitcoin::BroadcastTransactionResponse::Error { error: var_error };
+                return bitcoin_rpc::BroadcastTransactionResponse::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -6770,26 +6164,26 @@ impl SseDecode for ql_api::bitcoin::BroadcastTransactionResponse {
     }
 }
 
-impl SseDecode for ql_api::scv::ChallengeRequest {
+impl SseDecode for onboarding_rpc::scv::ChallengeRequest {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_data = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::scv::ChallengeRequest { data: var_data };
+        return onboarding_rpc::scv::ChallengeRequest { data: var_data };
     }
 }
 
-impl SseDecode for ql_api::scv::ChallengeResponseResult {
+impl SseDecode for onboarding_rpc::scv::ChallengeResponseResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
                 let mut var_data = <Vec<u8>>::sse_decode(deserializer);
-                return ql_api::scv::ChallengeResponseResult::Success { data: var_data };
+                return onboarding_rpc::scv::ChallengeResponseResult::Success { data: var_data };
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::scv::ChallengeResponseResult::Error { error: var_error };
+                return onboarding_rpc::scv::ChallengeResponseResult::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -6812,11 +6206,11 @@ impl SseDecode for crate::api::platform::ConnectionStatus {
     }
 }
 
-impl SseDecode for ql_api::time::CurrentTimeResponse {
+impl SseDecode for system_rpc::time::CurrentTimeResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_serverTimeMillis = <u64>::sse_decode(deserializer);
-        return ql_api::time::CurrentTimeResponse {
+        return system_rpc::time::CurrentTimeResponse {
             server_time_millis: var_serverTimeMillis,
         };
     }
@@ -6834,72 +6228,38 @@ impl SseDecode for crate::api::btp::DecoderStatus {
     }
 }
 
-impl SseDecode for ql_api::app_store::DownloadAppHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_version = <String>::sse_decode(deserializer);
-        return ql_api::app_store::DownloadAppHeader {
-            version: var_version,
-        };
-    }
-}
-
-impl SseDecode for ql_api::app_store::DownloadAppParams {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_version = <Option<String>>::sse_decode(deserializer);
-        return ql_api::app_store::DownloadAppParams {
-            version: var_version,
-        };
-    }
-}
-
-impl SseDecode for ql_api::app_store::DownloadAppPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        return ql_api::app_store::DownloadAppPartHeader {};
-    }
-}
-
-impl SseDecode for ql_api::debug::DownloadBenchmarkHeader {
+impl SseDecode for system_rpc::debug::DownloadBenchmarkHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_hash = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::debug::DownloadBenchmarkHeader { hash: var_hash };
+        return system_rpc::debug::DownloadBenchmarkHeader { hash: var_hash };
     }
 }
 
-impl SseDecode for ql_api::debug::DownloadBenchmarkParams {
+impl SseDecode for system_rpc::debug::DownloadBenchmarkParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_length = <u64>::sse_decode(deserializer);
-        return ql_api::debug::DownloadBenchmarkParams { length: var_length };
+        return system_rpc::debug::DownloadBenchmarkParams { length: var_length };
     }
 }
 
-impl SseDecode for ql_api::debug::DownloadBenchmarkPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        return ql_api::debug::DownloadBenchmarkPartHeader {};
-    }
-}
-
-impl SseDecode for ql_api::firmware::DownloadFirmwareHeader {
+impl SseDecode for update_rpc::DownloadFirmwareHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
                 let mut var_field0 =
-                    <ql_api::firmware::FirmwareUpdateAvailable>::sse_decode(deserializer);
-                return ql_api::firmware::DownloadFirmwareHeader::Available(var_field0);
+                    <update_rpc::FirmwareUpdateAvailable>::sse_decode(deserializer);
+                return update_rpc::DownloadFirmwareHeader::Available(var_field0);
             }
             1 => {
-                return ql_api::firmware::DownloadFirmwareHeader::NotAvailable;
+                return update_rpc::DownloadFirmwareHeader::NotAvailable;
             }
             2 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::firmware::DownloadFirmwareHeader::Error { error: var_error };
+                return update_rpc::DownloadFirmwareHeader::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -6908,43 +6268,43 @@ impl SseDecode for ql_api::firmware::DownloadFirmwareHeader {
     }
 }
 
-impl SseDecode for ql_api::firmware::DownloadFirmwareParams {
+impl SseDecode for update_rpc::DownloadFirmwareParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currentVersion = <String>::sse_decode(deserializer);
-        return ql_api::firmware::DownloadFirmwareParams {
+        return update_rpc::DownloadFirmwareParams {
             current_version: var_currentVersion,
         };
     }
 }
 
-impl SseDecode for ql_api::firmware::DownloadFirmwarePartHeader {
+impl SseDecode for update_rpc::DownloadFirmwarePartHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_patchName = <String>::sse_decode(deserializer);
         let mut var_sizeBytes = <u64>::sse_decode(deserializer);
-        return ql_api::firmware::DownloadFirmwarePartHeader {
+        return update_rpc::DownloadFirmwarePartHeader {
             patch_name: var_patchName,
             size_bytes: var_sizeBytes,
         };
     }
 }
 
-impl SseDecode for ql_api::backup::DownloadMagicBackupHeader {
+impl SseDecode for backup_rpc::DownloadMagicBackupHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_field0 = <ql_api::backup::BackupMetadata>::sse_decode(deserializer);
-                return ql_api::backup::DownloadMagicBackupHeader::Found(var_field0);
+                let mut var_field0 = <backup_rpc::BackupMetadata>::sse_decode(deserializer);
+                return backup_rpc::DownloadMagicBackupHeader::Found(var_field0);
             }
             1 => {
-                return ql_api::backup::DownloadMagicBackupHeader::NotFound;
+                return backup_rpc::DownloadMagicBackupHeader::NotFound;
             }
             2 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::backup::DownloadMagicBackupHeader::Error { error: var_error };
+                return backup_rpc::DownloadMagicBackupHeader::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -6953,50 +6313,43 @@ impl SseDecode for ql_api::backup::DownloadMagicBackupHeader {
     }
 }
 
-impl SseDecode for ql_api::backup::DownloadMagicBackupParams {
+impl SseDecode for backup_rpc::DownloadMagicBackupParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_seedFingerprint = <ql_api::backup::SeedFingerprint>::sse_decode(deserializer);
-        return ql_api::backup::DownloadMagicBackupParams {
+        let mut var_seedFingerprint = <backup_rpc::SeedFingerprint>::sse_decode(deserializer);
+        return backup_rpc::DownloadMagicBackupParams {
             seed_fingerprint: var_seedFingerprint,
         };
     }
 }
 
-impl SseDecode for ql_api::debug::EchoParams {
+impl SseDecode for system_rpc::debug::EchoParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_message = <String>::sse_decode(deserializer);
-        return ql_api::debug::EchoParams {
+        return system_rpc::debug::EchoParams {
             message: var_message,
         };
     }
 }
 
-impl SseDecode for ql_api::debug::EchoResponse {
+impl SseDecode for system_rpc::debug::EchoResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_message = <String>::sse_decode(deserializer);
-        return ql_api::debug::EchoResponse {
+        return system_rpc::debug::EchoResponse {
             message: var_message,
         };
     }
 }
 
-impl SseDecode for ql_api::codec::Empty {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        return ql_api::codec::Empty {};
-    }
-}
-
-impl SseDecode for ql_api::fx::ExchangeRate {
+impl SseDecode for bitcoin_rpc::exchange_rates::ExchangeRate {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currencyCode = <String>::sse_decode(deserializer);
         let mut var_rate = <f32>::sse_decode(deserializer);
         let mut var_timestamp = <u64>::sse_decode(deserializer);
-        return ql_api::fx::ExchangeRate {
+        return bitcoin_rpc::exchange_rates::ExchangeRate {
             currency_code: var_currencyCode,
             rate: var_rate,
             timestamp: var_timestamp,
@@ -7004,33 +6357,34 @@ impl SseDecode for ql_api::fx::ExchangeRate {
     }
 }
 
-impl SseDecode for ql_api::fx::ExchangeRateHistory {
+impl SseDecode for bitcoin_rpc::exchange_rates::ExchangeRateHistory {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_history = <Vec<ql_api::fx::PricePoint>>::sse_decode(deserializer);
+        let mut var_history =
+            <Vec<bitcoin_rpc::exchange_rates::PricePoint>>::sse_decode(deserializer);
         let mut var_currencyCode = <String>::sse_decode(deserializer);
-        return ql_api::fx::ExchangeRateHistory {
+        return bitcoin_rpc::exchange_rates::ExchangeRateHistory {
             history: var_history,
             currency_code: var_currencyCode,
         };
     }
 }
 
-impl SseDecode for ql_api::fx::ExchangeRateHistoryParams {
+impl SseDecode for bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currencyCode = <String>::sse_decode(deserializer);
-        return ql_api::fx::ExchangeRateHistoryParams {
+        return bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams {
             currency_code: var_currencyCode,
         };
     }
 }
 
-impl SseDecode for ql_api::fx::ExchangeRateParams {
+impl SseDecode for bitcoin_rpc::exchange_rates::ExchangeRateParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currencyCode = <String>::sse_decode(deserializer);
-        return ql_api::fx::ExchangeRateParams {
+        return bitcoin_rpc::exchange_rates::ExchangeRateParams {
             currency_code: var_currencyCode,
         };
     }
@@ -7050,30 +6404,33 @@ impl SseDecode for f64 {
     }
 }
 
-impl SseDecode for ql_api::firmware::FirmwareInstallEvent {
+impl SseDecode for update_rpc::FirmwareInstallEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::firmware::FirmwareInstallEvent::Installing;
+                return update_rpc::FirmwareInstallEvent::Installing;
             }
             1 => {
-                return ql_api::firmware::FirmwareInstallEvent::Rebooting;
+                return update_rpc::FirmwareInstallEvent::Rebooting;
             }
             2 => {
                 let mut var_installedVersion = <String>::sse_decode(deserializer);
-                return ql_api::firmware::FirmwareInstallEvent::Success {
+                return update_rpc::FirmwareInstallEvent::Success {
                     installed_version: var_installedVersion,
                 };
             }
             3 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                let mut var_stage = <ql_api::firmware::InstallErrorStage>::sse_decode(deserializer);
-                return ql_api::firmware::FirmwareInstallEvent::Error {
+                let mut var_stage = <update_rpc::InstallErrorStage>::sse_decode(deserializer);
+                return update_rpc::FirmwareInstallEvent::Error {
                     error: var_error,
                     stage: var_stage,
                 };
+            }
+            4 => {
+                return update_rpc::FirmwareInstallEvent::Unknown;
             }
             _ => {
                 unimplemented!("");
@@ -7082,7 +6439,7 @@ impl SseDecode for ql_api::firmware::FirmwareInstallEvent {
     }
 }
 
-impl SseDecode for ql_api::firmware::FirmwareUpdateAvailable {
+impl SseDecode for update_rpc::FirmwareUpdateAvailable {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_version = <String>::sse_decode(deserializer);
@@ -7090,7 +6447,7 @@ impl SseDecode for ql_api::firmware::FirmwareUpdateAvailable {
         let mut var_timestamp = <u32>::sse_decode(deserializer);
         let mut var_totalSize = <u32>::sse_decode(deserializer);
         let mut var_patchCount = <u8>::sse_decode(deserializer);
-        return ql_api::firmware::FirmwareUpdateAvailable {
+        return update_rpc::FirmwareUpdateAvailable {
             version: var_version,
             changelog: var_changelog,
             timestamp: var_timestamp,
@@ -7100,28 +6457,28 @@ impl SseDecode for ql_api::firmware::FirmwareUpdateAvailable {
     }
 }
 
-impl SseDecode for ql_api::firmware::FirmwareUpdateCheckParams {
+impl SseDecode for update_rpc::FirmwareUpdateCheckParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currentVersion = <String>::sse_decode(deserializer);
-        return ql_api::firmware::FirmwareUpdateCheckParams {
+        return update_rpc::FirmwareUpdateCheckParams {
             current_version: var_currentVersion,
         };
     }
 }
 
-impl SseDecode for ql_api::firmware::FirmwareUpdateCheckResponse {
+impl SseDecode for update_rpc::FirmwareUpdateCheckResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
                 let mut var_field0 =
-                    <ql_api::firmware::FirmwareUpdateAvailable>::sse_decode(deserializer);
-                return ql_api::firmware::FirmwareUpdateCheckResponse::Available(var_field0);
+                    <update_rpc::FirmwareUpdateAvailable>::sse_decode(deserializer);
+                return update_rpc::FirmwareUpdateCheckResponse::Available(var_field0);
             }
             1 => {
-                return ql_api::firmware::FirmwareUpdateCheckResponse::NotAvailable;
+                return update_rpc::FirmwareUpdateCheckResponse::NotAvailable;
             }
             _ => {
                 unimplemented!("");
@@ -7150,71 +6507,63 @@ impl SseDecode for crate::api::rpc::InboundRpc {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_field0 = <InboundRequestListApps>::sse_decode(deserializer);
-                return crate::api::rpc::InboundRpc::ListApps(var_field0);
-            }
-            1 => {
-                let mut var_field0 = <InboundDownloadApp>::sse_decode(deserializer);
-                return crate::api::rpc::InboundRpc::AppDownload(var_field0);
-            }
-            2 => {
                 let mut var_field0 = <InboundRequestTimezone>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::Timezone(var_field0);
             }
-            3 => {
+            1 => {
                 let mut var_field0 = <InboundRunSecurityCheck>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::SecurityCheck(var_field0);
             }
-            4 => {
+            2 => {
                 let mut var_field0 = <InboundRequestCheckFirmwareUpdate>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::FirmwareUpdateCheck(var_field0);
             }
-            5 => {
+            3 => {
                 let mut var_field0 = <InboundDownloadFirmware>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::FirmwareDownload(var_field0);
             }
-            6 => {
+            4 => {
                 let mut var_field0 = <InboundSubscribeExchangeRate>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::ExchangeRateSubscription(var_field0);
             }
-            7 => {
+            5 => {
                 let mut var_field0 = <InboundRequestExchangeRateHistory>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::ExchangeRateHistory(var_field0);
             }
-            8 => {
+            6 => {
                 let mut var_field0 = <InboundRequestCurrentTime>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::CurrentTime(var_field0);
             }
-            9 => {
+            7 => {
                 let mut var_field0 = <InboundRequestBroadcastTransaction>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::BroadcastTransaction(var_field0);
             }
-            10 => {
+            8 => {
                 let mut var_field0 = <InboundRequestBackupShard>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::BackupShard(var_field0);
             }
-            11 => {
+            9 => {
                 let mut var_field0 = <InboundRequestRestoreShard>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::RestoreShard(var_field0);
             }
-            12 => {
+            10 => {
                 let mut var_field0 =
                     <InboundRequestPassportMagicBackupStatus>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::PassportMagicBackupStatus(var_field0);
             }
-            13 => {
+            11 => {
                 let mut var_field0 = <InboundUploadMagicBackup>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::UploadMagicBackup(var_field0);
             }
-            14 => {
+            12 => {
                 let mut var_field0 = <InboundDownloadMagicBackup>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::DownloadMagicBackup(var_field0);
             }
-            15 => {
+            13 => {
                 let mut var_field0 = <InboundRequestEcho>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::Echo(var_field0);
             }
-            16 => {
+            14 => {
                 let mut var_field0 = <InboundDownloadBenchmark>::sse_decode(deserializer);
                 return crate::api::rpc::InboundRpc::DownloadBenchmark(var_field0);
             }
@@ -7225,36 +6574,17 @@ impl SseDecode for crate::api::rpc::InboundRpc {
     }
 }
 
-impl SseDecode for ql_api::firmware::InstallErrorStage {
+impl SseDecode for update_rpc::InstallErrorStage {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => ql_api::firmware::InstallErrorStage::Download,
-            1 => ql_api::firmware::InstallErrorStage::Verify,
-            2 => ql_api::firmware::InstallErrorStage::Install,
+            0 => update_rpc::InstallErrorStage::Download,
+            1 => update_rpc::InstallErrorStage::Verify,
+            2 => update_rpc::InstallErrorStage::Install,
+            3 => update_rpc::InstallErrorStage::Unknown,
             _ => unreachable!("Invalid variant for InstallErrorStage: {}", inner),
         };
-    }
-}
-
-impl SseDecode for Vec<ql_api::app_store::AppDetails> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = vec![];
-        for idx_ in 0..len_ {
-            ans_.push(<ql_api::app_store::AppDetails>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for ql_api::app_store::ListAppsResponse {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_apps = <Vec<ql_api::app_store::AppDetails>>::sse_decode(deserializer);
-        return ql_api::app_store::ListAppsResponse { apps: var_apps };
     }
 }
 
@@ -7270,13 +6600,15 @@ impl SseDecode for Vec<Vec<u8>> {
     }
 }
 
-impl SseDecode for Vec<ql_api::fx::PricePoint> {
+impl SseDecode for Vec<bitcoin_rpc::exchange_rates::PricePoint> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = vec![];
         for idx_ in 0..len_ {
-            ans_.push(<ql_api::fx::PricePoint>::sse_decode(deserializer));
+            ans_.push(<bitcoin_rpc::exchange_rates::PricePoint>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -7294,17 +6626,17 @@ impl SseDecode for Vec<u8> {
     }
 }
 
-impl SseDecode for ql_api::backup::MagicBackupRestoreResult {
+impl SseDecode for backup_rpc::MagicBackupRestoreResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::backup::MagicBackupRestoreResult::Success;
+                return backup_rpc::MagicBackupRestoreResult::Success;
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::backup::MagicBackupRestoreResult::Error { error: var_error };
+                return backup_rpc::MagicBackupRestoreResult::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -7313,45 +6645,35 @@ impl SseDecode for ql_api::backup::MagicBackupRestoreResult {
     }
 }
 
-impl SseDecode for ql_api::onboarding::OnboardingState {
+impl SseDecode for onboarding_rpc::OnboardingState {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => ql_api::onboarding::OnboardingState::FirmwareUpdateScreen,
-            1 => ql_api::onboarding::OnboardingState::SecuringDevice,
-            2 => ql_api::onboarding::OnboardingState::DeviceSecured,
-            3 => ql_api::onboarding::OnboardingState::WalletCreationScreen,
-            4 => ql_api::onboarding::OnboardingState::CreatingWallet,
-            5 => ql_api::onboarding::OnboardingState::WalletCreated,
-            6 => ql_api::onboarding::OnboardingState::MagicBackupScreen,
-            7 => ql_api::onboarding::OnboardingState::CreatingMagicBackup,
-            8 => ql_api::onboarding::OnboardingState::MagicBackupCreated,
-            9 => ql_api::onboarding::OnboardingState::CreatingManualBackup,
-            10 => ql_api::onboarding::OnboardingState::CreatingKeycardBackup,
-            11 => ql_api::onboarding::OnboardingState::WritingDownSeedWords,
-            12 => ql_api::onboarding::OnboardingState::Completed,
+            0 => onboarding_rpc::OnboardingState::FirmwareUpdateScreen,
+            1 => onboarding_rpc::OnboardingState::SecuringDevice,
+            2 => onboarding_rpc::OnboardingState::DeviceSecured,
+            3 => onboarding_rpc::OnboardingState::WalletCreationScreen,
+            4 => onboarding_rpc::OnboardingState::CreatingWallet,
+            5 => onboarding_rpc::OnboardingState::WalletCreated,
+            6 => onboarding_rpc::OnboardingState::MagicBackupScreen,
+            7 => onboarding_rpc::OnboardingState::CreatingMagicBackup,
+            8 => onboarding_rpc::OnboardingState::MagicBackupCreated,
+            9 => onboarding_rpc::OnboardingState::CreatingManualBackup,
+            10 => onboarding_rpc::OnboardingState::CreatingKeycardBackup,
+            11 => onboarding_rpc::OnboardingState::WritingDownSeedWords,
+            12 => onboarding_rpc::OnboardingState::Completed,
+            13 => onboarding_rpc::OnboardingState::Unknown,
             _ => unreachable!("Invalid variant for OnboardingState: {}", inner),
         };
     }
 }
 
-impl SseDecode for Option<String> {
+impl SseDecode for Option<system_rpc::PeerPermissionsResponse> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
-            return Some(<String>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<ql_api::system::PeerPermissionsResponse> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<ql_api::system::PeerPermissionsResponse>::sse_decode(
+            return Some(<system_rpc::PeerPermissionsResponse>::sse_decode(
                 deserializer,
             ));
         } else {
@@ -7407,29 +6729,30 @@ impl SseDecode for crate::api::ql_link::PassportBenchmarkResult {
     }
 }
 
-impl SseDecode for ql_api::system::PassportColor {
+impl SseDecode for system_rpc::PassportColor {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => ql_api::system::PassportColor::Light,
-            1 => ql_api::system::PassportColor::Dark,
+            0 => system_rpc::PassportColor::Light,
+            1 => system_rpc::PassportColor::Dark,
+            2 => system_rpc::PassportColor::Unknown,
             _ => unreachable!("Invalid variant for PassportColor: {}", inner),
         };
     }
 }
 
-impl SseDecode for ql_api::system::PassportDetailsResponse {
+impl SseDecode for system_rpc::PassportDetailsResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_deviceName = <String>::sse_decode(deserializer);
-        let mut var_model = <ql_api::system::PassportModel>::sse_decode(deserializer);
+        let mut var_model = <system_rpc::PassportModel>::sse_decode(deserializer);
         let mut var_firmwareVersion =
-            <ql_api::system::PassportFirmwareVersion>::sse_decode(deserializer);
-        let mut var_serial = <ql_api::system::PassportSerial>::sse_decode(deserializer);
-        let mut var_color = <ql_api::system::PassportColor>::sse_decode(deserializer);
+            <system_rpc::PassportFirmwareVersion>::sse_decode(deserializer);
+        let mut var_serial = <system_rpc::PassportSerial>::sse_decode(deserializer);
+        let mut var_color = <system_rpc::PassportColor>::sse_decode(deserializer);
         let mut var_onboardingComplete = <bool>::sse_decode(deserializer);
-        return ql_api::system::PassportDetailsResponse {
+        return system_rpc::PassportDetailsResponse {
             device_name: var_deviceName,
             model: var_model,
             firmware_version: var_firmwareVersion,
@@ -7452,94 +6775,95 @@ impl SseDecode for crate::api::ql_link::PassportEchoResult {
     }
 }
 
-impl SseDecode for ql_api::system::PassportFiatPreferenceEvent {
+impl SseDecode for system_rpc::PassportFiatPreferenceEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_currencyCode = <String>::sse_decode(deserializer);
-        return ql_api::system::PassportFiatPreferenceEvent {
+        return system_rpc::PassportFiatPreferenceEvent {
             currency_code: var_currencyCode,
         };
     }
 }
 
-impl SseDecode for ql_api::system::PassportFirmwareVersion {
+impl SseDecode for system_rpc::PassportFirmwareVersion {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <String>::sse_decode(deserializer);
-        return ql_api::system::PassportFirmwareVersion(var_field0);
+        return system_rpc::PassportFirmwareVersion(var_field0);
     }
 }
 
-impl SseDecode for ql_api::backup::PassportMagicBackupEnabled {
+impl SseDecode for backup_rpc::PassportMagicBackupEnabled {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_enabled = <bool>::sse_decode(deserializer);
-        let mut var_seedFingerprint = <ql_api::backup::SeedFingerprint>::sse_decode(deserializer);
-        return ql_api::backup::PassportMagicBackupEnabled {
+        let mut var_seedFingerprint = <backup_rpc::SeedFingerprint>::sse_decode(deserializer);
+        return backup_rpc::PassportMagicBackupEnabled {
             enabled: var_enabled,
             seed_fingerprint: var_seedFingerprint,
         };
     }
 }
 
-impl SseDecode for ql_api::backup::PassportMagicBackupStatusParams {
+impl SseDecode for backup_rpc::PassportMagicBackupStatusParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_seedFingerprint = <ql_api::backup::SeedFingerprint>::sse_decode(deserializer);
+        let mut var_seedFingerprint = <backup_rpc::SeedFingerprint>::sse_decode(deserializer);
         let mut var_timestamp = <Option<u32>>::sse_decode(deserializer);
-        return ql_api::backup::PassportMagicBackupStatusParams {
+        return backup_rpc::PassportMagicBackupStatusParams {
             seed_fingerprint: var_seedFingerprint,
             timestamp: var_timestamp,
         };
     }
 }
 
-impl SseDecode for ql_api::backup::PassportMagicBackupStatusResponse {
+impl SseDecode for backup_rpc::PassportMagicBackupStatusResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_shardBackupFound = <bool>::sse_decode(deserializer);
-        return ql_api::backup::PassportMagicBackupStatusResponse {
+        return backup_rpc::PassportMagicBackupStatusResponse {
             shard_backup_found: var_shardBackupFound,
         };
     }
 }
 
-impl SseDecode for ql_api::system::PassportModel {
+impl SseDecode for system_rpc::PassportModel {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => ql_api::system::PassportModel::Gen1,
-            1 => ql_api::system::PassportModel::Gen2,
-            2 => ql_api::system::PassportModel::Prime,
+            0 => system_rpc::PassportModel::Gen1,
+            1 => system_rpc::PassportModel::Gen2,
+            2 => system_rpc::PassportModel::Prime,
+            3 => system_rpc::PassportModel::Unknown,
             _ => unreachable!("Invalid variant for PassportModel: {}", inner),
         };
     }
 }
 
-impl SseDecode for ql_api::system::PassportSerial {
+impl SseDecode for system_rpc::PassportSerial {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <String>::sse_decode(deserializer);
-        return ql_api::system::PassportSerial(var_field0);
+        return system_rpc::PassportSerial(var_field0);
     }
 }
 
-impl SseDecode for ql_api::system::PeerPermissionsParams {
+impl SseDecode for system_rpc::PeerPermissionsParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <PeerPermissions>::sse_decode(deserializer);
-        return ql_api::system::PeerPermissionsParams(var_field0);
+        return system_rpc::PeerPermissionsParams(var_field0);
     }
 }
 
-impl SseDecode for ql_api::system::PeerPermissionsResponse {
+impl SseDecode for system_rpc::PeerPermissionsResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <i32>::sse_decode(deserializer);
         return match inner {
-            0 => ql_api::system::PeerPermissionsResponse::Updated,
-            1 => ql_api::system::PeerPermissionsResponse::Denied,
+            0 => system_rpc::PeerPermissionsResponse::Updated,
+            1 => system_rpc::PeerPermissionsResponse::Denied,
             _ => unreachable!("Invalid variant for PeerPermissionsResponse: {}", inner),
         };
     }
@@ -7551,7 +6875,7 @@ impl SseDecode for crate::api::platform::PeerStatusEvent {
         let mut var_xid = <Option<Vec<u8>>>::sse_decode(deserializer);
         let mut var_status = <crate::api::platform::ConnectionStatus>::sse_decode(deserializer);
         let mut var_permissionStatus =
-            <Option<ql_api::system::PeerPermissionsResponse>>::sse_decode(deserializer);
+            <Option<system_rpc::PeerPermissionsResponse>>::sse_decode(deserializer);
         return crate::api::platform::PeerStatusEvent {
             xid: var_xid,
             status: var_status,
@@ -7560,45 +6884,45 @@ impl SseDecode for crate::api::platform::PeerStatusEvent {
     }
 }
 
-impl SseDecode for ql_api::fx::PricePoint {
+impl SseDecode for bitcoin_rpc::exchange_rates::PricePoint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_rate = <f32>::sse_decode(deserializer);
         let mut var_timestamp = <u64>::sse_decode(deserializer);
-        return ql_api::fx::PricePoint {
+        return bitcoin_rpc::exchange_rates::PricePoint {
             rate: var_rate,
             timestamp: var_timestamp,
         };
     }
 }
 
-impl SseDecode for ql_api::backup::RestoreShardParams {
+impl SseDecode for backup_rpc::RestoreShardParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_seedFingerprint = <ql_api::backup::SeedFingerprint>::sse_decode(deserializer);
+        let mut var_seedFingerprint = <backup_rpc::SeedFingerprint>::sse_decode(deserializer);
         let mut var_timestamp = <Option<u32>>::sse_decode(deserializer);
-        return ql_api::backup::RestoreShardParams {
+        return backup_rpc::RestoreShardParams {
             seed_fingerprint: var_seedFingerprint,
             timestamp: var_timestamp,
         };
     }
 }
 
-impl SseDecode for ql_api::backup::RestoreShardResponse {
+impl SseDecode for backup_rpc::RestoreShardResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_shard = <ql_api::backup::Shard>::sse_decode(deserializer);
-                return ql_api::backup::RestoreShardResponse::Success { shard: var_shard };
+                let mut var_shard = <backup_rpc::Shard>::sse_decode(deserializer);
+                return backup_rpc::RestoreShardResponse::Success { shard: var_shard };
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::backup::RestoreShardResponse::Error { error: var_error };
+                return backup_rpc::RestoreShardResponse::Error { error: var_error };
             }
             2 => {
-                return ql_api::backup::RestoreShardResponse::NotFound;
+                return backup_rpc::RestoreShardResponse::NotFound;
             }
             _ => {
                 unimplemented!("");
@@ -7607,18 +6931,20 @@ impl SseDecode for ql_api::backup::RestoreShardResponse {
     }
 }
 
-impl SseDecode for ql_api::scv::RunSecurityCheckInitiatorEvent {
+impl SseDecode for onboarding_rpc::scv::RunSecurityCheckInitiatorEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::scv::RunSecurityCheckInitiatorEvent::Start;
+                return onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::Start;
             }
             1 => {
                 let mut var_field0 =
-                    <ql_api::scv::ChallengeResponseResult>::sse_decode(deserializer);
-                return ql_api::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(var_field0);
+                    <onboarding_rpc::scv::ChallengeResponseResult>::sse_decode(deserializer);
+                return onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(
+                    var_field0,
+                );
             }
             _ => {
                 unimplemented!("");
@@ -7627,18 +6953,24 @@ impl SseDecode for ql_api::scv::RunSecurityCheckInitiatorEvent {
     }
 }
 
-impl SseDecode for ql_api::scv::RunSecurityCheckResponderEvent {
+impl SseDecode for onboarding_rpc::scv::RunSecurityCheckResponderEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_field0 = <ql_api::scv::ChallengeRequest>::sse_decode(deserializer);
-                return ql_api::scv::RunSecurityCheckResponderEvent::ChallengeRequest(var_field0);
+                let mut var_field0 =
+                    <onboarding_rpc::scv::ChallengeRequest>::sse_decode(deserializer);
+                return onboarding_rpc::scv::RunSecurityCheckResponderEvent::ChallengeRequest(
+                    var_field0,
+                );
             }
             1 => {
-                let mut var_field0 = <ql_api::scv::VerificationResult>::sse_decode(deserializer);
-                return ql_api::scv::RunSecurityCheckResponderEvent::VerificationResult(var_field0);
+                let mut var_field0 =
+                    <onboarding_rpc::scv::VerificationResult>::sse_decode(deserializer);
+                return onboarding_rpc::scv::RunSecurityCheckResponderEvent::VerificationResult(
+                    var_field0,
+                );
             }
             _ => {
                 unimplemented!("");
@@ -7663,49 +6995,49 @@ impl SseDecode for crate::api::rust_log::RustLogEntry {
     }
 }
 
-impl SseDecode for ql_api::backup::SeedFingerprint {
+impl SseDecode for backup_rpc::SeedFingerprint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <[u8; 32]>::sse_decode(deserializer);
-        return ql_api::backup::SeedFingerprint(var_field0);
+        return backup_rpc::SeedFingerprint(var_field0);
     }
 }
 
-impl SseDecode for ql_api::backup::Shard {
+impl SseDecode for backup_rpc::Shard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_field0 = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::backup::Shard(var_field0);
+        return backup_rpc::Shard(var_field0);
     }
 }
 
-impl SseDecode for ql_api::bitcoin::SignPsbtParams {
+impl SseDecode for bitcoin_rpc::SignPsbtParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_accountId = <String>::sse_decode(deserializer);
         let mut var_psbt = <Vec<u8>>::sse_decode(deserializer);
-        return ql_api::bitcoin::SignPsbtParams {
+        return bitcoin_rpc::SignPsbtParams {
             account_id: var_accountId,
             psbt: var_psbt,
         };
     }
 }
 
-impl SseDecode for ql_api::bitcoin::SignPsbtResponse {
+impl SseDecode for bitcoin_rpc::SignPsbtResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
                 let mut var_psbt = <Vec<u8>>::sse_decode(deserializer);
-                return ql_api::bitcoin::SignPsbtResponse::Signed { psbt: var_psbt };
+                return bitcoin_rpc::SignPsbtResponse::Signed { psbt: var_psbt };
             }
             1 => {
-                return ql_api::bitcoin::SignPsbtResponse::Rejected;
+                return bitcoin_rpc::SignPsbtResponse::Rejected;
             }
             2 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::bitcoin::SignPsbtResponse::Error { error: var_error };
+                return bitcoin_rpc::SignPsbtResponse::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -7733,12 +7065,12 @@ impl SseDecode for crate::api::rpc::SubscriptionError {
     }
 }
 
-impl SseDecode for ql_api::time::TimezoneResponse {
+impl SseDecode for system_rpc::time::TimezoneResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_offsetMinutes = <i32>::sse_decode(deserializer);
         let mut var_zone = <String>::sse_decode(deserializer);
-        return ql_api::time::TimezoneResponse {
+        return system_rpc::time::TimezoneResponse {
             offset_minutes: var_offsetMinutes,
             zone: var_zone,
         };
@@ -7779,13 +7111,13 @@ impl SseDecode for () {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {}
 }
 
-impl SseDecode for ql_api::backup::UploadMagicBackupParams {
+impl SseDecode for backup_rpc::UploadMagicBackupParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_seedFingerprint = <ql_api::backup::SeedFingerprint>::sse_decode(deserializer);
+        let mut var_seedFingerprint = <backup_rpc::SeedFingerprint>::sse_decode(deserializer);
         let mut var_totalSize = <Option<u64>>::sse_decode(deserializer);
         let mut var_hash = <[u8; 32]>::sse_decode(deserializer);
-        return ql_api::backup::UploadMagicBackupParams {
+        return backup_rpc::UploadMagicBackupParams {
             seed_fingerprint: var_seedFingerprint,
             total_size: var_totalSize,
             hash: var_hash,
@@ -7793,24 +7125,17 @@ impl SseDecode for ql_api::backup::UploadMagicBackupParams {
     }
 }
 
-impl SseDecode for ql_api::backup::UploadMagicBackupPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        return ql_api::backup::UploadMagicBackupPartHeader {};
-    }
-}
-
-impl SseDecode for ql_api::backup::UploadMagicBackupResponse {
+impl SseDecode for backup_rpc::UploadMagicBackupResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::backup::UploadMagicBackupResponse::Success;
+                return backup_rpc::UploadMagicBackupResponse::Success;
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::backup::UploadMagicBackupResponse::Error { error: var_error };
+                return backup_rpc::UploadMagicBackupResponse::Error { error: var_error };
             }
             _ => {
                 unimplemented!("");
@@ -7825,11 +7150,7 @@ impl SseDecode for crate::api::rpc::backup::UploadMagicBackupStreamItem {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                let mut var_field0 =
-                    <ql_api::backup::UploadMagicBackupPartHeader>::sse_decode(deserializer);
-                return crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader(
-                    var_field0,
-                );
+                return crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader;
             }
             1 => {
                 let mut var_field0 = <Vec<u8>>::sse_decode(deserializer);
@@ -7849,20 +7170,20 @@ impl SseDecode for usize {
     }
 }
 
-impl SseDecode for ql_api::scv::VerificationResult {
+impl SseDecode for onboarding_rpc::scv::VerificationResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut tag_ = <i32>::sse_decode(deserializer);
         match tag_ {
             0 => {
-                return ql_api::scv::VerificationResult::Success;
+                return onboarding_rpc::scv::VerificationResult::Success;
             }
             1 => {
                 let mut var_error = <String>::sse_decode(deserializer);
-                return ql_api::scv::VerificationResult::Error { error: var_error };
+                return onboarding_rpc::scv::VerificationResult::Error { error: var_error };
             }
             2 => {
-                return ql_api::scv::VerificationResult::Failure;
+                return onboarding_rpc::scv::VerificationResult::Failure;
             }
             _ => {
                 unimplemented!("");
@@ -7880,365 +7201,346 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        3 => wire__crate__api__rpc__app_store__InboundDownloadApp_finish_impl(
+        3 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_finish_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        4 => wire__crate__api__rpc__app_store__InboundDownloadApp_send_impl(
+        4 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_send_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        5 => wire__crate__api__rpc__app_store__InboundDownloadApp_start_impl(
+        5 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_start_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        8 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_finish_impl(
+        8 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_finish_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        9 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_send_impl(
+        9 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_send_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        10 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_start_impl(
+        10 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_start_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        13 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_finish_impl(
+        13 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_finish_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        14 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_send_impl(
+        14 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_send_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        15 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_start_impl(
+        15 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_start_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        18 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_finish_impl(
+        18 => wire__crate__api__rpc__backup__InboundRequestBackupShard_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        19 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_send_impl(
+        21 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        20 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_start_impl(
+        24 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        23 => wire__crate__api__rpc__backup__InboundRequestBackupShard_respond_impl(
+        25 => wire__crate__api__rpc__timezone__InboundRequestCurrentTime_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        26 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_respond_impl(
+        28 => wire__crate__api__rpc__benchmark__InboundRequestEcho_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        29 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_respond_impl(
+        31 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        32 => wire__crate__api__rpc__timezone__InboundRequestCurrentTime_respond_impl(
+        34 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        35 => wire__crate__api__rpc__benchmark__InboundRequestEcho_respond_impl(
+        37 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        38 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_respond_impl(
+        38 => wire__crate__api__rpc__timezone__InboundRequestTimezone_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        41 => wire__crate__api__rpc__app_store__InboundRequestListApps_respond_impl(
+        39 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_finish_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        44 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_respond_impl(
+        40 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_listen_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        47 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_respond_impl(
+        41 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_send_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        50 => wire__crate__api__rpc__timezone__InboundRequestTimezone_respond_impl(
+        44 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_finish_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        51 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_finish_impl(
+        45 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_send_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        52 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_listen_impl(
+        48 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_listen_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        53 => wire__crate__api__rpc__security_check__InboundRunSecurityCheck_send_impl(
+        49 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_respond_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        56 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_finish_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        57 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_send_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        60 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_listen_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        61 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_respond_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        64 => {
+        52 => {
             wire__crate__api__platform__OutBoundWrite_chunks_impl(port, ptr, rust_vec_len, data_len)
         }
-        65 => wire__crate__api__platform__OutBoundWrite_notify_status_impl(
+        53 => wire__crate__api__platform__OutBoundWrite_notify_status_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        66 => {
+        54 => {
             wire__crate__api__ql_link__QlSession_arm_pairing_impl(port, ptr, rust_vec_len, data_len)
         }
-        67 => {
+        55 => {
             wire__crate__api__ql_link__QlSession_bind_peer_impl(port, ptr, rust_vec_len, data_len)
         }
-        68 => wire__crate__api__ql_link__QlSession_connect_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__ql_link__QlSession_default_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__crate__api__ql_link__QlSession_download_passport_benchmark_impl(
+        56 => wire__crate__api__ql_link__QlSession_connect_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__ql_link__QlSession_default_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__ql_link__QlSession_download_passport_benchmark_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        72 => wire__crate__api__ql_link__QlSession_get_persisted_peer_impl(
+        60 => wire__crate__api__ql_link__QlSession_get_persisted_peer_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__api__ql_link__QlSession_new_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__ql_link__QlSession_new_from_identity_impl(
+        61 => wire__crate__api__ql_link__QlSession_new_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__ql_link__QlSession_new_from_identity_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => {
+        63 => {
             wire__crate__api__ql_link__QlSession_own_bundle_impl(port, ptr, rust_vec_len, data_len)
         }
-        76 => wire__crate__api__ql_link__QlSession_own_identity_impl(
+        64 => wire__crate__api__ql_link__QlSession_own_identity_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        77 => wire__crate__api__ql_link__QlSession_pair_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__ql_link__QlSession_provision_router_impl(
+        65 => wire__crate__api__ql_link__QlSession_pair_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__crate__api__ql_link__QlSession_provision_router_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        79 => wire__crate__api__ql_link__QlSession_request_passport_active_seed_fingerprint_impl(
+        67 => wire__crate__api__ql_link__QlSession_request_passport_active_seed_fingerprint_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        80 => wire__crate__api__ql_link__QlSession_request_passport_details_impl(
+        68 => wire__crate__api__ql_link__QlSession_request_passport_details_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        81 => wire__crate__api__ql_link__QlSession_request_passport_echo_impl(
+        69 => wire__crate__api__ql_link__QlSession_request_passport_echo_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        82 => wire__crate__api__ql_link__QlSession_request_peer_permissions_impl(
+        70 => wire__crate__api__ql_link__QlSession_request_peer_permissions_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        83 => wire__crate__api__ql_link__QlSession_request_permissions_impl(
+        71 => wire__crate__api__ql_link__QlSession_request_permissions_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        84 => wire__crate__api__ql_link__QlSession_request_sign_psbt_impl(
+        72 => wire__crate__api__ql_link__QlSession_request_sign_psbt_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        85 => wire__crate__api__ql_link__QlSession_send_incoming_impl(
+        73 => wire__crate__api__ql_link__QlSession_send_incoming_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        86 => wire__crate__api__ql_link__QlSession_send_incoming_ws_impl(
+        74 => wire__crate__api__ql_link__QlSession_send_incoming_ws_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        87 => wire__crate__api__ql_link__QlSession_set_persisted_peer_impl(
+        75 => wire__crate__api__ql_link__QlSession_set_persisted_peer_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        89 => wire__crate__api__ql_link__QlSession_set_up_router_impl(
+        77 => wire__crate__api__ql_link__QlSession_set_up_router_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        90 => wire__crate__api__ql_link__QlSession_stream_outgoing_messages_impl(
+        78 => wire__crate__api__ql_link__QlSession_stream_outgoing_messages_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        91 => wire__crate__api__ql_link__QlSession_stream_peer_status_impl(
+        79 => wire__crate__api__ql_link__QlSession_stream_peer_status_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        92 => wire__crate__api__ql_link__QlSession_subscribe_account_updated_impl(
+        80 => wire__crate__api__ql_link__QlSession_subscribe_account_updated_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        93 => wire__crate__api__ql_link__QlSession_subscribe_firmware_install_status_impl(
+        81 => wire__crate__api__ql_link__QlSession_subscribe_app_activity_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        94 => wire__crate__api__ql_link__QlSession_subscribe_magic_backup_restore_completed_impl(
+        82 => wire__crate__api__ql_link__QlSession_subscribe_firmware_install_status_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        95 => wire__crate__api__ql_link__QlSession_subscribe_onboarding_status_impl(
+        83 => wire__crate__api__ql_link__QlSession_subscribe_magic_backup_restore_completed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        96 => wire__crate__api__ql_link__QlSession_subscribe_passport_active_seed_fingerprint_impl(
+        84 => wire__crate__api__ql_link__QlSession_subscribe_onboarding_status_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        97 => wire__crate__api__ql_link__QlSession_subscribe_passport_details_impl(
+        85 => wire__crate__api__ql_link__QlSession_subscribe_passport_active_seed_fingerprint_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        98 => wire__crate__api__ql_link__QlSession_subscribe_passport_fiat_preference_impl(
+        86 => wire__crate__api__ql_link__QlSession_subscribe_passport_details_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__api__ql_link__QlSession_subscribe_passport_magic_backup_enabled_impl(
+        87 => wire__crate__api__ql_link__QlSession_subscribe_passport_fiat_preference_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        100 => wire__crate__api__ql_link__QlSession_xid_impl(port, ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__btp__decode_impl(port, ptr, rust_vec_len, data_len),
-        104 => wire__ql_api__codec__empty_default_impl(port, ptr, rust_vec_len, data_len),
-        105 => wire__crate__api__btp__encode_impl(port, ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__btp__get_decoder_impl(port, ptr, rust_vec_len, data_len),
-        108 => wire__crate__api__ql_link__init_app_impl(port, ptr, rust_vec_len, data_len),
-        109 => wire__crate__api__ql_link__setup_default_user_utils_impl(
+        88 => wire__crate__api__ql_link__QlSession_subscribe_passport_magic_backup_enabled_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        110 => wire__crate__api__rust_log__stream_rust_logs_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__ql_link__QlSession_xid_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__btp__decode_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__btp__encode_impl(port, ptr, rust_vec_len, data_len),
+        95 => wire__crate__api__btp__get_decoder_impl(port, ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__ql_link__init_app_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__ql_link__setup_default_user_utils_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        99 => wire__crate__api__rust_log__stream_rust_logs_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -8251,50 +7553,58 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-                        1 => wire__crate__api__rpc__app_store__InboundDownloadApp_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
-2 => wire__crate__api__rpc__app_store__InboundDownloadApp_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
-6 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
-7 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
-11 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
-12 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
-16 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
-17 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
-21 => wire__crate__api__rpc__backup__InboundRequestBackupShard_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-22 => wire__crate__api__rpc__backup__InboundRequestBackupShard_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-24 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-25 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-27 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-28 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-30 => wire__crate__api__rpc__timezone__InboundRequestCurrentTime_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-31 => wire__crate__api__rpc__timezone__InboundRequestCurrentTime_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-33 => wire__crate__api__rpc__benchmark__InboundRequestEcho_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-34 => wire__crate__api__rpc__benchmark__InboundRequestEcho_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-36 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-37 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-39 => wire__crate__api__rpc__app_store__InboundRequestListApps_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-40 => wire__crate__api__rpc__app_store__InboundRequestListApps_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-42 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-43 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-45 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-46 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-48 => wire__crate__api__rpc__timezone__InboundRequestTimezone_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-49 => wire__crate__api__rpc__timezone__InboundRequestTimezone_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-54 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-55 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-58 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
-59 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
-62 => wire__crate__api__platform__OutBoundWrite_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
-63 => wire__crate__api__platform__OutBoundWrite_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
-71 => wire__crate__api__ql_link__QlSession_generate_xid_impl(ptr, rust_vec_len, data_len),
-88 => wire__crate__api__ql_link__QlSession_set_router_enabled_impl(ptr, rust_vec_len, data_len),
-101 => wire__crate__api__rpc__RouterState_auto_accessor_get_inner_impl(ptr, rust_vec_len, data_len),
-102 => wire__crate__api__rpc__RouterState_auto_accessor_set_inner_impl(ptr, rust_vec_len, data_len),
-107 => wire__crate__api__ql_link__greet_impl(ptr, rust_vec_len, data_len),
+                        1 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
+2 => wire__crate__api__rpc__benchmark__InboundDownloadBenchmark_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
+6 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
+7 => wire__crate__api__rpc__firmware__InboundDownloadFirmware_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
+11 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
+12 => wire__crate__api__rpc__backup__InboundDownloadMagicBackup_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
+16 => wire__crate__api__rpc__backup__InboundRequestBackupShard_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+17 => wire__crate__api__rpc__backup__InboundRequestBackupShard_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+19 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+20 => wire__crate__api__rpc__bitcoin__InboundRequestBroadcastTransaction_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+22 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+23 => wire__crate__api__rpc__firmware__InboundRequestCheckFirmwareUpdate_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+26 => wire__crate__api__rpc__benchmark__InboundRequestEcho_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+27 => wire__crate__api__rpc__benchmark__InboundRequestEcho_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+29 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+30 => wire__crate__api__rpc__fx__InboundRequestExchangeRateHistory_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+32 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+33 => wire__crate__api__rpc__backup__InboundRequestPassportMagicBackupStatus_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+35 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+36 => wire__crate__api__rpc__backup__InboundRequestRestoreShard_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+42 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+43 => wire__crate__api__rpc__fx__InboundSubscribeExchangeRate_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+46 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_auto_accessor_get_request_impl(ptr, rust_vec_len, data_len),
+47 => wire__crate__api__rpc__backup__InboundUploadMagicBackup_auto_accessor_set_request_impl(ptr, rust_vec_len, data_len),
+50 => wire__crate__api__platform__OutBoundWrite_auto_accessor_get_payload_impl(ptr, rust_vec_len, data_len),
+51 => wire__crate__api__platform__OutBoundWrite_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
+59 => wire__crate__api__ql_link__QlSession_generate_xid_impl(ptr, rust_vec_len, data_len),
+76 => wire__crate__api__ql_link__QlSession_set_router_enabled_impl(ptr, rust_vec_len, data_len),
+90 => wire__crate__api__rpc__RouterState_auto_accessor_get_inner_impl(ptr, rust_vec_len, data_len),
+91 => wire__crate__api__rpc__RouterState_auto_accessor_set_inner_impl(ptr, rust_vec_len, data_len),
+92 => wire__crate__api__rpc__status__app_activity_event_kind_impl(ptr, rust_vec_len, data_len),
+96 => wire__crate__api__ql_link__greet_impl(ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
 
 // Section: rust2dart
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<AppId> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<AppId> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<AppId>> for AppId {
+    fn into_into_dart(self) -> FrbWrapper<AppId> {
+        self.into()
+    }
+}
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<Arc<StreamSink<InboundRpc>>> {
@@ -8327,24 +7637,6 @@ impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<
 
 impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<BtpDechunker>> for BtpDechunker {
     fn into_into_dart(self) -> FrbWrapper<BtpDechunker> {
-        self.into()
-    }
-}
-
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<InboundDownloadApp> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
-            .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<InboundDownloadApp>
-{
-}
-
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<InboundDownloadApp>> for InboundDownloadApp {
-    fn into_into_dart(self) -> FrbWrapper<InboundDownloadApp> {
         self.into()
     }
 }
@@ -8523,26 +7815,6 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<InboundRequestExchangeRateHist
     for InboundRequestExchangeRateHistory
 {
     fn into_into_dart(self) -> FrbWrapper<InboundRequestExchangeRateHistory> {
-        self.into()
-    }
-}
-
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<InboundRequestListApps> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
-            .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<InboundRequestListApps>
-{
-}
-
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<InboundRequestListApps>>
-    for InboundRequestListApps
-{
-    fn into_into_dart(self) -> FrbWrapper<InboundRequestListApps> {
         self.into()
     }
 }
@@ -8728,7 +8000,7 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<RouterState>> for RouterState 
 }
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::AccountUpdatedEvent> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::AccountUpdatedEvent> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.account_id.into_into_dart().into_dart(),
@@ -8738,18 +8010,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::AccountUpdate
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::AccountUpdatedEvent>
+    for FrbWrapper<bitcoin_rpc::AccountUpdatedEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::AccountUpdatedEvent>>
-    for ql_api::bitcoin::AccountUpdatedEvent
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::AccountUpdatedEvent>>
+    for bitcoin_rpc::AccountUpdatedEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::AccountUpdatedEvent> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::AccountUpdatedEvent> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::ActiveSeedFingerprint> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::ActiveSeedFingerprint> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.fingerprint.into_into_dart().into_dart(),
@@ -8759,79 +8031,106 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::ActiveSeedFin
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::ActiveSeedFingerprint>
+    for FrbWrapper<bitcoin_rpc::ActiveSeedFingerprint>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::ActiveSeedFingerprint>>
-    for ql_api::bitcoin::ActiveSeedFingerprint
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::ActiveSeedFingerprint>>
+    for bitcoin_rpc::ActiveSeedFingerprint
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::ActiveSeedFingerprint> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::ActiveSeedFingerprint> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::app_store::AppDetails> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::AppActivityEvent> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.0.name.into_into_dart().into_dart(),
-            self.0.icon.into_into_dart().into_dart(),
-            self.0.developer_id.into_into_dart().into_dart(),
-            self.0.app_id.into_into_dart().into_dart(),
-        ]
-        .into_dart()
+        match self.0 {
+            system_rpc::AppActivityEvent::Opened(field0) => {
+                [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            }
+            system_rpc::AppActivityEvent::Closed(field0) => {
+                [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            }
+            system_rpc::AppActivityEvent::Unknown => [2.into_dart()].into_dart(),
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::app_store::AppDetails>
+    for FrbWrapper<system_rpc::AppActivityEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::app_store::AppDetails>>
-    for ql_api::app_store::AppDetails
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::AppActivityEvent>>
+    for system_rpc::AppActivityEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::app_store::AppDetails> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::AppActivityEvent> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::BackupMetadata> {
+impl flutter_rust_bridge::IntoDart for crate::api::rpc::status::AppActivityEventKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::BitcoinOpened => 0.into_dart(),
+            Self::BitcoinClosed => 1.into_dart(),
+            Self::Other => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::rpc::status::AppActivityEventKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::rpc::status::AppActivityEventKind>
+    for crate::api::rpc::status::AppActivityEventKind
+{
+    fn into_into_dart(self) -> crate::api::rpc::status::AppActivityEventKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::BackupMetadata> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.total_size.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::BackupMetadata>
+    for FrbWrapper<backup_rpc::BackupMetadata>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::BackupMetadata>>
-    for ql_api::backup::BackupMetadata
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::BackupMetadata>>
+    for backup_rpc::BackupMetadata
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::BackupMetadata> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::BackupMetadata> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::BackupShardParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::BackupShardParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.shard.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::BackupShardParams>
+    for FrbWrapper<backup_rpc::BackupShardParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::BackupShardParams>>
-    for ql_api::backup::BackupShardParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::BackupShardParams>>
+    for backup_rpc::BackupShardParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::BackupShardParams> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::BackupShardParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::BackupShardResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::BackupShardResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::backup::BackupShardResponse::Success => [0.into_dart()].into_dart(),
-            ql_api::backup::BackupShardResponse::Error { error } => {
+            backup_rpc::BackupShardResponse::Success => [0.into_dart()].into_dart(),
+            backup_rpc::BackupShardResponse::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -8841,18 +8140,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::BackupShardRes
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::BackupShardResponse>
+    for FrbWrapper<backup_rpc::BackupShardResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::BackupShardResponse>>
-    for ql_api::backup::BackupShardResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::BackupShardResponse>>
+    for backup_rpc::BackupShardResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::BackupShardResponse> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::BackupShardResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::BroadcastTransactionParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::BroadcastTransactionParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.account_id.into_into_dart().into_dart(),
@@ -8862,24 +8161,24 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::BroadcastTran
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::BroadcastTransactionParams>
+    for FrbWrapper<bitcoin_rpc::BroadcastTransactionParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::BroadcastTransactionParams>>
-    for ql_api::bitcoin::BroadcastTransactionParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::BroadcastTransactionParams>>
+    for bitcoin_rpc::BroadcastTransactionParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::BroadcastTransactionParams> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::BroadcastTransactionParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::BroadcastTransactionResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::BroadcastTransactionResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::bitcoin::BroadcastTransactionResponse::Broadcast { txid } => {
+            bitcoin_rpc::BroadcastTransactionResponse::Broadcast { txid } => {
                 [0.into_dart(), txid.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::bitcoin::BroadcastTransactionResponse::Error { error } => {
+            bitcoin_rpc::BroadcastTransactionResponse::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -8889,41 +8188,41 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::BroadcastTran
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::BroadcastTransactionResponse>
+    for FrbWrapper<bitcoin_rpc::BroadcastTransactionResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::BroadcastTransactionResponse>>
-    for ql_api::bitcoin::BroadcastTransactionResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::BroadcastTransactionResponse>>
+    for bitcoin_rpc::BroadcastTransactionResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::BroadcastTransactionResponse> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::BroadcastTransactionResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::ChallengeRequest> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<onboarding_rpc::scv::ChallengeRequest> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.data.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::scv::ChallengeRequest>
+    for FrbWrapper<onboarding_rpc::scv::ChallengeRequest>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::scv::ChallengeRequest>>
-    for ql_api::scv::ChallengeRequest
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<onboarding_rpc::scv::ChallengeRequest>>
+    for onboarding_rpc::scv::ChallengeRequest
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::scv::ChallengeRequest> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::scv::ChallengeRequest> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::ChallengeResponseResult> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<onboarding_rpc::scv::ChallengeResponseResult> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::scv::ChallengeResponseResult::Success { data } => {
+            onboarding_rpc::scv::ChallengeResponseResult::Success { data } => {
                 [0.into_dart(), data.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::scv::ChallengeResponseResult::Error { error } => {
+            onboarding_rpc::scv::ChallengeResponseResult::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -8933,13 +8232,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::ChallengeResponse
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::scv::ChallengeResponseResult>
+    for FrbWrapper<onboarding_rpc::scv::ChallengeResponseResult>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::scv::ChallengeResponseResult>>
-    for ql_api::scv::ChallengeResponseResult
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<onboarding_rpc::scv::ChallengeResponseResult>>
+    for onboarding_rpc::scv::ChallengeResponseResult
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::scv::ChallengeResponseResult> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::scv::ChallengeResponseResult> {
         self.into()
     }
 }
@@ -8967,19 +8266,19 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::platform::ConnectionStatus>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::time::CurrentTimeResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::time::CurrentTimeResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.server_time_millis.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::time::CurrentTimeResponse>
+    for FrbWrapper<system_rpc::time::CurrentTimeResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::time::CurrentTimeResponse>>
-    for ql_api::time::CurrentTimeResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::time::CurrentTimeResponse>>
+    for system_rpc::time::CurrentTimeResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::time::CurrentTimeResponse> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::time::CurrentTimeResponse> {
         self.into()
     }
 }
@@ -9005,116 +8304,48 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::btp::DecoderStatus>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::app_store::DownloadAppHeader> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [self.0.version.into_into_dart().into_dart()].into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::app_store::DownloadAppHeader>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::app_store::DownloadAppHeader>>
-    for ql_api::app_store::DownloadAppHeader
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::app_store::DownloadAppHeader> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::app_store::DownloadAppParams> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [self.0.version.into_into_dart().into_dart()].into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::app_store::DownloadAppParams>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::app_store::DownloadAppParams>>
-    for ql_api::app_store::DownloadAppParams
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::app_store::DownloadAppParams> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::app_store::DownloadAppPartHeader> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        Vec::<u8>::new().into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::app_store::DownloadAppPartHeader>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::app_store::DownloadAppPartHeader>>
-    for ql_api::app_store::DownloadAppPartHeader
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::app_store::DownloadAppPartHeader> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::debug::DownloadBenchmarkHeader> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::debug::DownloadBenchmarkHeader> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.hash.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::debug::DownloadBenchmarkHeader>
+    for FrbWrapper<system_rpc::debug::DownloadBenchmarkHeader>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::debug::DownloadBenchmarkHeader>>
-    for ql_api::debug::DownloadBenchmarkHeader
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::debug::DownloadBenchmarkHeader>>
+    for system_rpc::debug::DownloadBenchmarkHeader
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::debug::DownloadBenchmarkHeader> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::debug::DownloadBenchmarkHeader> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::debug::DownloadBenchmarkParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::debug::DownloadBenchmarkParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.length.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::debug::DownloadBenchmarkParams>
+    for FrbWrapper<system_rpc::debug::DownloadBenchmarkParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::debug::DownloadBenchmarkParams>>
-    for ql_api::debug::DownloadBenchmarkParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::debug::DownloadBenchmarkParams>>
+    for system_rpc::debug::DownloadBenchmarkParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::debug::DownloadBenchmarkParams> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::debug::DownloadBenchmarkParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::debug::DownloadBenchmarkPartHeader> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        Vec::<u8>::new().into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::debug::DownloadBenchmarkPartHeader>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::debug::DownloadBenchmarkPartHeader>>
-    for ql_api::debug::DownloadBenchmarkPartHeader
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::debug::DownloadBenchmarkPartHeader> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::DownloadFirmwareHeader> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::DownloadFirmwareHeader> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::firmware::DownloadFirmwareHeader::Available(field0) => {
+            update_rpc::DownloadFirmwareHeader::Available(field0) => {
                 [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::firmware::DownloadFirmwareHeader::NotAvailable => [1.into_dart()].into_dart(),
-            ql_api::firmware::DownloadFirmwareHeader::Error { error } => {
+            update_rpc::DownloadFirmwareHeader::NotAvailable => [1.into_dart()].into_dart(),
+            update_rpc::DownloadFirmwareHeader::Error { error } => {
                 [2.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -9124,35 +8355,35 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::DownloadFirm
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::DownloadFirmwareHeader>
+    for FrbWrapper<update_rpc::DownloadFirmwareHeader>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::DownloadFirmwareHeader>>
-    for ql_api::firmware::DownloadFirmwareHeader
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::DownloadFirmwareHeader>>
+    for update_rpc::DownloadFirmwareHeader
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::DownloadFirmwareHeader> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::DownloadFirmwareHeader> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::DownloadFirmwareParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::DownloadFirmwareParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.current_version.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::DownloadFirmwareParams>
+    for FrbWrapper<update_rpc::DownloadFirmwareParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::DownloadFirmwareParams>>
-    for ql_api::firmware::DownloadFirmwareParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::DownloadFirmwareParams>>
+    for update_rpc::DownloadFirmwareParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::DownloadFirmwareParams> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::DownloadFirmwareParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::DownloadFirmwarePartHeader> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::DownloadFirmwarePartHeader> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.patch_name.into_into_dart().into_dart(),
@@ -9162,25 +8393,25 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::DownloadFirm
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::DownloadFirmwarePartHeader>
+    for FrbWrapper<update_rpc::DownloadFirmwarePartHeader>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::DownloadFirmwarePartHeader>>
-    for ql_api::firmware::DownloadFirmwarePartHeader
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::DownloadFirmwarePartHeader>>
+    for update_rpc::DownloadFirmwarePartHeader
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::DownloadFirmwarePartHeader> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::DownloadFirmwarePartHeader> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::DownloadMagicBackupHeader> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::DownloadMagicBackupHeader> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::backup::DownloadMagicBackupHeader::Found(field0) => {
+            backup_rpc::DownloadMagicBackupHeader::Found(field0) => {
                 [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::backup::DownloadMagicBackupHeader::NotFound => [1.into_dart()].into_dart(),
-            ql_api::backup::DownloadMagicBackupHeader::Error { error } => {
+            backup_rpc::DownloadMagicBackupHeader::NotFound => [1.into_dart()].into_dart(),
+            backup_rpc::DownloadMagicBackupHeader::Error { error } => {
                 [2.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -9190,84 +8421,69 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::DownloadMagicB
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::DownloadMagicBackupHeader>
+    for FrbWrapper<backup_rpc::DownloadMagicBackupHeader>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::DownloadMagicBackupHeader>>
-    for ql_api::backup::DownloadMagicBackupHeader
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::DownloadMagicBackupHeader>>
+    for backup_rpc::DownloadMagicBackupHeader
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::DownloadMagicBackupHeader> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::DownloadMagicBackupHeader> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::DownloadMagicBackupParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::DownloadMagicBackupParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.seed_fingerprint.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::DownloadMagicBackupParams>
+    for FrbWrapper<backup_rpc::DownloadMagicBackupParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::DownloadMagicBackupParams>>
-    for ql_api::backup::DownloadMagicBackupParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::DownloadMagicBackupParams>>
+    for backup_rpc::DownloadMagicBackupParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::DownloadMagicBackupParams> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::DownloadMagicBackupParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::debug::EchoParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::debug::EchoParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.message.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::debug::EchoParams>
+    for FrbWrapper<system_rpc::debug::EchoParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::debug::EchoParams>>
-    for ql_api::debug::EchoParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::debug::EchoParams>>
+    for system_rpc::debug::EchoParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::debug::EchoParams> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::debug::EchoParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::debug::EchoResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::debug::EchoResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.message.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::debug::EchoResponse>
+    for FrbWrapper<system_rpc::debug::EchoResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::debug::EchoResponse>>
-    for ql_api::debug::EchoResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::debug::EchoResponse>>
+    for system_rpc::debug::EchoResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::debug::EchoResponse> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::debug::EchoResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::codec::Empty> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        Vec::<u8>::new().into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::codec::Empty>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::codec::Empty>> for ql_api::codec::Empty {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::codec::Empty> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRate> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRate> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.currency_code.into_into_dart().into_dart(),
@@ -9278,18 +8494,20 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRate> {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::fx::ExchangeRate>
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRate>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::fx::ExchangeRate>>
-    for ql_api::fx::ExchangeRate
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRate>>
+    for bitcoin_rpc::exchange_rates::ExchangeRate
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::fx::ExchangeRate> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRate> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRateHistory> {
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistory>
+{
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.history.into_into_dart().into_dart(),
@@ -9299,67 +8517,72 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRateHistor
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::fx::ExchangeRateHistory>
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistory>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::fx::ExchangeRateHistory>>
-    for ql_api::fx::ExchangeRateHistory
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistory>>
+    for bitcoin_rpc::exchange_rates::ExchangeRateHistory
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::fx::ExchangeRateHistory> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistory> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRateHistoryParams> {
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams>
+{
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.currency_code.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::fx::ExchangeRateHistoryParams>
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::fx::ExchangeRateHistoryParams>>
-    for ql_api::fx::ExchangeRateHistoryParams
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams>,
+    > for bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::fx::ExchangeRateHistoryParams> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::ExchangeRateParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.currency_code.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::fx::ExchangeRateParams>
+    for FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::fx::ExchangeRateParams>>
-    for ql_api::fx::ExchangeRateParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateParams>>
+    for bitcoin_rpc::exchange_rates::ExchangeRateParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::fx::ExchangeRateParams> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::exchange_rates::ExchangeRateParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareInstallEvent> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::FirmwareInstallEvent> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::firmware::FirmwareInstallEvent::Installing => [0.into_dart()].into_dart(),
-            ql_api::firmware::FirmwareInstallEvent::Rebooting => [1.into_dart()].into_dart(),
-            ql_api::firmware::FirmwareInstallEvent::Success { installed_version } => [
+            update_rpc::FirmwareInstallEvent::Installing => [0.into_dart()].into_dart(),
+            update_rpc::FirmwareInstallEvent::Rebooting => [1.into_dart()].into_dart(),
+            update_rpc::FirmwareInstallEvent::Success { installed_version } => [
                 2.into_dart(),
                 installed_version.into_into_dart().into_dart(),
             ]
             .into_dart(),
-            ql_api::firmware::FirmwareInstallEvent::Error { error, stage } => [
+            update_rpc::FirmwareInstallEvent::Error { error, stage } => [
                 3.into_dart(),
                 error.into_into_dart().into_dart(),
                 stage.into_into_dart().into_dart(),
             ]
             .into_dart(),
+            update_rpc::FirmwareInstallEvent::Unknown => [4.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -9367,18 +8590,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareInst
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::FirmwareInstallEvent>
+    for FrbWrapper<update_rpc::FirmwareInstallEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::FirmwareInstallEvent>>
-    for ql_api::firmware::FirmwareInstallEvent
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::FirmwareInstallEvent>>
+    for update_rpc::FirmwareInstallEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::FirmwareInstallEvent> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::FirmwareInstallEvent> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareUpdateAvailable> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::FirmwareUpdateAvailable> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.version.into_into_dart().into_dart(),
@@ -9391,43 +8614,41 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareUpda
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::FirmwareUpdateAvailable>
+    for FrbWrapper<update_rpc::FirmwareUpdateAvailable>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::FirmwareUpdateAvailable>>
-    for ql_api::firmware::FirmwareUpdateAvailable
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::FirmwareUpdateAvailable>>
+    for update_rpc::FirmwareUpdateAvailable
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::FirmwareUpdateAvailable> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::FirmwareUpdateAvailable> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareUpdateCheckParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::FirmwareUpdateCheckParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.current_version.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::FirmwareUpdateCheckParams>
+    for FrbWrapper<update_rpc::FirmwareUpdateCheckParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::FirmwareUpdateCheckParams>>
-    for ql_api::firmware::FirmwareUpdateCheckParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::FirmwareUpdateCheckParams>>
+    for update_rpc::FirmwareUpdateCheckParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::FirmwareUpdateCheckParams> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::FirmwareUpdateCheckParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareUpdateCheckResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::FirmwareUpdateCheckResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::firmware::FirmwareUpdateCheckResponse::Available(field0) => {
+            update_rpc::FirmwareUpdateCheckResponse::Available(field0) => {
                 [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::firmware::FirmwareUpdateCheckResponse::NotAvailable => {
-                [1.into_dart()].into_dart()
-            }
+            update_rpc::FirmwareUpdateCheckResponse::NotAvailable => [1.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -9435,13 +8656,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::FirmwareUpda
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::FirmwareUpdateCheckResponse>
+    for FrbWrapper<update_rpc::FirmwareUpdateCheckResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::FirmwareUpdateCheckResponse>>
-    for ql_api::firmware::FirmwareUpdateCheckResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::FirmwareUpdateCheckResponse>>
+    for update_rpc::FirmwareUpdateCheckResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::FirmwareUpdateCheckResponse> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::FirmwareUpdateCheckResponse> {
         self.into()
     }
 }
@@ -9449,56 +8670,50 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::FirmwareUpda
 impl flutter_rust_bridge::IntoDart for crate::api::rpc::InboundRpc {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
-            crate::api::rpc::InboundRpc::ListApps(field0) => {
+            crate::api::rpc::InboundRpc::Timezone(field0) => {
                 [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::AppDownload(field0) => {
+            crate::api::rpc::InboundRpc::SecurityCheck(field0) => {
                 [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::Timezone(field0) => {
+            crate::api::rpc::InboundRpc::FirmwareUpdateCheck(field0) => {
                 [2.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::SecurityCheck(field0) => {
+            crate::api::rpc::InboundRpc::FirmwareDownload(field0) => {
                 [3.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::FirmwareUpdateCheck(field0) => {
+            crate::api::rpc::InboundRpc::ExchangeRateSubscription(field0) => {
                 [4.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::FirmwareDownload(field0) => {
+            crate::api::rpc::InboundRpc::ExchangeRateHistory(field0) => {
                 [5.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::ExchangeRateSubscription(field0) => {
+            crate::api::rpc::InboundRpc::CurrentTime(field0) => {
                 [6.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::ExchangeRateHistory(field0) => {
+            crate::api::rpc::InboundRpc::BroadcastTransaction(field0) => {
                 [7.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::CurrentTime(field0) => {
+            crate::api::rpc::InboundRpc::BackupShard(field0) => {
                 [8.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::BroadcastTransaction(field0) => {
+            crate::api::rpc::InboundRpc::RestoreShard(field0) => {
                 [9.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::BackupShard(field0) => {
+            crate::api::rpc::InboundRpc::PassportMagicBackupStatus(field0) => {
                 [10.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::RestoreShard(field0) => {
+            crate::api::rpc::InboundRpc::UploadMagicBackup(field0) => {
                 [11.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::PassportMagicBackupStatus(field0) => {
+            crate::api::rpc::InboundRpc::DownloadMagicBackup(field0) => {
                 [12.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::UploadMagicBackup(field0) => {
+            crate::api::rpc::InboundRpc::Echo(field0) => {
                 [13.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            crate::api::rpc::InboundRpc::DownloadMagicBackup(field0) => {
-                [14.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            crate::api::rpc::InboundRpc::Echo(field0) => {
-                [15.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
             crate::api::rpc::InboundRpc::DownloadBenchmark(field0) => {
-                [16.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+                [14.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
             _ => {
                 unimplemented!("");
@@ -9515,50 +8730,34 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rpc::InboundRpc>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::firmware::InstallErrorStage> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<update_rpc::InstallErrorStage> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::firmware::InstallErrorStage::Download => 0.into_dart(),
-            ql_api::firmware::InstallErrorStage::Verify => 1.into_dart(),
-            ql_api::firmware::InstallErrorStage::Install => 2.into_dart(),
+            update_rpc::InstallErrorStage::Download => 0.into_dart(),
+            update_rpc::InstallErrorStage::Verify => 1.into_dart(),
+            update_rpc::InstallErrorStage::Install => 2.into_dart(),
+            update_rpc::InstallErrorStage::Unknown => 3.into_dart(),
             _ => unreachable!(),
         }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::firmware::InstallErrorStage>
+    for FrbWrapper<update_rpc::InstallErrorStage>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::firmware::InstallErrorStage>>
-    for ql_api::firmware::InstallErrorStage
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<update_rpc::InstallErrorStage>>
+    for update_rpc::InstallErrorStage
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::firmware::InstallErrorStage> {
+    fn into_into_dart(self) -> FrbWrapper<update_rpc::InstallErrorStage> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::app_store::ListAppsResponse> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [self.0.apps.into_into_dart().into_dart()].into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::app_store::ListAppsResponse>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::app_store::ListAppsResponse>>
-    for ql_api::app_store::ListAppsResponse
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::app_store::ListAppsResponse> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::MagicBackupRestoreResult> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::MagicBackupRestoreResult> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::backup::MagicBackupRestoreResult::Success => [0.into_dart()].into_dart(),
-            ql_api::backup::MagicBackupRestoreResult::Error { error } => {
+            backup_rpc::MagicBackupRestoreResult::Success => [0.into_dart()].into_dart(),
+            backup_rpc::MagicBackupRestoreResult::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -9568,45 +8767,46 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::MagicBackupRes
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::MagicBackupRestoreResult>
+    for FrbWrapper<backup_rpc::MagicBackupRestoreResult>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::MagicBackupRestoreResult>>
-    for ql_api::backup::MagicBackupRestoreResult
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::MagicBackupRestoreResult>>
+    for backup_rpc::MagicBackupRestoreResult
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::MagicBackupRestoreResult> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::MagicBackupRestoreResult> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::onboarding::OnboardingState> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<onboarding_rpc::OnboardingState> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::onboarding::OnboardingState::FirmwareUpdateScreen => 0.into_dart(),
-            ql_api::onboarding::OnboardingState::SecuringDevice => 1.into_dart(),
-            ql_api::onboarding::OnboardingState::DeviceSecured => 2.into_dart(),
-            ql_api::onboarding::OnboardingState::WalletCreationScreen => 3.into_dart(),
-            ql_api::onboarding::OnboardingState::CreatingWallet => 4.into_dart(),
-            ql_api::onboarding::OnboardingState::WalletCreated => 5.into_dart(),
-            ql_api::onboarding::OnboardingState::MagicBackupScreen => 6.into_dart(),
-            ql_api::onboarding::OnboardingState::CreatingMagicBackup => 7.into_dart(),
-            ql_api::onboarding::OnboardingState::MagicBackupCreated => 8.into_dart(),
-            ql_api::onboarding::OnboardingState::CreatingManualBackup => 9.into_dart(),
-            ql_api::onboarding::OnboardingState::CreatingKeycardBackup => 10.into_dart(),
-            ql_api::onboarding::OnboardingState::WritingDownSeedWords => 11.into_dart(),
-            ql_api::onboarding::OnboardingState::Completed => 12.into_dart(),
+            onboarding_rpc::OnboardingState::FirmwareUpdateScreen => 0.into_dart(),
+            onboarding_rpc::OnboardingState::SecuringDevice => 1.into_dart(),
+            onboarding_rpc::OnboardingState::DeviceSecured => 2.into_dart(),
+            onboarding_rpc::OnboardingState::WalletCreationScreen => 3.into_dart(),
+            onboarding_rpc::OnboardingState::CreatingWallet => 4.into_dart(),
+            onboarding_rpc::OnboardingState::WalletCreated => 5.into_dart(),
+            onboarding_rpc::OnboardingState::MagicBackupScreen => 6.into_dart(),
+            onboarding_rpc::OnboardingState::CreatingMagicBackup => 7.into_dart(),
+            onboarding_rpc::OnboardingState::MagicBackupCreated => 8.into_dart(),
+            onboarding_rpc::OnboardingState::CreatingManualBackup => 9.into_dart(),
+            onboarding_rpc::OnboardingState::CreatingKeycardBackup => 10.into_dart(),
+            onboarding_rpc::OnboardingState::WritingDownSeedWords => 11.into_dart(),
+            onboarding_rpc::OnboardingState::Completed => 12.into_dart(),
+            onboarding_rpc::OnboardingState::Unknown => 13.into_dart(),
             _ => unreachable!(),
         }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::onboarding::OnboardingState>
+    for FrbWrapper<onboarding_rpc::OnboardingState>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::onboarding::OnboardingState>>
-    for ql_api::onboarding::OnboardingState
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<onboarding_rpc::OnboardingState>>
+    for onboarding_rpc::OnboardingState
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::onboarding::OnboardingState> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::OnboardingState> {
         self.into()
     }
 }
@@ -9633,28 +8833,29 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::ql_link::PassportBenchmarkRes
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportColor> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportColor> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::system::PassportColor::Light => 0.into_dart(),
-            ql_api::system::PassportColor::Dark => 1.into_dart(),
+            system_rpc::PassportColor::Light => 0.into_dart(),
+            system_rpc::PassportColor::Dark => 1.into_dart(),
+            system_rpc::PassportColor::Unknown => 2.into_dart(),
             _ => unreachable!(),
         }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportColor>
+    for FrbWrapper<system_rpc::PassportColor>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportColor>>
-    for ql_api::system::PassportColor
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportColor>>
+    for system_rpc::PassportColor
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportColor> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportColor> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportDetailsResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportDetailsResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.device_name.into_into_dart().into_dart(),
@@ -9668,13 +8869,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportDetail
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportDetailsResponse>
+    for FrbWrapper<system_rpc::PassportDetailsResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportDetailsResponse>>
-    for ql_api::system::PassportDetailsResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportDetailsResponse>>
+    for system_rpc::PassportDetailsResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportDetailsResponse> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportDetailsResponse> {
         self.into()
     }
 }
@@ -9700,41 +8901,41 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::ql_link::PassportEchoResult>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportFiatPreferenceEvent> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportFiatPreferenceEvent> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.currency_code.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportFiatPreferenceEvent>
+    for FrbWrapper<system_rpc::PassportFiatPreferenceEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportFiatPreferenceEvent>>
-    for ql_api::system::PassportFiatPreferenceEvent
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportFiatPreferenceEvent>>
+    for system_rpc::PassportFiatPreferenceEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportFiatPreferenceEvent> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportFiatPreferenceEvent> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportFirmwareVersion> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportFirmwareVersion> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0 .0.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportFirmwareVersion>
+    for FrbWrapper<system_rpc::PassportFirmwareVersion>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportFirmwareVersion>>
-    for ql_api::system::PassportFirmwareVersion
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportFirmwareVersion>>
+    for system_rpc::PassportFirmwareVersion
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportFirmwareVersion> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportFirmwareVersion> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::PassportMagicBackupEnabled> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::PassportMagicBackupEnabled> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.enabled.into_into_dart().into_dart(),
@@ -9744,18 +8945,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::PassportMagicB
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::PassportMagicBackupEnabled>
+    for FrbWrapper<backup_rpc::PassportMagicBackupEnabled>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::PassportMagicBackupEnabled>>
-    for ql_api::backup::PassportMagicBackupEnabled
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::PassportMagicBackupEnabled>>
+    for backup_rpc::PassportMagicBackupEnabled
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::PassportMagicBackupEnabled> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::PassportMagicBackupEnabled> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::PassportMagicBackupStatusParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::PassportMagicBackupStatusParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.seed_fingerprint.into_into_dart().into_dart(),
@@ -9765,110 +8966,108 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::PassportMagicB
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::PassportMagicBackupStatusParams>
+    for FrbWrapper<backup_rpc::PassportMagicBackupStatusParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::PassportMagicBackupStatusParams>>
-    for ql_api::backup::PassportMagicBackupStatusParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::PassportMagicBackupStatusParams>>
+    for backup_rpc::PassportMagicBackupStatusParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::PassportMagicBackupStatusParams> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::PassportMagicBackupStatusParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart
-    for FrbWrapper<ql_api::backup::PassportMagicBackupStatusResponse>
-{
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::PassportMagicBackupStatusResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0.shard_backup_found.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::PassportMagicBackupStatusResponse>
+    for FrbWrapper<backup_rpc::PassportMagicBackupStatusResponse>
 {
 }
-impl
-    flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::PassportMagicBackupStatusResponse>>
-    for ql_api::backup::PassportMagicBackupStatusResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::PassportMagicBackupStatusResponse>>
+    for backup_rpc::PassportMagicBackupStatusResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::PassportMagicBackupStatusResponse> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::PassportMagicBackupStatusResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportModel> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportModel> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::system::PassportModel::Gen1 => 0.into_dart(),
-            ql_api::system::PassportModel::Gen2 => 1.into_dart(),
-            ql_api::system::PassportModel::Prime => 2.into_dart(),
+            system_rpc::PassportModel::Gen1 => 0.into_dart(),
+            system_rpc::PassportModel::Gen2 => 1.into_dart(),
+            system_rpc::PassportModel::Prime => 2.into_dart(),
+            system_rpc::PassportModel::Unknown => 3.into_dart(),
             _ => unreachable!(),
         }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportModel>
+    for FrbWrapper<system_rpc::PassportModel>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportModel>>
-    for ql_api::system::PassportModel
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportModel>>
+    for system_rpc::PassportModel
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportModel> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportModel> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PassportSerial> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PassportSerial> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0 .0.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PassportSerial>
+    for FrbWrapper<system_rpc::PassportSerial>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PassportSerial>>
-    for ql_api::system::PassportSerial
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PassportSerial>>
+    for system_rpc::PassportSerial
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PassportSerial> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PassportSerial> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PeerPermissionsParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PeerPermissionsParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0 .0.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PeerPermissionsParams>
+    for FrbWrapper<system_rpc::PeerPermissionsParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PeerPermissionsParams>>
-    for ql_api::system::PeerPermissionsParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PeerPermissionsParams>>
+    for system_rpc::PeerPermissionsParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PeerPermissionsParams> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PeerPermissionsParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::system::PeerPermissionsResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::PeerPermissionsResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::system::PeerPermissionsResponse::Updated => 0.into_dart(),
-            ql_api::system::PeerPermissionsResponse::Denied => 1.into_dart(),
+            system_rpc::PeerPermissionsResponse::Updated => 0.into_dart(),
+            system_rpc::PeerPermissionsResponse::Denied => 1.into_dart(),
             _ => unreachable!(),
         }
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::system::PeerPermissionsResponse>
+    for FrbWrapper<system_rpc::PeerPermissionsResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::system::PeerPermissionsResponse>>
-    for ql_api::system::PeerPermissionsResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::PeerPermissionsResponse>>
+    for system_rpc::PeerPermissionsResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::system::PeerPermissionsResponse> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::PeerPermissionsResponse> {
         self.into()
     }
 }
@@ -9895,7 +9094,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::platform::PeerStatusEvent>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::PricePoint> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::exchange_rates::PricePoint> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.rate.into_into_dart().into_dart(),
@@ -9905,18 +9104,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::fx::PricePoint> {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::fx::PricePoint>
+    for FrbWrapper<bitcoin_rpc::exchange_rates::PricePoint>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::fx::PricePoint>>
-    for ql_api::fx::PricePoint
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::exchange_rates::PricePoint>>
+    for bitcoin_rpc::exchange_rates::PricePoint
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::fx::PricePoint> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::exchange_rates::PricePoint> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::RestoreShardParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::RestoreShardParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.seed_fingerprint.into_into_dart().into_dart(),
@@ -9926,27 +9125,27 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::RestoreShardPa
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::RestoreShardParams>
+    for FrbWrapper<backup_rpc::RestoreShardParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::RestoreShardParams>>
-    for ql_api::backup::RestoreShardParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::RestoreShardParams>>
+    for backup_rpc::RestoreShardParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::RestoreShardParams> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::RestoreShardParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::RestoreShardResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::RestoreShardResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::backup::RestoreShardResponse::Success { shard } => {
+            backup_rpc::RestoreShardResponse::Success { shard } => {
                 [0.into_dart(), shard.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::backup::RestoreShardResponse::Error { error } => {
+            backup_rpc::RestoreShardResponse::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::backup::RestoreShardResponse::NotFound => [2.into_dart()].into_dart(),
+            backup_rpc::RestoreShardResponse::NotFound => [2.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -9954,22 +9153,26 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::RestoreShardRe
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::RestoreShardResponse>
+    for FrbWrapper<backup_rpc::RestoreShardResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::RestoreShardResponse>>
-    for ql_api::backup::RestoreShardResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::RestoreShardResponse>>
+    for backup_rpc::RestoreShardResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::RestoreShardResponse> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::RestoreShardResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::RunSecurityCheckInitiatorEvent> {
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<onboarding_rpc::scv::RunSecurityCheckInitiatorEvent>
+{
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::scv::RunSecurityCheckInitiatorEvent::Start => [0.into_dart()].into_dart(),
-            ql_api::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::Start => {
+                [0.into_dart()].into_dart()
+            }
+            onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
                 [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -9979,24 +9182,28 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::RunSecurityCheckI
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::scv::RunSecurityCheckInitiatorEvent>
+    for FrbWrapper<onboarding_rpc::scv::RunSecurityCheckInitiatorEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::scv::RunSecurityCheckInitiatorEvent>>
-    for ql_api::scv::RunSecurityCheckInitiatorEvent
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<onboarding_rpc::scv::RunSecurityCheckInitiatorEvent>,
+    > for onboarding_rpc::scv::RunSecurityCheckInitiatorEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::scv::RunSecurityCheckInitiatorEvent> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::scv::RunSecurityCheckInitiatorEvent> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::RunSecurityCheckResponderEvent> {
+impl flutter_rust_bridge::IntoDart
+    for FrbWrapper<onboarding_rpc::scv::RunSecurityCheckResponderEvent>
+{
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
                 [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
                 [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -10006,13 +9213,15 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::RunSecurityCheckR
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::scv::RunSecurityCheckResponderEvent>
+    for FrbWrapper<onboarding_rpc::scv::RunSecurityCheckResponderEvent>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::scv::RunSecurityCheckResponderEvent>>
-    for ql_api::scv::RunSecurityCheckResponderEvent
+impl
+    flutter_rust_bridge::IntoIntoDart<
+        FrbWrapper<onboarding_rpc::scv::RunSecurityCheckResponderEvent>,
+    > for onboarding_rpc::scv::RunSecurityCheckResponderEvent
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::scv::RunSecurityCheckResponderEvent> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::scv::RunSecurityCheckResponderEvent> {
         self.into()
     }
 }
@@ -10040,41 +9249,36 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rust_log::RustLogEntry>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::SeedFingerprint> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::SeedFingerprint> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0 .0.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::SeedFingerprint>
+    for FrbWrapper<backup_rpc::SeedFingerprint>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::SeedFingerprint>>
-    for ql_api::backup::SeedFingerprint
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::SeedFingerprint>>
+    for backup_rpc::SeedFingerprint
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::SeedFingerprint> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::SeedFingerprint> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::Shard> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::Shard> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [self.0 .0.into_into_dart().into_dart()].into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::Shard>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::Shard>>
-    for ql_api::backup::Shard
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::Shard> {
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<backup_rpc::Shard> {}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::Shard>> for backup_rpc::Shard {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::Shard> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::SignPsbtParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::SignPsbtParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.account_id.into_into_dart().into_dart(),
@@ -10084,25 +9288,25 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::SignPsbtParam
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::SignPsbtParams>
+    for FrbWrapper<bitcoin_rpc::SignPsbtParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::SignPsbtParams>>
-    for ql_api::bitcoin::SignPsbtParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::SignPsbtParams>>
+    for bitcoin_rpc::SignPsbtParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::SignPsbtParams> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::SignPsbtParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::SignPsbtResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<bitcoin_rpc::SignPsbtResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::bitcoin::SignPsbtResponse::Signed { psbt } => {
+            bitcoin_rpc::SignPsbtResponse::Signed { psbt } => {
                 [0.into_dart(), psbt.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::bitcoin::SignPsbtResponse::Rejected => [1.into_dart()].into_dart(),
-            ql_api::bitcoin::SignPsbtResponse::Error { error } => {
+            bitcoin_rpc::SignPsbtResponse::Rejected => [1.into_dart()].into_dart(),
+            bitcoin_rpc::SignPsbtResponse::Error { error } => {
                 [2.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -10112,13 +9316,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::bitcoin::SignPsbtRespo
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::bitcoin::SignPsbtResponse>
+    for FrbWrapper<bitcoin_rpc::SignPsbtResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::bitcoin::SignPsbtResponse>>
-    for ql_api::bitcoin::SignPsbtResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::SignPsbtResponse>>
+    for bitcoin_rpc::SignPsbtResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::bitcoin::SignPsbtResponse> {
+    fn into_into_dart(self) -> FrbWrapper<bitcoin_rpc::SignPsbtResponse> {
         self.into()
     }
 }
@@ -10148,7 +9352,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rpc::SubscriptionError>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::time::TimezoneResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::time::TimezoneResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.offset_minutes.into_into_dart().into_dart(),
@@ -10158,18 +9362,18 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::time::TimezoneResponse
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::time::TimezoneResponse>
+    for FrbWrapper<system_rpc::time::TimezoneResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::time::TimezoneResponse>>
-    for ql_api::time::TimezoneResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::time::TimezoneResponse>>
+    for system_rpc::time::TimezoneResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::time::TimezoneResponse> {
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::time::TimezoneResponse> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::UploadMagicBackupParams> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::UploadMagicBackupParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.seed_fingerprint.into_into_dart().into_dart(),
@@ -10180,39 +9384,22 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::UploadMagicBac
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::UploadMagicBackupParams>
+    for FrbWrapper<backup_rpc::UploadMagicBackupParams>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::UploadMagicBackupParams>>
-    for ql_api::backup::UploadMagicBackupParams
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::UploadMagicBackupParams>>
+    for backup_rpc::UploadMagicBackupParams
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::UploadMagicBackupParams> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::UploadMagicBackupParams> {
         self.into()
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::UploadMagicBackupPartHeader> {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        Vec::<u8>::new().into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::UploadMagicBackupPartHeader>
-{
-}
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::UploadMagicBackupPartHeader>>
-    for ql_api::backup::UploadMagicBackupPartHeader
-{
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::UploadMagicBackupPartHeader> {
-        self.into()
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::UploadMagicBackupResponse> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::UploadMagicBackupResponse> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::backup::UploadMagicBackupResponse::Success => [0.into_dart()].into_dart(),
-            ql_api::backup::UploadMagicBackupResponse::Error { error } => {
+            backup_rpc::UploadMagicBackupResponse::Success => [0.into_dart()].into_dart(),
+            backup_rpc::UploadMagicBackupResponse::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
             _ => {
@@ -10222,13 +9409,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::backup::UploadMagicBac
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::backup::UploadMagicBackupResponse>
+    for FrbWrapper<backup_rpc::UploadMagicBackupResponse>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::UploadMagicBackupResponse>>
-    for ql_api::backup::UploadMagicBackupResponse
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<backup_rpc::UploadMagicBackupResponse>>
+    for backup_rpc::UploadMagicBackupResponse
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::backup::UploadMagicBackupResponse> {
+    fn into_into_dart(self) -> FrbWrapper<backup_rpc::UploadMagicBackupResponse> {
         self.into()
     }
 }
@@ -10236,8 +9423,8 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::backup::UploadMagicBac
 impl flutter_rust_bridge::IntoDart for crate::api::rpc::backup::UploadMagicBackupStreamItem {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
-            crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader(field0) => {
-                [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+            crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader => {
+                [0.into_dart()].into_dart()
             }
             crate::api::rpc::backup::UploadMagicBackupStreamItem::PartChunk(field0) => {
                 [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
@@ -10260,14 +9447,14 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::rpc::backup::UploadMagicBacku
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::VerificationResult> {
+impl flutter_rust_bridge::IntoDart for FrbWrapper<onboarding_rpc::scv::VerificationResult> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
-            ql_api::scv::VerificationResult::Success => [0.into_dart()].into_dart(),
-            ql_api::scv::VerificationResult::Error { error } => {
+            onboarding_rpc::scv::VerificationResult::Success => [0.into_dart()].into_dart(),
+            onboarding_rpc::scv::VerificationResult::Error { error } => {
                 [1.into_dart(), error.into_into_dart().into_dart()].into_dart()
             }
-            ql_api::scv::VerificationResult::Failure => [2.into_dart()].into_dart(),
+            onboarding_rpc::scv::VerificationResult::Failure => [2.into_dart()].into_dart(),
             _ => {
                 unimplemented!("");
             }
@@ -10275,13 +9462,13 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<ql_api::scv::VerificationResul
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for FrbWrapper<ql_api::scv::VerificationResult>
+    for FrbWrapper<onboarding_rpc::scv::VerificationResult>
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ql_api::scv::VerificationResult>>
-    for ql_api::scv::VerificationResult
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<onboarding_rpc::scv::VerificationResult>>
+    for onboarding_rpc::scv::VerificationResult
 {
-    fn into_into_dart(self) -> FrbWrapper<ql_api::scv::VerificationResult> {
+    fn into_into_dart(self) -> FrbWrapper<onboarding_rpc::scv::VerificationResult> {
         self.into()
     }
 }
@@ -10290,6 +9477,16 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(format!("{:?}", self), serializer);
+    }
+}
+
+impl SseEncode for AppId {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>>>::sse_encode(
+            flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self),
+            serializer,
+        );
     }
 }
 
@@ -10309,13 +9506,6 @@ impl SseEncode for BtpDechunker {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
-    }
-}
-
-impl SseEncode for InboundDownloadApp {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
     }
 }
 
@@ -10428,18 +9618,6 @@ impl SseEncode for InboundRequestExchangeRateHistory {
     }
 }
 
-impl SseEncode for InboundRequestListApps {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <RustOpaqueMoi<
-            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
-        >>::sse_encode(
-            flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self),
-            serializer,
-        );
-    }
-}
-
 impl SseEncode for InboundRequestPassportMagicBackupStatus {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10542,6 +9720,15 @@ impl SseEncode for RouterState {
     }
 }
 
+impl SseEncode for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
 impl SseEncode
     for RustOpaqueMoi<
         flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Arc<StreamSink<InboundRpc>>>,
@@ -10557,17 +9744,6 @@ impl SseEncode
 
 impl SseEncode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>>
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        let (ptr, size) = self.sse_encode_raw();
-        <usize>::sse_encode(ptr, serializer);
-        <i32>::sse_encode(size, serializer);
-    }
-}
-
-impl SseEncode
-    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10682,19 +9858,6 @@ impl SseEncode
 impl SseEncode
     for RustOpaqueMoi<
         flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestExchangeRateHistory>,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        let (ptr, size) = self.sse_encode_raw();
-        <usize>::sse_encode(ptr, serializer);
-        <i32>::sse_encode(size, serializer);
-    }
-}
-
-impl SseEncode
-    for RustOpaqueMoi<
-        flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>,
     >
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -10837,10 +10000,7 @@ impl SseEncode for StreamSink<OutBoundWrite, flutter_rust_bridge::for_generated:
 }
 
 impl SseEncode
-    for StreamSink<
-        ql_api::bitcoin::AccountUpdatedEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<bitcoin_rpc::AccountUpdatedEvent, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10849,10 +10009,7 @@ impl SseEncode
 }
 
 impl SseEncode
-    for StreamSink<
-        ql_api::bitcoin::ActiveSeedFingerprint,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<bitcoin_rpc::ActiveSeedFingerprint, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10861,10 +10018,16 @@ impl SseEncode
 }
 
 impl SseEncode
-    for StreamSink<
-        ql_api::firmware::FirmwareInstallEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
+    for StreamSink<system_rpc::AppActivityEvent, flutter_rust_bridge::for_generated::SseCodec>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<update_rpc::FirmwareInstallEvent, flutter_rust_bridge::for_generated::SseCodec>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -10883,7 +10046,28 @@ impl SseEncode
 
 impl SseEncode
     for StreamSink<
-        ql_api::backup::MagicBackupRestoreResult,
+        backup_rpc::MagicBackupRestoreResult,
+        flutter_rust_bridge::for_generated::SseCodec,
+    >
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<onboarding_rpc::OnboardingState, flutter_rust_bridge::for_generated::SseCodec>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        unimplemented!("")
+    }
+}
+
+impl SseEncode
+    for StreamSink<
+        system_rpc::PassportDetailsResponse,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -10895,7 +10079,7 @@ impl SseEncode
 
 impl SseEncode
     for StreamSink<
-        ql_api::onboarding::OnboardingState,
+        system_rpc::PassportFiatPreferenceEvent,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -10907,31 +10091,7 @@ impl SseEncode
 
 impl SseEncode
     for StreamSink<
-        ql_api::system::PassportDetailsResponse,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
-impl SseEncode
-    for StreamSink<
-        ql_api::system::PassportFiatPreferenceEvent,
-        flutter_rust_bridge::for_generated::SseCodec,
-    >
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
-impl SseEncode
-    for StreamSink<
-        ql_api::backup::PassportMagicBackupEnabled,
+        backup_rpc::PassportMagicBackupEnabled,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -10955,7 +10115,7 @@ impl SseEncode
 
 impl SseEncode
     for StreamSink<
-        ql_api::scv::RunSecurityCheckInitiatorEvent,
+        onboarding_rpc::scv::RunSecurityCheckInitiatorEvent,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -10993,7 +10153,7 @@ impl SseEncode for String {
     }
 }
 
-impl SseEncode for ql_api::bitcoin::AccountUpdatedEvent {
+impl SseEncode for bitcoin_rpc::AccountUpdatedEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.account_id, serializer);
@@ -11001,7 +10161,7 @@ impl SseEncode for ql_api::bitcoin::AccountUpdatedEvent {
     }
 }
 
-impl SseEncode for ql_api::bitcoin::ActiveSeedFingerprint {
+impl SseEncode for bitcoin_rpc::ActiveSeedFingerprint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.fingerprint, serializer);
@@ -11009,38 +10169,67 @@ impl SseEncode for ql_api::bitcoin::ActiveSeedFingerprint {
     }
 }
 
-impl SseEncode for ql_api::app_store::AppDetails {
+impl SseEncode for system_rpc::AppActivityEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.name, serializer);
-        <String>::sse_encode(self.icon, serializer);
-        <Vec<u8>>::sse_encode(self.developer_id, serializer);
-        <Vec<u8>>::sse_encode(self.app_id, serializer);
+        match self {
+            system_rpc::AppActivityEvent::Opened(field0) => {
+                <i32>::sse_encode(0, serializer);
+                <AppId>::sse_encode(field0, serializer);
+            }
+            system_rpc::AppActivityEvent::Closed(field0) => {
+                <i32>::sse_encode(1, serializer);
+                <AppId>::sse_encode(field0, serializer);
+            }
+            system_rpc::AppActivityEvent::Unknown => {
+                <i32>::sse_encode(2, serializer);
+            }
+            _ => {
+                unimplemented!("");
+            }
+        }
     }
 }
 
-impl SseEncode for ql_api::backup::BackupMetadata {
+impl SseEncode for crate::api::rpc::status::AppActivityEventKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::rpc::status::AppActivityEventKind::BitcoinOpened => 0,
+                crate::api::rpc::status::AppActivityEventKind::BitcoinClosed => 1,
+                crate::api::rpc::status::AppActivityEventKind::Other => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for backup_rpc::BackupMetadata {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Option<u64>>::sse_encode(self.total_size, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::BackupShardParams {
+impl SseEncode for backup_rpc::BackupShardParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <ql_api::backup::Shard>::sse_encode(self.shard, serializer);
+        <backup_rpc::Shard>::sse_encode(self.shard, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::BackupShardResponse {
+impl SseEncode for backup_rpc::BackupShardResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::backup::BackupShardResponse::Success => {
+            backup_rpc::BackupShardResponse::Success => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::backup::BackupShardResponse::Error { error } => {
+            backup_rpc::BackupShardResponse::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11058,7 +10247,7 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for ql_api::bitcoin::BroadcastTransactionParams {
+impl SseEncode for bitcoin_rpc::BroadcastTransactionParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.account_id, serializer);
@@ -11066,15 +10255,15 @@ impl SseEncode for ql_api::bitcoin::BroadcastTransactionParams {
     }
 }
 
-impl SseEncode for ql_api::bitcoin::BroadcastTransactionResponse {
+impl SseEncode for bitcoin_rpc::BroadcastTransactionResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::bitcoin::BroadcastTransactionResponse::Broadcast { txid } => {
+            bitcoin_rpc::BroadcastTransactionResponse::Broadcast { txid } => {
                 <i32>::sse_encode(0, serializer);
                 <String>::sse_encode(txid, serializer);
             }
-            ql_api::bitcoin::BroadcastTransactionResponse::Error { error } => {
+            bitcoin_rpc::BroadcastTransactionResponse::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11085,22 +10274,22 @@ impl SseEncode for ql_api::bitcoin::BroadcastTransactionResponse {
     }
 }
 
-impl SseEncode for ql_api::scv::ChallengeRequest {
+impl SseEncode for onboarding_rpc::scv::ChallengeRequest {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u8>>::sse_encode(self.data, serializer);
     }
 }
 
-impl SseEncode for ql_api::scv::ChallengeResponseResult {
+impl SseEncode for onboarding_rpc::scv::ChallengeResponseResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::scv::ChallengeResponseResult::Success { data } => {
+            onboarding_rpc::scv::ChallengeResponseResult::Success { data } => {
                 <i32>::sse_encode(0, serializer);
                 <Vec<u8>>::sse_encode(data, serializer);
             }
-            ql_api::scv::ChallengeResponseResult::Error { error } => {
+            onboarding_rpc::scv::ChallengeResponseResult::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11129,7 +10318,7 @@ impl SseEncode for crate::api::platform::ConnectionStatus {
     }
 }
 
-impl SseEncode for ql_api::time::CurrentTimeResponse {
+impl SseEncode for system_rpc::time::CurrentTimeResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <u64>::sse_encode(self.server_time_millis, serializer);
@@ -11144,56 +10333,32 @@ impl SseEncode for crate::api::btp::DecoderStatus {
     }
 }
 
-impl SseEncode for ql_api::app_store::DownloadAppHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.version, serializer);
-    }
-}
-
-impl SseEncode for ql_api::app_store::DownloadAppParams {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Option<String>>::sse_encode(self.version, serializer);
-    }
-}
-
-impl SseEncode for ql_api::app_store::DownloadAppPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
-}
-
-impl SseEncode for ql_api::debug::DownloadBenchmarkHeader {
+impl SseEncode for system_rpc::debug::DownloadBenchmarkHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u8>>::sse_encode(self.hash, serializer);
     }
 }
 
-impl SseEncode for ql_api::debug::DownloadBenchmarkParams {
+impl SseEncode for system_rpc::debug::DownloadBenchmarkParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <u64>::sse_encode(self.length, serializer);
     }
 }
 
-impl SseEncode for ql_api::debug::DownloadBenchmarkPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
-}
-
-impl SseEncode for ql_api::firmware::DownloadFirmwareHeader {
+impl SseEncode for update_rpc::DownloadFirmwareHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::firmware::DownloadFirmwareHeader::Available(field0) => {
+            update_rpc::DownloadFirmwareHeader::Available(field0) => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::firmware::FirmwareUpdateAvailable>::sse_encode(field0, serializer);
+                <update_rpc::FirmwareUpdateAvailable>::sse_encode(field0, serializer);
             }
-            ql_api::firmware::DownloadFirmwareHeader::NotAvailable => {
+            update_rpc::DownloadFirmwareHeader::NotAvailable => {
                 <i32>::sse_encode(1, serializer);
             }
-            ql_api::firmware::DownloadFirmwareHeader::Error { error } => {
+            update_rpc::DownloadFirmwareHeader::Error { error } => {
                 <i32>::sse_encode(2, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11204,14 +10369,14 @@ impl SseEncode for ql_api::firmware::DownloadFirmwareHeader {
     }
 }
 
-impl SseEncode for ql_api::firmware::DownloadFirmwareParams {
+impl SseEncode for update_rpc::DownloadFirmwareParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.current_version, serializer);
     }
 }
 
-impl SseEncode for ql_api::firmware::DownloadFirmwarePartHeader {
+impl SseEncode for update_rpc::DownloadFirmwarePartHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.patch_name, serializer);
@@ -11219,18 +10384,18 @@ impl SseEncode for ql_api::firmware::DownloadFirmwarePartHeader {
     }
 }
 
-impl SseEncode for ql_api::backup::DownloadMagicBackupHeader {
+impl SseEncode for backup_rpc::DownloadMagicBackupHeader {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::backup::DownloadMagicBackupHeader::Found(field0) => {
+            backup_rpc::DownloadMagicBackupHeader::Found(field0) => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::backup::BackupMetadata>::sse_encode(field0, serializer);
+                <backup_rpc::BackupMetadata>::sse_encode(field0, serializer);
             }
-            ql_api::backup::DownloadMagicBackupHeader::NotFound => {
+            backup_rpc::DownloadMagicBackupHeader::NotFound => {
                 <i32>::sse_encode(1, serializer);
             }
-            ql_api::backup::DownloadMagicBackupHeader::Error { error } => {
+            backup_rpc::DownloadMagicBackupHeader::Error { error } => {
                 <i32>::sse_encode(2, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11241,33 +10406,28 @@ impl SseEncode for ql_api::backup::DownloadMagicBackupHeader {
     }
 }
 
-impl SseEncode for ql_api::backup::DownloadMagicBackupParams {
+impl SseEncode for backup_rpc::DownloadMagicBackupParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <ql_api::backup::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
+        <backup_rpc::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
     }
 }
 
-impl SseEncode for ql_api::debug::EchoParams {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.message, serializer);
-    }
-}
-
-impl SseEncode for ql_api::debug::EchoResponse {
+impl SseEncode for system_rpc::debug::EchoParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.message, serializer);
     }
 }
 
-impl SseEncode for ql_api::codec::Empty {
+impl SseEncode for system_rpc::debug::EchoResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.message, serializer);
+    }
 }
 
-impl SseEncode for ql_api::fx::ExchangeRate {
+impl SseEncode for bitcoin_rpc::exchange_rates::ExchangeRate {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.currency_code, serializer);
@@ -11276,22 +10436,22 @@ impl SseEncode for ql_api::fx::ExchangeRate {
     }
 }
 
-impl SseEncode for ql_api::fx::ExchangeRateHistory {
+impl SseEncode for bitcoin_rpc::exchange_rates::ExchangeRateHistory {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<ql_api::fx::PricePoint>>::sse_encode(self.history, serializer);
+        <Vec<bitcoin_rpc::exchange_rates::PricePoint>>::sse_encode(self.history, serializer);
         <String>::sse_encode(self.currency_code, serializer);
     }
 }
 
-impl SseEncode for ql_api::fx::ExchangeRateHistoryParams {
+impl SseEncode for bitcoin_rpc::exchange_rates::ExchangeRateHistoryParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.currency_code, serializer);
     }
 }
 
-impl SseEncode for ql_api::fx::ExchangeRateParams {
+impl SseEncode for bitcoin_rpc::exchange_rates::ExchangeRateParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.currency_code, serializer);
@@ -11312,24 +10472,27 @@ impl SseEncode for f64 {
     }
 }
 
-impl SseEncode for ql_api::firmware::FirmwareInstallEvent {
+impl SseEncode for update_rpc::FirmwareInstallEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::firmware::FirmwareInstallEvent::Installing => {
+            update_rpc::FirmwareInstallEvent::Installing => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::firmware::FirmwareInstallEvent::Rebooting => {
+            update_rpc::FirmwareInstallEvent::Rebooting => {
                 <i32>::sse_encode(1, serializer);
             }
-            ql_api::firmware::FirmwareInstallEvent::Success { installed_version } => {
+            update_rpc::FirmwareInstallEvent::Success { installed_version } => {
                 <i32>::sse_encode(2, serializer);
                 <String>::sse_encode(installed_version, serializer);
             }
-            ql_api::firmware::FirmwareInstallEvent::Error { error, stage } => {
+            update_rpc::FirmwareInstallEvent::Error { error, stage } => {
                 <i32>::sse_encode(3, serializer);
                 <String>::sse_encode(error, serializer);
-                <ql_api::firmware::InstallErrorStage>::sse_encode(stage, serializer);
+                <update_rpc::InstallErrorStage>::sse_encode(stage, serializer);
+            }
+            update_rpc::FirmwareInstallEvent::Unknown => {
+                <i32>::sse_encode(4, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -11338,7 +10501,7 @@ impl SseEncode for ql_api::firmware::FirmwareInstallEvent {
     }
 }
 
-impl SseEncode for ql_api::firmware::FirmwareUpdateAvailable {
+impl SseEncode for update_rpc::FirmwareUpdateAvailable {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.version, serializer);
@@ -11349,22 +10512,22 @@ impl SseEncode for ql_api::firmware::FirmwareUpdateAvailable {
     }
 }
 
-impl SseEncode for ql_api::firmware::FirmwareUpdateCheckParams {
+impl SseEncode for update_rpc::FirmwareUpdateCheckParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.current_version, serializer);
     }
 }
 
-impl SseEncode for ql_api::firmware::FirmwareUpdateCheckResponse {
+impl SseEncode for update_rpc::FirmwareUpdateCheckResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::firmware::FirmwareUpdateCheckResponse::Available(field0) => {
+            update_rpc::FirmwareUpdateCheckResponse::Available(field0) => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::firmware::FirmwareUpdateAvailable>::sse_encode(field0, serializer);
+                <update_rpc::FirmwareUpdateAvailable>::sse_encode(field0, serializer);
             }
-            ql_api::firmware::FirmwareUpdateCheckResponse::NotAvailable => {
+            update_rpc::FirmwareUpdateCheckResponse::NotAvailable => {
                 <i32>::sse_encode(1, serializer);
             }
             _ => {
@@ -11392,72 +10555,64 @@ impl SseEncode for crate::api::rpc::InboundRpc {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            crate::api::rpc::InboundRpc::ListApps(field0) => {
-                <i32>::sse_encode(0, serializer);
-                <InboundRequestListApps>::sse_encode(field0, serializer);
-            }
-            crate::api::rpc::InboundRpc::AppDownload(field0) => {
-                <i32>::sse_encode(1, serializer);
-                <InboundDownloadApp>::sse_encode(field0, serializer);
-            }
             crate::api::rpc::InboundRpc::Timezone(field0) => {
-                <i32>::sse_encode(2, serializer);
+                <i32>::sse_encode(0, serializer);
                 <InboundRequestTimezone>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::SecurityCheck(field0) => {
-                <i32>::sse_encode(3, serializer);
+                <i32>::sse_encode(1, serializer);
                 <InboundRunSecurityCheck>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::FirmwareUpdateCheck(field0) => {
-                <i32>::sse_encode(4, serializer);
+                <i32>::sse_encode(2, serializer);
                 <InboundRequestCheckFirmwareUpdate>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::FirmwareDownload(field0) => {
-                <i32>::sse_encode(5, serializer);
+                <i32>::sse_encode(3, serializer);
                 <InboundDownloadFirmware>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::ExchangeRateSubscription(field0) => {
-                <i32>::sse_encode(6, serializer);
+                <i32>::sse_encode(4, serializer);
                 <InboundSubscribeExchangeRate>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::ExchangeRateHistory(field0) => {
-                <i32>::sse_encode(7, serializer);
+                <i32>::sse_encode(5, serializer);
                 <InboundRequestExchangeRateHistory>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::CurrentTime(field0) => {
-                <i32>::sse_encode(8, serializer);
+                <i32>::sse_encode(6, serializer);
                 <InboundRequestCurrentTime>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::BroadcastTransaction(field0) => {
-                <i32>::sse_encode(9, serializer);
+                <i32>::sse_encode(7, serializer);
                 <InboundRequestBroadcastTransaction>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::BackupShard(field0) => {
-                <i32>::sse_encode(10, serializer);
+                <i32>::sse_encode(8, serializer);
                 <InboundRequestBackupShard>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::RestoreShard(field0) => {
-                <i32>::sse_encode(11, serializer);
+                <i32>::sse_encode(9, serializer);
                 <InboundRequestRestoreShard>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::PassportMagicBackupStatus(field0) => {
-                <i32>::sse_encode(12, serializer);
+                <i32>::sse_encode(10, serializer);
                 <InboundRequestPassportMagicBackupStatus>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::UploadMagicBackup(field0) => {
-                <i32>::sse_encode(13, serializer);
+                <i32>::sse_encode(11, serializer);
                 <InboundUploadMagicBackup>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::DownloadMagicBackup(field0) => {
-                <i32>::sse_encode(14, serializer);
+                <i32>::sse_encode(12, serializer);
                 <InboundDownloadMagicBackup>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::Echo(field0) => {
-                <i32>::sse_encode(15, serializer);
+                <i32>::sse_encode(13, serializer);
                 <InboundRequestEcho>::sse_encode(field0, serializer);
             }
             crate::api::rpc::InboundRpc::DownloadBenchmark(field0) => {
-                <i32>::sse_encode(16, serializer);
+                <i32>::sse_encode(14, serializer);
                 <InboundDownloadBenchmark>::sse_encode(field0, serializer);
             }
             _ => {
@@ -11467,37 +10622,21 @@ impl SseEncode for crate::api::rpc::InboundRpc {
     }
 }
 
-impl SseEncode for ql_api::firmware::InstallErrorStage {
+impl SseEncode for update_rpc::InstallErrorStage {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                ql_api::firmware::InstallErrorStage::Download => 0,
-                ql_api::firmware::InstallErrorStage::Verify => 1,
-                ql_api::firmware::InstallErrorStage::Install => 2,
+                update_rpc::InstallErrorStage::Download => 0,
+                update_rpc::InstallErrorStage::Verify => 1,
+                update_rpc::InstallErrorStage::Install => 2,
+                update_rpc::InstallErrorStage::Unknown => 3,
                 _ => {
                     unimplemented!("");
                 }
             },
             serializer,
         );
-    }
-}
-
-impl SseEncode for Vec<ql_api::app_store::AppDetails> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <ql_api::app_store::AppDetails>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for ql_api::app_store::ListAppsResponse {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<ql_api::app_store::AppDetails>>::sse_encode(self.apps, serializer);
     }
 }
 
@@ -11511,12 +10650,12 @@ impl SseEncode for Vec<Vec<u8>> {
     }
 }
 
-impl SseEncode for Vec<ql_api::fx::PricePoint> {
+impl SseEncode for Vec<bitcoin_rpc::exchange_rates::PricePoint> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
-            <ql_api::fx::PricePoint>::sse_encode(item, serializer);
+            <bitcoin_rpc::exchange_rates::PricePoint>::sse_encode(item, serializer);
         }
     }
 }
@@ -11531,14 +10670,14 @@ impl SseEncode for Vec<u8> {
     }
 }
 
-impl SseEncode for ql_api::backup::MagicBackupRestoreResult {
+impl SseEncode for backup_rpc::MagicBackupRestoreResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::backup::MagicBackupRestoreResult::Success => {
+            backup_rpc::MagicBackupRestoreResult::Success => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::backup::MagicBackupRestoreResult::Error { error } => {
+            backup_rpc::MagicBackupRestoreResult::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11549,24 +10688,25 @@ impl SseEncode for ql_api::backup::MagicBackupRestoreResult {
     }
 }
 
-impl SseEncode for ql_api::onboarding::OnboardingState {
+impl SseEncode for onboarding_rpc::OnboardingState {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                ql_api::onboarding::OnboardingState::FirmwareUpdateScreen => 0,
-                ql_api::onboarding::OnboardingState::SecuringDevice => 1,
-                ql_api::onboarding::OnboardingState::DeviceSecured => 2,
-                ql_api::onboarding::OnboardingState::WalletCreationScreen => 3,
-                ql_api::onboarding::OnboardingState::CreatingWallet => 4,
-                ql_api::onboarding::OnboardingState::WalletCreated => 5,
-                ql_api::onboarding::OnboardingState::MagicBackupScreen => 6,
-                ql_api::onboarding::OnboardingState::CreatingMagicBackup => 7,
-                ql_api::onboarding::OnboardingState::MagicBackupCreated => 8,
-                ql_api::onboarding::OnboardingState::CreatingManualBackup => 9,
-                ql_api::onboarding::OnboardingState::CreatingKeycardBackup => 10,
-                ql_api::onboarding::OnboardingState::WritingDownSeedWords => 11,
-                ql_api::onboarding::OnboardingState::Completed => 12,
+                onboarding_rpc::OnboardingState::FirmwareUpdateScreen => 0,
+                onboarding_rpc::OnboardingState::SecuringDevice => 1,
+                onboarding_rpc::OnboardingState::DeviceSecured => 2,
+                onboarding_rpc::OnboardingState::WalletCreationScreen => 3,
+                onboarding_rpc::OnboardingState::CreatingWallet => 4,
+                onboarding_rpc::OnboardingState::WalletCreated => 5,
+                onboarding_rpc::OnboardingState::MagicBackupScreen => 6,
+                onboarding_rpc::OnboardingState::CreatingMagicBackup => 7,
+                onboarding_rpc::OnboardingState::MagicBackupCreated => 8,
+                onboarding_rpc::OnboardingState::CreatingManualBackup => 9,
+                onboarding_rpc::OnboardingState::CreatingKeycardBackup => 10,
+                onboarding_rpc::OnboardingState::WritingDownSeedWords => 11,
+                onboarding_rpc::OnboardingState::Completed => 12,
+                onboarding_rpc::OnboardingState::Unknown => 13,
                 _ => {
                     unimplemented!("");
                 }
@@ -11576,22 +10716,12 @@ impl SseEncode for ql_api::onboarding::OnboardingState {
     }
 }
 
-impl SseEncode for Option<String> {
+impl SseEncode for Option<system_rpc::PeerPermissionsResponse> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
-            <String>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<ql_api::system::PeerPermissionsResponse> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <ql_api::system::PeerPermissionsResponse>::sse_encode(value, serializer);
+            <system_rpc::PeerPermissionsResponse>::sse_encode(value, serializer);
         }
     }
 }
@@ -11635,13 +10765,14 @@ impl SseEncode for crate::api::ql_link::PassportBenchmarkResult {
     }
 }
 
-impl SseEncode for ql_api::system::PassportColor {
+impl SseEncode for system_rpc::PassportColor {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                ql_api::system::PassportColor::Light => 0,
-                ql_api::system::PassportColor::Dark => 1,
+                system_rpc::PassportColor::Light => 0,
+                system_rpc::PassportColor::Dark => 1,
+                system_rpc::PassportColor::Unknown => 2,
                 _ => {
                     unimplemented!("");
                 }
@@ -11651,14 +10782,14 @@ impl SseEncode for ql_api::system::PassportColor {
     }
 }
 
-impl SseEncode for ql_api::system::PassportDetailsResponse {
+impl SseEncode for system_rpc::PassportDetailsResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.device_name, serializer);
-        <ql_api::system::PassportModel>::sse_encode(self.model, serializer);
-        <ql_api::system::PassportFirmwareVersion>::sse_encode(self.firmware_version, serializer);
-        <ql_api::system::PassportSerial>::sse_encode(self.serial, serializer);
-        <ql_api::system::PassportColor>::sse_encode(self.color, serializer);
+        <system_rpc::PassportModel>::sse_encode(self.model, serializer);
+        <system_rpc::PassportFirmwareVersion>::sse_encode(self.firmware_version, serializer);
+        <system_rpc::PassportSerial>::sse_encode(self.serial, serializer);
+        <system_rpc::PassportColor>::sse_encode(self.color, serializer);
         <bool>::sse_encode(self.onboarding_complete, serializer);
     }
 }
@@ -11671,51 +10802,52 @@ impl SseEncode for crate::api::ql_link::PassportEchoResult {
     }
 }
 
-impl SseEncode for ql_api::system::PassportFiatPreferenceEvent {
+impl SseEncode for system_rpc::PassportFiatPreferenceEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.currency_code, serializer);
     }
 }
 
-impl SseEncode for ql_api::system::PassportFirmwareVersion {
+impl SseEncode for system_rpc::PassportFirmwareVersion {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.0, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::PassportMagicBackupEnabled {
+impl SseEncode for backup_rpc::PassportMagicBackupEnabled {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.enabled, serializer);
-        <ql_api::backup::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
+        <backup_rpc::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::PassportMagicBackupStatusParams {
+impl SseEncode for backup_rpc::PassportMagicBackupStatusParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <ql_api::backup::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
+        <backup_rpc::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
         <Option<u32>>::sse_encode(self.timestamp, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::PassportMagicBackupStatusResponse {
+impl SseEncode for backup_rpc::PassportMagicBackupStatusResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.shard_backup_found, serializer);
     }
 }
 
-impl SseEncode for ql_api::system::PassportModel {
+impl SseEncode for system_rpc::PassportModel {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                ql_api::system::PassportModel::Gen1 => 0,
-                ql_api::system::PassportModel::Gen2 => 1,
-                ql_api::system::PassportModel::Prime => 2,
+                system_rpc::PassportModel::Gen1 => 0,
+                system_rpc::PassportModel::Gen2 => 1,
+                system_rpc::PassportModel::Prime => 2,
+                system_rpc::PassportModel::Unknown => 3,
                 _ => {
                     unimplemented!("");
                 }
@@ -11725,27 +10857,27 @@ impl SseEncode for ql_api::system::PassportModel {
     }
 }
 
-impl SseEncode for ql_api::system::PassportSerial {
+impl SseEncode for system_rpc::PassportSerial {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.0, serializer);
     }
 }
 
-impl SseEncode for ql_api::system::PeerPermissionsParams {
+impl SseEncode for system_rpc::PeerPermissionsParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <PeerPermissions>::sse_encode(self.0, serializer);
     }
 }
 
-impl SseEncode for ql_api::system::PeerPermissionsResponse {
+impl SseEncode for system_rpc::PeerPermissionsResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(
             match self {
-                ql_api::system::PeerPermissionsResponse::Updated => 0,
-                ql_api::system::PeerPermissionsResponse::Denied => 1,
+                system_rpc::PeerPermissionsResponse::Updated => 0,
+                system_rpc::PeerPermissionsResponse::Denied => 1,
                 _ => {
                     unimplemented!("");
                 }
@@ -11760,14 +10892,14 @@ impl SseEncode for crate::api::platform::PeerStatusEvent {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Option<Vec<u8>>>::sse_encode(self.xid, serializer);
         <crate::api::platform::ConnectionStatus>::sse_encode(self.status, serializer);
-        <Option<ql_api::system::PeerPermissionsResponse>>::sse_encode(
+        <Option<system_rpc::PeerPermissionsResponse>>::sse_encode(
             self.permission_status,
             serializer,
         );
     }
 }
 
-impl SseEncode for ql_api::fx::PricePoint {
+impl SseEncode for bitcoin_rpc::exchange_rates::PricePoint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <f32>::sse_encode(self.rate, serializer);
@@ -11775,27 +10907,27 @@ impl SseEncode for ql_api::fx::PricePoint {
     }
 }
 
-impl SseEncode for ql_api::backup::RestoreShardParams {
+impl SseEncode for backup_rpc::RestoreShardParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <ql_api::backup::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
+        <backup_rpc::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
         <Option<u32>>::sse_encode(self.timestamp, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::RestoreShardResponse {
+impl SseEncode for backup_rpc::RestoreShardResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::backup::RestoreShardResponse::Success { shard } => {
+            backup_rpc::RestoreShardResponse::Success { shard } => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::backup::Shard>::sse_encode(shard, serializer);
+                <backup_rpc::Shard>::sse_encode(shard, serializer);
             }
-            ql_api::backup::RestoreShardResponse::Error { error } => {
+            backup_rpc::RestoreShardResponse::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
-            ql_api::backup::RestoreShardResponse::NotFound => {
+            backup_rpc::RestoreShardResponse::NotFound => {
                 <i32>::sse_encode(2, serializer);
             }
             _ => {
@@ -11805,16 +10937,16 @@ impl SseEncode for ql_api::backup::RestoreShardResponse {
     }
 }
 
-impl SseEncode for ql_api::scv::RunSecurityCheckInitiatorEvent {
+impl SseEncode for onboarding_rpc::scv::RunSecurityCheckInitiatorEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::scv::RunSecurityCheckInitiatorEvent::Start => {
+            onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::Start => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckInitiatorEvent::ChallengeResponse(field0) => {
                 <i32>::sse_encode(1, serializer);
-                <ql_api::scv::ChallengeResponseResult>::sse_encode(field0, serializer);
+                <onboarding_rpc::scv::ChallengeResponseResult>::sse_encode(field0, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -11823,17 +10955,17 @@ impl SseEncode for ql_api::scv::RunSecurityCheckInitiatorEvent {
     }
 }
 
-impl SseEncode for ql_api::scv::RunSecurityCheckResponderEvent {
+impl SseEncode for onboarding_rpc::scv::RunSecurityCheckResponderEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckResponderEvent::ChallengeRequest(field0) => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::scv::ChallengeRequest>::sse_encode(field0, serializer);
+                <onboarding_rpc::scv::ChallengeRequest>::sse_encode(field0, serializer);
             }
-            ql_api::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
+            onboarding_rpc::scv::RunSecurityCheckResponderEvent::VerificationResult(field0) => {
                 <i32>::sse_encode(1, serializer);
-                <ql_api::scv::VerificationResult>::sse_encode(field0, serializer);
+                <onboarding_rpc::scv::VerificationResult>::sse_encode(field0, serializer);
             }
             _ => {
                 unimplemented!("");
@@ -11852,21 +10984,21 @@ impl SseEncode for crate::api::rust_log::RustLogEntry {
     }
 }
 
-impl SseEncode for ql_api::backup::SeedFingerprint {
+impl SseEncode for backup_rpc::SeedFingerprint {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <[u8; 32]>::sse_encode(self.0, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::Shard {
+impl SseEncode for backup_rpc::Shard {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u8>>::sse_encode(self.0, serializer);
     }
 }
 
-impl SseEncode for ql_api::bitcoin::SignPsbtParams {
+impl SseEncode for bitcoin_rpc::SignPsbtParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.account_id, serializer);
@@ -11874,18 +11006,18 @@ impl SseEncode for ql_api::bitcoin::SignPsbtParams {
     }
 }
 
-impl SseEncode for ql_api::bitcoin::SignPsbtResponse {
+impl SseEncode for bitcoin_rpc::SignPsbtResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::bitcoin::SignPsbtResponse::Signed { psbt } => {
+            bitcoin_rpc::SignPsbtResponse::Signed { psbt } => {
                 <i32>::sse_encode(0, serializer);
                 <Vec<u8>>::sse_encode(psbt, serializer);
             }
-            ql_api::bitcoin::SignPsbtResponse::Rejected => {
+            bitcoin_rpc::SignPsbtResponse::Rejected => {
                 <i32>::sse_encode(1, serializer);
             }
-            ql_api::bitcoin::SignPsbtResponse::Error { error } => {
+            bitcoin_rpc::SignPsbtResponse::Error { error } => {
                 <i32>::sse_encode(2, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11914,7 +11046,7 @@ impl SseEncode for crate::api::rpc::SubscriptionError {
     }
 }
 
-impl SseEncode for ql_api::time::TimezoneResponse {
+impl SseEncode for system_rpc::time::TimezoneResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.offset_minutes, serializer);
@@ -11961,28 +11093,23 @@ impl SseEncode for () {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
 }
 
-impl SseEncode for ql_api::backup::UploadMagicBackupParams {
+impl SseEncode for backup_rpc::UploadMagicBackupParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <ql_api::backup::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
+        <backup_rpc::SeedFingerprint>::sse_encode(self.seed_fingerprint, serializer);
         <Option<u64>>::sse_encode(self.total_size, serializer);
         <[u8; 32]>::sse_encode(self.hash, serializer);
     }
 }
 
-impl SseEncode for ql_api::backup::UploadMagicBackupPartHeader {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
-}
-
-impl SseEncode for ql_api::backup::UploadMagicBackupResponse {
+impl SseEncode for backup_rpc::UploadMagicBackupResponse {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::backup::UploadMagicBackupResponse::Success => {
+            backup_rpc::UploadMagicBackupResponse::Success => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::backup::UploadMagicBackupResponse::Error { error } => {
+            backup_rpc::UploadMagicBackupResponse::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
@@ -11997,9 +11124,8 @@ impl SseEncode for crate::api::rpc::backup::UploadMagicBackupStreamItem {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader(field0) => {
+            crate::api::rpc::backup::UploadMagicBackupStreamItem::PartHeader => {
                 <i32>::sse_encode(0, serializer);
-                <ql_api::backup::UploadMagicBackupPartHeader>::sse_encode(field0, serializer);
             }
             crate::api::rpc::backup::UploadMagicBackupStreamItem::PartChunk(field0) => {
                 <i32>::sse_encode(1, serializer);
@@ -12022,18 +11148,18 @@ impl SseEncode for usize {
     }
 }
 
-impl SseEncode for ql_api::scv::VerificationResult {
+impl SseEncode for onboarding_rpc::scv::VerificationResult {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         match self {
-            ql_api::scv::VerificationResult::Success => {
+            onboarding_rpc::scv::VerificationResult::Success => {
                 <i32>::sse_encode(0, serializer);
             }
-            ql_api::scv::VerificationResult::Error { error } => {
+            onboarding_rpc::scv::VerificationResult::Error { error } => {
                 <i32>::sse_encode(1, serializer);
                 <String>::sse_encode(error, serializer);
             }
-            ql_api::scv::VerificationResult::Failure => {
+            onboarding_rpc::scv::VerificationResult::Failure => {
                 <i32>::sse_encode(2, serializer);
             }
             _ => {
@@ -12054,7 +11180,6 @@ mod io {
     use crate::api::btp::*;
     use crate::api::platform::*;
     use crate::api::ql_link::*;
-    use crate::api::rpc::app_store::*;
     use crate::api::rpc::backup::*;
     use crate::api::rpc::benchmark::*;
     use crate::api::rpc::bitcoin::*;
@@ -12077,6 +11202,20 @@ mod io {
     use ql_runtime::QlStreamError;
 
     flutter_rust_bridge::frb_generated_boilerplate_io!();
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_qlv2_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_qlv2_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>>::decrement_strong_count(ptr as _);
+    }
 
     #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_qlv2_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
@@ -12108,20 +11247,6 @@ mod io {
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>>::decrement_strong_count(ptr as _);
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_qlv2_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>::increment_strong_count(ptr as _);
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_qlv2_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
@@ -12272,20 +11397,6 @@ mod io {
                 InboundRequestExchangeRateHistory,
             >,
         >::decrement_strong_count(ptr as _);
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_qlv2_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>>::increment_strong_count(ptr as _);
-    }
-
-    #[unsafe(no_mangle)]
-    pub extern "C" fn frbgen_qlv2_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
@@ -12455,7 +11566,6 @@ mod web {
     use crate::api::btp::*;
     use crate::api::platform::*;
     use crate::api::ql_link::*;
-    use crate::api::rpc::app_store::*;
     use crate::api::rpc::backup::*;
     use crate::api::rpc::benchmark::*;
     use crate::api::rpc::bitcoin::*;
@@ -12480,6 +11590,20 @@ mod web {
     use ql_runtime::QlStreamError;
 
     flutter_rust_bridge::frb_generated_boilerplate_web!();
+
+    #[wasm_bindgen]
+    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>>::increment_strong_count(ptr as _);
+    }
+
+    #[wasm_bindgen]
+    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<AppId>>::decrement_strong_count(ptr as _);
+    }
 
     #[wasm_bindgen]
     pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcStreamSinkInboundRpc(
@@ -12511,20 +11635,6 @@ mod web {
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<BtpDechunker>>::decrement_strong_count(ptr as _);
-    }
-
-    #[wasm_bindgen]
-    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>::increment_strong_count(ptr as _);
-    }
-
-    #[wasm_bindgen]
-    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundDownloadApp(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundDownloadApp>>::decrement_strong_count(ptr as _);
     }
 
     #[wasm_bindgen]
@@ -12675,20 +11785,6 @@ mod web {
                 InboundRequestExchangeRateHistory,
             >,
         >::decrement_strong_count(ptr as _);
-    }
-
-    #[wasm_bindgen]
-    pub fn rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>>::increment_strong_count(ptr as _);
-    }
-
-    #[wasm_bindgen]
-    pub fn rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerInboundRequestListApps(
-        ptr: *const std::ffi::c_void,
-    ) {
-        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<InboundRequestListApps>>::decrement_strong_count(ptr as _);
     }
 
     #[wasm_bindgen]

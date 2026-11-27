@@ -7,7 +7,7 @@
 import 'dart:async';
 
 import 'package:envoy/ui/widgets/toast/envoy_toast.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum EnvoyToastRouteStatus { SHOWING, DISMISSED, IS_APPEARING, IS_HIDING }
 

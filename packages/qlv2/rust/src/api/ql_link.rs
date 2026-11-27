@@ -18,17 +18,34 @@ use crate::{
     frb_generated::StreamSink,
 };
 use anyhow::{anyhow, ensure};
-use ql_api::PeerPermissionsParams;
+use backup_rpc::{
+    DownloadMagicBackup, RequestBackupShard, RequestPassportMagicBackupStatus, RequestRestoreShard,
+    UploadMagicBackup,
+};
+use bitcoin_rpc::exchange_rates::{RequestExchangeRateHistory, SubscribeExchangeRate};
+use bitcoin_rpc::RequestBroadcastTransaction;
+use onboarding_rpc::scv::RunSecurityCheck;
 use ql_codec::{Decode, Encode};
 use ql_common::StreamInfo;
 use ql_common::QID;
 use ql_fsm::PairingInvite;
 use ql_keyos::PeerPermissions;
-use ql_rpc::Router;
+use ql_rpc::{Router, SendSpawner, Spawner};
 use ql_runtime::{QlStream, RuntimeConfig, RuntimeHandle};
 use ql_wire::{PairingToken, PeerBundle, QlIdentity};
 use sha2::{Digest, Sha256};
+use system_rpc::debug::{
+    DownloadBenchmark, DownloadBenchmarkParams, DownloadPassportBenchmark, EchoParams, RequestEcho,
+    RequestPassportEcho,
+};
+use system_rpc::time::{RequestCurrentTime, RequestTimezone};
+use system_rpc::{
+    AttachRouterResponse, InstallPeerBundlesParams, InstallPeerBundlesResponse,
+    PeerPermissionsParams, PeerPermissionsResponse, RequestAttachRouter, RequestInstallPeerBundles,
+    RequestPeerPermissions,
+};
 use tokio::sync::{mpsc, oneshot, Notify};
+use update_rpc::{DownloadFirmware, RequestCheckFirmwareUpdate};
 
 const MAX_BENCHMARK_BYTES: u32 = 16 * 1024 * 1024;
 const MAX_BENCHMARK_WINDOW: u32 = 1024 * 1024;
@@ -47,11 +64,11 @@ pub struct PassportBenchmarkResult {
 #[derive(Clone, Copy)]
 struct TokioSendSpawner;
 
-impl ql_rpc::Spawner for TokioSendSpawner {
+impl Spawner for TokioSendSpawner {
     type Handle = tokio::task::JoinHandle<()>;
 }
 
-impl ql_rpc::SendSpawner for TokioSendSpawner {
+impl SendSpawner for TokioSendSpawner {
     fn spawn<F>(&self, future: F) -> Self::Handle
     where
         F: Future<Output = ()> + Send + 'static,
@@ -132,10 +149,9 @@ impl QLSession {
         let started = Instant::now();
         let response = tokio::time::timeout(
             Duration::from_secs(15),
-            self.handle.rpc().request::<ql_api::RequestPassportEcho>(
-                &ql_api::EchoParams { message },
-                Default::default(),
-            ),
+            self.handle
+                .rpc()
+                .request::<RequestPassportEcho>(&EchoParams { message }, Default::default()),
         )
         .await
         .map_err(|_| anyhow!("Passport echo timed out"))??;
@@ -163,8 +179,8 @@ impl QLSession {
         let response = self
             .handle
             .rpc()
-            .request::<ql_api::RequestInstallPeerBundles>(
-                &ql_api::InstallPeerBundlesParams {
+            .request::<RequestInstallPeerBundles>(
+                &InstallPeerBundlesParams {
                     router: BUNDLE_BYTES.to_vec(),
                     peers: Vec::new(),
                 },
@@ -172,7 +188,7 @@ impl QLSession {
             )
             .await?;
         anyhow::ensure!(
-            response == ql_api::InstallPeerBundlesResponse::Installed,
+            response == InstallPeerBundlesResponse::Installed,
             "Passport rejected the router bundle"
         );
         Ok(())
@@ -210,17 +226,15 @@ impl QLSession {
         Ok(Self::initialize(Some(identity)))
     }
 
-    pub async fn request_permissions(&self) -> anyhow::Result<ql_api::PeerPermissionsResponse> {
-        use ql_api::app_id as app;
-
+    pub async fn request_permissions(&self) -> anyhow::Result<PeerPermissionsResponse> {
         let peermetadata = PeerPermissions {
             app_ids: vec![
-                app::SYSTEM,
-                app::ONBOARDING,
-                app::BACKUP,
-                app::UPDATE,
-                app::BITCOIN,
-                app::DEBUG,
+                system_rpc::APP_ID,
+                onboarding_rpc::APP_ID,
+                backup_rpc::APP_ID,
+                update_rpc::APP_ID,
+                bitcoin_rpc::APP_ID,
+                system_rpc::debug::APP_ID,
             ],
         };
         self.request_peer_permissions(PeerPermissionsParams(peermetadata))
@@ -247,6 +261,7 @@ impl QLSession {
         });
 
         let platform = LinkPlatform {
+            epoch: Instant::now(),
             channels: channels.clone(),
             inbound_channel: Some(inbound_byte_rx),
         };
@@ -282,12 +297,9 @@ impl QLSession {
                             attach_notify.notified().await;
                             let response = attach_handle
                                 .rpc()
-                                .request::<ql_api::RequestAttachRouter>(
-                                    &ql_api::Empty {},
-                                    Default::default(),
-                                )
+                                .request::<RequestAttachRouter>(&(), Default::default())
                                 .await;
-                            if !matches!(response, Ok(ql_api::AttachRouterResponse::Started)) {
+                            if !matches!(response, Ok(AttachRouterResponse::Started)) {
                                 log::warn!("Passport rejected router attachment");
                             }
                         }
@@ -356,32 +368,31 @@ impl QLSession {
             inner: Arc::new(sink),
         };
         let router =
-            Router::<ql_api::ServiceRouteKey, _, ql_runtime::QlStream, TokioSendSpawner>::builder_send(
+            Router::<ql_keyos::ServiceRouteKey, _, ql_runtime::QlStream, TokioSendSpawner>::builder_send(
                 TokioSendSpawner,
             )
-            .request::<ql_api::RequestEcho>()
-            .request::<ql_api::RequestListApps>()
-            .download::<ql_api::DownloadApp>()
-            .request::<ql_api::RequestTimezone>()
-            .request::<ql_api::RequestCurrentTime>()
-            .duplex::<ql_api::RunSecurityCheck>()
-            .request::<ql_api::RequestCheckFirmwareUpdate>()
-            .download::<ql_api::DownloadFirmware>()
-            .subscription::<ql_api::SubscribeExchangeRate>()
-            .request::<ql_api::RequestExchangeRateHistory>()
-            .request::<ql_api::RequestBroadcastTransaction>()
-            .request::<ql_api::RequestBackupShard>()
-            .request::<ql_api::RequestRestoreShard>()
-            .request::<ql_api::RequestPassportMagicBackupStatus>()
-            .upload::<ql_api::UploadMagicBackup>()
-            .download::<ql_api::DownloadMagicBackup>()
-            .download::<ql_api::DownloadBenchmark>()
+            .request::<RequestEcho>()
+            .request::<RequestTimezone>()
+            .request::<RequestCurrentTime>()
+            .duplex::<RunSecurityCheck>()
+            .request::<RequestCheckFirmwareUpdate>()
+            .download::<DownloadFirmware>()
+            .subscription::<SubscribeExchangeRate>()
+            .request::<RequestExchangeRateHistory>()
+            .request::<RequestBroadcastTransaction>()
+            .request::<RequestBackupShard>()
+            .request::<RequestRestoreShard>()
+            .request::<RequestPassportMagicBackupStatus>()
+            .upload::<UploadMagicBackup>()
+            .download::<DownloadMagicBackup>()
+            .download::<DownloadBenchmark>()
             .build(state);
 
         tokio::spawn(async move {
             while let Some((info, stream)) = inbound.recv().await {
-                if let Some(_future) = router.handle(info, stream) {
-                    // log::info!("received incoming request on route ${route:?}");
+                log::info!("QL inbound RPC stream received: {info:?}");
+                if router.handle(info, stream).is_none() {
+                    log::warn!("QL inbound RPC stream was not handled");
                 }
             }
         });
@@ -536,8 +547,8 @@ async fn run_passport_benchmark(
 ) -> anyhow::Result<PassportBenchmarkResult> {
     let call = handle
         .rpc()
-        .download::<ql_api::DownloadPassportBenchmark>(
-            &ql_api::DownloadBenchmarkParams {
+        .download::<DownloadPassportBenchmark>(
+            &DownloadBenchmarkParams {
                 length: bytes.into(),
             },
             ql_runtime::StreamOptions {
@@ -578,8 +589,8 @@ rpc_request!(
     RequestPeerPermissions,
     direction = outbound,
     route = RequestPeerPermissions,
-    params = ql_api::PeerPermissionsParams,
-    response = ql_api::PeerPermissionsResponse
+    params = PeerPermissionsParams,
+    response = PeerPermissionsResponse
 );
 
 #[cfg(test)]

@@ -6,3 +6,4 @@ analyzer:
   exclude: 
     - 'lib/generated_bindings.dart'
     - 'rust_builder'
+    - build/**

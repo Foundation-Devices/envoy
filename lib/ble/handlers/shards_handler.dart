@@ -87,7 +87,7 @@ class ShardsHandler extends PassportMessageHandler {
               api.RestoreShardResponse_NotFound(),
             ),
           );
-          throw Exception("Shard not found!");
+          return;
         }
 
         final result = await qlConnection.writeMessage(
@@ -100,8 +100,8 @@ class ShardsHandler extends PassportMessageHandler {
       } catch (e) {
         kPrint("Shard restore failure: $e");
         await qlConnection.writeMessage(
-          api.QuantumLinkMessage.backupShardResponse(
-            api.BackupShardResponse_Error(error: e.toString()),
+          api.QuantumLinkMessage.restoreShardResponse(
+            api.RestoreShardResponse_Error(error: e.toString()),
           ),
         );
       }

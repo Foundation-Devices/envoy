@@ -17,7 +17,7 @@ import 'package:envoy/ui/widgets/scanner/decoders/payment_qr_decoder.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
 import 'package:envoy/ui/widgets/toast/envoy_toast.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:envoy/business/bitcoin_parser.dart';
 import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

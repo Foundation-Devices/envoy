@@ -10,17 +10,16 @@ import 'dart:ffi' as ffi;
 class NativeLibrary {
   /// Holds the symbol lookup function.
   final ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
-      _lookup;
+  _lookup;
 
   /// The symbols are looked up in [dynamicLibrary].
   NativeLibrary(ffi.DynamicLibrary dynamicLibrary)
-      : _lookup = dynamicLibrary.lookup;
+    : _lookup = dynamicLibrary.lookup;
 
   /// The symbols are looked up with [lookup].
   NativeLibrary.fromLookup(
-      ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName)
-          lookup)
-      : _lookup = lookup;
+    ffi.Pointer<T> Function<T extends ffi.NativeType>(String symbolName) lookup,
+  ) : _lookup = lookup;
 
   ffi.Pointer<ffi.Char> wallet_last_error_message() {
     return _wallet_last_error_message();
@@ -28,7 +27,8 @@ class NativeLibrary {
 
   late final _wallet_last_error_messagePtr =
       _lookup<ffi.NativeFunction<ffi.Pointer<ffi.Char> Function()>>(
-          'wallet_last_error_message');
+        'wallet_last_error_message',
+      );
   late final _wallet_last_error_message = _wallet_last_error_messagePtr
       .asFunction<ffi.Pointer<ffi.Char> Function()>();
 
@@ -48,35 +48,39 @@ class NativeLibrary {
     );
   }
 
-  late final _wallet_initPtr = _lookup<
-      ffi.NativeFunction<
+  late final _wallet_initPtr =
+      _lookup<
+        ffi.NativeFunction<
           ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Int32)>>('wallet_init');
-  late final _wallet_init = _wallet_initPtr.asFunction<
-      ffi.Pointer<ffi.Char> Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+          )
+        >
+      >('wallet_init');
+  late final _wallet_init = _wallet_initPtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(
           ffi.Pointer<ffi.Char>,
           ffi.Pointer<ffi.Char>,
           ffi.Pointer<ffi.Char>,
           ffi.Pointer<ffi.Char>,
-          int)>();
+          int,
+        )
+      >();
 
-  void wallet_drop(
-    ffi.Pointer<ffi.Char> wallet,
-  ) {
-    return _wallet_drop(
-      wallet,
-    );
+  void wallet_drop(ffi.Pointer<ffi.Char> wallet) {
+    return _wallet_drop(wallet);
   }
 
   late final _wallet_dropPtr =
       _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Char>)>>(
-          'wallet_drop');
-  late final _wallet_drop =
-      _wallet_dropPtr.asFunction<void Function(ffi.Pointer<ffi.Char>)>();
+        'wallet_drop',
+      );
+  late final _wallet_drop = _wallet_dropPtr
+      .asFunction<void Function(ffi.Pointer<ffi.Char>)>();
 
   Wallet wallet_derive(
     ffi.Pointer<ffi.Char> seed_words,
@@ -100,19 +104,24 @@ class NativeLibrary {
     );
   }
 
-  late final _wallet_derivePtr = _lookup<
-      ffi.NativeFunction<
+  late final _wallet_derivePtr =
+      _lookup<
+        ffi.NativeFunction<
           Wallet Function(
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Int32,
-              ffi.Bool,
-              ffi.Pointer<ffi.Char>,
-              ffi.Bool,
-              ffi.Int32)>>('wallet_derive');
-  late final _wallet_derive = _wallet_derivePtr.asFunction<
-      Wallet Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+            ffi.Bool,
+            ffi.Pointer<ffi.Char>,
+            ffi.Bool,
+            ffi.Int32,
+          )
+        >
+      >('wallet_derive');
+  late final _wallet_derive = _wallet_derivePtr
+      .asFunction<
+        Wallet Function(
           ffi.Pointer<ffi.Char>,
           ffi.Pointer<ffi.Char>,
           ffi.Pointer<ffi.Char>,
@@ -120,35 +129,35 @@ class NativeLibrary {
           bool,
           ffi.Pointer<ffi.Char>,
           bool,
-          int)>();
+          int,
+        )
+      >();
 
-  ffi.Pointer<ffi.Char> wallet_get_address(
-    ffi.Pointer<ffi.Char> wallet,
-  ) {
-    return _wallet_get_address(
-      wallet,
-    );
+  ffi.Pointer<ffi.Char> wallet_get_address(ffi.Pointer<ffi.Char> wallet) {
+    return _wallet_get_address(wallet);
   }
 
-  late final _wallet_get_addressPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Char>)>>('wallet_get_address');
+  late final _wallet_get_addressPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>)
+        >
+      >('wallet_get_address');
   late final _wallet_get_address = _wallet_get_addressPtr
       .asFunction<ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>)>();
 
   ffi.Pointer<ffi.Char> wallet_get_change_address(
     ffi.Pointer<ffi.Char> wallet,
   ) {
-    return _wallet_get_change_address(
-      wallet,
-    );
+    return _wallet_get_change_address(wallet);
   }
 
-  late final _wallet_get_change_addressPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Char>)>>('wallet_get_change_address');
+  late final _wallet_get_change_addressPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>)
+        >
+      >('wallet_get_change_address');
   late final _wallet_get_change_address = _wallet_get_change_addressPtr
       .asFunction<ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>)>();
 
@@ -157,45 +166,43 @@ class NativeLibrary {
     ffi.Pointer<ffi.Char> server_address,
     int tor_port,
   ) {
-    return _wallet_sync(
-      wallet,
-      server_address,
-      tor_port,
-    );
+    return _wallet_sync(wallet, server_address, tor_port);
   }
 
-  late final _wallet_syncPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Bool Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Int32)>>('wallet_sync');
-  late final _wallet_sync = _wallet_syncPtr.asFunction<
-      bool Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, int)>();
+  late final _wallet_syncPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Bool Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+          )
+        >
+      >('wallet_sync');
+  late final _wallet_sync = _wallet_syncPtr
+      .asFunction<
+        bool Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, int)
+      >();
 
-  int wallet_get_balance(
-    ffi.Pointer<ffi.Char> wallet,
-  ) {
-    return _wallet_get_balance(
-      wallet,
-    );
+  int wallet_get_balance(ffi.Pointer<ffi.Char> wallet) {
+    return _wallet_get_balance(wallet);
   }
 
   late final _wallet_get_balancePtr =
       _lookup<ffi.NativeFunction<ffi.Uint64 Function(ffi.Pointer<ffi.Char>)>>(
-          'wallet_get_balance');
-  late final _wallet_get_balance =
-      _wallet_get_balancePtr.asFunction<int Function(ffi.Pointer<ffi.Char>)>();
+        'wallet_get_balance',
+      );
+  late final _wallet_get_balance = _wallet_get_balancePtr
+      .asFunction<int Function(ffi.Pointer<ffi.Char>)>();
 
-  UtxoList wallet_get_utxos(
-    ffi.Pointer<ffi.Char> wallet,
-  ) {
-    return _wallet_get_utxos(
-      wallet,
-    );
+  UtxoList wallet_get_utxos(ffi.Pointer<ffi.Char> wallet) {
+    return _wallet_get_utxos(wallet);
   }
 
   late final _wallet_get_utxosPtr =
       _lookup<ffi.NativeFunction<UtxoList Function(ffi.Pointer<ffi.Char>)>>(
-          'wallet_get_utxos');
+        'wallet_get_utxos',
+      );
   late final _wallet_get_utxos = _wallet_get_utxosPtr
       .asFunction<UtxoList Function(ffi.Pointer<ffi.Char>)>();
 
@@ -204,17 +211,15 @@ class NativeLibrary {
     int tor_port,
     int target,
   ) {
-    return _wallet_get_fee_rate(
-      server_address,
-      tor_port,
-      target,
-    );
+    return _wallet_get_fee_rate(server_address, tor_port, target);
   }
 
-  late final _wallet_get_fee_ratePtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Double Function(ffi.Pointer<ffi.Char>, ffi.Int32,
-              ffi.Uint16)>>('wallet_get_fee_rate');
+  late final _wallet_get_fee_ratePtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Double Function(ffi.Pointer<ffi.Char>, ffi.Int32, ffi.Uint16)
+        >
+      >('wallet_get_fee_rate');
   late final _wallet_get_fee_rate = _wallet_get_fee_ratePtr
       .asFunction<double Function(ffi.Pointer<ffi.Char>, int, int)>();
 
@@ -222,30 +227,26 @@ class NativeLibrary {
     ffi.Pointer<ffi.Char> server_address,
     int tor_port,
   ) {
-    return _wallet_get_server_features(
-      server_address,
-      tor_port,
-    );
+    return _wallet_get_server_features(server_address, tor_port);
   }
 
-  late final _wallet_get_server_featuresPtr = _lookup<
-      ffi.NativeFunction<
-          ServerFeatures Function(
-              ffi.Pointer<ffi.Char>, ffi.Int32)>>('wallet_get_server_features');
+  late final _wallet_get_server_featuresPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ServerFeatures Function(ffi.Pointer<ffi.Char>, ffi.Int32)
+        >
+      >('wallet_get_server_features');
   late final _wallet_get_server_features = _wallet_get_server_featuresPtr
       .asFunction<ServerFeatures Function(ffi.Pointer<ffi.Char>, int)>();
 
-  TransactionList wallet_get_transactions(
-    ffi.Pointer<ffi.Char> wallet,
-  ) {
-    return _wallet_get_transactions(
-      wallet,
-    );
+  TransactionList wallet_get_transactions(ffi.Pointer<ffi.Char> wallet) {
+    return _wallet_get_transactions(wallet);
   }
 
-  late final _wallet_get_transactionsPtr = _lookup<
-          ffi.NativeFunction<TransactionList Function(ffi.Pointer<ffi.Char>)>>(
-      'wallet_get_transactions');
+  late final _wallet_get_transactionsPtr =
+      _lookup<
+        ffi.NativeFunction<TransactionList Function(ffi.Pointer<ffi.Char>)>
+      >('wallet_get_transactions');
   late final _wallet_get_transactions = _wallet_get_transactionsPtr
       .asFunction<TransactionList Function(ffi.Pointer<ffi.Char>)>();
 
@@ -265,17 +266,28 @@ class NativeLibrary {
     );
   }
 
-  late final _wallet_get_max_feeratePtr = _lookup<
-      ffi.NativeFunction<
+  late final _wallet_get_max_feeratePtr =
+      _lookup<
+        ffi.NativeFunction<
           ffi.Double Function(
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Uint64,
-              ffi.Pointer<UtxoList>,
-              ffi.Pointer<UtxoList>)>>('wallet_get_max_feerate');
-  late final _wallet_get_max_feerate = _wallet_get_max_feeratePtr.asFunction<
-      double Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, int,
-          ffi.Pointer<UtxoList>, ffi.Pointer<UtxoList>)>();
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Uint64,
+            ffi.Pointer<UtxoList>,
+            ffi.Pointer<UtxoList>,
+          )
+        >
+      >('wallet_get_max_feerate');
+  late final _wallet_get_max_feerate = _wallet_get_max_feeratePtr
+      .asFunction<
+        double Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<UtxoList>,
+          ffi.Pointer<UtxoList>,
+        )
+      >();
 
   Psbt wallet_create_psbt(
     ffi.Pointer<ffi.Char> wallet,
@@ -295,18 +307,30 @@ class NativeLibrary {
     );
   }
 
-  late final _wallet_create_psbtPtr = _lookup<
-      ffi.NativeFunction<
+  late final _wallet_create_psbtPtr =
+      _lookup<
+        ffi.NativeFunction<
           Psbt Function(
-              ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>,
-              ffi.Uint64,
-              ffi.Double,
-              ffi.Pointer<UtxoList>,
-              ffi.Pointer<UtxoList>)>>('wallet_create_psbt');
-  late final _wallet_create_psbt = _wallet_create_psbtPtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, int, double,
-          ffi.Pointer<UtxoList>, ffi.Pointer<UtxoList>)>();
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Uint64,
+            ffi.Double,
+            ffi.Pointer<UtxoList>,
+            ffi.Pointer<UtxoList>,
+          )
+        >
+      >('wallet_create_psbt');
+  late final _wallet_create_psbt = _wallet_create_psbtPtr
+      .asFunction<
+        Psbt Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          int,
+          double,
+          ffi.Pointer<UtxoList>,
+          ffi.Pointer<UtxoList>,
+        )
+      >();
 
   Psbt wallet_get_bumped_psbt(
     ffi.Pointer<ffi.Char> wallet,
@@ -314,21 +338,29 @@ class NativeLibrary {
     double fee_rate,
     ffi.Pointer<UtxoList> dont_spend,
   ) {
-    return _wallet_get_bumped_psbt(
-      wallet,
-      txid,
-      fee_rate,
-      dont_spend,
-    );
+    return _wallet_get_bumped_psbt(wallet, txid, fee_rate, dont_spend);
   }
 
-  late final _wallet_get_bumped_psbtPtr = _lookup<
-      ffi.NativeFunction<
-          Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Double, ffi.Pointer<UtxoList>)>>('wallet_get_bumped_psbt');
-  late final _wallet_get_bumped_psbt = _wallet_get_bumped_psbtPtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>, double,
-          ffi.Pointer<UtxoList>)>();
+  late final _wallet_get_bumped_psbtPtr =
+      _lookup<
+        ffi.NativeFunction<
+          Psbt Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Double,
+            ffi.Pointer<UtxoList>,
+          )
+        >
+      >('wallet_get_bumped_psbt');
+  late final _wallet_get_bumped_psbt = _wallet_get_bumped_psbtPtr
+      .asFunction<
+        Psbt Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          double,
+          ffi.Pointer<UtxoList>,
+        )
+      >();
 
   /// Returns max fee rate for the transaction, fee amount will be deducted from change output
   /// if the return max_fee_rate is negative,then RBF with current output is not possible
@@ -337,132 +369,160 @@ class NativeLibrary {
     ffi.Pointer<ffi.Char> txid,
     ffi.Pointer<UtxoList> dont_spend,
   ) {
-    return _wallet_get_max_bumped_fee_rate(
-      wallet,
-      txid,
-      dont_spend,
-    );
+    return _wallet_get_max_bumped_fee_rate(wallet, txid, dont_spend);
   }
 
-  late final _wallet_get_max_bumped_fee_ratePtr = _lookup<
-      ffi.NativeFunction<
-          RBFfeeRates Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Pointer<UtxoList>)>>('wallet_get_max_bumped_fee_rate');
+  late final _wallet_get_max_bumped_fee_ratePtr =
+      _lookup<
+        ffi.NativeFunction<
+          RBFfeeRates Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<UtxoList>,
+          )
+        >
+      >('wallet_get_max_bumped_fee_rate');
   late final _wallet_get_max_bumped_fee_rate =
-      _wallet_get_max_bumped_fee_ratePtr.asFunction<
-          RBFfeeRates Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Pointer<UtxoList>)>();
+      _wallet_get_max_bumped_fee_ratePtr
+          .asFunction<
+            RBFfeeRates Function(
+              ffi.Pointer<ffi.Char>,
+              ffi.Pointer<ffi.Char>,
+              ffi.Pointer<UtxoList>,
+            )
+          >();
 
   Psbt wallet_cancel_tx(
     ffi.Pointer<ffi.Char> wallet,
     ffi.Pointer<ffi.Char> txid,
     ffi.Pointer<UtxoList> dont_spend,
   ) {
-    return _wallet_cancel_tx(
-      wallet,
-      txid,
-      dont_spend,
-    );
+    return _wallet_cancel_tx(wallet, txid, dont_spend);
   }
 
-  late final _wallet_cancel_txPtr = _lookup<
-      ffi.NativeFunction<
-          Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Pointer<UtxoList>)>>('wallet_cancel_tx');
-  late final _wallet_cancel_tx = _wallet_cancel_txPtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-          ffi.Pointer<UtxoList>)>();
+  late final _wallet_cancel_txPtr =
+      _lookup<
+        ffi.NativeFunction<
+          Psbt Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<UtxoList>,
+          )
+        >
+      >('wallet_cancel_tx');
+  late final _wallet_cancel_tx = _wallet_cancel_txPtr
+      .asFunction<
+        Psbt Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<UtxoList>,
+        )
+      >();
 
   ffi.Pointer<ffi.Char> wallet_get_raw_tx_from_txid(
     ffi.Pointer<ffi.Char> wallet,
     ffi.Pointer<ffi.Char> txid,
   ) {
-    return _wallet_get_raw_tx_from_txid(
-      wallet,
-      txid,
-    );
+    return _wallet_get_raw_tx_from_txid(wallet, txid);
   }
 
-  late final _wallet_get_raw_tx_from_txidPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>)>>('wallet_get_raw_tx_from_txid');
-  late final _wallet_get_raw_tx_from_txid =
-      _wallet_get_raw_tx_from_txidPtr.asFunction<
+  late final _wallet_get_raw_tx_from_txidPtr =
+      _lookup<
+        ffi.NativeFunction<
           ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)>();
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+          )
+        >
+      >('wallet_get_raw_tx_from_txid');
+  late final _wallet_get_raw_tx_from_txid = _wallet_get_raw_tx_from_txidPtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+        )
+      >();
 
   Psbt wallet_decode_psbt(
     ffi.Pointer<ffi.Char> wallet,
     ffi.Pointer<ffi.Char> psbt,
   ) {
-    return _wallet_decode_psbt(
-      wallet,
-      psbt,
-    );
+    return _wallet_decode_psbt(wallet, psbt);
   }
 
-  late final _wallet_decode_psbtPtr = _lookup<
-      ffi.NativeFunction<
-          Psbt Function(ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>)>>('wallet_decode_psbt');
-  late final _wallet_decode_psbt = _wallet_decode_psbtPtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)>();
+  late final _wallet_decode_psbtPtr =
+      _lookup<
+        ffi.NativeFunction<
+          Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)
+        >
+      >('wallet_decode_psbt');
+  late final _wallet_decode_psbt = _wallet_decode_psbtPtr
+      .asFunction<
+        Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)
+      >();
 
   RawTransaction wallet_decode_raw_tx(
     ffi.Pointer<ffi.Char> raw_tx,
     int network,
     ffi.Pointer<ffi.Char> wallet,
   ) {
-    return _wallet_decode_raw_tx(
-      raw_tx,
-      network,
-      wallet,
-    );
+    return _wallet_decode_raw_tx(raw_tx, network, wallet);
   }
 
-  late final _wallet_decode_raw_txPtr = _lookup<
-      ffi.NativeFunction<
-          RawTransaction Function(ffi.Pointer<ffi.Char>, ffi.Int32,
-              ffi.Pointer<ffi.Char>)>>('wallet_decode_raw_tx');
-  late final _wallet_decode_raw_tx = _wallet_decode_raw_txPtr.asFunction<
-      RawTransaction Function(
-          ffi.Pointer<ffi.Char>, int, ffi.Pointer<ffi.Char>)>();
+  late final _wallet_decode_raw_txPtr =
+      _lookup<
+        ffi.NativeFunction<
+          RawTransaction Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+            ffi.Pointer<ffi.Char>,
+          )
+        >
+      >('wallet_decode_raw_tx');
+  late final _wallet_decode_raw_tx = _wallet_decode_raw_txPtr
+      .asFunction<
+        RawTransaction Function(
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<ffi.Char>,
+        )
+      >();
 
   ffi.Pointer<ffi.Char> wallet_broadcast_tx(
     ffi.Pointer<ffi.Char> server_address,
     int tor_port,
     ffi.Pointer<ffi.Char> tx,
   ) {
-    return _wallet_broadcast_tx(
-      server_address,
-      tor_port,
-      tx,
-    );
+    return _wallet_broadcast_tx(server_address, tor_port, tx);
   }
 
-  late final _wallet_broadcast_txPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>, ffi.Int32,
-              ffi.Pointer<ffi.Char>)>>('wallet_broadcast_tx');
-  late final _wallet_broadcast_tx = _wallet_broadcast_txPtr.asFunction<
-      ffi.Pointer<ffi.Char> Function(
-          ffi.Pointer<ffi.Char>, int, ffi.Pointer<ffi.Char>)>();
+  late final _wallet_broadcast_txPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+            ffi.Pointer<ffi.Char>,
+          )
+        >
+      >('wallet_broadcast_tx');
+  late final _wallet_broadcast_tx = _wallet_broadcast_txPtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(
+          ffi.Pointer<ffi.Char>,
+          int,
+          ffi.Pointer<ffi.Char>,
+        )
+      >();
 
-  bool wallet_validate_address(
-    int network,
-    ffi.Pointer<ffi.Char> address,
-  ) {
-    return _wallet_validate_address(
-      network,
-      address,
-    );
+  bool wallet_validate_address(int network, ffi.Pointer<ffi.Char> address) {
+    return _wallet_validate_address(network, address);
   }
 
-  late final _wallet_validate_addressPtr = _lookup<
-          ffi
-          .NativeFunction<ffi.Bool Function(ffi.Int32, ffi.Pointer<ffi.Char>)>>(
-      'wallet_validate_address');
+  late final _wallet_validate_addressPtr =
+      _lookup<
+        ffi.NativeFunction<ffi.Bool Function(ffi.Int32, ffi.Pointer<ffi.Char>)>
+      >('wallet_validate_address');
   late final _wallet_validate_address = _wallet_validate_addressPtr
       .asFunction<bool Function(int, ffi.Pointer<ffi.Char>)>();
 
@@ -480,56 +540,64 @@ class NativeLibrary {
     );
   }
 
-  late final _wallet_sign_offlinePtr = _lookup<
-      ffi.NativeFunction<
-          Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>, ffi.Int32)>>('wallet_sign_offline');
-  late final _wallet_sign_offline = _wallet_sign_offlinePtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>,
-          ffi.Pointer<ffi.Char>, int)>();
+  late final _wallet_sign_offlinePtr =
+      _lookup<
+        ffi.NativeFunction<
+          Psbt Function(
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+            ffi.Int32,
+          )
+        >
+      >('wallet_sign_offline');
+  late final _wallet_sign_offline = _wallet_sign_offlinePtr
+      .asFunction<
+        Psbt Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+          int,
+        )
+      >();
 
   Psbt wallet_sign_psbt(
     ffi.Pointer<ffi.Char> wallet,
     ffi.Pointer<ffi.Char> psbt,
   ) {
-    return _wallet_sign_psbt(
-      wallet,
-      psbt,
-    );
+    return _wallet_sign_psbt(wallet, psbt);
   }
 
-  late final _wallet_sign_psbtPtr = _lookup<
-      ffi.NativeFunction<
-          Psbt Function(ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>)>>('wallet_sign_psbt');
-  late final _wallet_sign_psbt = _wallet_sign_psbtPtr.asFunction<
-      Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)>();
+  late final _wallet_sign_psbtPtr =
+      _lookup<
+        ffi.NativeFunction<
+          Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)
+        >
+      >('wallet_sign_psbt');
+  late final _wallet_sign_psbt = _wallet_sign_psbtPtr
+      .asFunction<
+        Psbt Function(ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)
+      >();
 
-  Seed wallet_generate_seed(
-    int network,
-  ) {
-    return _wallet_generate_seed(
-      network,
-    );
+  Seed wallet_generate_seed(int network) {
+    return _wallet_generate_seed(network);
   }
 
   late final _wallet_generate_seedPtr =
       _lookup<ffi.NativeFunction<Seed Function(ffi.Int32)>>(
-          'wallet_generate_seed');
-  late final _wallet_generate_seed =
-      _wallet_generate_seedPtr.asFunction<Seed Function(int)>();
+        'wallet_generate_seed',
+      );
+  late final _wallet_generate_seed = _wallet_generate_seedPtr
+      .asFunction<Seed Function(int)>();
 
-  bool wallet_validate_seed(
-    ffi.Pointer<ffi.Char> seed_words,
-  ) {
-    return _wallet_validate_seed(
-      seed_words,
-    );
+  bool wallet_validate_seed(ffi.Pointer<ffi.Char> seed_words) {
+    return _wallet_validate_seed(seed_words);
   }
 
   late final _wallet_validate_seedPtr =
       _lookup<ffi.NativeFunction<ffi.Bool Function(ffi.Pointer<ffi.Char>)>>(
-          'wallet_validate_seed');
+        'wallet_validate_seed',
+      );
   late final _wallet_validate_seed = _wallet_validate_seedPtr
       .asFunction<bool Function(ffi.Pointer<ffi.Char>)>();
 
@@ -537,33 +605,38 @@ class NativeLibrary {
     ffi.Pointer<ffi.Char> xprv,
     ffi.Pointer<ffi.Char> path,
   ) {
-    return _wallet_get_xpub_desc_key(
-      xprv,
-      path,
-    );
+    return _wallet_get_xpub_desc_key(xprv, path);
   }
 
-  late final _wallet_get_xpub_desc_keyPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Char>,
-              ffi.Pointer<ffi.Char>)>>('wallet_get_xpub_desc_key');
-  late final _wallet_get_xpub_desc_key =
-      _wallet_get_xpub_desc_keyPtr.asFunction<
+  late final _wallet_get_xpub_desc_keyPtr =
+      _lookup<
+        ffi.NativeFunction<
           ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Char>, ffi.Pointer<ffi.Char>)>();
+            ffi.Pointer<ffi.Char>,
+            ffi.Pointer<ffi.Char>,
+          )
+        >
+      >('wallet_get_xpub_desc_key');
+  late final _wallet_get_xpub_desc_key = _wallet_get_xpub_desc_keyPtr
+      .asFunction<
+        ffi.Pointer<ffi.Char> Function(
+          ffi.Pointer<ffi.Char>,
+          ffi.Pointer<ffi.Char>,
+        )
+      >();
 
   ffi.Pointer<ffi.Char> wallet_generate_xkey_with_entropy(
     ffi.Pointer<ffi.Uint8> entropy,
   ) {
-    return _wallet_generate_xkey_with_entropy(
-      entropy,
-    );
+    return _wallet_generate_xkey_with_entropy(entropy);
   }
 
-  late final _wallet_generate_xkey_with_entropyPtr = _lookup<
-      ffi.NativeFunction<
-          ffi.Pointer<ffi.Char> Function(
-              ffi.Pointer<ffi.Uint8>)>>('wallet_generate_xkey_with_entropy');
+  late final _wallet_generate_xkey_with_entropyPtr =
+      _lookup<
+        ffi.NativeFunction<
+          ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Uint8>)
+        >
+      >('wallet_generate_xkey_with_entropy');
   late final _wallet_generate_xkey_with_entropy =
       _wallet_generate_xkey_with_entropyPtr
           .asFunction<ffi.Pointer<ffi.Char> Function(ffi.Pointer<ffi.Uint8>)>();
@@ -572,15 +645,13 @@ class NativeLibrary {
     int network,
     ffi.Pointer<ffi.Uint8> entropy,
   ) {
-    return _wallet_get_seed_from_entropy(
-      network,
-      entropy,
-    );
+    return _wallet_get_seed_from_entropy(network, entropy);
   }
 
-  late final _wallet_get_seed_from_entropyPtr = _lookup<
-          ffi.NativeFunction<Seed Function(ffi.Int32, ffi.Pointer<ffi.Uint8>)>>(
-      'wallet_get_seed_from_entropy');
+  late final _wallet_get_seed_from_entropyPtr =
+      _lookup<
+        ffi.NativeFunction<Seed Function(ffi.Int32, ffi.Pointer<ffi.Uint8>)>
+      >('wallet_get_seed_from_entropy');
   late final _wallet_get_seed_from_entropy = _wallet_get_seed_from_entropyPtr
       .asFunction<Seed Function(int, ffi.Pointer<ffi.Uint8>)>();
 }

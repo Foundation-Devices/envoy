@@ -2,7 +2,8 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-rust_input: crate::api,ql-api
+# Type paths load the API crates without exporting codec methods.
+rust_input: crate::api,system-rpc::PassportDetailsResponse,onboarding-rpc::scv::ChallengeRequest,backup-rpc::Shard,update-rpc::FirmwareUpdateAvailable,bitcoin-rpc::AccountUpdatedEvent
 rust_root: rust/
 dart_output: lib/src/rust
 rust_preamble: |

@@ -6,18 +6,12 @@
 import '../../../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-enum PassportColor {
-  light,
-  dark,
-  ;
-}
+enum PassportColor { light, dark }
 
 class PassportFirmwareVersion {
   final String field0;
 
-  const PassportFirmwareVersion({
-    required this.field0,
-  });
+  const PassportFirmwareVersion({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;
@@ -30,19 +24,12 @@ class PassportFirmwareVersion {
           field0 == other.field0;
 }
 
-enum PassportModel {
-  gen1,
-  gen2,
-  prime,
-  ;
-}
+enum PassportModel { gen1, gen2, prime }
 
 class PassportSerial {
   final String field0;
 
-  const PassportSerial({
-    required this.field0,
-  });
+  const PassportSerial({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;

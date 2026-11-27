@@ -45,12 +45,8 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   /// Initialize flutter_rust_bridge in mock mode.
   /// No libraries for FFI are loaded.
-  static void initMock({
-    required RustLibApi api,
-  }) {
-    instance.initMockImpl(
-      api: api,
-    );
+  static void initMock({required RustLibApi api}) {
+    instance.initMockImpl(api: api);
   }
 
   /// Dispose flutter_rust_bridge
@@ -84,376 +80,454 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
-    stem: 'rust_lib_ngwallet',
-    ioDirectory: 'rust/target/release/',
-    webPrefix: 'pkg/',
-  );
+        stem: 'rust_lib_ngwallet',
+        ioDirectory: 'rust/target/release/',
+        webPrefix: 'pkg/',
+      );
 }
 
 abstract class RustLibApi extends BaseApi {
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig(
-          {required NgAccountConfig config, required String dbPath});
+  crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig({
+    required NgAccountConfig config,
+    required String dbPath,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerAddDescriptor(
-      {required EnvoyAccountHandler that, required NgDescriptor ngDescriptor});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerAddDescriptor({
+    required EnvoyAccountHandler that,
+    required NgDescriptor ngDescriptor,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate(
-      {required EnvoyAccountHandler that,
-      required WalletUpdate update,
-      required AddressType addressType});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate({
+    required EnvoyAccountHandler that,
+    required WalletUpdate update,
+    required AddressType addressType,
+  });
 
   ArcMutexNgAccountConnection
-      crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount(
-          {required EnvoyAccountHandler that});
+  crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount({
+    required EnvoyAccountHandler that,
+  });
 
   RustStreamSink<EnvoyAccount>?
-      crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink(
-          {required EnvoyAccountHandler that});
+  crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink({
+    required EnvoyAccountHandler that,
+  });
 
-  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccount(
-      {required EnvoyAccountHandler that,
-      required ArcMutexNgAccountConnection ngAccount});
+  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccount({
+    required EnvoyAccountHandler that,
+    required ArcMutexNgAccountConnection ngAccount,
+  });
 
-  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink(
-      {required EnvoyAccountHandler that,
-      RustStreamSink<EnvoyAccount>? streamSink});
+  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink({
+    required EnvoyAccountHandler that,
+    RustStreamSink<EnvoyAccount>? streamSink,
+  });
 
-  BigInt crateApiEnvoyWalletEnvoyAccountHandlerBalance(
-      {required EnvoyAccountHandler that});
+  BigInt crateApiEnvoyWalletEnvoyAccountHandlerBalance({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast(
-      {required List<int> psbt,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain});
+  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast({
+    required List<int> psbt,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  });
 
   Future<DraftTransaction>
-      crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx(
-          {required EnvoyAccountHandler that,
-          required BitcoinTransaction bitcoinTransaction});
+  crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx({
+    required EnvoyAccountHandler that,
+    required BitcoinTransaction bitcoinTransaction,
+  });
 
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt(
-      {required EnvoyAccountHandler that,
-      required TransactionParams transactionParams});
+  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt({
+    required EnvoyAccountHandler that,
+    required TransactionParams transactionParams,
+  });
 
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbt(
-      {required EnvoyAccountHandler that,
-      required List<Output> selectedOutputs,
-      required BigInt feeRate,
-      required BitcoinTransaction bitcoinTransaction,
-      String? note,
-      String? tag});
+  Future<DraftTransaction>
+  crateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbt({
+    required EnvoyAccountHandler that,
+    required List<Output> selectedOutputs,
+    required BigInt feeRate,
+    required BitcoinTransaction bitcoinTransaction,
+    String? note,
+    String? tag,
+  });
 
-  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerConfig(
-      {required EnvoyAccountHandler that});
+  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerConfig({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt(
-      {required DraftTransaction draftTransaction, required List<int> psbt});
+  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt({
+    required DraftTransaction draftTransaction,
+    required List<int> psbt,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount(
-      {required EnvoyAccountHandler that});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount({
+    required EnvoyAccountHandler that,
+  });
 
   Future<NgAccountBackup>
-      crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup(
-          {required String backupJson});
+  crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup({
+    required String backupJson,
+  });
 
-  Future<List<String>> crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data(
-      {required EnvoyAccountHandler that});
+  Future<List<String>> crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<BigInt?> crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee(
-      {required String txid,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain});
+  Future<BigInt?> crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee({
+    required String txid,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  });
 
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerFromConfig(
-      {required String dbPath, required NgAccountConfig config});
+  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerFromConfig({
+    required String dbPath,
+    required NgAccountConfig config,
+  });
 
-  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup(
-      {required EnvoyAccountHandler that});
+  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup({
+    required EnvoyAccountHandler that,
+  });
 
-  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackup(
-      {required String backupJson});
+  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackup({
+    required String backupJson,
+  });
 
   Future<NgAccountConfig>
-      crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote(
-          {required List<int> remoteUpdate});
+  crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote({
+    required List<int> remoteUpdate,
+  });
 
-  String crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath(
-      {required EnvoyAccountHandler that});
+  String crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath({
+    required EnvoyAccountHandler that,
+  });
 
   Future<TransactionFeeResult>
-      crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates(
-          {required EnvoyAccountHandler that,
-          required List<Output> selectedOutputs,
-          required BitcoinTransaction bitcoinTransaction});
+  crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates({
+    required EnvoyAccountHandler that,
+    required List<Output> selectedOutputs,
+    required BitcoinTransaction bitcoinTransaction,
+  });
 
-  Future<TransactionFeeResult> crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee(
-      {required EnvoyAccountHandler that,
-      required TransactionParams transactionParams});
+  Future<TransactionFeeResult> crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee({
+    required EnvoyAccountHandler that,
+    required TransactionParams transactionParams,
+  });
 
-  String crateApiEnvoyWalletEnvoyAccountHandlerId(
-      {required EnvoyAccountHandler that});
+  String crateApiEnvoyWalletEnvoyAccountHandlerId({
+    required EnvoyAccountHandler that,
+  });
 
-  bool crateApiEnvoyWalletEnvoyAccountHandlerIsHot(
-      {required EnvoyAccountHandler that});
+  bool crateApiEnvoyWalletEnvoyAccountHandlerIsHot({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerMigrate(
-      {required String name,
-      required String id,
-      String? deviceSerial,
-      String? dateAdded,
-      required AddressType addressType,
-      required String color,
-      required int index,
-      required List<NgDescriptor> descriptors,
-      required String dbPath,
-      required List<String> legacySledDbPath,
-      required Network network});
+  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerMigrate({
+    required String name,
+    required String id,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required List<String> legacySledDbPath,
+    required Network network,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta(
-      {required EnvoyAccountHandler that,
-      required Map<String, String> notes,
-      required Map<String, String> tags,
-      required Map<String, bool> doNotSpend});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta({
+    required EnvoyAccountHandler that,
+    required Map<String, String> notes,
+    required Map<String, String> tags,
+    required Map<String, bool> doNotSpend,
+  });
 
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor(
-          {required String name,
-          String? deviceSerial,
-          String? dateAdded,
-          required AddressType addressType,
-          required String color,
-          required int index,
-          required List<NgDescriptor> descriptors,
-          required String dbPath,
-          required Network network,
-          required String id,
-          required bool seedHasPassphrase});
+  crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor({
+    required String name,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required Network network,
+    required String id,
+    required bool seedHasPassphrase,
+  });
 
   Future<List<(String, AddressType)>>
-      crateApiEnvoyWalletEnvoyAccountHandlerNextAddress(
-          {required EnvoyAccountHandler that});
-
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount(
-      {required String dbPath});
-
-  Future<List<(int, String)>>
-      crateApiEnvoyWalletEnvoyAccountHandlerPeekAddresses(
-          {required EnvoyAccountHandler that,
-          required AddressType addressType,
-          required int fromIndex,
-          required int toIndex,
-          required bool isChange});
-
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameAccount(
-      {required EnvoyAccountHandler that, required String name});
-
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameTag(
-      {required EnvoyAccountHandler that,
-      required String existingTag,
-      String? newTag});
-
-  Future<FullScanRequest> crateApiEnvoyWalletEnvoyAccountHandlerRequestFullScan(
-      {required EnvoyAccountHandler that, required AddressType addressType});
+  crateApiEnvoyWalletEnvoyAccountHandlerNextAddress({
+    required EnvoyAccountHandler that,
+  });
 
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup(
-          {required NgAccountBackup backup,
-          required String dbPath,
-          String? seed,
-          String? passphrase});
+  crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount({required String dbPath});
 
-  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerScanWallet(
-      {required FullScanRequest scanRequest,
-      required String electrumServer,
-      int? torPort,
-      int? stopGap,
-      bool? validateDomain});
+  Future<List<(int, String)>>
+  crateApiEnvoyWalletEnvoyAccountHandlerPeekAddresses({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+    required int fromIndex,
+    required int toIndex,
+    required bool isChange,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate(
-      {required EnvoyAccountHandler that});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameAccount({
+    required EnvoyAccountHandler that,
+    required String name,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetArchived(
-      {required EnvoyAccountHandler that, required bool archived});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameTag({
+    required EnvoyAccountHandler that,
+    required String existingTag,
+    String? newTag,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetColor(
-      {required EnvoyAccountHandler that, required String color});
+  Future<FullScanRequest>
+  crateApiEnvoyWalletEnvoyAccountHandlerRequestFullScan({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpend(
-      {required EnvoyAccountHandler that,
-      required Output utxo,
-      required bool doNotSpend});
+  Future<EnvoyAccountHandler>
+  crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup({
+    required NgAccountBackup backup,
+    required String dbPath,
+    String? seed,
+    String? passphrase,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple(
-      {required EnvoyAccountHandler that,
-      required List<Output> utxo,
-      required bool doNotSpend});
+  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerScanWallet({
+    required FullScanRequest scanRequest,
+    required String electrumServer,
+    int? torPort,
+    int? stopGap,
+    bool? validateDomain,
+  });
 
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetNote(
-      {required EnvoyAccountHandler that,
-      required String txId,
-      required String note});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressType(
-      {required EnvoyAccountHandler that, required AddressType addressType});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetArchived({
+    required EnvoyAccountHandler that,
+    required bool archived,
+  });
 
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetTag(
-      {required EnvoyAccountHandler that,
-      required Output utxo,
-      required String tag});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetColor({
+    required EnvoyAccountHandler that,
+    required String color,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetTags(
-      {required EnvoyAccountHandler that,
-      required List<Output> utxos,
-      required String tag});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpend({
+    required EnvoyAccountHandler that,
+    required Output utxo,
+    required bool doNotSpend,
+  });
 
-  Future<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerState(
-      {required EnvoyAccountHandler that});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple({
+    required EnvoyAccountHandler that,
+    required List<Output> utxo,
+    required bool doNotSpend,
+  });
 
-  Stream<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerStream(
-      {required EnvoyAccountHandler that});
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetNote({
+    required EnvoyAccountHandler that,
+    required String txId,
+    required String note,
+  });
 
-  Future<SyncRequest> crateApiEnvoyWalletEnvoyAccountHandlerSyncRequest(
-      {required EnvoyAccountHandler that, required AddressType addressType});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressType({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  });
 
-  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet(
-      {required SyncRequest syncRequest,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain});
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetTag({
+    required EnvoyAccountHandler that,
+    required Output utxo,
+    required String tag,
+  });
 
-  Future<Uint8List> crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate(
-      {required EnvoyAccountHandler that});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetTags({
+    required EnvoyAccountHandler that,
+    required List<Output> utxos,
+    required String tag,
+  });
+
+  Future<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerState({
+    required EnvoyAccountHandler that,
+  });
+
+  Stream<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerStream({
+    required EnvoyAccountHandler that,
+  });
+
+  Future<SyncRequest> crateApiEnvoyWalletEnvoyAccountHandlerSyncRequest({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  });
+
+  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet({
+    required SyncRequest syncRequest,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  });
+
+  Future<Uint8List> crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate({
+    required EnvoyAccountHandler that,
+  });
 
   Future<List<BitcoinTransaction>>
-      crateApiEnvoyWalletEnvoyAccountHandlerTransactions(
-          {required EnvoyAccountHandler that});
+  crateApiEnvoyWalletEnvoyAccountHandlerTransactions({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState(
-      {required EnvoyAccountHandler that,
-      required DraftTransaction draftTransaction});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState({
+    required EnvoyAccountHandler that,
+    required DraftTransaction draftTransaction,
+  });
 
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee(
-      {required EnvoyAccountHandler that,
-      required BitcoinTransaction transaction,
-      required BigInt fee});
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee({
+    required EnvoyAccountHandler that,
+    required BitcoinTransaction transaction,
+    required BigInt fee,
+  });
 
-  Future<List<Output>> crateApiEnvoyWalletEnvoyAccountHandlerUtxo(
-      {required EnvoyAccountHandler that});
+  Future<List<Output>> crateApiEnvoyWalletEnvoyAccountHandlerUtxo({
+    required EnvoyAccountHandler that,
+  });
 
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress(
-      {required String address, Network? network});
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress({
+    required String address,
+    Network? network,
+  });
 
   Future<List<DerivedDescriptor>>
-      crateApiBip39EnvoyBip39DeriveDescriptorFromSeed(
-          {required String seedWords,
-          required Network network,
-          String? passphrase});
+  crateApiBip39EnvoyBip39DeriveDescriptorFromSeed({
+    required String seedWords,
+    required Network network,
+    String? passphrase,
+  });
 
-  Future<String> crateApiBip39EnvoyBip39DeriveFingerprintFromSeed(
-      {required String seedWords,
-      String? passphrase,
-      required Network network});
+  Future<String> crateApiBip39EnvoyBip39DeriveFingerprintFromSeed({
+    required String seedWords,
+    String? passphrase,
+    required Network network,
+  });
 
   Future<String> crateApiBip39EnvoyBip39GenerateSeed();
 
   Future<bool> crateApiBip39EnvoyBip39ValidateSeed({required String seedWords});
 
-  Future<String> crateApiSignMessageEnvoySignMessageFormatSignedMessage(
-      {required SignedMessage signed});
+  Future<String> crateApiSignMessageEnvoySignMessageFormatSignedMessage({
+    required SignedMessage signed,
+  });
 
-  Future<SignedMessage> crateApiSignMessageEnvoySignMessageSignMessage(
-      {required String seedWords,
-      String? passphrase,
-      required String derivationPath,
-      required String message,
-      required Network network});
+  Future<SignedMessage> crateApiSignMessageEnvoySignMessageSignMessage({
+    required String seedWords,
+    String? passphrase,
+    required String derivationPath,
+    required String message,
+    required Network network,
+  });
 
-  Future<bool> crateApiSignMessageEnvoySignMessageVerifyMessage(
-      {required String message,
-      required String address,
-      required String signature});
+  Future<bool> crateApiSignMessageEnvoySignMessageVerifyMessage({
+    required String message,
+    required String address,
+    required String signature,
+  });
 
-  Future<ServerFeatures> crateApiEnvoyWalletGetServerFeatures(
-      {required String server, String? proxy, required bool validateDomain});
+  Future<ServerFeatures> crateApiEnvoyWalletGetServerFeatures({
+    required String server,
+    String? proxy,
+    required bool validateDomain,
+  });
 
   Future<void> crateApiEnvoyWalletInitApp();
 
   String ngwalletTransactionOutputGetId({required Output that});
 
-  Future<TxComposeError> crateApiErrorsTxComposeErrorMapErr(
-      {required TransactionComposeError transactionComposeError});
+  Future<TxComposeError> crateApiErrorsTxComposeErrorMapErr({
+    required TransactionComposeError transactionComposeError,
+  });
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_ArcMutexNgAccountConnection;
+  get rust_arc_increment_strong_count_ArcMutexNgAccountConnection;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_ArcMutexNgAccountConnection;
+  get rust_arc_decrement_strong_count_ArcMutexNgAccountConnection;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_ArcMutexNgAccountConnectionPtr;
+  get rust_arc_decrement_strong_count_ArcMutexNgAccountConnectionPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_FullScanRequest;
+  get rust_arc_increment_strong_count_FullScanRequest;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_FullScanRequest;
+  get rust_arc_decrement_strong_count_FullScanRequest;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_FullScanRequestPtr;
+  get rust_arc_decrement_strong_count_FullScanRequestPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_SyncRequest;
+  get rust_arc_increment_strong_count_SyncRequest;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_SyncRequest;
+  get rust_arc_decrement_strong_count_SyncRequest;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_SyncRequestPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_WalletUpdate;
+  get rust_arc_increment_strong_count_WalletUpdate;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_WalletUpdate;
+  get rust_arc_decrement_strong_count_WalletUpdate;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_WalletUpdatePtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_EnvoyAccountHandler;
+  get rust_arc_increment_strong_count_EnvoyAccountHandler;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_EnvoyAccountHandler;
+  get rust_arc_decrement_strong_count_EnvoyAccountHandler;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_EnvoyAccountHandlerPtr;
+  get rust_arc_decrement_strong_count_EnvoyAccountHandlerPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_KeychainKind;
+  get rust_arc_increment_strong_count_KeychainKind;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_KeychainKind;
+  get rust_arc_decrement_strong_count_KeychainKind;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_KeychainKindPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_MultiSigDetails;
+  get rust_arc_increment_strong_count_MultiSigDetails;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_MultiSigDetails;
+  get rust_arc_decrement_strong_count_MultiSigDetails;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_MultiSigDetailsPtr;
+  get rust_arc_decrement_strong_count_MultiSigDetailsPtr;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_TransactionComposeError;
+  get rust_arc_increment_strong_count_TransactionComposeError;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_TransactionComposeError;
+  get rust_arc_decrement_strong_count_TransactionComposeError;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_TransactionComposeErrorPtr;
+  get rust_arc_decrement_strong_count_TransactionComposeErrorPtr;
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -466,235 +540,292 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig(
-          {required NgAccountConfig config, required String dbPath}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_box_autoadd_ng_account_config(config, serializer);
-        sse_encode_String(dbPath, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 1, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfig({
+    required NgAccountConfig config,
+    required String dbPath,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_ng_account_config(config, serializer);
+          sse_encode_String(dbPath, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 1,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfigConstMeta,
+        argValues: [config, dbPath],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfigConstMeta,
-      argValues: [config, dbPath],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfigConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_add_account_from_config",
-            argNames: ["config", "dbPath"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAddAccountFromConfigConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_add_account_from_config",
+        argNames: ["config", "dbPath"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerAddDescriptor(
-      {required EnvoyAccountHandler that, required NgDescriptor ngDescriptor}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_ng_descriptor(ngDescriptor, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 2, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerAddDescriptor({
+    required EnvoyAccountHandler that,
+    required NgDescriptor ngDescriptor,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_ng_descriptor(ngDescriptor, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 2,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAddDescriptorConstMeta,
+        argValues: [that, ngDescriptor],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerAddDescriptorConstMeta,
-      argValues: [that, ngDescriptor],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAddDescriptorConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_add_descriptor",
-            argNames: ["that", "ngDescriptor"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAddDescriptorConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_add_descriptor",
+        argNames: ["that", "ngDescriptor"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate(
-      {required EnvoyAccountHandler that,
-      required WalletUpdate update,
-      required AddressType addressType}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-            update, serializer);
-        sse_encode_address_type(addressType, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 3, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate({
+    required EnvoyAccountHandler that,
+    required WalletUpdate update,
+    required AddressType addressType,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+            update,
+            serializer,
+          );
+          sse_encode_address_type(addressType, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerApplyUpdateConstMeta,
+        argValues: [that, update, addressType],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerApplyUpdateConstMeta,
-      argValues: [that, update, addressType],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerApplyUpdateConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_apply_update",
-            argNames: ["that", "update", "addressType"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerApplyUpdateConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_apply_update",
+        argNames: ["that", "update", "addressType"],
+      );
 
   @override
   ArcMutexNgAccountConnection
-      crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount(
-          {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection,
-        decodeErrorData: null,
+  crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccountConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccountConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccountConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_auto_accessor_get_ng_account",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_auto_accessor_get_ng_account",
+        argNames: ["that"],
+      );
 
   @override
   RustStreamSink<EnvoyAccount>?
-      crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink(
-          {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_opt_StreamSink_envoy_account_Sse,
-        decodeErrorData: null,
+  crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_StreamSink_envoy_account_Sse,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSinkConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSinkConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSinkConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_auto_accessor_get_stream_sink",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSinkConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_auto_accessor_get_stream_sink",
+        argNames: ["that"],
+      );
 
   @override
-  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccount(
-      {required EnvoyAccountHandler that,
-      required ArcMutexNgAccountConnection ngAccount}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-            ngAccount, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccount({
+    required EnvoyAccountHandler that,
+    required ArcMutexNgAccountConnection ngAccount,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+            ngAccount,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccountConstMeta,
+        argValues: [that, ngAccount],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccountConstMeta,
-      argValues: [that, ngAccount],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccountConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_auto_accessor_set_ng_account",
-            argNames: ["that", "ngAccount"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_auto_accessor_set_ng_account",
+        argNames: ["that", "ngAccount"],
+      );
 
   @override
-  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink(
-      {required EnvoyAccountHandler that,
-      RustStreamSink<EnvoyAccount>? streamSink}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_opt_StreamSink_envoy_account_Sse(streamSink, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  void crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink({
+    required EnvoyAccountHandler that,
+    RustStreamSink<EnvoyAccount>? streamSink,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_opt_StreamSink_envoy_account_Sse(streamSink, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSinkConstMeta,
+        argValues: [that, streamSink],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSinkConstMeta,
-      argValues: [that, streamSink],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSinkConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_auto_accessor_set_stream_sink",
-            argNames: ["that", "streamSink"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSinkConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_auto_accessor_set_stream_sink",
+        argNames: ["that", "streamSink"],
+      );
 
   @override
-  BigInt crateApiEnvoyWalletEnvoyAccountHandlerBalance(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_u_64,
-        decodeErrorData: null,
+  BigInt crateApiEnvoyWalletEnvoyAccountHandlerBalance({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerBalanceConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerBalanceConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerBalanceConstMeta =>
@@ -704,29 +835,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast(
-      {required List<int> psbt,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(psbt, serializer);
-        sse_encode_String(electrumServer, serializer);
-        sse_encode_opt_box_autoadd_u_16(torPort, serializer);
-        sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 9, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: sse_decode_broadcast_error,
+  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast({
+    required List<int> psbt,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(psbt, serializer);
+          sse_encode_String(electrumServer, serializer);
+          sse_encode_opt_box_autoadd_u_16(torPort, serializer);
+          sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_broadcast_error,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerBroadcastConstMeta,
+        argValues: [psbt, electrumServer, torPort, validateDomain],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerBroadcastConstMeta,
-      argValues: [psbt, electrumServer, torPort, validateDomain],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerBroadcastConstMeta =>
@@ -737,139 +875,179 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<DraftTransaction>
-      crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx(
-          {required EnvoyAccountHandler that,
-          required BitcoinTransaction bitcoinTransaction}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_bitcoin_transaction(
-            bitcoinTransaction, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 10, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_draft_transaction,
-        decodeErrorData: sse_decode_rbf_bump_fee_error,
+  crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx({
+    required EnvoyAccountHandler that,
+    required BitcoinTransaction bitcoinTransaction,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_bitcoin_transaction(
+            bitcoinTransaction,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_draft_transaction,
+          decodeErrorData: sse_decode_rbf_bump_fee_error,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTxConstMeta,
+        argValues: [that, bitcoinTransaction],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTxConstMeta,
-      argValues: [that, bitcoinTransaction],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTxConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_compose_cancellation_tx",
-            argNames: ["that", "bitcoinTransaction"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTxConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_compose_cancellation_tx",
+        argNames: ["that", "bitcoinTransaction"],
+      );
 
   @override
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt(
-      {required EnvoyAccountHandler that,
-      required TransactionParams transactionParams}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_transaction_params(
-            transactionParams, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 11, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_draft_transaction,
-        decodeErrorData: sse_decode_tx_compose_error,
+  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt({
+    required EnvoyAccountHandler that,
+    required TransactionParams transactionParams,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_transaction_params(
+            transactionParams,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_draft_transaction,
+          decodeErrorData: sse_decode_tx_compose_error,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerComposePsbtConstMeta,
+        argValues: [that, transactionParams],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerComposePsbtConstMeta,
-      argValues: [that, transactionParams],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerComposePsbtConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_compose_psbt",
-            argNames: ["that", "transactionParams"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerComposePsbtConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_compose_psbt",
+        argNames: ["that", "transactionParams"],
+      );
 
   @override
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbt(
-      {required EnvoyAccountHandler that,
-      required List<Output> selectedOutputs,
-      required BigInt feeRate,
-      required BitcoinTransaction bitcoinTransaction,
-      String? note,
-      String? tag}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_list_output(selectedOutputs, serializer);
-        sse_encode_u_64(feeRate, serializer);
-        sse_encode_box_autoadd_bitcoin_transaction(
-            bitcoinTransaction, serializer);
-        sse_encode_opt_String(note, serializer);
-        sse_encode_opt_String(tag, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 12, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_draft_transaction,
-        decodeErrorData: sse_decode_rbf_bump_fee_error,
+  Future<DraftTransaction>
+  crateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbt({
+    required EnvoyAccountHandler that,
+    required List<Output> selectedOutputs,
+    required BigInt feeRate,
+    required BitcoinTransaction bitcoinTransaction,
+    String? note,
+    String? tag,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_list_output(selectedOutputs, serializer);
+          sse_encode_u_64(feeRate, serializer);
+          sse_encode_box_autoadd_bitcoin_transaction(
+            bitcoinTransaction,
+            serializer,
+          );
+          sse_encode_opt_String(note, serializer);
+          sse_encode_opt_String(tag, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_draft_transaction,
+          decodeErrorData: sse_decode_rbf_bump_fee_error,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbtConstMeta,
+        argValues: [
+          that,
+          selectedOutputs,
+          feeRate,
+          bitcoinTransaction,
+          note,
+          tag,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbtConstMeta,
-      argValues: [
-        that,
-        selectedOutputs,
-        feeRate,
-        bitcoinTransaction,
-        note,
-        tag
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbtConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_compose_rbf_psbt",
-            argNames: [
-              "that",
-              "selectedOutputs",
-              "feeRate",
-              "bitcoinTransaction",
-              "note",
-              "tag"
-            ],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbtConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_compose_rbf_psbt",
+        argNames: [
+          "that",
+          "selectedOutputs",
+          "feeRate",
+          "bitcoinTransaction",
+          "note",
+          "tag",
+        ],
+      );
 
   @override
-  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerConfig(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_ng_account_config,
-        decodeErrorData: null,
+  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerConfig({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_ng_account_config,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerConfigConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerConfigConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerConfigConstMeta =>
@@ -879,352 +1057,450 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt(
-      {required DraftTransaction draftTransaction, required List<int> psbt}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_box_autoadd_draft_transaction(draftTransaction, serializer);
-        sse_encode_list_prim_u_8_loose(psbt, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 14, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_draft_transaction,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<DraftTransaction> crateApiEnvoyWalletEnvoyAccountHandlerDecodePsbt({
+    required DraftTransaction draftTransaction,
+    required List<int> psbt,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_draft_transaction(
+            draftTransaction,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(psbt, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_draft_transaction,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerDecodePsbtConstMeta,
+        argValues: [draftTransaction, psbt],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerDecodePsbtConstMeta,
-      argValues: [draftTransaction, psbt],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerDecodePsbtConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_decode_psbt",
-            argNames: ["draftTransaction", "psbt"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerDecodePsbtConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_decode_psbt",
+        argNames: ["draftTransaction", "psbt"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 15, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerDeleteAccountConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerDeleteAccountConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerDeleteAccountConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_delete_account",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerDeleteAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_delete_account",
+        argNames: ["that"],
+      );
 
   @override
   Future<NgAccountBackup>
-      crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup(
-          {required String backupJson}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(backupJson, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 16, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_ng_account_backup,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackup({
+    required String backupJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(backupJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_ng_account_backup,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackupConstMeta,
+        argValues: [backupJson],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackupConstMeta,
-      argValues: [backupJson],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackupConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_deserialize_backup",
-            argNames: ["backupJson"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerDeserializeBackupConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_deserialize_backup",
+        argNames: ["backupJson"],
+      );
 
   @override
-  Future<List<String>> crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 17, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_String,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<List<String>> crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_String,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerExportBip329DataConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerExportBip329DataConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerExportBip329DataConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_export_bip329_data",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerExportBip329DataConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_export_bip329_data",
+        argNames: ["that"],
+      );
 
   @override
-  Future<BigInt?> crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee(
-      {required String txid,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(txid, serializer);
-        sse_encode_String(electrumServer, serializer);
-        sse_encode_opt_box_autoadd_u_16(torPort, serializer);
-        sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 18, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_opt_box_autoadd_u_64,
-        decodeErrorData: null,
+  Future<BigInt?> crateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFee({
+    required String txid,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(txid, serializer);
+          sse_encode_String(electrumServer, serializer);
+          sse_encode_opt_box_autoadd_u_16(torPort, serializer);
+          sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_u_64,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFeeConstMeta,
+        argValues: [txid, electrumServer, torPort, validateDomain],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFeeConstMeta,
-      argValues: [txid, electrumServer, torPort, validateDomain],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFeeConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_fetch_electrum_fee",
-            argNames: ["txid", "electrumServer", "torPort", "validateDomain"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerFetchElectrumFeeConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_fetch_electrum_fee",
+        argNames: ["txid", "electrumServer", "torPort", "validateDomain"],
+      );
 
   @override
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerFromConfig(
-      {required String dbPath, required NgAccountConfig config}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(dbPath, serializer);
-        sse_encode_box_autoadd_ng_account_config(config, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 19, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerFromConfig({
+    required String dbPath,
+    required NgAccountConfig config,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(dbPath, serializer);
+          sse_encode_box_autoadd_ng_account_config(config, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 19,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerFromConfigConstMeta,
+        argValues: [dbPath, config],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerFromConfigConstMeta,
-      argValues: [dbPath, config],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerFromConfigConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_from_config",
-            argNames: ["dbPath", "config"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerFromConfigConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_from_config",
+        argNames: ["dbPath", "config"],
+      );
 
   @override
-  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 20, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<String> crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackupConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackupConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackupConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_get_account_backup",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackupConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_get_account_backup",
+        argNames: ["that"],
+      );
 
   @override
-  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackup(
-      {required String backupJson}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(backupJson, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_ng_account_config,
-        decodeErrorData: sse_decode_AnyhowException,
+  NgAccountConfig crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackup({
+    required String backupJson,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(backupJson, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_ng_account_config,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackupConstMeta,
+        argValues: [backupJson],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackupConstMeta,
-      argValues: [backupJson],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackupConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_get_config_from_backup",
-            argNames: ["backupJson"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromBackupConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_get_config_from_backup",
+        argNames: ["backupJson"],
+      );
 
   @override
   Future<NgAccountConfig>
-      crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote(
-          {required List<int> remoteUpdate}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_list_prim_u_8_loose(remoteUpdate, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 22, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_ng_account_config,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemote({
+    required List<int> remoteUpdate,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_prim_u_8_loose(remoteUpdate, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_ng_account_config,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemoteConstMeta,
+        argValues: [remoteUpdate],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemoteConstMeta,
-      argValues: [remoteUpdate],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemoteConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_get_config_from_remote",
-            argNames: ["remoteUpdate"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerGetConfigFromRemoteConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_get_config_from_remote",
+        argNames: ["remoteUpdate"],
+      );
 
   @override
-  String crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  String crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPathConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPathConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPathConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_get_directory_path",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPathConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_get_directory_path",
+        argNames: ["that"],
+      );
 
   @override
   Future<TransactionFeeResult>
-      crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates(
-          {required EnvoyAccountHandler that,
-          required List<Output> selectedOutputs,
-          required BitcoinTransaction bitcoinTransaction}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_list_output(selectedOutputs, serializer);
-        sse_encode_box_autoadd_bitcoin_transaction(
-            bitcoinTransaction, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 24, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_transaction_fee_result,
-        decodeErrorData: sse_decode_rbf_bump_fee_error,
+  crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates({
+    required EnvoyAccountHandler that,
+    required List<Output> selectedOutputs,
+    required BitcoinTransaction bitcoinTransaction,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_list_output(selectedOutputs, serializer);
+          sse_encode_box_autoadd_bitcoin_transaction(
+            bitcoinTransaction,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_transaction_fee_result,
+          decodeErrorData: sse_decode_rbf_bump_fee_error,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRatesConstMeta,
+        argValues: [that, selectedOutputs, bitcoinTransaction],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRatesConstMeta,
-      argValues: [that, selectedOutputs, bitcoinTransaction],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRatesConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_get_max_bump_fee_rates",
-            argNames: ["that", "selectedOutputs", "bitcoinTransaction"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRatesConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_get_max_bump_fee_rates",
+        argNames: ["that", "selectedOutputs", "bitcoinTransaction"],
+      );
 
   @override
-  Future<TransactionFeeResult> crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee(
-      {required EnvoyAccountHandler that,
-      required TransactionParams transactionParams}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_transaction_params(
-            transactionParams, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 25, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_transaction_fee_result,
-        decodeErrorData: sse_decode_tx_compose_error,
+  Future<TransactionFeeResult> crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee({
+    required EnvoyAccountHandler that,
+    required TransactionParams transactionParams,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_transaction_params(
+            transactionParams,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_transaction_fee_result,
+          decodeErrorData: sse_decode_tx_compose_error,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxFeeConstMeta,
+        argValues: [that, transactionParams],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxFeeConstMeta,
-      argValues: [that, transactionParams],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerGetMaxFeeConstMeta =>
@@ -1234,23 +1510,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  String crateApiEnvoyWalletEnvoyAccountHandlerId(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  String crateApiEnvoyWalletEnvoyAccountHandlerId({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerIdConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerIdConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerIdConstMeta =>
@@ -1260,23 +1541,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  bool crateApiEnvoyWalletEnvoyAccountHandlerIsHot(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: null,
+  bool crateApiEnvoyWalletEnvoyAccountHandlerIsHot({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerIsHotConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerIsHotConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerIsHotConstMeta =>
@@ -1286,56 +1572,63 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerMigrate(
-      {required String name,
-      required String id,
-      String? deviceSerial,
-      String? dateAdded,
-      required AddressType addressType,
-      required String color,
-      required int index,
-      required List<NgDescriptor> descriptors,
-      required String dbPath,
-      required List<String> legacySledDbPath,
-      required Network network}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(name, serializer);
-        sse_encode_String(id, serializer);
-        sse_encode_opt_String(deviceSerial, serializer);
-        sse_encode_opt_String(dateAdded, serializer);
-        sse_encode_address_type(addressType, serializer);
-        sse_encode_String(color, serializer);
-        sse_encode_u_32(index, serializer);
-        sse_encode_list_ng_descriptor(descriptors, serializer);
-        sse_encode_String(dbPath, serializer);
-        sse_encode_list_String(legacySledDbPath, serializer);
-        sse_encode_network(network, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 28, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerMigrate({
+    required String name,
+    required String id,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required List<String> legacySledDbPath,
+    required Network network,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(name, serializer);
+          sse_encode_String(id, serializer);
+          sse_encode_opt_String(deviceSerial, serializer);
+          sse_encode_opt_String(dateAdded, serializer);
+          sse_encode_address_type(addressType, serializer);
+          sse_encode_String(color, serializer);
+          sse_encode_u_32(index, serializer);
+          sse_encode_list_ng_descriptor(descriptors, serializer);
+          sse_encode_String(dbPath, serializer);
+          sse_encode_list_String(legacySledDbPath, serializer);
+          sse_encode_network(network, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateConstMeta,
+        argValues: [
+          name,
+          id,
+          deviceSerial,
+          dateAdded,
+          addressType,
+          color,
+          index,
+          descriptors,
+          dbPath,
+          legacySledDbPath,
+          network,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateConstMeta,
-      argValues: [
-        name,
-        id,
-        deviceSerial,
-        dateAdded,
-        addressType,
-        color,
-        index,
-        descriptors,
-        dbPath,
-        legacySledDbPath,
-        network
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateConstMeta =>
@@ -1352,270 +1645,325 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "descriptors",
           "dbPath",
           "legacySledDbPath",
-          "network"
+          "network",
         ],
       );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta(
-      {required EnvoyAccountHandler that,
-      required Map<String, String> notes,
-      required Map<String, String> tags,
-      required Map<String, bool> doNotSpend}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_Map_String_String_None(notes, serializer);
-        sse_encode_Map_String_String_None(tags, serializer);
-        sse_encode_Map_String_bool_None(doNotSpend, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 29, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta({
+    required EnvoyAccountHandler that,
+    required Map<String, String> notes,
+    required Map<String, String> tags,
+    required Map<String, bool> doNotSpend,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_Map_String_String_None(notes, serializer);
+          sse_encode_Map_String_String_None(tags, serializer);
+          sse_encode_Map_String_bool_None(doNotSpend, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateMetaConstMeta,
+        argValues: [that, notes, tags, doNotSpend],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateMetaConstMeta,
-      argValues: [that, notes, tags, doNotSpend],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateMetaConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_migrate_meta",
-            argNames: ["that", "notes", "tags", "doNotSpend"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerMigrateMetaConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_migrate_meta",
+        argNames: ["that", "notes", "tags", "doNotSpend"],
+      );
 
   @override
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor(
-          {required String name,
-          String? deviceSerial,
-          String? dateAdded,
-          required AddressType addressType,
-          required String color,
-          required int index,
-          required List<NgDescriptor> descriptors,
-          required String dbPath,
-          required Network network,
-          required String id,
-          required bool seedHasPassphrase}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(name, serializer);
-        sse_encode_opt_String(deviceSerial, serializer);
-        sse_encode_opt_String(dateAdded, serializer);
-        sse_encode_address_type(addressType, serializer);
-        sse_encode_String(color, serializer);
-        sse_encode_u_32(index, serializer);
-        sse_encode_list_ng_descriptor(descriptors, serializer);
-        sse_encode_String(dbPath, serializer);
-        sse_encode_network(network, serializer);
-        sse_encode_String(id, serializer);
-        sse_encode_bool(seedHasPassphrase, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 30, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptor({
+    required String name,
+    String? deviceSerial,
+    String? dateAdded,
+    required AddressType addressType,
+    required String color,
+    required int index,
+    required List<NgDescriptor> descriptors,
+    required String dbPath,
+    required Network network,
+    required String id,
+    required bool seedHasPassphrase,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(name, serializer);
+          sse_encode_opt_String(deviceSerial, serializer);
+          sse_encode_opt_String(dateAdded, serializer);
+          sse_encode_address_type(addressType, serializer);
+          sse_encode_String(color, serializer);
+          sse_encode_u_32(index, serializer);
+          sse_encode_list_ng_descriptor(descriptors, serializer);
+          sse_encode_String(dbPath, serializer);
+          sse_encode_network(network, serializer);
+          sse_encode_String(id, serializer);
+          sse_encode_bool(seedHasPassphrase, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 30,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptorConstMeta,
+        argValues: [
+          name,
+          deviceSerial,
+          dateAdded,
+          addressType,
+          color,
+          index,
+          descriptors,
+          dbPath,
+          network,
+          id,
+          seedHasPassphrase,
+        ],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptorConstMeta,
-      argValues: [
-        name,
-        deviceSerial,
-        dateAdded,
-        addressType,
-        color,
-        index,
-        descriptors,
-        dbPath,
-        network,
-        id,
-        seedHasPassphrase
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptorConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_new_from_descriptor",
-            argNames: [
-              "name",
-              "deviceSerial",
-              "dateAdded",
-              "addressType",
-              "color",
-              "index",
-              "descriptors",
-              "dbPath",
-              "network",
-              "id",
-              "seedHasPassphrase"
-            ],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerNewFromDescriptorConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_new_from_descriptor",
+        argNames: [
+          "name",
+          "deviceSerial",
+          "dateAdded",
+          "addressType",
+          "color",
+          "index",
+          "descriptors",
+          "dbPath",
+          "network",
+          "id",
+          "seedHasPassphrase",
+        ],
+      );
 
   @override
   Future<List<(String, AddressType)>>
-      crateApiEnvoyWalletEnvoyAccountHandlerNextAddress(
-          {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 31, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_record_string_address_type,
-        decodeErrorData: null,
+  crateApiEnvoyWalletEnvoyAccountHandlerNextAddress({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 31,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_record_string_address_type,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerNextAddressConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerNextAddressConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerNextAddressConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_next_address",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerNextAddressConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_next_address",
+        argNames: ["that"],
+      );
 
   @override
-  Future<EnvoyAccountHandler> crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount(
-      {required String dbPath}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(dbPath, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 32, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<EnvoyAccountHandler>
+  crateApiEnvoyWalletEnvoyAccountHandlerOpenAccount({required String dbPath}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(dbPath, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 32,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerOpenAccountConstMeta,
+        argValues: [dbPath],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerOpenAccountConstMeta,
-      argValues: [dbPath],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerOpenAccountConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_open_account",
-            argNames: ["dbPath"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerOpenAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_open_account",
+        argNames: ["dbPath"],
+      );
 
   @override
   Future<List<(int, String)>>
-      crateApiEnvoyWalletEnvoyAccountHandlerPeekAddresses(
-          {required EnvoyAccountHandler that,
-          required AddressType addressType,
-          required int fromIndex,
-          required int toIndex,
-          required bool isChange}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_address_type(addressType, serializer);
-        sse_encode_u_32(fromIndex, serializer);
-        sse_encode_u_32(toIndex, serializer);
-        sse_encode_bool(isChange, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 33, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_record_u_32_string,
-        decodeErrorData: null,
+  crateApiEnvoyWalletEnvoyAccountHandlerPeekAddresses({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+    required int fromIndex,
+    required int toIndex,
+    required bool isChange,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_address_type(addressType, serializer);
+          sse_encode_u_32(fromIndex, serializer);
+          sse_encode_u_32(toIndex, serializer);
+          sse_encode_bool(isChange, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 33,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_record_u_32_string,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerPeekAddressesConstMeta,
+        argValues: [that, addressType, fromIndex, toIndex, isChange],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerPeekAddressesConstMeta,
-      argValues: [that, addressType, fromIndex, toIndex, isChange],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerPeekAddressesConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_peek_addresses",
-            argNames: [
-              "that",
-              "addressType",
-              "fromIndex",
-              "toIndex",
-              "isChange"
-            ],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerPeekAddressesConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_peek_addresses",
+        argNames: ["that", "addressType", "fromIndex", "toIndex", "isChange"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameAccount(
-      {required EnvoyAccountHandler that, required String name}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_String(name, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 34, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameAccount({
+    required EnvoyAccountHandler that,
+    required String name,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_String(name, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 34,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerRenameAccountConstMeta,
+        argValues: [that, name],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerRenameAccountConstMeta,
-      argValues: [that, name],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerRenameAccountConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_rename_account",
-            argNames: ["that", "name"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerRenameAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_rename_account",
+        argNames: ["that", "name"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameTag(
-      {required EnvoyAccountHandler that,
-      required String existingTag,
-      String? newTag}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_String(existingTag, serializer);
-        sse_encode_opt_String(newTag, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 35, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerRenameTag({
+    required EnvoyAccountHandler that,
+    required String existingTag,
+    String? newTag,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_String(existingTag, serializer);
+          sse_encode_opt_String(newTag, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 35,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerRenameTagConstMeta,
+        argValues: [that, existingTag, newTag],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerRenameTagConstMeta,
-      argValues: [that, existingTag, newTag],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerRenameTagConstMeta =>
@@ -1625,198 +1973,254 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<FullScanRequest> crateApiEnvoyWalletEnvoyAccountHandlerRequestFullScan(
-      {required EnvoyAccountHandler that, required AddressType addressType}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_address_type(addressType, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 36, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind,
-        decodeErrorData: null,
+  Future<FullScanRequest>
+  crateApiEnvoyWalletEnvoyAccountHandlerRequestFullScan({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_address_type(addressType, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 36,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerRequestFullScanConstMeta,
+        argValues: [that, addressType],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerRequestFullScanConstMeta,
-      argValues: [that, addressType],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerRequestFullScanConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_request_full_scan",
-            argNames: ["that", "addressType"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerRequestFullScanConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_request_full_scan",
+        argNames: ["that", "addressType"],
+      );
 
   @override
   Future<EnvoyAccountHandler>
-      crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup(
-          {required NgAccountBackup backup,
-          required String dbPath,
-          String? seed,
-          String? passphrase}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_box_autoadd_ng_account_backup(backup, serializer);
-        sse_encode_String(dbPath, serializer);
-        sse_encode_opt_String(seed, serializer);
-        sse_encode_opt_String(passphrase, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 37, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackup({
+    required NgAccountBackup backup,
+    required String dbPath,
+    String? seed,
+    String? passphrase,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_ng_account_backup(backup, serializer);
+          sse_encode_String(dbPath, serializer);
+          sse_encode_opt_String(seed, serializer);
+          sse_encode_opt_String(passphrase, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 37,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackupConstMeta,
+        argValues: [backup, dbPath, seed, passphrase],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackupConstMeta,
-      argValues: [backup, dbPath, seed, passphrase],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackupConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_restore_from_backup",
-            argNames: ["backup", "dbPath", "seed", "passphrase"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerRestoreFromBackupConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_restore_from_backup",
+        argNames: ["backup", "dbPath", "seed", "passphrase"],
+      );
 
   @override
-  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerScanWallet(
-      {required FullScanRequest scanRequest,
-      required String electrumServer,
-      int? torPort,
-      int? stopGap,
-      bool? validateDomain}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-            scanRequest, serializer);
-        sse_encode_String(electrumServer, serializer);
-        sse_encode_opt_box_autoadd_u_16(torPort, serializer);
-        sse_encode_opt_box_autoadd_u_16(stopGap, serializer);
-        sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 38, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerScanWallet({
+    required FullScanRequest scanRequest,
+    required String electrumServer,
+    int? torPort,
+    int? stopGap,
+    bool? validateDomain,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+            scanRequest,
+            serializer,
+          );
+          sse_encode_String(electrumServer, serializer);
+          sse_encode_opt_box_autoadd_u_16(torPort, serializer);
+          sse_encode_opt_box_autoadd_u_16(stopGap, serializer);
+          sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 38,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerScanWalletConstMeta,
+        argValues: [
+          scanRequest,
+          electrumServer,
+          torPort,
+          stopGap,
+          validateDomain,
+        ],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerScanWalletConstMeta,
-      argValues: [
-        scanRequest,
-        electrumServer,
-        torPort,
-        stopGap,
-        validateDomain
-      ],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerScanWalletConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_scan_wallet",
-            argNames: [
-              "scanRequest",
-              "electrumServer",
-              "torPort",
-              "stopGap",
-              "validateDomain"
-            ],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerScanWalletConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_scan_wallet",
+        argNames: [
+          "scanRequest",
+          "electrumServer",
+          "torPort",
+          "stopGap",
+          "validateDomain",
+        ],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 39, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 39,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSendUpdateConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSendUpdateConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSendUpdateConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_send_update",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSendUpdateConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_send_update",
+        argNames: ["that"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetArchived(
-      {required EnvoyAccountHandler that, required bool archived}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_bool(archived, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 40, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetArchived({
+    required EnvoyAccountHandler that,
+    required bool archived,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_bool(archived, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetArchivedConstMeta,
+        argValues: [that, archived],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetArchivedConstMeta,
-      argValues: [that, archived],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSetArchivedConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_set_archived",
-            argNames: ["that", "archived"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSetArchivedConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_set_archived",
+        argNames: ["that", "archived"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetColor(
-      {required EnvoyAccountHandler that, required String color}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_String(color, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 41, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetColor({
+    required EnvoyAccountHandler that,
+    required String color,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_String(color, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 41,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetColorConstMeta,
+        argValues: [that, color],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetColorConstMeta,
-      argValues: [that, color],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerSetColorConstMeta =>
@@ -1826,93 +2230,121 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpend(
-      {required EnvoyAccountHandler that,
-      required Output utxo,
-      required bool doNotSpend}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_output(utxo, serializer);
-        sse_encode_bool(doNotSpend, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 42, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpend({
+    required EnvoyAccountHandler that,
+    required Output utxo,
+    required bool doNotSpend,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_output(utxo, serializer);
+          sse_encode_bool(doNotSpend, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendConstMeta,
+        argValues: [that, utxo, doNotSpend],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendConstMeta,
-      argValues: [that, utxo, doNotSpend],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_set_do_not_spend",
-            argNames: ["that", "utxo", "doNotSpend"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_set_do_not_spend",
+        argNames: ["that", "utxo", "doNotSpend"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple(
-      {required EnvoyAccountHandler that,
-      required List<Output> utxo,
-      required bool doNotSpend}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_list_output(utxo, serializer);
-        sse_encode_bool(doNotSpend, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 43, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple({
+    required EnvoyAccountHandler that,
+    required List<Output> utxo,
+    required bool doNotSpend,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_list_output(utxo, serializer);
+          sse_encode_bool(doNotSpend, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultipleConstMeta,
+        argValues: [that, utxo, doNotSpend],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultipleConstMeta,
-      argValues: [that, utxo, doNotSpend],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultipleConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_set_do_not_spend_multiple",
-            argNames: ["that", "utxo", "doNotSpend"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultipleConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_set_do_not_spend_multiple",
+        argNames: ["that", "utxo", "doNotSpend"],
+      );
 
   @override
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetNote(
-      {required EnvoyAccountHandler that,
-      required String txId,
-      required String note}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_String(txId, serializer);
-        sse_encode_String(note, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 44, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetNote({
+    required EnvoyAccountHandler that,
+    required String txId,
+    required String note,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_String(txId, serializer);
+          sse_encode_String(note, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 44,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetNoteConstMeta,
+        argValues: [that, txId, note],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetNoteConstMeta,
-      argValues: [that, txId, note],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerSetNoteConstMeta =>
@@ -1922,58 +2354,77 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressType(
-      {required EnvoyAccountHandler that, required AddressType addressType}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_address_type(addressType, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 45, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressType({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_address_type(addressType, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 45,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressTypeConstMeta,
+        argValues: [that, addressType],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressTypeConstMeta,
-      argValues: [that, addressType],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressTypeConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_set_preferred_address_type",
-            argNames: ["that", "addressType"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressTypeConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_set_preferred_address_type",
+        argNames: ["that", "addressType"],
+      );
 
   @override
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetTag(
-      {required EnvoyAccountHandler that,
-      required Output utxo,
-      required String tag}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_output(utxo, serializer);
-        sse_encode_String(tag, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 46, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerSetTag({
+    required EnvoyAccountHandler that,
+    required Output utxo,
+    required String tag,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_output(utxo, serializer);
+          sse_encode_String(tag, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 46,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagConstMeta,
+        argValues: [that, utxo, tag],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagConstMeta,
-      argValues: [that, utxo, tag],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagConstMeta =>
@@ -1983,28 +2434,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetTags(
-      {required EnvoyAccountHandler that,
-      required List<Output> utxos,
-      required String tag}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_list_output(utxos, serializer);
-        sse_encode_String(tag, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 47, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerSetTags({
+    required EnvoyAccountHandler that,
+    required List<Output> utxos,
+    required String tag,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_list_output(utxos, serializer);
+          sse_encode_String(tag, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 47,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagsConstMeta,
+        argValues: [that, utxos, tag],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagsConstMeta,
-      argValues: [that, utxos, tag],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerSetTagsConstMeta =>
@@ -2014,24 +2474,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerState(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 48, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_envoy_account,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerState({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 48,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_envoy_account,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerStateConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerStateConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerStateConstMeta =>
@@ -2041,26 +2510,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Stream<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerStream(
-      {required EnvoyAccountHandler that}) {
+  Stream<EnvoyAccount> crateApiEnvoyWalletEnvoyAccountHandlerStream({
+    required EnvoyAccountHandler that,
+  }) {
     final streamSink = RustStreamSink<EnvoyAccount>();
-    unawaited(handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_StreamSink_envoy_account_Sse(streamSink, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 49, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+    unawaited(
+      handler.executeNormal(
+        NormalTask(
+          callFfi: (port_) {
+            final serializer = SseSerializer(generalizedFrbRustBinding);
+            sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+              that,
+              serializer,
+            );
+            sse_encode_StreamSink_envoy_account_Sse(streamSink, serializer);
+            pdeCallFfi(
+              generalizedFrbRustBinding,
+              serializer,
+              funcId: 49,
+              port: port_,
+            );
+          },
+          codec: SseCodec(
+            decodeSuccessData: sse_decode_unit,
+            decodeErrorData: null,
+          ),
+          constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerStreamConstMeta,
+          argValues: [that, streamSink],
+          apiImpl: this,
+        ),
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerStreamConstMeta,
-      argValues: [that, streamSink],
-      apiImpl: this,
-    )));
+    );
     return streamSink.stream;
   }
 
@@ -2071,214 +2551,282 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<SyncRequest> crateApiEnvoyWalletEnvoyAccountHandlerSyncRequest(
-      {required EnvoyAccountHandler that, required AddressType addressType}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_address_type(addressType, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 50, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32,
-        decodeErrorData: null,
+  Future<SyncRequest> crateApiEnvoyWalletEnvoyAccountHandlerSyncRequest({
+    required EnvoyAccountHandler that,
+    required AddressType addressType,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_address_type(addressType, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 50,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSyncRequestConstMeta,
+        argValues: [that, addressType],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSyncRequestConstMeta,
-      argValues: [that, addressType],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSyncRequestConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_sync_request",
-            argNames: ["that", "addressType"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSyncRequestConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_sync_request",
+        argNames: ["that", "addressType"],
+      );
 
   @override
-  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet(
-      {required SyncRequest syncRequest,
-      required String electrumServer,
-      int? torPort,
-      bool? validateDomain}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-            syncRequest, serializer);
-        sse_encode_String(electrumServer, serializer);
-        sse_encode_opt_box_autoadd_u_16(torPort, serializer);
-        sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 51, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData:
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<WalletUpdate> crateApiEnvoyWalletEnvoyAccountHandlerSyncWallet({
+    required SyncRequest syncRequest,
+    required String electrumServer,
+    int? torPort,
+    bool? validateDomain,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+            syncRequest,
+            serializer,
+          );
+          sse_encode_String(electrumServer, serializer);
+          sse_encode_opt_box_autoadd_u_16(torPort, serializer);
+          sse_encode_opt_box_autoadd_bool(validateDomain, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 51,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData:
+              sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSyncWalletConstMeta,
+        argValues: [syncRequest, electrumServer, torPort, validateDomain],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerSyncWalletConstMeta,
-      argValues: [syncRequest, electrumServer, torPort, validateDomain],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerSyncWalletConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_sync_wallet",
-            argNames: [
-              "syncRequest",
-              "electrumServer",
-              "torPort",
-              "validateDomain"
-            ],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerSyncWalletConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_sync_wallet",
+        argNames: [
+          "syncRequest",
+          "electrumServer",
+          "torPort",
+          "validateDomain",
+        ],
+      );
 
   @override
-  Future<Uint8List> crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 52, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_prim_u_8_strict,
-        decodeErrorData: null,
+  Future<Uint8List> crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 52,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdateConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdateConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdateConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_to_remote_update",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdateConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_to_remote_update",
+        argNames: ["that"],
+      );
 
   @override
   Future<List<BitcoinTransaction>>
-      crateApiEnvoyWalletEnvoyAccountHandlerTransactions(
-          {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 53, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_bitcoin_transaction,
-        decodeErrorData: null,
+  crateApiEnvoyWalletEnvoyAccountHandlerTransactions({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 53,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_bitcoin_transaction,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerTransactionsConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerTransactionsConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerTransactionsConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_transactions",
-            argNames: ["that"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerTransactionsConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_transactions",
+        argNames: ["that"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState(
-      {required EnvoyAccountHandler that,
-      required DraftTransaction draftTransaction}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_draft_transaction(draftTransaction, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 54, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState({
+    required EnvoyAccountHandler that,
+    required DraftTransaction draftTransaction,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_draft_transaction(
+            draftTransaction,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 54,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastStateConstMeta,
+        argValues: [that, draftTransaction],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastStateConstMeta,
-      argValues: [that, draftTransaction],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastStateConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_update_broadcast_state",
-            argNames: ["that", "draftTransaction"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastStateConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_update_broadcast_state",
+        argNames: ["that", "draftTransaction"],
+      );
 
   @override
-  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee(
-      {required EnvoyAccountHandler that,
-      required BitcoinTransaction transaction,
-      required BigInt fee}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        sse_encode_box_autoadd_bitcoin_transaction(transaction, serializer);
-        sse_encode_u_64(fee, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 55, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<void> crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee({
+    required EnvoyAccountHandler that,
+    required BitcoinTransaction transaction,
+    required BigInt fee,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_bitcoin_transaction(transaction, serializer);
+          sse_encode_u_64(fee, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 55,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFeeConstMeta,
+        argValues: [that, transaction, fee],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFeeConstMeta,
-      argValues: [that, transaction, fee],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFeeConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_update_tx_fee",
-            argNames: ["that", "transaction", "fee"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFeeConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_update_tx_fee",
+        argNames: ["that", "transaction", "fee"],
+      );
 
   @override
-  Future<List<Output>> crateApiEnvoyWalletEnvoyAccountHandlerUtxo(
-      {required EnvoyAccountHandler that}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-            that, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 56, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_output,
-        decodeErrorData: null,
+  Future<List<Output>> crateApiEnvoyWalletEnvoyAccountHandlerUtxo({
+    required EnvoyAccountHandler that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 56,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_output,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerUtxoConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerUtxoConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerUtxoConstMeta =>
@@ -2288,57 +2836,72 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress(
-      {required String address, Network? network}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(address, serializer);
-        sse_encode_opt_box_autoadd_network(network, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 57, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: null,
+  Future<bool> crateApiEnvoyWalletEnvoyAccountHandlerValidateAddress({
+    required String address,
+    Network? network,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(address, serializer);
+          sse_encode_opt_box_autoadd_network(network, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 57,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiEnvoyWalletEnvoyAccountHandlerValidateAddressConstMeta,
+        argValues: [address, network],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiEnvoyWalletEnvoyAccountHandlerValidateAddressConstMeta,
-      argValues: [address, network],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiEnvoyWalletEnvoyAccountHandlerValidateAddressConstMeta =>
-          const TaskConstMeta(
-            debugName: "EnvoyAccountHandler_validate_address",
-            argNames: ["address", "network"],
-          );
+  get kCrateApiEnvoyWalletEnvoyAccountHandlerValidateAddressConstMeta =>
+      const TaskConstMeta(
+        debugName: "EnvoyAccountHandler_validate_address",
+        argNames: ["address", "network"],
+      );
 
   @override
   Future<List<DerivedDescriptor>>
-      crateApiBip39EnvoyBip39DeriveDescriptorFromSeed(
-          {required String seedWords,
-          required Network network,
-          String? passphrase}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(seedWords, serializer);
-        sse_encode_network(network, serializer);
-        sse_encode_opt_String(passphrase, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 58, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_list_derived_descriptor,
-        decodeErrorData: sse_decode_AnyhowException,
+  crateApiBip39EnvoyBip39DeriveDescriptorFromSeed({
+    required String seedWords,
+    required Network network,
+    String? passphrase,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(seedWords, serializer);
+          sse_encode_network(network, serializer);
+          sse_encode_opt_String(passphrase, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_derived_descriptor,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiBip39EnvoyBip39DeriveDescriptorFromSeedConstMeta,
+        argValues: [seedWords, network, passphrase],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBip39EnvoyBip39DeriveDescriptorFromSeedConstMeta,
-      argValues: [seedWords, network, passphrase],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBip39EnvoyBip39DeriveDescriptorFromSeedConstMeta =>
@@ -2348,52 +2911,65 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiBip39EnvoyBip39DeriveFingerprintFromSeed(
-      {required String seedWords,
-      String? passphrase,
-      required Network network}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(seedWords, serializer);
-        sse_encode_opt_String(passphrase, serializer);
-        sse_encode_network(network, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 59, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<String> crateApiBip39EnvoyBip39DeriveFingerprintFromSeed({
+    required String seedWords,
+    String? passphrase,
+    required Network network,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(seedWords, serializer);
+          sse_encode_opt_String(passphrase, serializer);
+          sse_encode_network(network, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiBip39EnvoyBip39DeriveFingerprintFromSeedConstMeta,
+        argValues: [seedWords, passphrase, network],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBip39EnvoyBip39DeriveFingerprintFromSeedConstMeta,
-      argValues: [seedWords, passphrase, network],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiBip39EnvoyBip39DeriveFingerprintFromSeedConstMeta =>
-          const TaskConstMeta(
-            debugName: "envoy_bip_39_derive_fingerprint_from_seed",
-            argNames: ["seedWords", "passphrase", "network"],
-          );
+  get kCrateApiBip39EnvoyBip39DeriveFingerprintFromSeedConstMeta =>
+      const TaskConstMeta(
+        debugName: "envoy_bip_39_derive_fingerprint_from_seed",
+        argNames: ["seedWords", "passphrase", "network"],
+      );
 
   @override
   Future<String> crateApiBip39EnvoyBip39GenerateSeed() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 60, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: sse_decode_AnyhowException,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiBip39EnvoyBip39GenerateSeedConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBip39EnvoyBip39GenerateSeedConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBip39EnvoyBip39GenerateSeedConstMeta =>
@@ -2403,23 +2979,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<bool> crateApiBip39EnvoyBip39ValidateSeed(
-      {required String seedWords}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(seedWords, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 61, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: null,
+  Future<bool> crateApiBip39EnvoyBip39ValidateSeed({
+    required String seedWords,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(seedWords, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 61,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiBip39EnvoyBip39ValidateSeedConstMeta,
+        argValues: [seedWords],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiBip39EnvoyBip39ValidateSeedConstMeta,
-      argValues: [seedWords],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiBip39EnvoyBip39ValidateSeedConstMeta =>
@@ -2429,59 +3012,73 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiSignMessageEnvoySignMessageFormatSignedMessage(
-      {required SignedMessage signed}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_box_autoadd_signed_message(signed, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 62, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+  Future<String> crateApiSignMessageEnvoySignMessageFormatSignedMessage({
+    required SignedMessage signed,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_signed_message(signed, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta:
+            kCrateApiSignMessageEnvoySignMessageFormatSignedMessageConstMeta,
+        argValues: [signed],
+        apiImpl: this,
       ),
-      constMeta:
-          kCrateApiSignMessageEnvoySignMessageFormatSignedMessageConstMeta,
-      argValues: [signed],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiSignMessageEnvoySignMessageFormatSignedMessageConstMeta =>
-          const TaskConstMeta(
-            debugName: "envoy_sign_message_format_signed_message",
-            argNames: ["signed"],
-          );
+  get kCrateApiSignMessageEnvoySignMessageFormatSignedMessageConstMeta =>
+      const TaskConstMeta(
+        debugName: "envoy_sign_message_format_signed_message",
+        argNames: ["signed"],
+      );
 
   @override
-  Future<SignedMessage> crateApiSignMessageEnvoySignMessageSignMessage(
-      {required String seedWords,
-      String? passphrase,
-      required String derivationPath,
-      required String message,
-      required Network network}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(seedWords, serializer);
-        sse_encode_opt_String(passphrase, serializer);
-        sse_encode_String(derivationPath, serializer);
-        sse_encode_String(message, serializer);
-        sse_encode_network(network, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 63, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_signed_message,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<SignedMessage> crateApiSignMessageEnvoySignMessageSignMessage({
+    required String seedWords,
+    String? passphrase,
+    required String derivationPath,
+    required String message,
+    required Network network,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(seedWords, serializer);
+          sse_encode_opt_String(passphrase, serializer);
+          sse_encode_String(derivationPath, serializer);
+          sse_encode_String(message, serializer);
+          sse_encode_network(network, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 63,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_signed_message,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiSignMessageEnvoySignMessageSignMessageConstMeta,
+        argValues: [seedWords, passphrase, derivationPath, message, network],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSignMessageEnvoySignMessageSignMessageConstMeta,
-      argValues: [seedWords, passphrase, derivationPath, message, network],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiSignMessageEnvoySignMessageSignMessageConstMeta =>
@@ -2492,61 +3089,77 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           "passphrase",
           "derivationPath",
           "message",
-          "network"
+          "network",
         ],
       );
 
   @override
-  Future<bool> crateApiSignMessageEnvoySignMessageVerifyMessage(
-      {required String message,
-      required String address,
-      required String signature}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(message, serializer);
-        sse_encode_String(address, serializer);
-        sse_encode_String(signature, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 64, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_bool,
-        decodeErrorData: sse_decode_AnyhowException,
+  Future<bool> crateApiSignMessageEnvoySignMessageVerifyMessage({
+    required String message,
+    required String address,
+    required String signature,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(message, serializer);
+          sse_encode_String(address, serializer);
+          sse_encode_String(signature, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 64,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiSignMessageEnvoySignMessageVerifyMessageConstMeta,
+        argValues: [message, address, signature],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiSignMessageEnvoySignMessageVerifyMessageConstMeta,
-      argValues: [message, address, signature],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta
-      get kCrateApiSignMessageEnvoySignMessageVerifyMessageConstMeta =>
-          const TaskConstMeta(
-            debugName: "envoy_sign_message_verify_message",
-            argNames: ["message", "address", "signature"],
-          );
+  get kCrateApiSignMessageEnvoySignMessageVerifyMessageConstMeta =>
+      const TaskConstMeta(
+        debugName: "envoy_sign_message_verify_message",
+        argNames: ["message", "address", "signature"],
+      );
 
   @override
-  Future<ServerFeatures> crateApiEnvoyWalletGetServerFeatures(
-      {required String server, String? proxy, required bool validateDomain}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_String(server, serializer);
-        sse_encode_opt_String(proxy, serializer);
-        sse_encode_bool(validateDomain, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 65, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_server_features,
-        decodeErrorData: null,
+  Future<ServerFeatures> crateApiEnvoyWalletGetServerFeatures({
+    required String server,
+    String? proxy,
+    required bool validateDomain,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(server, serializer);
+          sse_encode_opt_String(proxy, serializer);
+          sse_encode_bool(validateDomain, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 65,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_server_features,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletGetServerFeaturesConstMeta,
+        argValues: [server, proxy, validateDomain],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletGetServerFeaturesConstMeta,
-      argValues: [server, proxy, validateDomain],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiEnvoyWalletGetServerFeaturesConstMeta =>
@@ -2557,70 +3170,82 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<void> crateApiEnvoyWalletInitApp() {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 66, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_unit,
-        decodeErrorData: null,
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 66,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEnvoyWalletInitAppConstMeta,
+        argValues: [],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiEnvoyWalletInitAppConstMeta,
-      argValues: [],
-      apiImpl: this,
-    ));
+    );
   }
 
-  TaskConstMeta get kCrateApiEnvoyWalletInitAppConstMeta => const TaskConstMeta(
-        debugName: "init_app",
-        argNames: [],
-      );
+  TaskConstMeta get kCrateApiEnvoyWalletInitAppConstMeta =>
+      const TaskConstMeta(debugName: "init_app", argNames: []);
 
   @override
   String ngwalletTransactionOutputGetId({required Output that}) {
-    return handler.executeSync(SyncTask(
-      callFfi: () {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_box_autoadd_output(that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 67)!;
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_String,
-        decodeErrorData: null,
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_output(that, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 67)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kNgwalletTransactionOutputGetIdConstMeta,
+        argValues: [that],
+        apiImpl: this,
       ),
-      constMeta: kNgwalletTransactionOutputGetIdConstMeta,
-      argValues: [that],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kNgwalletTransactionOutputGetIdConstMeta =>
-      const TaskConstMeta(
-        debugName: "output_get_id",
-        argNames: ["that"],
-      );
+      const TaskConstMeta(debugName: "output_get_id", argNames: ["that"]);
 
   @override
-  Future<TxComposeError> crateApiErrorsTxComposeErrorMapErr(
-      {required TransactionComposeError transactionComposeError}) {
-    return handler.executeNormal(NormalTask(
-      callFfi: (port_) {
-        final serializer = SseSerializer(generalizedFrbRustBinding);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-            transactionComposeError, serializer);
-        pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 68, port: port_);
-      },
-      codec: SseCodec(
-        decodeSuccessData: sse_decode_tx_compose_error,
-        decodeErrorData: null,
+  Future<TxComposeError> crateApiErrorsTxComposeErrorMapErr({
+    required TransactionComposeError transactionComposeError,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+            transactionComposeError,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 68,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tx_compose_error,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiErrorsTxComposeErrorMapErrConstMeta,
+        argValues: [transactionComposeError],
+        apiImpl: this,
       ),
-      constMeta: kCrateApiErrorsTxComposeErrorMapErrConstMeta,
-      argValues: [transactionComposeError],
-      apiImpl: this,
-    ));
+    );
   }
 
   TaskConstMeta get kCrateApiErrorsTxComposeErrorMapErrConstMeta =>
@@ -2630,68 +3255,68 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_ArcMutexNgAccountConnection => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection;
+  get rust_arc_increment_strong_count_ArcMutexNgAccountConnection => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_ArcMutexNgAccountConnection => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection;
+  get rust_arc_decrement_strong_count_ArcMutexNgAccountConnection => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_FullScanRequest => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind;
+  get rust_arc_increment_strong_count_FullScanRequest => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_FullScanRequest => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind;
+  get rust_arc_decrement_strong_count_FullScanRequest => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_SyncRequest => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32;
+  get rust_arc_increment_strong_count_SyncRequest => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_SyncRequest => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32;
+  get rust_arc_decrement_strong_count_SyncRequest => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_WalletUpdate => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate;
+  get rust_arc_increment_strong_count_WalletUpdate => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_WalletUpdate => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate;
+  get rust_arc_decrement_strong_count_WalletUpdate => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_EnvoyAccountHandler => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler;
+  get rust_arc_increment_strong_count_EnvoyAccountHandler => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_EnvoyAccountHandler => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler;
+  get rust_arc_decrement_strong_count_EnvoyAccountHandler => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_KeychainKind => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind;
+  get rust_arc_increment_strong_count_KeychainKind => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_KeychainKind => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind;
+  get rust_arc_decrement_strong_count_KeychainKind => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_MultiSigDetails => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails;
+  get rust_arc_increment_strong_count_MultiSigDetails => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_MultiSigDetails => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails;
+  get rust_arc_decrement_strong_count_MultiSigDetails => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails;
 
   RustArcIncrementStrongCountFnType
-      get rust_arc_increment_strong_count_TransactionComposeError => wire
-          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError;
+  get rust_arc_increment_strong_count_TransactionComposeError => wire
+      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError;
 
   RustArcDecrementStrongCountFnType
-      get rust_arc_decrement_strong_count_TransactionComposeError => wire
-          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError;
+  get rust_arc_decrement_strong_count_TransactionComposeError => wire
+      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError;
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw) {
@@ -2701,82 +3326,94 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   ArcMutexNgAccountConnection
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return ArcMutexNgAccountConnectionImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   FullScanRequest
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return FullScanRequestImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   SyncRequest
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SyncRequestImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   WalletUpdate
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return WalletUpdateImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   EnvoyAccountHandler
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   KeychainKind
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return KeychainKindImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   MultiSigDetails
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return MultiSigDetailsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   TransactionComposeError
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          dynamic raw) {
+  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return TransactionComposeErrorImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   EnvoyAccountHandler
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          dynamic raw) {
+  dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   EnvoyAccountHandler
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          dynamic raw) {
+  dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
@@ -2784,86 +3421,101 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   Map<String, String> dco_decode_Map_String_String_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return Map.fromEntries(dco_decode_list_record_string_string(raw)
-        .map((e) => MapEntry(e.$1, e.$2)));
+    return Map.fromEntries(
+      dco_decode_list_record_string_string(
+        raw,
+      ).map((e) => MapEntry(e.$1, e.$2)),
+    );
   }
 
   @protected
   Map<String, bool> dco_decode_Map_String_bool_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return Map.fromEntries(dco_decode_list_record_string_bool(raw)
-        .map((e) => MapEntry(e.$1, e.$2)));
+    return Map.fromEntries(
+      dco_decode_list_record_string_bool(raw).map((e) => MapEntry(e.$1, e.$2)),
+    );
   }
 
   @protected
   ArcMutexNgAccountConnection
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return ArcMutexNgAccountConnectionImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   FullScanRequest
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return FullScanRequestImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   SyncRequest
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SyncRequestImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   WalletUpdate
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return WalletUpdateImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   EnvoyAccountHandler
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   KeychainKind
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return KeychainKindImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   MultiSigDetails
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return MultiSigDetailsImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
   TransactionComposeError
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          dynamic raw) {
+  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return TransactionComposeErrorImpl.frbInternalDcoDecode(
-        raw as List<dynamic>);
+      raw as List<dynamic>,
+    );
   }
 
   @protected
   RustStreamSink<EnvoyAccount> dco_decode_StreamSink_envoy_account_Sse(
-      dynamic raw) {
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     throw UnimplementedError();
   }
@@ -2912,11 +3564,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   MultiSigDetails
-      dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          dynamic raw) {
+  dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-        raw);
+      raw,
+    );
   }
 
   @protected
@@ -3014,17 +3668,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     switch (raw[0]) {
       case 0:
-        return BroadcastError_NetworkError(
-          dco_decode_String(raw[1]),
-        );
+        return BroadcastError_NetworkError(dco_decode_String(raw[1]));
       case 1:
-        return BroadcastError_ConsensusError(
-          dco_decode_String(raw[1]),
-        );
+        return BroadcastError_ConsensusError(dco_decode_String(raw[1]));
       case 2:
-        return BroadcastError_Message(
-          dco_decode_String(raw[1]),
-        );
+        return BroadcastError_Message(dco_decode_String(raw[1]));
       default:
         throw Exception("unreachable");
     }
@@ -3086,8 +3734,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       utxo: dco_decode_list_output(arr[16]),
       tags: dco_decode_list_String(arr[17]),
       xfp: dco_decode_String(arr[18]),
-      externalPublicDescriptors:
-          dco_decode_list_record_address_type_string(arr[19]),
+      externalPublicDescriptors: dco_decode_list_record_address_type_string(
+        arr[19],
+      ),
       archived: dco_decode_bool(arr[20]),
     );
   }
@@ -3116,9 +3765,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     final arr = raw as List<dynamic>;
     if (arr.length != 1)
       throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
-    return FeeRateSatPerKvb(
-      field0: dco_decode_u_64(arr[0]),
-    );
+    return FeeRateSatPerKvb(field0: dco_decode_u_64(arr[0]));
   }
 
   @protected
@@ -3203,18 +3850,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(AddressType, KeychainKind, int)>
-      dco_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-          dynamic raw) {
+  dco_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
         .map(
-            dco_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32)
+          dco_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32,
+        )
         .toList();
   }
 
   @protected
   List<(AddressType, String)> dco_decode_list_record_address_type_string(
-      dynamic raw) {
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
         .map(dco_decode_record_address_type_string)
@@ -3223,7 +3873,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(String, AddressType)> dco_decode_list_record_string_address_type(
-      dynamic raw) {
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
         .map(dco_decode_record_string_address_type)
@@ -3266,7 +3917,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       publicDescriptors: dco_decode_list_record_address_type_string(arr[2]),
       lastUsedIndex:
           dco_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-              arr[3]),
+            arr[3],
+          ),
       notes: dco_decode_Map_String_String_None(arr[4]),
       tags: dco_decode_Map_String_String_None(arr[5]),
       doNotSpend: dco_decode_Map_String_bool_None(arr[6]),
@@ -3293,7 +3945,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       id: dco_decode_String(arr[10]),
       multisig:
           dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-              arr[11]),
+            arr[11],
+          ),
       archived: dco_decode_bool(arr[12]),
       lastRemoteSequence: dco_decode_u_64(arr[13]),
     );
@@ -3315,7 +3968,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   RustStreamSink<EnvoyAccount>? dco_decode_opt_StreamSink_envoy_account_Sse(
-      dynamic raw) {
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_StreamSink_envoy_account_Sse(raw);
   }
@@ -3328,13 +3982,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   MultiSigDetails?
-      dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          dynamic raw) {
+  dco_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null
         ? null
         : dco_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-            raw);
+            raw,
+          );
   }
 
   @protected
@@ -3411,25 +4067,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case 0:
         return RBFBumpFeeError_InsufficientFunds();
       case 1:
-        return RBFBumpFeeError_ComposeBumpTxError(
-          dco_decode_String(raw[1]),
-        );
+        return RBFBumpFeeError_ComposeBumpTxError(dco_decode_String(raw[1]));
       case 2:
-        return RBFBumpFeeError_ComposeTxError(
-          dco_decode_String(raw[1]),
-        );
+        return RBFBumpFeeError_ComposeTxError(dco_decode_String(raw[1]));
       case 3:
         return RBFBumpFeeError_ChangeOutputLocked();
       case 4:
-        return RBFBumpFeeError_UnknownUtxo(
-          dco_decode_String(raw[1]),
-        );
+        return RBFBumpFeeError_UnknownUtxo(dco_decode_String(raw[1]));
       case 5:
         return RBFBumpFeeError_TransactionNotFound();
       case 6:
-        return RBFBumpFeeError_TransactionConfirmed(
-          dco_decode_String(raw[1]),
-        );
+        return RBFBumpFeeError_TransactionConfirmed(dco_decode_String(raw[1]));
       case 7:
         return RBFBumpFeeError_IrreplaceableTransaction(
           dco_decode_String(raw[1]),
@@ -3454,12 +4102,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (
-    AddressType,
-    KeychainKind,
-    int
-  ) dco_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-      dynamic raw) {
+  (AddressType, KeychainKind, int)
+  dco_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    dynamic raw,
+  ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
     if (arr.length != 3) {
@@ -3468,7 +4114,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return (
       dco_decode_address_type(arr[0]),
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          arr[1]),
+        arr[1],
+      ),
       dco_decode_u_32(arr[2]),
     );
   }
@@ -3480,10 +4127,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_address_type(arr[0]),
-      dco_decode_String(arr[1]),
-    );
+    return (dco_decode_address_type(arr[0]), dco_decode_String(arr[1]));
   }
 
   @protected
@@ -3493,10 +4137,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_String(arr[0]),
-      dco_decode_address_type(arr[1]),
-    );
+    return (dco_decode_String(arr[0]), dco_decode_address_type(arr[1]));
   }
 
   @protected
@@ -3506,10 +4147,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_String(arr[0]),
-      dco_decode_bool(arr[1]),
-    );
+    return (dco_decode_String(arr[0]), dco_decode_bool(arr[1]));
   }
 
   @protected
@@ -3519,10 +4157,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_String(arr[0]),
-      dco_decode_String(arr[1]),
-    );
+    return (dco_decode_String(arr[0]), dco_decode_String(arr[1]));
   }
 
   @protected
@@ -3532,10 +4167,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     if (arr.length != 2) {
       throw Exception('Expected 2 elements, got ${arr.length}');
     }
-    return (
-      dco_decode_u_32(arr[0]),
-      dco_decode_String(arr[1]),
-    );
+    return (dco_decode_u_32(arr[0]), dco_decode_String(arr[1]));
   }
 
   @protected
@@ -3603,25 +4235,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     switch (raw[0]) {
       case 0:
-        return TxComposeError_CoinSelectionError(
-          dco_decode_String(raw[1]),
-        );
+        return TxComposeError_CoinSelectionError(dco_decode_String(raw[1]));
       case 1:
-        return TxComposeError_Error(
-          dco_decode_String(raw[1]),
-        );
+        return TxComposeError_Error(dco_decode_String(raw[1]));
       case 2:
-        return TxComposeError_InsufficientFunds(
-          dco_decode_String(raw[1]),
-        );
+        return TxComposeError_InsufficientFunds(dco_decode_String(raw[1]));
       case 3:
-        return TxComposeError_InsufficientFees(
-          dco_decode_u_64(raw[1]),
-        );
+        return TxComposeError_InsufficientFees(dco_decode_u_64(raw[1]));
       case 4:
-        return TxComposeError_InsufficientFeeRate(
-          dco_decode_u_64(raw[1]),
-        );
+        return TxComposeError_InsufficientFeeRate(dco_decode_u_64(raw[1]));
       case 5:
         return TxComposeError_LockedUtxoSelected(
           dco_decode_list_String(raw[1]),
@@ -3676,97 +4298,128 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   ArcMutexNgAccountConnection
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return ArcMutexNgAccountConnectionImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   FullScanRequest
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return FullScanRequestImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   SyncRequest
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return SyncRequestImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   WalletUpdate
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return WalletUpdateImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   EnvoyAccountHandler
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   KeychainKind
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return KeychainKindImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   MultiSigDetails
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return MultiSigDetailsImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   TransactionComposeError
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return TransactionComposeErrorImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   EnvoyAccountHandler
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   EnvoyAccountHandler
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          SseDeserializer deserializer) {
+  sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   Map<String, String> sse_decode_Map_String_String_None(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_record_string_string(deserializer);
     return Map.fromEntries(inner.map((e) => MapEntry(e.$1, e.$2)));
@@ -3774,7 +4427,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   Map<String, bool> sse_decode_Map_String_bool_None(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_record_string_bool(deserializer);
     return Map.fromEntries(inner.map((e) => MapEntry(e.$1, e.$2)));
@@ -3782,79 +4436,104 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   ArcMutexNgAccountConnection
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return ArcMutexNgAccountConnectionImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   FullScanRequest
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return FullScanRequestImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   SyncRequest
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return SyncRequestImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   WalletUpdate
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return WalletUpdateImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   EnvoyAccountHandler
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return EnvoyAccountHandlerImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   KeychainKind
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return KeychainKindImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   MultiSigDetails
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return MultiSigDetailsImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   TransactionComposeError
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          SseDeserializer deserializer) {
+  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return TransactionComposeErrorImpl.frbInternalSseDecode(
-        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+      sse_decode_usize(deserializer),
+      sse_decode_i_32(deserializer),
+    );
   }
 
   @protected
   RustStreamSink<EnvoyAccount> sse_decode_StreamSink_envoy_account_Sse(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     throw UnimplementedError('Unreachable ()');
   }
@@ -3875,7 +4554,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   BitcoinTransaction sse_decode_bitcoin_transaction(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_txId = sse_decode_String(deserializer);
     var var_blockHeight = sse_decode_u_32(deserializer);
@@ -3892,20 +4572,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_vsize = sse_decode_usize(deserializer);
     var var_accountId = sse_decode_String(deserializer);
     return BitcoinTransaction(
-        txId: var_txId,
-        blockHeight: var_blockHeight,
-        confirmations: var_confirmations,
-        isConfirmed: var_isConfirmed,
-        fee: var_fee,
-        feeRate: var_feeRate,
-        amount: var_amount,
-        inputs: var_inputs,
-        address: var_address,
-        outputs: var_outputs,
-        note: var_note,
-        date: var_date,
-        vsize: var_vsize,
-        accountId: var_accountId);
+      txId: var_txId,
+      blockHeight: var_blockHeight,
+      confirmations: var_confirmations,
+      isConfirmed: var_isConfirmed,
+      fee: var_fee,
+      feeRate: var_feeRate,
+      amount: var_amount,
+      inputs: var_inputs,
+      address: var_address,
+      outputs: var_outputs,
+      note: var_note,
+      date: var_date,
+      vsize: var_vsize,
+      accountId: var_accountId,
+    );
   }
 
   @protected
@@ -3916,23 +4597,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   MultiSigDetails
-      sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          SseDeserializer deserializer) {
+  sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-        deserializer));
+      deserializer,
+    ));
   }
 
   @protected
   AddressType sse_decode_box_autoadd_address_type(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_address_type(deserializer));
   }
 
   @protected
   BitcoinTransaction sse_decode_box_autoadd_bitcoin_transaction(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_bitcoin_transaction(deserializer));
   }
@@ -3945,7 +4630,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   DraftTransaction sse_decode_box_autoadd_draft_transaction(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_draft_transaction(deserializer));
   }
@@ -3970,21 +4656,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   NgAccountBackup sse_decode_box_autoadd_ng_account_backup(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_ng_account_backup(deserializer));
   }
 
   @protected
   NgAccountConfig sse_decode_box_autoadd_ng_account_config(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_ng_account_config(deserializer));
   }
 
   @protected
   NgDescriptor sse_decode_box_autoadd_ng_descriptor(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_ng_descriptor(deserializer));
   }
@@ -3997,14 +4686,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   SignedMessage sse_decode_box_autoadd_signed_message(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_signed_message(deserializer));
   }
 
   @protected
   TransactionParams sse_decode_box_autoadd_transaction_params(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_transaction_params(deserializer));
   }
@@ -4043,7 +4734,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   DerivedDescriptor sse_decode_derived_descriptor(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_externalDescriptor = sse_decode_String(deserializer);
     var var_internalDescriptor = sse_decode_String(deserializer);
@@ -4051,11 +4743,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_internalPubDescriptor = sse_decode_String(deserializer);
     var var_addressType = sse_decode_address_type(deserializer);
     return DerivedDescriptor(
-        externalDescriptor: var_externalDescriptor,
-        internalDescriptor: var_internalDescriptor,
-        externalPubDescriptor: var_externalPubDescriptor,
-        internalPubDescriptor: var_internalPubDescriptor,
-        addressType: var_addressType);
+      externalDescriptor: var_externalDescriptor,
+      internalDescriptor: var_internalDescriptor,
+      externalPubDescriptor: var_externalPubDescriptor,
+      internalPubDescriptor: var_internalPubDescriptor,
+      addressType: var_addressType,
+    );
   }
 
   @protected
@@ -4067,11 +4760,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_inputTags = sse_decode_list_String(deserializer);
     var var_isFinalized = sse_decode_bool(deserializer);
     return DraftTransaction(
-        transaction: var_transaction,
-        psbt: var_psbt,
-        changeOutPutTag: var_changeOutPutTag,
-        inputTags: var_inputTags,
-        isFinalized: var_isFinalized);
+      transaction: var_transaction,
+      psbt: var_psbt,
+      changeOutPutTag: var_changeOutPutTag,
+      inputTags: var_inputTags,
+      isFinalized: var_isFinalized,
+    );
   }
 
   @protected
@@ -4088,8 +4782,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_dateSynced = sse_decode_opt_String(deserializer);
     var var_network = sse_decode_network(deserializer);
     var var_id = sse_decode_String(deserializer);
-    var var_nextAddress =
-        sse_decode_list_record_string_address_type(deserializer);
+    var var_nextAddress = sse_decode_list_record_string_address_type(
+      deserializer,
+    );
     var var_balance = sse_decode_u_64(deserializer);
     var var_unlockedBalance = sse_decode_u_64(deserializer);
     var var_isHot = sse_decode_bool(deserializer);
@@ -4101,27 +4796,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_decode_list_record_address_type_string(deserializer);
     var var_archived = sse_decode_bool(deserializer);
     return EnvoyAccount(
-        name: var_name,
-        color: var_color,
-        deviceSerial: var_deviceSerial,
-        dateAdded: var_dateAdded,
-        preferredAddressType: var_preferredAddressType,
-        seedHasPassphrase: var_seedHasPassphrase,
-        index: var_index,
-        descriptors: var_descriptors,
-        dateSynced: var_dateSynced,
-        network: var_network,
-        id: var_id,
-        nextAddress: var_nextAddress,
-        balance: var_balance,
-        unlockedBalance: var_unlockedBalance,
-        isHot: var_isHot,
-        transactions: var_transactions,
-        utxo: var_utxo,
-        tags: var_tags,
-        xfp: var_xfp,
-        externalPublicDescriptors: var_externalPublicDescriptors,
-        archived: var_archived);
+      name: var_name,
+      color: var_color,
+      deviceSerial: var_deviceSerial,
+      dateAdded: var_dateAdded,
+      preferredAddressType: var_preferredAddressType,
+      seedHasPassphrase: var_seedHasPassphrase,
+      index: var_index,
+      descriptors: var_descriptors,
+      dateSynced: var_dateSynced,
+      network: var_network,
+      id: var_id,
+      nextAddress: var_nextAddress,
+      balance: var_balance,
+      unlockedBalance: var_unlockedBalance,
+      isHot: var_isHot,
+      transactions: var_transactions,
+      utxo: var_utxo,
+      tags: var_tags,
+      xfp: var_xfp,
+      externalPublicDescriptors: var_externalPublicDescriptors,
+      archived: var_archived,
+    );
   }
 
   @protected
@@ -4138,7 +4834,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   FeeRateSatPerKvb sse_decode_fee_rate_sat_per_kvb(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_u_64(deserializer);
     return FeeRateSatPerKvb(field0: var_field0);
@@ -4164,7 +4861,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_amount = sse_decode_u_64(deserializer);
     var var_tag = sse_decode_opt_String(deserializer);
     return Input(
-        txId: var_txId, vout: var_vout, amount: var_amount, tag: var_tag);
+      txId: var_txId,
+      vout: var_vout,
+      amount: var_amount,
+      tag: var_tag,
+    );
   }
 
   @protected
@@ -4188,7 +4889,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<BitcoinTransaction> sse_decode_list_bitcoin_transaction(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4201,7 +4903,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<DerivedDescriptor> sse_decode_list_derived_descriptor(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4226,7 +4929,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<NgDescriptor> sse_decode_list_ng_descriptor(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4265,23 +4969,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(AddressType, KeychainKind, int)>
-      sse_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-          SseDeserializer deserializer) {
+  sse_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
     var ans_ = <(AddressType, KeychainKind, int)>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(
-          sse_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-              deserializer));
+        sse_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+          deserializer,
+        ),
+      );
     }
     return ans_;
   }
 
   @protected
   List<(AddressType, String)> sse_decode_list_record_address_type_string(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4294,7 +5002,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(String, AddressType)> sse_decode_list_record_string_address_type(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4307,7 +5016,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(String, bool)> sse_decode_list_record_string_bool(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4320,7 +5030,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(String, String)> sse_decode_list_record_string_string(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4333,7 +5044,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   List<(int, String)> sse_decode_list_record_u_32_string(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     var len_ = sse_decode_i_32(deserializer);
@@ -4356,22 +5068,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_ngAccountConfig = sse_decode_ng_account_config(deserializer);
     var var_xfp = sse_decode_String(deserializer);
-    var var_publicDescriptors =
-        sse_decode_list_record_address_type_string(deserializer);
+    var var_publicDescriptors = sse_decode_list_record_address_type_string(
+      deserializer,
+    );
     var var_lastUsedIndex =
         sse_decode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-            deserializer);
+          deserializer,
+        );
     var var_notes = sse_decode_Map_String_String_None(deserializer);
     var var_tags = sse_decode_Map_String_String_None(deserializer);
     var var_doNotSpend = sse_decode_Map_String_bool_None(deserializer);
     return NgAccountBackup(
-        ngAccountConfig: var_ngAccountConfig,
-        xfp: var_xfp,
-        publicDescriptors: var_publicDescriptors,
-        lastUsedIndex: var_lastUsedIndex,
-        notes: var_notes,
-        tags: var_tags,
-        doNotSpend: var_doNotSpend);
+      ngAccountConfig: var_ngAccountConfig,
+      xfp: var_xfp,
+      publicDescriptors: var_publicDescriptors,
+      lastUsedIndex: var_lastUsedIndex,
+      notes: var_notes,
+      tags: var_tags,
+      doNotSpend: var_doNotSpend,
+    );
   }
 
   @protected
@@ -4390,24 +5105,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_id = sse_decode_String(deserializer);
     var var_multisig =
         sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-            deserializer);
+          deserializer,
+        );
     var var_archived = sse_decode_bool(deserializer);
     var var_lastRemoteSequence = sse_decode_u_64(deserializer);
     return NgAccountConfig(
-        name: var_name,
-        color: var_color,
-        seedHasPassphrase: var_seedHasPassphrase,
-        deviceSerial: var_deviceSerial,
-        dateAdded: var_dateAdded,
-        preferredAddressType: var_preferredAddressType,
-        index: var_index,
-        descriptors: var_descriptors,
-        dateSynced: var_dateSynced,
-        network: var_network,
-        id: var_id,
-        multisig: var_multisig,
-        archived: var_archived,
-        lastRemoteSequence: var_lastRemoteSequence);
+      name: var_name,
+      color: var_color,
+      seedHasPassphrase: var_seedHasPassphrase,
+      deviceSerial: var_deviceSerial,
+      dateAdded: var_dateAdded,
+      preferredAddressType: var_preferredAddressType,
+      index: var_index,
+      descriptors: var_descriptors,
+      dateSynced: var_dateSynced,
+      network: var_network,
+      id: var_id,
+      multisig: var_multisig,
+      archived: var_archived,
+      lastRemoteSequence: var_lastRemoteSequence,
+    );
   }
 
   @protected
@@ -4416,18 +5133,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_internal = sse_decode_String(deserializer);
     var var_external_ = sse_decode_opt_String(deserializer);
     var var_addressType = sse_decode_address_type(deserializer);
-    var var_exportAddrHint =
-        sse_decode_opt_box_autoadd_address_type(deserializer);
+    var var_exportAddrHint = sse_decode_opt_box_autoadd_address_type(
+      deserializer,
+    );
     return NgDescriptor(
-        internal: var_internal,
-        external_: var_external_,
-        addressType: var_addressType,
-        exportAddrHint: var_exportAddrHint);
+      internal: var_internal,
+      external_: var_external_,
+      addressType: var_addressType,
+      exportAddrHint: var_exportAddrHint,
+    );
   }
 
   @protected
   RustStreamSink<EnvoyAccount>? sse_decode_opt_StreamSink_envoy_account_Sse(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -4450,13 +5170,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   MultiSigDetails?
-      sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          SseDeserializer deserializer) {
+  sse_decode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          deserializer));
+        deserializer,
+      ));
     } else {
       return null;
     }
@@ -4464,7 +5186,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   AddressType? sse_decode_opt_box_autoadd_address_type(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
@@ -4564,15 +5287,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_doNotSpend = sse_decode_bool(deserializer);
     var var_keychain = sse_decode_opt_box_autoadd_key_chain(deserializer);
     return Output(
-        txId: var_txId,
-        vout: var_vout,
-        amount: var_amount,
-        tag: var_tag,
-        date: var_date,
-        isConfirmed: var_isConfirmed,
-        address: var_address,
-        doNotSpend: var_doNotSpend,
-        keychain: var_keychain);
+      txId: var_txId,
+      vout: var_vout,
+      amount: var_amount,
+      tag: var_tag,
+      date: var_date,
+      isConfirmed: var_isConfirmed,
+      address: var_address,
+      doNotSpend: var_doNotSpend,
+      keychain: var_keychain,
+    );
   }
 
   @protected
@@ -4620,24 +5344,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  (
-    AddressType,
-    KeychainKind,
-    int
-  ) sse_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-      SseDeserializer deserializer) {
+  (AddressType, KeychainKind, int)
+  sse_decode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_address_type(deserializer);
     var var_field1 =
         sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-            deserializer);
+          deserializer,
+        );
     var var_field2 = sse_decode_u_32(deserializer);
     return (var_field0, var_field1, var_field2);
   }
 
   @protected
   (AddressType, String) sse_decode_record_address_type_string(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_address_type(deserializer);
     var var_field1 = sse_decode_String(deserializer);
@@ -4646,7 +5370,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   (String, AddressType) sse_decode_record_string_address_type(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_String(deserializer);
     var var_field1 = sse_decode_address_type(deserializer);
@@ -4663,7 +5388,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   (String, String) sse_decode_record_string_string(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field0 = sse_decode_String(deserializer);
     var var_field1 = sse_decode_String(deserializer);
@@ -4689,13 +5415,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_pruning = sse_decode_opt_box_autoadd_i_64(deserializer);
     var var_certError = sse_decode_bool(deserializer);
     return ServerFeatures(
-        serverVersion: var_serverVersion,
-        genesisHash: var_genesisHash,
-        protocolMin: var_protocolMin,
-        protocolMax: var_protocolMax,
-        hashFunction: var_hashFunction,
-        pruning: var_pruning,
-        certError: var_certError);
+      serverVersion: var_serverVersion,
+      genesisHash: var_genesisHash,
+      protocolMin: var_protocolMin,
+      protocolMax: var_protocolMax,
+      hashFunction: var_hashFunction,
+      pruning: var_pruning,
+      certError: var_certError,
+    );
   }
 
   @protected
@@ -4705,25 +5432,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_address = sse_decode_String(deserializer);
     var var_signature = sse_decode_String(deserializer);
     return SignedMessage(
-        message: var_message, address: var_address, signature: var_signature);
+      message: var_message,
+      address: var_address,
+      signature: var_signature,
+    );
   }
 
   @protected
   TransactionFeeResult sse_decode_transaction_fee_result(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_maxFeeRate = sse_decode_fee_rate_sat_per_kvb(deserializer);
     var var_minFeeRate = sse_decode_fee_rate_sat_per_kvb(deserializer);
     var var_draftTransaction = sse_decode_draft_transaction(deserializer);
     return TransactionFeeResult(
-        maxFeeRate: var_maxFeeRate,
-        minFeeRate: var_minFeeRate,
-        draftTransaction: var_draftTransaction);
+      maxFeeRate: var_maxFeeRate,
+      minFeeRate: var_minFeeRate,
+      draftTransaction: var_draftTransaction,
+    );
   }
 
   @protected
   TransactionParams sse_decode_transaction_params(
-      SseDeserializer deserializer) {
+    SseDeserializer deserializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_address = sse_decode_String(deserializer);
     var var_amount = sse_decode_u_64(deserializer);
@@ -4733,13 +5466,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_tag = sse_decode_opt_String(deserializer);
     var var_doNotSpendChange = sse_decode_bool(deserializer);
     return TransactionParams(
-        address: var_address,
-        amount: var_amount,
-        feeRate: var_feeRate,
-        selectedOutputs: var_selectedOutputs,
-        note: var_note,
-        tag: var_tag,
-        doNotSpendChange: var_doNotSpendChange);
+      address: var_address,
+      amount: var_amount,
+      feeRate: var_feeRate,
+      selectedOutputs: var_selectedOutputs,
+      note: var_note,
+      tag: var_tag,
+      doNotSpendChange: var_doNotSpendChange,
+    );
   }
 
   @protected
@@ -4808,218 +5542,290 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_AnyhowException(
-      AnyhowException self, SseSerializer serializer) {
+    AnyhowException self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.message, serializer);
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          ArcMutexNgAccountConnection self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    ArcMutexNgAccountConnection self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as ArcMutexNgAccountConnectionImpl)
-            .frbInternalSseEncode(move: true),
-        serializer);
+      (self as ArcMutexNgAccountConnectionImpl).frbInternalSseEncode(
+        move: true,
+      ),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          FullScanRequest self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    FullScanRequest self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as FullScanRequestImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as FullScanRequestImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          SyncRequest self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    SyncRequest self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as SyncRequestImpl).frbInternalSseEncode(move: true), serializer);
+      (self as SyncRequestImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          WalletUpdate self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    WalletUpdate self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as WalletUpdateImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as WalletUpdateImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          EnvoyAccountHandler self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    EnvoyAccountHandler self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          KeychainKind self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    KeychainKind self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as KeychainKindImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as KeychainKindImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          MultiSigDetails self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    MultiSigDetails self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as MultiSigDetailsImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as MultiSigDetailsImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          TransactionComposeError self, SseSerializer serializer) {
+  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    TransactionComposeError self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as TransactionComposeErrorImpl).frbInternalSseEncode(move: true),
-        serializer);
+      (self as TransactionComposeErrorImpl).frbInternalSseEncode(move: true),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          EnvoyAccountHandler self, SseSerializer serializer) {
+  sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    EnvoyAccountHandler self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          EnvoyAccountHandler self, SseSerializer serializer) {
+  sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    EnvoyAccountHandler self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: false),
-        serializer);
+      (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: false),
+      serializer,
+    );
   }
 
   @protected
   void sse_encode_Map_String_String_None(
-      Map<String, String> self, SseSerializer serializer) {
+    Map<String, String> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_record_string_string(
-        self.entries.map((e) => (e.key, e.value)).toList(), serializer);
+      self.entries.map((e) => (e.key, e.value)).toList(),
+      serializer,
+    );
   }
 
   @protected
   void sse_encode_Map_String_bool_None(
-      Map<String, bool> self, SseSerializer serializer) {
+    Map<String, bool> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_record_string_bool(
-        self.entries.map((e) => (e.key, e.value)).toList(), serializer);
+      self.entries.map((e) => (e.key, e.value)).toList(),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
-          ArcMutexNgAccountConnection self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexNgAccountConnection(
+    ArcMutexNgAccountConnection self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as ArcMutexNgAccountConnectionImpl)
-            .frbInternalSseEncode(move: null),
-        serializer);
+      (self as ArcMutexNgAccountConnectionImpl).frbInternalSseEncode(
+        move: null,
+      ),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
-          FullScanRequest self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionFullScanRequestKeychainKind(
+    FullScanRequest self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as FullScanRequestImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as FullScanRequestImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
-          SyncRequest self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexOptionSyncRequestKeychainKindu32(
+    SyncRequest self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as SyncRequestImpl).frbInternalSseEncode(move: null), serializer);
+      (self as SyncRequestImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
-          WalletUpdate self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerArcMutexUpdate(
+    WalletUpdate self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as WalletUpdateImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as WalletUpdateImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
-          EnvoyAccountHandler self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEnvoyAccountHandler(
+    EnvoyAccountHandler self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as EnvoyAccountHandlerImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-          KeychainKind self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
+    KeychainKind self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as KeychainKindImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as KeychainKindImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          MultiSigDetails self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    MultiSigDetails self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as MultiSigDetailsImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as MultiSigDetailsImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
-          TransactionComposeError self, SseSerializer serializer) {
+  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerTransactionComposeError(
+    TransactionComposeError self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
-        (self as TransactionComposeErrorImpl).frbInternalSseEncode(move: null),
-        serializer);
+      (self as TransactionComposeErrorImpl).frbInternalSseEncode(move: null),
+      serializer,
+    );
   }
 
   @protected
   void sse_encode_StreamSink_envoy_account_Sse(
-      RustStreamSink<EnvoyAccount> self, SseSerializer serializer) {
+    RustStreamSink<EnvoyAccount> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(
-        self.setupAndSerialize(
-            codec: SseCodec(
+      self.setupAndSerialize(
+        codec: SseCodec(
           decodeSuccessData: sse_decode_envoy_account,
           decodeErrorData: sse_decode_AnyhowException,
-        )),
-        serializer);
+        ),
+      ),
+      serializer,
+    );
   }
 
   @protected
@@ -5036,7 +5842,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_bitcoin_transaction(
-      BitcoinTransaction self, SseSerializer serializer) {
+    BitcoinTransaction self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.txId, serializer);
     sse_encode_u_32(self.blockHeight, serializer);
@@ -5062,23 +5870,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          MultiSigDetails self, SseSerializer serializer) {
+  sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    MultiSigDetails self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-        self, serializer);
+      self,
+      serializer,
+    );
   }
 
   @protected
   void sse_encode_box_autoadd_address_type(
-      AddressType self, SseSerializer serializer) {
+    AddressType self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_address_type(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_bitcoin_transaction(
-      BitcoinTransaction self, SseSerializer serializer) {
+    BitcoinTransaction self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bitcoin_transaction(self, serializer);
   }
@@ -5091,21 +5907,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_box_autoadd_draft_transaction(
-      DraftTransaction self, SseSerializer serializer) {
+    DraftTransaction self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_draft_transaction(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_i_64(
-      PlatformInt64 self, SseSerializer serializer) {
+    PlatformInt64 self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_key_chain(
-      KeyChain self, SseSerializer serializer) {
+    KeyChain self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_key_chain(self, serializer);
   }
@@ -5118,21 +5940,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_box_autoadd_ng_account_backup(
-      NgAccountBackup self, SseSerializer serializer) {
+    NgAccountBackup self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_ng_account_backup(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_ng_account_config(
-      NgAccountConfig self, SseSerializer serializer) {
+    NgAccountConfig self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_ng_account_config(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_ng_descriptor(
-      NgDescriptor self, SseSerializer serializer) {
+    NgDescriptor self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_ng_descriptor(self, serializer);
   }
@@ -5145,14 +5973,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_box_autoadd_signed_message(
-      SignedMessage self, SseSerializer serializer) {
+    SignedMessage self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_signed_message(self, serializer);
   }
 
   @protected
   void sse_encode_box_autoadd_transaction_params(
-      TransactionParams self, SseSerializer serializer) {
+    TransactionParams self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_transaction_params(self, serializer);
   }
@@ -5171,7 +6003,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_broadcast_error(
-      BroadcastError self, SseSerializer serializer) {
+    BroadcastError self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     switch (self) {
       case BroadcastError_NetworkError(field0: final field0):
@@ -5188,7 +6022,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_derived_descriptor(
-      DerivedDescriptor self, SseSerializer serializer) {
+    DerivedDescriptor self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.externalDescriptor, serializer);
     sse_encode_String(self.internalDescriptor, serializer);
@@ -5199,7 +6035,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_draft_transaction(
-      DraftTransaction self, SseSerializer serializer) {
+    DraftTransaction self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bitcoin_transaction(self.transaction, serializer);
     sse_encode_list_prim_u_8_strict(self.psbt, serializer);
@@ -5231,7 +6069,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_String(self.tags, serializer);
     sse_encode_String(self.xfp, serializer);
     sse_encode_list_record_address_type_string(
-        self.externalPublicDescriptors, serializer);
+      self.externalPublicDescriptors,
+      serializer,
+    );
     sse_encode_bool(self.archived, serializer);
   }
 
@@ -5242,13 +6082,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_envoy_sign_message(
-      EnvoySignMessage self, SseSerializer serializer) {
+    EnvoySignMessage self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
   }
 
   @protected
   void sse_encode_fee_rate_sat_per_kvb(
-      FeeRateSatPerKvb self, SseSerializer serializer) {
+    FeeRateSatPerKvb self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_64(self.field0, serializer);
   }
@@ -5291,7 +6135,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_bitcoin_transaction(
-      List<BitcoinTransaction> self, SseSerializer serializer) {
+    List<BitcoinTransaction> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5301,7 +6147,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_derived_descriptor(
-      List<DerivedDescriptor> self, SseSerializer serializer) {
+    List<DerivedDescriptor> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5320,7 +6168,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_ng_descriptor(
-      List<NgDescriptor> self, SseSerializer serializer) {
+    List<NgDescriptor> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5339,16 +6189,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_prim_u_8_loose(
-      List<int> self, SseSerializer serializer) {
+    List<int> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
-    serializer.buffer
-        .putUint8List(self is Uint8List ? self : Uint8List.fromList(self));
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
   }
 
   @protected
   void sse_encode_list_prim_u_8_strict(
-      Uint8List self, SseSerializer serializer) {
+    Uint8List self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
@@ -5356,20 +6211,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-          List<(AddressType, KeychainKind, int)> self,
-          SseSerializer serializer) {
+  sse_encode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    List<(AddressType, KeychainKind, int)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-          item, serializer);
+        item,
+        serializer,
+      );
     }
   }
 
   @protected
   void sse_encode_list_record_address_type_string(
-      List<(AddressType, String)> self, SseSerializer serializer) {
+    List<(AddressType, String)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5379,7 +6239,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_record_string_address_type(
-      List<(String, AddressType)> self, SseSerializer serializer) {
+    List<(String, AddressType)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5389,7 +6251,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_record_string_bool(
-      List<(String, bool)> self, SseSerializer serializer) {
+    List<(String, bool)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5399,7 +6263,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_record_string_string(
-      List<(String, String)> self, SseSerializer serializer) {
+    List<(String, String)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5409,7 +6275,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_list_record_u_32_string(
-      List<(int, String)> self, SseSerializer serializer) {
+    List<(int, String)> self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
@@ -5425,14 +6293,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_ng_account_backup(
-      NgAccountBackup self, SseSerializer serializer) {
+    NgAccountBackup self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_ng_account_config(self.ngAccountConfig, serializer);
     sse_encode_String(self.xfp, serializer);
     sse_encode_list_record_address_type_string(
-        self.publicDescriptors, serializer);
+      self.publicDescriptors,
+      serializer,
+    );
     sse_encode_list_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-        self.lastUsedIndex, serializer);
+      self.lastUsedIndex,
+      serializer,
+    );
     sse_encode_Map_String_String_None(self.notes, serializer);
     sse_encode_Map_String_String_None(self.tags, serializer);
     sse_encode_Map_String_bool_None(self.doNotSpend, serializer);
@@ -5440,7 +6314,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_ng_account_config(
-      NgAccountConfig self, SseSerializer serializer) {
+    NgAccountConfig self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.name, serializer);
     sse_encode_String(self.color, serializer);
@@ -5454,7 +6330,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_network(self.network, serializer);
     sse_encode_String(self.id, serializer);
     sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-        self.multisig, serializer);
+      self.multisig,
+      serializer,
+    );
     sse_encode_bool(self.archived, serializer);
     sse_encode_u_64(self.lastRemoteSequence, serializer);
   }
@@ -5470,7 +6348,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_StreamSink_envoy_account_Sse(
-      RustStreamSink<EnvoyAccount>? self, SseSerializer serializer) {
+    RustStreamSink<EnvoyAccount>? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5491,20 +6371,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          MultiSigDetails? self, SseSerializer serializer) {
+  sse_encode_opt_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
+    MultiSigDetails? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMultiSigDetails(
-          self, serializer);
+        self,
+        serializer,
+      );
     }
   }
 
   @protected
   void sse_encode_opt_box_autoadd_address_type(
-      AddressType? self, SseSerializer serializer) {
+    AddressType? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5525,7 +6411,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_box_autoadd_i_64(
-      PlatformInt64? self, SseSerializer serializer) {
+    PlatformInt64? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5536,7 +6424,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_box_autoadd_key_chain(
-      KeyChain? self, SseSerializer serializer) {
+    KeyChain? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5547,7 +6437,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_box_autoadd_network(
-      Network? self, SseSerializer serializer) {
+    Network? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5578,7 +6470,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
-      Uint8List? self, SseSerializer serializer) {
+    Uint8List? self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
@@ -5603,7 +6497,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_rbf_bump_fee_error(
-      RBFBumpFeeError self, SseSerializer serializer) {
+    RBFBumpFeeError self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     switch (self) {
       case RBFBumpFeeError_InsufficientFunds():
@@ -5644,18 +6540,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void
-      sse_encode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
-          (AddressType, KeychainKind, int) self, SseSerializer serializer) {
+  sse_encode_record_address_type_auto_owned_rust_opaque_flutter_rust_bridgefor_generated_rust_auto_opaque_inner_keychain_kind_u_32(
+    (AddressType, KeychainKind, int) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_address_type(self.$1, serializer);
     sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerKeychainKind(
-        self.$2, serializer);
+      self.$2,
+      serializer,
+    );
     sse_encode_u_32(self.$3, serializer);
   }
 
   @protected
   void sse_encode_record_address_type_string(
-      (AddressType, String) self, SseSerializer serializer) {
+    (AddressType, String) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_address_type(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
@@ -5663,7 +6565,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_record_string_address_type(
-      (String, AddressType) self, SseSerializer serializer) {
+    (String, AddressType) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_address_type(self.$2, serializer);
@@ -5671,7 +6575,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_record_string_bool(
-      (String, bool) self, SseSerializer serializer) {
+    (String, bool) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_bool(self.$2, serializer);
@@ -5679,7 +6585,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_record_string_string(
-      (String, String) self, SseSerializer serializer) {
+    (String, String) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
@@ -5687,7 +6595,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_record_u_32_string(
-      (int, String) self, SseSerializer serializer) {
+    (int, String) self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self.$1, serializer);
     sse_encode_String(self.$2, serializer);
@@ -5695,7 +6605,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_server_features(
-      ServerFeatures self, SseSerializer serializer) {
+    ServerFeatures self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_opt_String(self.serverVersion, serializer);
     sse_encode_opt_list_prim_u_8_strict(self.genesisHash, serializer);
@@ -5716,7 +6628,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_transaction_fee_result(
-      TransactionFeeResult self, SseSerializer serializer) {
+    TransactionFeeResult self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_fee_rate_sat_per_kvb(self.maxFeeRate, serializer);
     sse_encode_fee_rate_sat_per_kvb(self.minFeeRate, serializer);
@@ -5725,7 +6639,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_transaction_params(
-      TransactionParams self, SseSerializer serializer) {
+    TransactionParams self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.address, serializer);
     sse_encode_u_64(self.amount, serializer);
@@ -5738,7 +6654,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @protected
   void sse_encode_tx_compose_error(
-      TxComposeError self, SseSerializer serializer) {
+    TxComposeError self,
+    SseSerializer serializer,
+  ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     switch (self) {
       case TxComposeError_CoinSelectionError(field0: final field0):
@@ -5803,19 +6721,26 @@ class ArcMutexNgAccountConnectionImpl extends RustOpaque
     implements ArcMutexNgAccountConnection {
   // Not to be used by end users
   ArcMutexNgAccountConnectionImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   ArcMutexNgAccountConnectionImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount: RustLib.instance.api
+    rustArcIncrementStrongCount: RustLib
+        .instance
+        .api
         .rust_arc_increment_strong_count_ArcMutexNgAccountConnection,
-    rustArcDecrementStrongCount: RustLib.instance.api
+    rustArcDecrementStrongCount: RustLib
+        .instance
+        .api
         .rust_arc_decrement_strong_count_ArcMutexNgAccountConnection,
-    rustArcDecrementStrongCountPtr: RustLib.instance.api
+    rustArcDecrementStrongCountPtr: RustLib
+        .instance
+        .api
         .rust_arc_decrement_strong_count_ArcMutexNgAccountConnectionPtr,
   );
 }
@@ -5825,257 +6750,298 @@ class EnvoyAccountHandlerImpl extends RustOpaque
     implements EnvoyAccountHandler {
   // Not to be used by end users
   EnvoyAccountHandlerImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   EnvoyAccountHandlerImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount: RustLib
-        .instance.api.rust_arc_increment_strong_count_EnvoyAccountHandler,
+        .instance
+        .api
+        .rust_arc_increment_strong_count_EnvoyAccountHandler,
     rustArcDecrementStrongCount: RustLib
-        .instance.api.rust_arc_decrement_strong_count_EnvoyAccountHandler,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_EnvoyAccountHandler,
     rustArcDecrementStrongCountPtr: RustLib
-        .instance.api.rust_arc_decrement_strong_count_EnvoyAccountHandlerPtr,
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_EnvoyAccountHandlerPtr,
   );
 
   Future<void> addDescriptor({required NgDescriptor ngDescriptor}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerAddDescriptor(
-          that: this, ngDescriptor: ngDescriptor);
+        that: this,
+        ngDescriptor: ngDescriptor,
+      );
 
-  Future<void> applyUpdate(
-          {required WalletUpdate update, required AddressType addressType}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate(
-          that: this, update: update, addressType: addressType);
+  Future<void> applyUpdate({
+    required WalletUpdate update,
+    required AddressType addressType,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerApplyUpdate(
+    that: this,
+    update: update,
+    addressType: addressType,
+  );
 
   ArcMutexNgAccountConnection get ngAccount => RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount(
+      .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetNgAccount(
         that: this,
       );
 
   RustStreamSink<EnvoyAccount>? get streamSink => RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink(
+      .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorGetStreamSink(
         that: this,
       );
 
   set ngAccount(ArcMutexNgAccountConnection ngAccount) => RustLib.instance.api
       .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetNgAccount(
-          that: this, ngAccount: ngAccount);
-
-  set streamSink(RustStreamSink<EnvoyAccount>? streamSink) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink(
-              that: this, streamSink: streamSink);
-
-  BigInt balance() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerBalance(
         that: this,
+        ngAccount: ngAccount,
       );
 
-  Future<DraftTransaction> composeCancellationTx(
-          {required BitcoinTransaction bitcoinTransaction}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx(
-              that: this, bitcoinTransaction: bitcoinTransaction);
+  set streamSink(RustStreamSink<EnvoyAccount>? streamSink) => RustLib
+      .instance
+      .api
+      .crateApiEnvoyWalletEnvoyAccountHandlerAutoAccessorSetStreamSink(
+        that: this,
+        streamSink: streamSink,
+      );
 
-  Future<DraftTransaction> composePsbt(
-          {required TransactionParams transactionParams}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt(
-          that: this, transactionParams: transactionParams);
+  BigInt balance() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerBalance(that: this);
 
-  Future<DraftTransaction> composeRbfPsbt(
-          {required List<Output> selectedOutputs,
-          required BigInt feeRate,
-          required BitcoinTransaction bitcoinTransaction,
-          String? note,
-          String? tag}) =>
+  Future<DraftTransaction> composeCancellationTx({
+    required BitcoinTransaction bitcoinTransaction,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerComposeCancellationTx(
+        that: this,
+        bitcoinTransaction: bitcoinTransaction,
+      );
+
+  Future<DraftTransaction> composePsbt({
+    required TransactionParams transactionParams,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerComposePsbt(
+    that: this,
+    transactionParams: transactionParams,
+  );
+
+  Future<DraftTransaction> composeRbfPsbt({
+    required List<Output> selectedOutputs,
+    required BigInt feeRate,
+    required BitcoinTransaction bitcoinTransaction,
+    String? note,
+    String? tag,
+  }) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerComposeRbfPsbt(
-          that: this,
-          selectedOutputs: selectedOutputs,
-          feeRate: feeRate,
-          bitcoinTransaction: bitcoinTransaction,
-          note: note,
-          tag: tag);
-
-  NgAccountConfig config() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerConfig(
         that: this,
+        selectedOutputs: selectedOutputs,
+        feeRate: feeRate,
+        bitcoinTransaction: bitcoinTransaction,
+        note: note,
+        tag: tag,
       );
 
-  Future<void> deleteAccount() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount(
-        that: this,
-      );
+  NgAccountConfig config() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerConfig(that: this);
+
+  Future<void> deleteAccount() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerDeleteAccount(that: this);
 
   Future<List<String>> exportBip329Data() => RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data(
-        that: this,
-      );
+      .crateApiEnvoyWalletEnvoyAccountHandlerExportBip329Data(that: this);
 
   Future<String> getAccountBackup() => RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup(
-        that: this,
-      );
+      .crateApiEnvoyWalletEnvoyAccountHandlerGetAccountBackup(that: this);
 
   String getDirectoryPath() => RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath(
+      .crateApiEnvoyWalletEnvoyAccountHandlerGetDirectoryPath(that: this);
+
+  Future<TransactionFeeResult> getMaxBumpFeeRates({
+    required List<Output> selectedOutputs,
+    required BitcoinTransaction bitcoinTransaction,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates(
         that: this,
+        selectedOutputs: selectedOutputs,
+        bitcoinTransaction: bitcoinTransaction,
       );
 
-  Future<TransactionFeeResult> getMaxBumpFeeRates(
-          {required List<Output> selectedOutputs,
-          required BitcoinTransaction bitcoinTransaction}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerGetMaxBumpFeeRates(
-              that: this,
-              selectedOutputs: selectedOutputs,
-              bitcoinTransaction: bitcoinTransaction);
+  Future<TransactionFeeResult> getMaxFee({
+    required TransactionParams transactionParams,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee(
+    that: this,
+    transactionParams: transactionParams,
+  );
 
-  Future<TransactionFeeResult> getMaxFee(
-          {required TransactionParams transactionParams}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerGetMaxFee(
-          that: this, transactionParams: transactionParams);
+  String id() =>
+      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerId(that: this);
 
-  String id() => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerId(
-        that: this,
-      );
+  bool isHot() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerIsHot(that: this);
 
-  bool isHot() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerIsHot(
-        that: this,
-      );
+  Future<void> migrateMeta({
+    required Map<String, String> notes,
+    required Map<String, String> tags,
+    required Map<String, bool> doNotSpend,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta(
+    that: this,
+    notes: notes,
+    tags: tags,
+    doNotSpend: doNotSpend,
+  );
 
-  Future<void> migrateMeta(
-          {required Map<String, String> notes,
-          required Map<String, String> tags,
-          required Map<String, bool> doNotSpend}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerMigrateMeta(
-          that: this, notes: notes, tags: tags, doNotSpend: doNotSpend);
-
-  Future<List<(String, AddressType)>> nextAddress() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerNextAddress(
-        that: this,
-      );
+  Future<List<(String, AddressType)>> nextAddress() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerNextAddress(that: this);
 
   /// Get addresses for the given index range without revealing them.
   /// Set `is_change` to true for change addresses, false for receive addresses.
-  Future<List<(int, String)>> peekAddresses(
-          {required AddressType addressType,
-          required int fromIndex,
-          required int toIndex,
-          required bool isChange}) =>
+  Future<List<(int, String)>> peekAddresses({
+    required AddressType addressType,
+    required int fromIndex,
+    required int toIndex,
+    required bool isChange,
+  }) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerPeekAddresses(
-          that: this,
-          addressType: addressType,
-          fromIndex: fromIndex,
-          toIndex: toIndex,
-          isChange: isChange);
+        that: this,
+        addressType: addressType,
+        fromIndex: fromIndex,
+        toIndex: toIndex,
+        isChange: isChange,
+      );
 
   Future<void> renameAccount({required String name}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerRenameAccount(
-          that: this, name: name);
+        that: this,
+        name: name,
+      );
 
   Future<void> renameTag({required String existingTag, String? newTag}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerRenameTag(
-          that: this, existingTag: existingTag, newTag: newTag);
+        that: this,
+        existingTag: existingTag,
+        newTag: newTag,
+      );
 
   Future<FullScanRequest> requestFullScan({required AddressType addressType}) =>
       RustLib.instance.api
           .crateApiEnvoyWalletEnvoyAccountHandlerRequestFullScan(
-              that: this, addressType: addressType);
+            that: this,
+            addressType: addressType,
+          );
 
-  Future<void> sendUpdate() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate(
-        that: this,
-      );
+  Future<void> sendUpdate() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerSendUpdate(that: this);
 
   Future<void> setArchived({required bool archived}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSetArchived(
-          that: this, archived: archived);
+        that: this,
+        archived: archived,
+      );
 
   Future<void> setColor({required String color}) => RustLib.instance.api
       .crateApiEnvoyWalletEnvoyAccountHandlerSetColor(that: this, color: color);
 
-  Future<void> setDoNotSpend(
-          {required Output utxo, required bool doNotSpend}) =>
+  Future<void> setDoNotSpend({
+    required Output utxo,
+    required bool doNotSpend,
+  }) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpend(
-          that: this, utxo: utxo, doNotSpend: doNotSpend);
+        that: this,
+        utxo: utxo,
+        doNotSpend: doNotSpend,
+      );
 
-  Future<void> setDoNotSpendMultiple(
-          {required List<Output> utxo, required bool doNotSpend}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple(
-              that: this, utxo: utxo, doNotSpend: doNotSpend);
+  Future<void> setDoNotSpendMultiple({
+    required List<Output> utxo,
+    required bool doNotSpend,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerSetDoNotSpendMultiple(
+        that: this,
+        utxo: utxo,
+        doNotSpend: doNotSpend,
+      );
 
   Future<bool> setNote({required String txId, required String note}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSetNote(
-          that: this, txId: txId, note: note);
+        that: this,
+        txId: txId,
+        note: note,
+      );
 
   Future<void> setPreferredAddressType({required AddressType addressType}) =>
       RustLib.instance.api
           .crateApiEnvoyWalletEnvoyAccountHandlerSetPreferredAddressType(
-              that: this, addressType: addressType);
+            that: this,
+            addressType: addressType,
+          );
 
   Future<bool> setTag({required Output utxo, required String tag}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSetTag(
-          that: this, utxo: utxo, tag: tag);
+        that: this,
+        utxo: utxo,
+        tag: tag,
+      );
 
   Future<void> setTags({required List<Output> utxos, required String tag}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSetTags(
-          that: this, utxos: utxos, tag: tag);
-
-  Future<EnvoyAccount> state() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerState(
         that: this,
+        utxos: utxos,
+        tag: tag,
       );
 
-  Stream<EnvoyAccount> stream() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerStream(
-        that: this,
-      );
+  Future<EnvoyAccount> state() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerState(that: this);
+
+  Stream<EnvoyAccount> stream() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerStream(that: this);
 
   Future<SyncRequest> syncRequest({required AddressType addressType}) =>
       RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerSyncRequest(
-          that: this, addressType: addressType);
-
-  Future<Uint8List> toRemoteUpdate() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate(
         that: this,
+        addressType: addressType,
       );
 
-  Future<List<BitcoinTransaction>> transactions() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerTransactions(
+  Future<Uint8List> toRemoteUpdate() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerToRemoteUpdate(that: this);
+
+  Future<List<BitcoinTransaction>> transactions() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerTransactions(that: this);
+
+  Future<void> updateBroadcastState({
+    required DraftTransaction draftTransaction,
+  }) => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState(
         that: this,
+        draftTransaction: draftTransaction,
       );
 
-  Future<void> updateBroadcastState(
-          {required DraftTransaction draftTransaction}) =>
-      RustLib.instance.api
-          .crateApiEnvoyWalletEnvoyAccountHandlerUpdateBroadcastState(
-              that: this, draftTransaction: draftTransaction);
+  Future<void> updateTxFee({
+    required BitcoinTransaction transaction,
+    required BigInt fee,
+  }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee(
+    that: this,
+    transaction: transaction,
+    fee: fee,
+  );
 
-  Future<void> updateTxFee(
-          {required BitcoinTransaction transaction, required BigInt fee}) =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerUpdateTxFee(
-          that: this, transaction: transaction, fee: fee);
-
-  Future<List<Output>> utxo() =>
-      RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerUtxo(
-        that: this,
-      );
+  Future<List<Output>> utxo() => RustLib.instance.api
+      .crateApiEnvoyWalletEnvoyAccountHandlerUtxo(that: this);
 }
 
 @sealed
 class FullScanRequestImpl extends RustOpaque implements FullScanRequest {
   // Not to be used by end users
   FullScanRequestImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   FullScanRequestImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -6091,11 +7057,11 @@ class FullScanRequestImpl extends RustOpaque implements FullScanRequest {
 class KeychainKindImpl extends RustOpaque implements KeychainKind {
   // Not to be used by end users
   KeychainKindImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   KeychainKindImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -6111,11 +7077,11 @@ class KeychainKindImpl extends RustOpaque implements KeychainKind {
 class MultiSigDetailsImpl extends RustOpaque implements MultiSigDetails {
   // Not to be used by end users
   MultiSigDetailsImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   MultiSigDetailsImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -6131,11 +7097,11 @@ class MultiSigDetailsImpl extends RustOpaque implements MultiSigDetails {
 class SyncRequestImpl extends RustOpaque implements SyncRequest {
   // Not to be used by end users
   SyncRequestImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   SyncRequestImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:
@@ -6152,19 +7118,26 @@ class TransactionComposeErrorImpl extends RustOpaque
     implements TransactionComposeError {
   // Not to be used by end users
   TransactionComposeErrorImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   TransactionComposeErrorImpl.frbInternalSseDecode(
-      BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    BigInt ptr,
+    int externalSizeOnNative,
+  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount: RustLib
-        .instance.api.rust_arc_increment_strong_count_TransactionComposeError,
+        .instance
+        .api
+        .rust_arc_increment_strong_count_TransactionComposeError,
     rustArcDecrementStrongCount: RustLib
-        .instance.api.rust_arc_decrement_strong_count_TransactionComposeError,
-    rustArcDecrementStrongCountPtr: RustLib.instance.api
+        .instance
+        .api
+        .rust_arc_decrement_strong_count_TransactionComposeError,
+    rustArcDecrementStrongCountPtr: RustLib
+        .instance
+        .api
         .rust_arc_decrement_strong_count_TransactionComposeErrorPtr,
   );
 }
@@ -6173,11 +7146,11 @@ class TransactionComposeErrorImpl extends RustOpaque
 class WalletUpdateImpl extends RustOpaque implements WalletUpdate {
   // Not to be used by end users
   WalletUpdateImpl.frbInternalDcoDecode(List<dynamic> wire)
-      : super.frbInternalDcoDecode(wire, _kStaticData);
+    : super.frbInternalDcoDecode(wire, _kStaticData);
 
   // Not to be used by end users
   WalletUpdateImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
-      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+    : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
   static final _kStaticData = RustArcStaticData(
     rustArcIncrementStrongCount:

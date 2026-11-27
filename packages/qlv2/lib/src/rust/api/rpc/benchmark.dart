@@ -4,7 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../frb_generated.dart';
-import '../../third_party/ql_api/debug.dart';
+import '../../third_party/system_rpc/debug.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `handle`, `handle`
@@ -17,9 +17,7 @@ abstract class InboundDownloadBenchmark implements RustOpaqueInterface {
 
   Future<void> finish();
 
-  Future<void> send(
-      {required DownloadBenchmarkPartHeader partHeader,
-      required List<int> data});
+  Future<void> send({required List<int> data});
 
   Future<void> start({required DownloadBenchmarkHeader header});
 }

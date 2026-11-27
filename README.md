@@ -101,12 +101,14 @@ packages/{name}/
 │       └── frb_generated.web.dart
 ├── rust/
 │   ├── Cargo.toml
+│   ├── rust-toolchain.toml   # Pinned Rust version and platform targets
 │   └── src/
 │       ├── lib.rs
 │       ├── api/              # Rust API code (edit this)
 │       │   └── {module}.rs
 │       └── frb_generated.rs  # Generated (DO NOT EDIT)
-├── rust_builder/             # Cargokit build system
+├── hook/
+│   └── build.dart            # Native Assets Rust build hook
 ├── flutter_rust_bridge.yaml  # FRB configuration
 └── pubspec.yaml
 ```

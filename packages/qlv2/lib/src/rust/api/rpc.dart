@@ -7,7 +7,6 @@ import '../frb_generated.dart';
 import '../lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
-import 'rpc/app_store.dart';
 import 'rpc/backup.dart';
 import 'rpc/benchmark.dart';
 import 'rpc/bitcoin.dart';
@@ -31,57 +30,41 @@ abstract class RouterState implements RustOpaqueInterface {
 sealed class InboundRpc with _$InboundRpc {
   const InboundRpc._();
 
-  const factory InboundRpc.listApps(
-    InboundRequestListApps field0,
-  ) = InboundRpc_ListApps;
-  const factory InboundRpc.appDownload(
-    InboundDownloadApp field0,
-  ) = InboundRpc_AppDownload;
-  const factory InboundRpc.timezone(
-    InboundRequestTimezone field0,
-  ) = InboundRpc_Timezone;
-  const factory InboundRpc.securityCheck(
-    InboundRunSecurityCheck field0,
-  ) = InboundRpc_SecurityCheck;
+  const factory InboundRpc.timezone(InboundRequestTimezone field0) =
+      InboundRpc_Timezone;
+  const factory InboundRpc.securityCheck(InboundRunSecurityCheck field0) =
+      InboundRpc_SecurityCheck;
   const factory InboundRpc.firmwareUpdateCheck(
     InboundRequestCheckFirmwareUpdate field0,
   ) = InboundRpc_FirmwareUpdateCheck;
-  const factory InboundRpc.firmwareDownload(
-    InboundDownloadFirmware field0,
-  ) = InboundRpc_FirmwareDownload;
+  const factory InboundRpc.firmwareDownload(InboundDownloadFirmware field0) =
+      InboundRpc_FirmwareDownload;
   const factory InboundRpc.exchangeRateSubscription(
     InboundSubscribeExchangeRate field0,
   ) = InboundRpc_ExchangeRateSubscription;
   const factory InboundRpc.exchangeRateHistory(
     InboundRequestExchangeRateHistory field0,
   ) = InboundRpc_ExchangeRateHistory;
-  const factory InboundRpc.currentTime(
-    InboundRequestCurrentTime field0,
-  ) = InboundRpc_CurrentTime;
+  const factory InboundRpc.currentTime(InboundRequestCurrentTime field0) =
+      InboundRpc_CurrentTime;
   const factory InboundRpc.broadcastTransaction(
     InboundRequestBroadcastTransaction field0,
   ) = InboundRpc_BroadcastTransaction;
-  const factory InboundRpc.backupShard(
-    InboundRequestBackupShard field0,
-  ) = InboundRpc_BackupShard;
-  const factory InboundRpc.restoreShard(
-    InboundRequestRestoreShard field0,
-  ) = InboundRpc_RestoreShard;
+  const factory InboundRpc.backupShard(InboundRequestBackupShard field0) =
+      InboundRpc_BackupShard;
+  const factory InboundRpc.restoreShard(InboundRequestRestoreShard field0) =
+      InboundRpc_RestoreShard;
   const factory InboundRpc.passportMagicBackupStatus(
     InboundRequestPassportMagicBackupStatus field0,
   ) = InboundRpc_PassportMagicBackupStatus;
-  const factory InboundRpc.uploadMagicBackup(
-    InboundUploadMagicBackup field0,
-  ) = InboundRpc_UploadMagicBackup;
+  const factory InboundRpc.uploadMagicBackup(InboundUploadMagicBackup field0) =
+      InboundRpc_UploadMagicBackup;
   const factory InboundRpc.downloadMagicBackup(
     InboundDownloadMagicBackup field0,
   ) = InboundRpc_DownloadMagicBackup;
-  const factory InboundRpc.echo(
-    InboundRequestEcho field0,
-  ) = InboundRpc_Echo;
-  const factory InboundRpc.downloadBenchmark(
-    InboundDownloadBenchmark field0,
-  ) = InboundRpc_DownloadBenchmark;
+  const factory InboundRpc.echo(InboundRequestEcho field0) = InboundRpc_Echo;
+  const factory InboundRpc.downloadBenchmark(InboundDownloadBenchmark field0) =
+      InboundRpc_DownloadBenchmark;
 }
 
 @freezed
@@ -91,7 +74,6 @@ sealed class SubscriptionError
   const SubscriptionError._();
 
   const factory SubscriptionError.unsupported() = SubscriptionError_Unsupported;
-  const factory SubscriptionError.failed(
-    String field0,
-  ) = SubscriptionError_Failed;
+  const factory SubscriptionError.failed(String field0) =
+      SubscriptionError_Failed;
 }

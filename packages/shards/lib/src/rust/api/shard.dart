@@ -8,7 +8,8 @@ import '../lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `from_bytes`, `load`, `matches`, `same_backup`, `save`, `shard_timestamp`, `to_bytes`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `decode`, `decode`, `encode`, `encode`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `LegacyShardBackup`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `decode`, `decode`, `decode`, `encode`, `encode`, `encode`
 
 /// single shard backup entry
 class ShardBackup {
@@ -21,6 +22,9 @@ class ShardBackup {
     required this.timestamp,
     required this.shard,
   });
+
+  static Future<ShardBackup> fromShard({required List<int> shard}) =>
+      RustLib.instance.api.crateApiShardShardBackupFromShard(shard: shard);
 
   @override
   int get hashCode =>
@@ -39,24 +43,31 @@ class ShardBackup {
 class ShardBackupFile {
   final List<ShardBackup> shards;
 
-  const ShardBackupFile({
-    required this.shards,
-  });
+  const ShardBackupFile({required this.shards});
 
-  static Future<void> addNewShard(
-          {required List<int> shard, required String filePath}) =>
-      RustLib.instance.api.crateApiShardShardBackupFileAddNewShard(
-          shard: shard, filePath: filePath);
+  static Future<void> addNewShard({
+    required List<int> shard,
+    required String filePath,
+  }) => RustLib.instance.api.crateApiShardShardBackupFileAddNewShard(
+    shard: shard,
+    filePath: filePath,
+  );
+
+  static Future<List<ShardBackup>> decodeBytes({required List<int> data}) =>
+      RustLib.instance.api.crateApiShardShardBackupFileDecodeBytes(data: data);
 
   static Future<ShardBackupFile> default_() =>
       RustLib.instance.api.crateApiShardShardBackupFileDefault();
 
-  static Future<Uint8List?> getShard(
-          {required U8Array32 fingerprint,
-          int? timestamp,
-          required String filePath}) =>
-      RustLib.instance.api.crateApiShardShardBackupFileGetShard(
-          fingerprint: fingerprint, timestamp: timestamp, filePath: filePath);
+  static Future<Uint8List?> getShard({
+    required U8Array32 fingerprint,
+    int? timestamp,
+    required String filePath,
+  }) => RustLib.instance.api.crateApiShardShardBackupFileGetShard(
+    fingerprint: fingerprint,
+    timestamp: timestamp,
+    filePath: filePath,
+  );
 
   @override
   int get hashCode => shards.hashCode;

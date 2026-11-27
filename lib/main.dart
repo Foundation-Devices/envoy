@@ -30,9 +30,8 @@ import 'package:envoy/ui/widgets/envoy_page_transition.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http_tor/http_tor.dart';
@@ -195,13 +194,13 @@ class _EnvoyAppState extends State<EnvoyApp> {
     return ProviderScope(
       child: DevBannerWrapper(
         child: MaterialApp.router(
-          builder: (context, child) =>
-              AppScaleClamp(child: child ?? const SizedBox.shrink()),
-          localizationsDelegates: const [
+          // ignore: deprecated_member_use
+          builder: (context, child) => MaterialUiCompatibilityBridge(
+            child: AppScaleClamp(child: child ?? const SizedBox.shrink()),
+          ),
+          localizationsDelegates: [
             S.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: S.delegate.supportedLocales,
           debugShowCheckedModeBanner: false,

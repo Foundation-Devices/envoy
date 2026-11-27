@@ -56,10 +56,7 @@ class PricePoint {
   final double rate;
   final BigInt timestamp;
 
-  const PricePoint({
-    required this.rate,
-    required this.timestamp,
-  });
+  const PricePoint({required this.rate, required this.timestamp});
 
   @override
   int get hashCode => rate.hashCode ^ timestamp.hashCode;
@@ -77,9 +74,7 @@ class PricePoint {
 class PrimeFiatPreference {
   final String currencyCode;
 
-  const PrimeFiatPreference({
-    required this.currencyCode,
-  });
+  const PrimeFiatPreference({required this.currencyCode});
 
   @override
   int get hashCode => currencyCode.hashCode;

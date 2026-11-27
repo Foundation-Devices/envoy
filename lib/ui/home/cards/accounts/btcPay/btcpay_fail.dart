@@ -4,7 +4,7 @@
 
 import 'package:envoy/business/btcpay_voucher.dart';
 import 'package:envoy/ui/theme/envoy_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:envoy/business/locale.dart';
 import 'package:envoy/generated/l10n.dart';

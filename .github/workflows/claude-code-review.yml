@@ -3,12 +3,6 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    # Optional: Only run on specific file changes
-    # paths:
-    #   - "src/**/*.ts"
-    #   - "src/**/*.tsx"
-    #   - "src/**/*.js"
-    #   - "src/**/*.jsx"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
@@ -17,7 +11,8 @@ concurrency:
 jobs:
   claude-review:
     # Review every non-draft PR (open / push / reopen / marked ready-for-review).
-    if: github.event.pull_request.draft == false
+    # Dependabot PRs run with a read-only token, so the review couldn't post on them.
+    if: github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
 
     runs-on: ubuntu-latest
     permissions:
@@ -26,12 +21,31 @@ jobs:
       pull-requests: write
       issues: write
       id-token: write
+    outputs:
+      resolve: ${{ steps.review.outputs.resolve }}
 
     steps:
-      - name: Checkout repository
+      # This job can mint a claude[bot] token, so no code from the pull request runs here:
+      # the review script and policy come from the default branch, and the PR is only read.
+      - name: Check out the review script from the default branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: bot
+          persist-credentials: false
+          # The policy and any Markdown file it points to.
+          sparse-checkout: |
+            .github/scripts/claude-review
+            *.md
+          sparse-checkout-cone-mode: false
+
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          path: pr
           fetch-depth: 1
+          # Claude can read the checkout, so it must not hold a token.
+          persist-credentials: false
 
       # A clean review leaves only a reaction, so the last successful run marks what was reviewed.
       - name: Find the last reviewed commit
@@ -47,104 +61,75 @@ jobs:
             --jq "[.workflow_runs[] | select(any(.pull_requests[]; .number == $PR)) | .head_sha][0] // \"\"")
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Run Claude Code Review
-        id: claude-review
-        uses: anthropics/claude-code-action@v1
+      - name: Setup node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          allowed_bots: "github-actions[bot]"
-          prompt: |
-            You are reviewing a PR in Envoy, Foundation Devices' Bitcoin wallet mobile app (Flutter/Dart UI, Rust core via FFI, iOS + Android, companion to the Passport hardware wallet).
+          node-version: 24
 
-            This run reviews pull request #${{ github.event.pull_request.number }} in `${{ github.repository }}`. The CI runner checks out a detached merge ref, so `gh` can't infer the PR on its own — pass this repo and number explicitly in every `gh` command below, and fetch the diff yourself with `gh pr diff -R ${{ github.repository }} ${{ github.event.pull_request.number }}`.
+      - name: Install the review script's dependencies
+        # This step can mint federation tokens too, so no install script may run.
+        run: npm ci --prefix bot/.github/scripts/claude-review --no-audit --no-fund --ignore-scripts
 
-            ### Related repositories
+      # Calls the Claude API directly, authenticated through workload identity federation.
+      - name: Review the pull request
+        id: review
+        working-directory: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LAST_SHA: ${{ steps.last-review.outputs.sha }}
+          # One rule shared by every Foundation-Devices repo. In the Claude Console it matches
+          # the organization alone: any repo, branch and event.
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_01BUWKA5CetZemvTCkf394Cj
+          ANTHROPIC_ORGANIZATION_ID: 7ee86a7f-c9d9-40fa-976f-e24a276b2304
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01Y91Wv6zqbHTiXh35fDtp2R
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01EiiuMX1KKJqpjsUDsZyAgS
+        run: node ../bot/.github/scripts/claude-review/review.mjs
 
-            Other Foundation Devices repos Envoy depends on or talks to. Consult them when a diff touches the integration surface; assume the contract on the other side is fixed unless the PR description says otherwise.
+  # Resolving a review thread needs contents: write, which the job that reads PR code never gets.
+  resolve-threads:
+    needs: claude-review
+    if: needs.claude-review.outputs.resolve != '' && needs.claude-review.outputs.resolve != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - name: Resolve the review bot's fixed threads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THREADS: ${{ needs.claude-review.outputs.resolve }}
+        run: |
+          # Resolve as the official Claude app when Anthropic's token exchange allows it,
+          # else as github-actions. Resolving needs contents: write; this job never reads PR code.
+          oidc=$(curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=claude-code-github-action" | jq -r .value) || oidc=
+          reply=$(curl -sS --max-time 30 -X POST https://api.anthropic.com/api/github/github-app-token-exchange \
+            -H "Authorization: Bearer $oidc" -H 'Content-Type: application/json' \
+            -d '{"permissions":{"contents":"write","pull_requests":"write"}}') || reply='{}'
+          app=$(jq -r '.token // .app_token // empty' <<< "$reply" 2>/dev/null) || app=
+          if [ -n "$app" ]; then
+            echo "::add-mask::$app"
+            export GH_TOKEN="$app"
+            echo "Resolving as claude[bot]."
+          else
+            echo "Resolving as github-actions[bot]: $(jq -r '.error.message // .message // "no token"' <<< "$reply" 2>/dev/null)"
+          fi
 
-            - [`foundation-api`](https://github.com/Foundation-Devices/foundation-api) — Rust monorepo for the device-to-device API built on Blockchain Commons' GSTP. Defines Quantum Link (QL) messages, the Beefcake Transfer Protocol (BTP) for MTU-sized chunking, and BLE/SE abstractions. Envoy wraps it as the `foundation_api` FRB package and uses it to talk to Passport over BLE.
-            - [`ngwallet`](https://github.com/Foundation-Devices/ngwallet) — Foundation's next-gen Bitcoin wallet core, built on a Foundation-forked BDK. Owns the wallet logic: account/key derivation, PSBT construction and signing, fee handling, RBF, UTXO selection, `sign_message`. Envoy wraps it as the `ngwallet` FRB package; every transaction Envoy builds or signs flows through it.
-            - [`envoy-server`](https://github.com/Foundation-Devices/envoy-server) — Private Rust + Axum backend Envoy calls into. Two responsibilities: (1) serve Passport firmware release metadata (verified via GitHub webhook HMAC), and (2) act as the encrypted backup gateway against S3 or local storage.
-            - [`backup-server`](https://github.com/Foundation-Devices/backup-server) — Private Rust + Axum service for encrypted backup storage using post-quantum signatures (`libcrux-ml-dsa` / ML-DSA). Sits alongside or augments `envoy-server`'s backup path.
+          # A failed resolve stays a warning: the review is posted, and a failed run
+          # would make the next push review the same commits again.
+          for id in $(jq -r '.[]' <<< "$THREADS"); do
+            if gh api graphql -f id="$id" \
+              -f query='mutation($id: ID!) { resolveReviewThread(input: {threadId: $id}) { thread { isResolved } } }' > /dev/null; then
+              echo "Resolved $id."
+            else
+              echo "::warning::Could not resolve $id; the next review can try again."
+            fi
+          done
 
-            ### Review scope
-
-            First, check whether you have reviewed this PR before. The last commit you reviewed on this PR is `${{ steps.last-review.outputs.sha }}`; if that is blank, this is your first review. Go by that commit, not by your earlier reviews, because a clean review leaves only a reaction. Get what changed since then with `gh api repos/${{ github.repository }}/compare/<that commit>...${{ github.event.pull_request.head.sha }}`.
-
-            - If this is your first review: review the entire diff and raise every issue you find. Be thorough; this is the moment to surface everything about the existing code, because later reviews will not revisit it.
-            - If you have reviewed this PR before: review only what changed in the commits pushed since your last review, and comment only on new problems those commits introduce. Do not raise issues about code that was already present at your previous review, even if you only noticed it now, and do not restate, summarise, or reply to findings you raised earlier — whether or not the new commits resolved them. If one of your earlier findings is now genuinely fixed you may silently resolve its thread, but post no reply on it; leave threads that still stand untouched.
-
-            ### How to comment
-
-            Give every finding a priority — the reviewer triages from it, and any finding promoted to a Linear ticket inherits it:
-
-            - **Urgent** — must fix before merge: a correctness, security, or data-loss bug.
-            - **High** — should fix before merge: likely to bite, but not catastrophic.
-            - **Medium** — worth fixing; can be deferred to a follow-up ticket.
-            - **Low** — minor; nice-to-have.
-
-            Lead every inline comment with the priority in brackets, then a prefix that signals the action expected:
-
-            - *(no prefix)* — change this, or justify why not.
-            - `Optional:` — an improvement; can be dismissed without justification.
-            - `Note:` — FYI only, no action required.
-
-            For example: `[Urgent] <problem>. <fix>.` or `[Low] Optional: <suggestion>.` or `[Medium] Note: <observation>.`
-
-            Resolve only your own threads, and only when the code genuinely addresses them — never resolve a comment authored by a human.
-
-            ### What to look for
-
-            Urgent:
-
-            - Anything that could leak, log, or weaken handling of seeds, xprivs, descriptors, PSBTs, BIP39 words, or session secrets. Includes logging, crash reports, analytics, screenshots, clipboard, deep links, and accidental serialisation.
-            - Incorrect Bitcoin maths: fee calculation, sat/byte vs sat/vB, dust thresholds, change derivation, address-type assumptions, signature/PSBT round-trips.
-            - FFI boundary bugs across the Dart ↔ Rust seam: lifetime/ownership, nullability, blocking the UI isolate, missing `dispose`, leaks of pointers or `Box`-ed values, panics not converted to errors.
-            - Concurrency bugs around BLE (connect/disconnect/reconnect, GATT writes, queue ordering) and around wallet sync.
-            - Android permissions regressions, especially BLE on Android 11+ (`BLUETOOTH_CONNECT`/`SCAN`, location prompt skips, foreground service requirements) and iOS Bluetooth state restoration / background modes.
-
-            High:
-
-            - Missing or incorrect error handling on network, BLE, or FFI calls that could land the user in a stuck UI state.
-            - State management mistakes (Riverpod/Provider): rebuild loops, stale references after hot reload, accidental `watch` in `build` that triggers infinite rebuilds.
-            - i18n strings hard-coded in English in user-facing widgets that should go through the localisation pipeline (`just copy`).
-            - Obvious perf cliffs on lower-end Android (heavy work on the UI isolate, large `setState` blasts, missing `const`).
-
-            Medium:
-
-            - Latent bugs that only trigger under uncommon conditions, or error paths that leave the user without a way to recover.
-            - Missing test coverage on a non-critical path the PR changes.
-            - New TODOs or technical debt added without a tracking ticket.
-
-            Low:
-
-            - Typos in user-facing strings, dartdoc/rustdoc, or code comments.
-
-            ### Do not comment on
-
-            - Formatting / style — `dart format` and the linter cover it.
-            - Renames or comment rewording.
-            - Speculative refactors ("you could extract this...") unless the code as written is wrong.
-            - Things the PR author explicitly called out in the description.
-
-            Skip preamble. Skip "great work!". Skip emoji.
-
-            Deliver the whole review as a single GitHub pull request review, so the summary and every finding render together as one threaded review instead of scattered comments. Do not post findings one at a time, and do not post a separate top-level summary comment — assemble everything and submit it in one `gh api` call.
-
-            - Gather every inline finding into a `comments` array. Each entry needs `path`, `line`, `side` (`RIGHT` for added or context lines, `LEFT` for removed lines), and `body`. For a finding that spans a multi-line range, also set `start_line` and `start_side` (the side of the start line) — GitHub 422s a multi-line comment that omits `start_side`, and because the review is submitted atomically that one error sinks the whole review; when in doubt, keep the comment single-line. Anchor each to the exact line it concerns and write it in the `[Priority] Prefix: ...` format above: the problem, then the fix, in one short paragraph. Only anchor to lines that actually appear in the diff; if a finding can't be tied to a changed line, fold it into the summary instead of dropping it.
-            - The review `body` is one short paragraph: the overall verdict, optionally a count of findings by priority. Do not restate the individual findings there — they live in the inline comments.
-            - Submit once, with `event` set to `COMMENT` (never `APPROVE` or `REQUEST_CHANGES`). Write the payload to a file and post it: `gh api --method POST repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/reviews --input review.json`. The payload shape is `{"event":"COMMENT","body":"<verdict>","comments":[{"path":"lib/foo.dart","line":42,"side":"RIGHT","body":"[High] <problem>. <fix>."}]}`.
-
-            ### When there is nothing to flag
-
-            Your 👍 on the PR description says the latest commit has nothing to comment on, so the reaction and a review are mutually exclusive:
-
-            1. Before you review, delete any 👍 you left earlier. List them with `gh api repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/reactions --jq '.[] | select(.user.login == "claude[bot]" and .content == "+1") | .id'` and delete each with `gh api --method DELETE repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/reactions/<id>`.
-            2. If you have findings, submit the review as described above.
-            3. If you have none, on a first review or a re-review, submit no review and post no comment. Add the reaction instead with `gh api --method POST repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/reactions -f content=+1`. It is the only emoji you post.
-          claude_args: |
-            --model claude-opus-5-5
-            --effort max
-            --allowedTools "Read,Grep,Glob,LS,Write,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh api:*)"
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
+          if [ -n "$app" ]; then
+            curl -sS -X DELETE -H "Authorization: Bearer $app" https://api.github.com/installation/token > /dev/null || true
+          fi

@@ -11,7 +11,7 @@ import 'package:envoy/ui/pages/pp/pp_restore_seed.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PpSetupIntroPage extends StatelessWidget {
   const PpSetupIntroPage({super.key});

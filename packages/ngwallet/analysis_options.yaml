@@ -10,6 +10,7 @@ analyzer:
     - 'lib/src/*.g.*'
     - 'rust_builder'
     - 'lib/src/wallet.dart'
+    - build/**
 
   plugins:
     - custom_lint

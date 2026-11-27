@@ -18,11 +18,12 @@ import 'package:envoy/ui/onboard/prime/state/qlv2/prime_onboarding_qlv2_onboardi
 import 'package:envoy/ui/routes/accounts_router.dart';
 import 'package:envoy/ui/widgets/envoy_gradient_progress.dart';
 import 'package:envoy/ui/widgets/envoy_step_item.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:foundation_api/foundation_api.dart' as qlv1;
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:mockito/mockito.dart';
 import 'package:qlv2/qlv2.dart' as qlv2;
 
@@ -43,6 +44,20 @@ void main() {
       controller.state.completedSteps,
       contains(PrimeOnboardingStep.securingDevice),
     );
+  });
+
+  test('QL v2 onboarding ignores unknown states', () async {
+    final controller = PrimeOnboardingController();
+    addTearDown(controller.dispose);
+    final handler = PrimeOnboardingQlv2OnboardingStatusHandler(controller);
+
+    await handler.handleEvent(
+      qlv2.OnboardingState.unknown,
+      _MockQLConnection(),
+    );
+
+    expect(controller.state.latestStep, isNull);
+    expect(controller.state.completedSteps, isEmpty);
   });
 
   test('QL v1 and QL v2 map shared setup states identically', () {
@@ -110,6 +125,42 @@ void main() {
     expect(controller.state.latestStep, isNull);
     expect(controller.state.accountConnection, isNull);
     expect(controller.state.firmwareUpdateStep, PrimeFwUpdateStep.idle);
+  });
+
+  test('QL v2 repair skips onboarding routes and subscriptions', () async {
+    final controller = PrimeOnboardingController();
+    addTearDown(controller.dispose);
+    final firmwareEvents = QLV2FirmwareEvents();
+    final accountEvents = QLV2AccountUpdateEvents();
+    addTearDown(firmwareEvents.dispose);
+    addTearDown(accountEvents.dispose);
+    final sessionController = _MockQLV2SessionController();
+    final handler = _MockQLV2ProtocolHandler(
+      firmwareEvents: firmwareEvents,
+      accountUpdateEvents: accountEvents,
+      sessionController: sessionController,
+      active: true,
+    );
+    final adapter = Qlv2PrimeOnboardingAdapter(
+      device: _MockQLConnection(),
+      handler: handler,
+      isRepair: true,
+    );
+    addTearDown(adapter.dispose);
+
+    adapter.attach(controller);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(sessionController.registeredScopes, isEmpty);
+    expect(handler.onboardingSubscriptionCount, 0);
+
+    adapter.reset();
+    await Future<void>.delayed(Duration.zero);
+    expect(handler.onboardingSubscriptionCount, 0);
+
+    accountEvents.emit('Connecting wallet', EnvoyStepState.LOADING);
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.state.accountConnection, isNull);
   });
 
   test('reset and clear delegate adapter lifecycle and clear UI state',
@@ -392,6 +443,14 @@ void main() {
     expect(find.byKey(const ValueKey('accounts-home')), findsOneWidget);
     expect(container.read(onboardingDeviceProvider), isNull);
     expect(container.read(primeUpdateStateProvider), PrimeFwUpdateStep.idle);
+
+    await tester.runAsync(() async {
+      await GoogleFonts.pendingFonts();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    });
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpAndSettle();
   });
 
   testWidgets('QL v2 transfer uses indeterminate progress', (tester) async {
@@ -460,7 +519,9 @@ class _MockQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   _MockQLV2ProtocolHandler({
     required this.firmwareEvents,
     required this.accountUpdateEvents,
-  });
+    QLV2SessionController? sessionController,
+    this.active = false,
+  }) : sessionController = sessionController ?? _MockQLV2SessionController();
 
   @override
   final QLV2FirmwareEvents firmwareEvents;
@@ -468,8 +529,12 @@ class _MockQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   @override
   final QLV2AccountUpdateEvents accountUpdateEvents;
 
+  final bool active;
+
+  int onboardingSubscriptionCount = 0;
+
   @override
-  bool get isActive => false;
+  bool get isActive => active;
 
   @override
   Stream<bool> get activeStream => const Stream.empty();
@@ -481,10 +546,24 @@ class _MockQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   Stream<QLV2ProtocolError> get errorStream => const Stream.empty();
 
   @override
-  final QLV2SessionController sessionController = _MockQLV2SessionController();
+  final QLV2SessionController sessionController;
+
+  @override
+  Stream<qlv2.OnboardingState> subscribeOnboardingStatus() {
+    onboardingSubscriptionCount++;
+    return const Stream.empty();
+  }
 }
 
 class _MockQLV2SessionController extends Mock implements QLV2SessionController {
+  final registeredScopes = <String>[];
+
+  @override
+  QLV2RouteScope registerScope(String name, dynamic router) {
+    registeredScopes.add(name);
+    throw StateError('Unexpected route registration for $name');
+  }
+
   @override
   bool disposeScope(String name) => false;
 

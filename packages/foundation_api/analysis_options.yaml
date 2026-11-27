@@ -17,6 +17,7 @@ analyzer:
   exclude:
     - 'lib/src/rust/frb_*'
     - 'rust_builder'
+    - build/**
 
 linter:
   # The lint rules applied to this project can be customized in the

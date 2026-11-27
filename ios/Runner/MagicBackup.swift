@@ -6,9 +6,7 @@ import Foundation
 import Flutter
 import Security
 
-/// Owns iOS-native Magic Backup behavior, including channel calls, v2
-/// Keychain seed storage, v1 compatibility, and Prime backup paths.
-/// Shared access group container will be used for magic seed and prime secrets
+/// Owns iOS-native Magic Backup seed storage and migration.
 final class MagicBackup: NSObject {
     static let shared = MagicBackup()
 
@@ -21,11 +19,8 @@ final class MagicBackup: NSObject {
     private static let previousLocalV2FileName = "magic_backup.v2.local"
     private static let v1KVSKey = "localSecret"
     private static let v1FileName = "local.secret"
-    private static let v1PrimeKVSKey = "prime"
-    private static let v1PrimeFileName = "prime.secrets"
     private static let sharedAccessGroupSuffix = "com.foundationdevices.shared"
     private static let accessGroupProbeService = "com.foundationdevices.envoy.magic-backup-probe"
-    private static let appGroupID = "group.com.foundationdevices.envoy"
 
     private let ubiquitousStore = NSUbiquitousKeyValueStore.default
     private var channel: FlutterMethodChannel?
@@ -58,18 +53,9 @@ final class MagicBackup: NSObject {
             )
         }
 
-        // Keep old Prime KVS restores working.
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(ubiquitousKeyValueStoreDidChange(_:)),
-            name: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
-            object: ubiquitousStore
-        )
-
         if !ubiquitousStore.synchronize() {
             log("v1 storage is unavailable")
         }
-        restoreV1PrimeDataFromKVS()
     }
 
     func register(binaryMessenger: FlutterBinaryMessenger) {
@@ -144,10 +130,6 @@ final class MagicBackup: NSObject {
                 }
                 try setBackupEnabled(enabled)
                 result(true)
-            case "data_changed":
-                result(uploadV1PrimeDataToKVS())
-            case "get_shard_path_icloud":
-                resolvePrimeShardPath(result: result)
             default:
                 result(FlutterMethodNotImplemented)
             }
@@ -420,7 +402,6 @@ final class MagicBackup: NSObject {
         guard let data = value.data(using: .utf8) else {
             throw MagicBackupKeychainError.invalidSeedEncoding
         }
-
         let lookup: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrAccount: account ?? Self.seedAccount,
@@ -643,77 +624,6 @@ final class MagicBackup: NSObject {
         )
     }
 
-    private func uploadV1PrimeDataToKVS() -> Bool {
-        do {
-            let url = try applicationSupportURL().appendingPathComponent(
-                Self.v1PrimeFileName
-            )
-            let primeData = try String(contentsOf: url, encoding: .utf8)
-            ubiquitousStore.set(primeData, forKey: Self.v1PrimeKVSKey)
-            ubiquitousStore.synchronize()
-            return true
-        } catch {
-            return false
-        }
-    }
-
-    private func restoreV1PrimeDataFromKVS() {
-        guard let primeData = ubiquitousStore.string(forKey: Self.v1PrimeKVSKey) else {
-            return
-        }
-        do {
-            let url = try applicationSupportURL().appendingPathComponent(
-                Self.v1PrimeFileName
-            )
-            try primeData.write(to: url, atomically: true, encoding: .utf8)
-        } catch {
-            log("v1 Prime data restore failed")
-        }
-    }
-
-    private func resolvePrimeShardPath(result: @escaping FlutterResult) {
-        // Prime keeps its shard in iCloud Documents.
-        DispatchQueue.global(qos: .userInitiated).async {
-            guard let ubiquityURL = FileManager.default.url(
-                forUbiquityContainerIdentifier: "iCloud.com.foundationdevices.envoy"
-            ) else {
-                DispatchQueue.main.async {
-                    result(nil)
-                }
-                return
-            }
-            let documentsURL = ubiquityURL.appendingPathComponent("Documents")
-            try? FileManager.default.createDirectory(
-                at: documentsURL,
-                withIntermediateDirectories: true
-            )
-            let destination = documentsURL.appendingPathComponent("prime.secret")
-
-            // Copy old locations once if the new file is missing.
-            if let container = FileManager.default.containerURL(
-                forSecurityApplicationGroupIdentifier: Self.appGroupID
-            ) {
-                let source = container.appendingPathComponent("prime.secret")
-                if FileManager.default.fileExists(atPath: source.path),
-                   !FileManager.default.fileExists(atPath: destination.path) {
-                    try? FileManager.default.copyItem(at: source, to: destination)
-                }
-            }
-
-            if let applicationSupport = try? self.applicationSupportURL() {
-                let source = applicationSupport.appendingPathComponent("prime.secret")
-                if FileManager.default.fileExists(atPath: source.path),
-                   !FileManager.default.fileExists(atPath: destination.path) {
-                    try? FileManager.default.copyItem(at: source, to: destination)
-                }
-            }
-
-            DispatchQueue.main.async {
-                result(destination.path)
-            }
-        }
-    }
-
     private var sharedAccessGroup: String {
         get throws {
             let privateGroup = try privateAccessGroup
@@ -766,26 +676,6 @@ final class MagicBackup: NSObject {
         }
     }
 
-    @objc
-    private func ubiquitousKeyValueStoreDidChange(_ notification: Notification) {
-        guard let userInfo = notification.userInfo,
-              let reason = userInfo[NSUbiquitousKeyValueStoreChangeReasonKey] as? Int,
-              let keys = userInfo[NSUbiquitousKeyValueStoreChangedKeysKey] as? [String] else {
-            return
-        }
-
-        switch reason {
-        case NSUbiquitousKeyValueStoreAccountChange,
-             NSUbiquitousKeyValueStoreServerChange,
-             NSUbiquitousKeyValueStoreInitialSyncChange:
-            // Only the old Prime entry still uses KVS.
-            if keys.contains(Self.v1PrimeKVSKey) {
-                restoreV1PrimeDataFromKVS()
-            }
-        default:
-            break
-        }
-    }
 }
 
 private enum MagicBackupSeedSource: String {

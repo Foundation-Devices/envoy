@@ -405,7 +405,8 @@ internal class MagicBackupSeedStore(private val context: Context) {
 }
 
 // Emulators may not provide hardware-backed Keystore keys. Goldfish and Ranchu are the
-// hardware names used by Android emulators. Keep this exception limited to debug emulator
-// builds; profile and release builds always reject software-backed keys.
+// hardware names used by Android emulators. Keep this exception limited to debuggable emulator
+// builds: debug, and profile, whose build type Flutter copies from debug. Release builds always
+// reject software-backed keys.
 internal fun allowSoftwareBackedMagicBackupKey(isDebug: Boolean, hardware: String): Boolean =
     isDebug && (hardware == "goldfish" || hardware == "ranchu")

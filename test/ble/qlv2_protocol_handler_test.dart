@@ -203,6 +203,174 @@ void main() {
     handler.dispose();
   });
 
+  test('listens for Bitcoin subscriptions only while the app is open',
+      () async {
+    final transport = _FakeTransport();
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: transport,
+      sessionDriver: session,
+      device: _FakeQLConnection(),
+    );
+    final active = handler.activeStream.firstWhere((value) => value);
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(
+        status: qlv2.ConnectionStatus.connected,
+      ),
+    );
+    await active;
+    await Future<void>.delayed(Duration.zero);
+
+    expect(session.appActivitySubscriptions, 1);
+    expect(session.accountUpdateSubscriptions, 0);
+    expect(session.activeSeedFingerprintSubscriptions, 0);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.other);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 0);
+    expect(session.activeSeedFingerprintSubscriptions, 0);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 1);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+    expect(session.accountUpdates.hasListener, isTrue);
+    expect(session.activeSeedFingerprints.hasListener, isTrue);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdates.hasListener, isFalse);
+    expect(session.activeSeedFingerprints.hasListener, isFalse);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 2);
+    expect(session.activeSeedFingerprintSubscriptions, 2);
+
+    handler.dispose();
+    await session.close();
+  });
+
+  test('retries only the failed Bitcoin subscription while its app is open',
+      () async {
+    final transport = _FakeTransport();
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: transport,
+      sessionDriver: session,
+      device: _FakeQLConnection(),
+    );
+    final active = handler.activeStream.firstWhere((value) => value);
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(
+        status: qlv2.ConnectionStatus.connected,
+      ),
+    );
+    await active;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 1);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+
+    session.accountUpdates.addError(
+      AnyhowException('qlv2.unsupported_subscription'),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(session.accountUpdateSubscriptions, 2);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+    expect(session.accountUpdates.hasListener, isTrue);
+    expect(session.activeSeedFingerprints.hasListener, isTrue);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdates.hasListener, isFalse);
+    expect(session.activeSeedFingerprints.hasListener, isFalse);
+
+    handler.dispose();
+    await session.close();
+  });
+
+  test('caps unsupported Bitcoin subscription retries', () async {
+    final transport = _FakeTransport();
+    final session = _FakeSessionDriver()
+      ..accountUpdateUnsupportedSubscriptionsRemaining = 10;
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: transport,
+      sessionDriver: session,
+      device: _FakeQLConnection(),
+    );
+    final active = handler.activeStream.firstWhere((value) => value);
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(
+        status: qlv2.ConnectionStatus.connected,
+      ),
+    );
+    await active;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
+    expect(session.accountUpdateSubscriptions, 6);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+    expect(session.activeSeedFingerprints.hasListener, isTrue);
+
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+    expect(session.accountUpdateSubscriptions, 6);
+
+    session.accountUpdateUnsupportedSubscriptionsRemaining = 1;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
+    await Future<void>.delayed(Duration.zero);
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(session.accountUpdateSubscriptions, 8);
+    expect(session.activeSeedFingerprintSubscriptions, 2);
+
+    handler.dispose();
+    await session.close();
+  });
+
+  test('clears Bitcoin state when app activity restarts without a close event',
+      () async {
+    final transport = _FakeTransport();
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: transport,
+      sessionDriver: session,
+      device: _FakeQLConnection(),
+    );
+    final active = handler.activeStream.firstWhere((value) => value);
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(
+        status: qlv2.ConnectionStatus.connected,
+      ),
+    );
+    await active;
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 1);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
+
+    await session.restartAppActivityStream();
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(session.appActivitySubscriptions, 2);
+    expect(session.accountUpdates.hasListener, isFalse);
+    expect(session.activeSeedFingerprints.hasListener, isFalse);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 2);
+    expect(session.activeSeedFingerprintSubscriptions, 2);
+
+    handler.dispose();
+    await session.close();
+  });
+
   test('does not retry an unsupported global subscription after it closes',
       () async {
     final transport = _FakeTransport();
@@ -221,16 +389,16 @@ void main() {
     );
     await active;
     await Future<void>.delayed(Duration.zero);
-    expect(session.accountUpdateSubscriptions, 1);
-    expect(session.accountUpdates.hasListener, isTrue);
+    expect(session.appActivitySubscriptions, 1);
+    expect(session.appActivityEvents.hasListener, isTrue);
 
-    session.accountUpdates.addError(
+    session.appActivityEvents.addError(
       AnyhowException('qlv2.unsupported_subscription'),
     );
-    await session.accountUpdates.close();
+    await session.appActivityEvents.close();
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
-    expect(session.accountUpdateSubscriptions, 1);
+    expect(session.appActivitySubscriptions, 1);
     handler.dispose();
     await session.close();
   });
@@ -430,6 +598,8 @@ class _FakeQLConnection implements QLConnection {
 class _FakeSessionDriver implements QLV2SessionDriver {
   final peerStatus = StreamController<qlv2.PeerStatusEvent>.broadcast();
   final outgoing = StreamController<QLV2WriteRequest>.broadcast();
+  var appActivityEvents =
+      StreamController<qlv2.AppActivityEventKind>.broadcast();
   final accountUpdates = StreamController<qlv2.AccountUpdatedEvent>.broadcast();
   final activeSeedFingerprints =
       StreamController<qlv2.ActiveSeedFingerprint>.broadcast();
@@ -453,7 +623,10 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   var connectCount = 0;
   var routerProvisionCount = 0;
   var onboardingSubscriptions = 0;
+  var appActivitySubscriptions = 0;
   var accountUpdateSubscriptions = 0;
+  var accountUpdateUnsupportedSubscriptionsRemaining = 0;
+  var activeSeedFingerprintSubscriptions = 0;
   var routerEnabled = false;
   var disposed = false;
   Object? benchmarkError;
@@ -556,14 +729,34 @@ class _FakeSessionDriver implements QLV2SessionDriver {
       throw UnimplementedError();
 
   @override
+  Stream<qlv2.AppActivityEventKind> subscribeAppActivity() {
+    appActivitySubscriptions++;
+    return appActivityEvents.stream;
+  }
+
+  Future<void> restartAppActivityStream() async {
+    final previous = appActivityEvents;
+    appActivityEvents = StreamController<qlv2.AppActivityEventKind>.broadcast();
+    await previous.close();
+  }
+
+  @override
   Stream<qlv2.AccountUpdatedEvent> subscribeAccountUpdated() {
     accountUpdateSubscriptions++;
+    if (accountUpdateUnsupportedSubscriptionsRemaining > 0) {
+      accountUpdateUnsupportedSubscriptionsRemaining--;
+      return Stream.error(
+        AnyhowException('qlv2.unsupported_subscription'),
+      );
+    }
     return accountUpdates.stream;
   }
 
   @override
-  Stream<qlv2.ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint() =>
-      activeSeedFingerprints.stream;
+  Stream<qlv2.ActiveSeedFingerprint> subscribePassportActiveSeedFingerprint() {
+    activeSeedFingerprintSubscriptions++;
+    return activeSeedFingerprints.stream;
+  }
 
   @override
   Stream<qlv2.FirmwareInstallEvent> subscribeFirmwareInstallStatus() =>
@@ -601,6 +794,7 @@ class _FakeSessionDriver implements QLV2SessionDriver {
     await Future.wait<void>([
       if (!peerStatus.isClosed) peerStatus.close(),
       if (!outgoing.isClosed) outgoing.close(),
+      if (!appActivityEvents.isClosed) appActivityEvents.close(),
       if (!accountUpdates.isClosed) accountUpdates.close(),
       if (!activeSeedFingerprints.isClosed) activeSeedFingerprints.close(),
       if (!firmwareInstallEvents.isClosed) firmwareInstallEvents.close(),

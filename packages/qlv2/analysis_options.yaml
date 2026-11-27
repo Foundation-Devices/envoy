@@ -10,3 +10,4 @@ analyzer:
     - '**/frb_generated*'
     - '**/*.freezed.dart'
     - 'rust_builder/**'
+    - build/**

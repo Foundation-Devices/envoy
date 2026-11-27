@@ -736,29 +736,16 @@ class TransactionModeNotifier extends StateNotifier<TransactionModel> {
     if (error is! TxComposeError) {
       return S().send_keyboard_amount_insufficient_funds_info;
     }
-    String msg = S().send_keyboard_amount_insufficient_funds_info;
-    error.when(
-      coinSelectionError: (_) {
-        msg = S().send_keyboard_amount_insufficient_funds_info;
-      },
-      error: (err) {
-        msg = err.contains("OutputBelowDustLimit")
-            ? S().send_keyboard_amount_too_low_info
-            : S().send_keyboard_amount_insufficient_funds_info;
-      },
-      insufficientFunds: (_) {
-        msg = S().send_keyboard_amount_insufficient_funds_info;
-      },
-      insufficientFees: (_) {
-        msg = "Insufficient fees";
-      },
-      insufficientFeeRate: (_) {
-        msg = S().send_keyboard_amount_too_low_info;
-      },
-      lockedUtxoSelected: (_) {
-        msg = "Selected coin is locked. Unlock it or pick another.";
-      },
-    );
-    return msg;
+    return switch (error) {
+      TxComposeError_Error(:final field0)
+          when field0.contains("OutputBelowDustLimit") =>
+        S().send_keyboard_amount_too_low_info,
+      TxComposeError_InsufficientFees() => "Insufficient fees",
+      TxComposeError_InsufficientFeeRate() =>
+        S().send_keyboard_amount_too_low_info,
+      TxComposeError_LockedUtxoSelected() =>
+        "Selected coin is locked. Unlock it or pick another.",
+      _ => S().send_keyboard_amount_insufficient_funds_info,
+    };
   }
 }

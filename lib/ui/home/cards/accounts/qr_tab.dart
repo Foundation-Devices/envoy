@@ -6,7 +6,7 @@ import 'package:envoy/ui/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart' as design_system;
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/color_util.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:envoy/ui/components/stripe_painter.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';

@@ -72,8 +72,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-        "_": MessageLookupByLibrary.simpleMessage(
-            "https://blockstream.info/api/"),
+        "_": MessageLookupByLibrary.simpleMessage("6:15"),
         "about_appVersion": MessageLookupByLibrary.simpleMessage("App Version"),
         "about_openSourceLicences": MessageLookupByLibrary.simpleMessage(
           "Open Source Licences",
@@ -382,6 +381,16 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Firmware"),
         "buy_bitcoin_accountSelection_chooseAccount":
             MessageLookupByLibrary.simpleMessage("Choose different account"),
+        "buy_bitcoin_accountSelection_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Where should the Bitcoin be sent?",
+        ),
+        "buy_bitcoin_accountSelection_modal_heading":
+            MessageLookupByLibrary.simpleMessage("Leaving Envoy"),
+        "buy_bitcoin_accountSelection_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "You are about to leave Envoy for our partner service to purchase Bitcoin. Foundation never learns any purchase information.",
+        ),
         "buy_bitcoin_accountSelection_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Your Bitcoin will be sent to this address:",
@@ -391,6 +400,162 @@ class MessageLookup extends MessageLookupByLibrary {
           "Verify Address with Passport",
         ),
         "buy_bitcoin_accountSelection_verify_modal_heading": m2,
+        "buy_bitcoin_buyOptions_atms_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "How would you like to buy?",
+        ),
+        "buy_bitcoin_buyOptions_atms_map_modal_openingHours":
+            MessageLookupByLibrary.simpleMessage("Opening Hours:"),
+        "buy_bitcoin_buyOptions_atms_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Different ATM providers require varying amounts of personal information. This info is never shared with Foundation.",
+        ),
+        "buy_bitcoin_buyOptions_atms_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Find a Bitcoin ATM in your local area to purchase Bitcoin with cash.",
+        ),
+        "buy_bitcoin_buyOptions_card_atms":
+            MessageLookupByLibrary.simpleMessage(
+          "ATMs",
+        ),
+        "buy_bitcoin_buyOptions_card_commingSoon":
+            MessageLookupByLibrary.simpleMessage("Coming soon in your area."),
+        "buy_bitcoin_buyOptions_card_disabledInSettings":
+            MessageLookupByLibrary.simpleMessage("Disabled in settings."),
+        "buy_bitcoin_buyOptions_card_inEnvoy_heading":
+            MessageLookupByLibrary.simpleMessage("Buy in Envoy"),
+        "buy_bitcoin_buyOptions_card_inEnvoy_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Buy Bitcoin in seconds, directly to your Passport accounts or mobile wallet.",
+        ),
+        "buy_bitcoin_buyOptions_card_peerToPeer":
+            MessageLookupByLibrary.simpleMessage("Peer to Peer"),
+        "buy_bitcoin_buyOptions_card_vouchers":
+            MessageLookupByLibrary.simpleMessage("Vouchers"),
+        "buy_bitcoin_buyOptions_inEnvoy_heading":
+            MessageLookupByLibrary.simpleMessage("How would you like to buy?"),
+        "buy_bitcoin_buyOptions_inEnvoy_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Info shared with Ramp when you purchase Bitcoin using this method. This info is never shared with Foundation.",
+        ),
+        "buy_bitcoin_buyOptions_inEnvoy_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Buy with credit card, Apple Pay, Google Pay or bank transfer, directly into your Passport accounts or mobile wallet.",
+        ),
+        "buy_bitcoin_buyOptions_modal_address":
+            MessageLookupByLibrary.simpleMessage("Address"),
+        "buy_bitcoin_buyOptions_modal_bankingInfo":
+            MessageLookupByLibrary.simpleMessage("Banking Info"),
+        "buy_bitcoin_buyOptions_modal_email":
+            MessageLookupByLibrary.simpleMessage(
+          "Email",
+        ),
+        "buy_bitcoin_buyOptions_modal_identification":
+            MessageLookupByLibrary.simpleMessage("Identification"),
+        "buy_bitcoin_buyOptions_modal_poweredBy":
+            MessageLookupByLibrary.simpleMessage("Powered by "),
+        "buy_bitcoin_buyOptions_notSupported_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Check out these other ways to purchase Bitcoin.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Most trades require no info sharing, but your trade partner may learn your banking info. This info is never shared with Foundation.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk":
+            MessageLookupByLibrary.simpleMessage("AgoraDesk"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_agoraDesk_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Non-custodial, peer-to-peer Bitcoin purchases.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_options_bisq":
+            MessageLookupByLibrary.simpleMessage("Bisq"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_bisq_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Non-custodial, peer-to-peer Bitcoin purchases.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl":
+            MessageLookupByLibrary.simpleMessage("Hodl Hodl"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_card_hodlHodl_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Non-custodial, peer-to-peer Bitcoin purchases.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_options_heading":
+            MessageLookupByLibrary.simpleMessage("Select an option"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_peach":
+            MessageLookupByLibrary.simpleMessage("Peach"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_peach_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Non-custodial, peer-to-peer Bitcoin purchases.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_options_robosats":
+            MessageLookupByLibrary.simpleMessage("Robosats"),
+        "buy_bitcoin_buyOptions_peerToPeer_options_robosats_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Non-custodial, Lightning native, peer-to-peer Bitcoin purchases.",
+        ),
+        "buy_bitcoin_buyOptions_peerToPeer_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Buy Bitcoin outside of Envoy, without middlemen. Requires more steps, but can be more private.",
+        ),
+        "buy_bitcoin_buyOptions_vouchers_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Different vendors will require varying amounts of personal information. This info is never shared with Foundation.",
+        ),
+        "buy_bitcoin_buyOptions_vouchers_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Purchase Bitcoin vouchers online or in person. Redeem using the scanner inside any account.",
+        ),
+        "buy_bitcoin_defineLocation_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Your Region",
+        ),
+        "buy_bitcoin_defineLocation_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Select your region so Envoy can display the purchase options available to you.  This info will never leave Envoy.",
+        ),
+        "buy_bitcoin_details_menu_editRegion":
+            MessageLookupByLibrary.simpleMessage(
+          "EDIT REGION",
+        ),
+        "buy_bitcoin_exit_modal_heading": MessageLookupByLibrary.simpleMessage(
+          "Cancel Buying Process",
+        ),
+        "buy_bitcoin_exit_modal_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "You are about to cancel the buying process. Are you sure?",
+        ),
+        "buy_bitcoin_mapLoadingError_header":
+            MessageLookupByLibrary.simpleMessage(
+          "Couldn\'t load map",
+        ),
+        "buy_bitcoin_mapLoadingError_subheader":
+            MessageLookupByLibrary.simpleMessage(
+          "Envoy is currently unable to load map data. Check your connection or try again later.",
+        ),
+        "buy_bitcoin_purchaseComplete_heading":
+            MessageLookupByLibrary.simpleMessage("Purchase Complete"),
+        "buy_bitcoin_purchaseComplete_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Finalization may take some time depending on payment method and network congestion.",
+        ),
+        "buy_bitcoin_purchaseError_contactRamp":
+            MessageLookupByLibrary.simpleMessage(
+          "Please contact Ramp for support.",
+        ),
+        "buy_bitcoin_purchaseError_contactStripe":
+            MessageLookupByLibrary.simpleMessage(
+          "Please contact Stripe for support.",
+        ),
+        "buy_bitcoin_purchaseError_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Something Went Wrong",
+        ),
+        "buy_bitcoin_purchaseError_purchaseID":
+            MessageLookupByLibrary.simpleMessage("Purchase ID:"),
+        "buy_defineLocation_selectState": MessageLookupByLibrary.simpleMessage(
+          "Select State",
+        ),
         "camera_toast_couldntDecodeUr": MessageLookupByLibrary.simpleMessage(
           "Couldn’t decode UR.",
         ),
@@ -646,6 +811,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Pending",
         ),
+        "coindetails_overlay_stripeFee": MessageLookupByLibrary.simpleMessage(
+          "Stripe Fees",
+        ),
+        "coindetails_overlay_stripeID": MessageLookupByLibrary.simpleMessage(
+          "Stripe ID",
+        ),
         "coindetails_overlay_tag": MessageLookupByLibrary.simpleMessage("Tag"),
         "coindetails_overlay_transactionID":
             MessageLookupByLibrary.simpleMessage(
@@ -722,6 +893,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Disconnect"),
         "contactRampForSupport": MessageLookupByLibrary.simpleMessage(
           "Contact Ramp for support",
+        ),
+        "contactStripeForSupport": MessageLookupByLibrary.simpleMessage(
+          "Contact Stripe for support",
         ),
         "copyToClipboard_address": MessageLookupByLibrary.simpleMessage(
           "Your address will be copied to the clipboard and may be visible to other apps on your phone.",
@@ -908,6 +1082,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "envoy_faq_answer_23": MessageLookupByLibrary.simpleMessage(
           "Yes. From version 1.4.0, Envoy allows for fully customized miner fees as well as two quick select fee options of ‘Standard’ and ‘Faster’. \'Standard\' aims to get your transaction finalized within 60 minutes and \'Faster\' within 10 minutes. These are estimates based on the network congestion at the time the transaction is built and you will always be shown the cost of both options before finalizing the transaction.",
         ),
+        "envoy_faq_answer_24": MessageLookupByLibrary.simpleMessage(
+          "Yes! From v1.7.0 you can now purchase Bitcoin within Envoy and have it automatically deposited to your mobile account, or any connected Passport accounts. Just click on the buy button from the main Accounts screen.",
+        ),
         "envoy_faq_answer_3": MessageLookupByLibrary.simpleMessage(
           "Envoy is a simple Bitcoin wallet with powerful account management and privacy features, including Magic Backups.Use Envoy alongside your Passport hardware wallet for setup, firmware updates, and more.",
         ),
@@ -988,6 +1165,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "envoy_faq_question_23": MessageLookupByLibrary.simpleMessage(
           "Does Envoy allow custom miner fee selection?",
+        ),
+        "envoy_faq_question_24": MessageLookupByLibrary.simpleMessage(
+          "Can I buy Bitcoin in Envoy?",
         ),
         "envoy_faq_question_3": MessageLookupByLibrary.simpleMessage(
           "What can Envoy do?",
@@ -1146,6 +1326,13 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "envoy_scv_intro_subheading": MessageLookupByLibrary.simpleMessage(
           "This security check will ensure your Passport has not been tampered with during shipping.",
+        ),
+        "envoy_scv_result_error_heading": MessageLookupByLibrary.simpleMessage(
+          "Unable to Connect",
+        ),
+        "envoy_scv_result_error_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Envoy couldn\'t reach the security check server. Check your connection and try again.",
         ),
         "envoy_scv_result_fail_cta1": MessageLookupByLibrary.simpleMessage(
           "Contact Us",
@@ -1430,6 +1617,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Verifying Update",
         ),
+        "header_buyBitcoin":
+            MessageLookupByLibrary.simpleMessage("Buy Bitcoin"),
         "header_chooseAccount": MessageLookupByLibrary.simpleMessage(
           "CHOOSE ACCOUNT",
         ),
@@ -2519,6 +2708,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Incomplete purchases with the following Ramp IDs were removed from activity after 5 days.",
         ),
+        "replaceByFee_modal_deletedInactiveTX_stripe_heading":
+            MessageLookupByLibrary.simpleMessage("Transactions Removed"),
+        "replaceByFee_modal_deletedInactiveTX_stripe_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Incomplete purchases with the following Stripe IDs were removed from activity after 5 days.",
+        ),
         "replaceByFee_newFee_modal_heading":
             MessageLookupByLibrary.simpleMessage(
           "New Transaction Fee ",
@@ -2534,6 +2729,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "replaceByFee_ramp_incompleteTransactionAutodeleteWarning":
             MessageLookupByLibrary.simpleMessage(
           "Incomplete purchases will be automatically removed after 5 days",
+        ),
+        "replaceByFee_toastCoinSelection_failed":
+            MessageLookupByLibrary.simpleMessage(
+          "Unable to apply this coin selection.",
+        ),
+        "replaceByFee_toastError_TxConfirmed":
+            MessageLookupByLibrary.simpleMessage(
+          "Error: Transaction Confirmed.",
         ),
         "replaceByFee_warning_extraUTXO_overlay_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -2876,6 +3079,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "stalls_before_sending_tx_scanning_subheading":
             MessageLookupByLibrary.simpleMessage(
                 "This might take a few seconds"),
+        "stripe_note": MessageLookupByLibrary.simpleMessage("Stripe Purchase"),
+        "stripe_pendingVoucher": MessageLookupByLibrary.simpleMessage(
+          "Pending Stripe Purchase",
+        ),
         "tagDetails_EditTagName": MessageLookupByLibrary.simpleMessage(
           "Edit Tag Name",
         ),
@@ -2957,6 +3164,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "video_loadingTorText": MessageLookupByLibrary.simpleMessage(
           "Envoy is loading your video over the Tor Network",
+        ),
+        "video_unableToLoad": MessageLookupByLibrary.simpleMessage(
+          "Unable to load video",
         ),
         "wallet_security_modal_1_4_android_subheading":
             MessageLookupByLibrary.simpleMessage(

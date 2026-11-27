@@ -26,17 +26,28 @@ impl ShardBackupFile {
         if !std::path::Path::new(&file_path).exists() {
             File::create(&file_path).context("Failed to create file")?;
         }
-        let shard = Shard::decode(&shard).context("decode shard")?;
+        let new_shard = ShardBackup::from_shard(shard)?;
         let mut backup_file = Self::load(&file_path);
-        let new_shard = ShardBackup {
-            fingerprint: *shard.seed_fingerprint(),
-            timestamp: shard.timestamp() as u64,
-            shard: shard.encode(),
-        };
         backup_file.shards.retain(|s| !s.same_backup(&new_shard));
         backup_file.shards.push(new_shard);
         backup_file.save(&file_path)?;
         Ok(())
+    }
+
+    pub fn decode_bytes(data: Vec<u8>) -> anyhow::Result<Vec<ShardBackup>> {
+        if let Ok(backup_file) = Self::from_bytes(&data) {
+            return backup_file
+                .shards
+                .into_iter()
+                .map(|backup| ShardBackup::from_shard(backup.shard))
+                .collect();
+        }
+
+        let legacy: Vec<LegacyShardBackup> = decode(&data).context("decode legacy shard data")?;
+        legacy
+            .into_iter()
+            .map(|backup| ShardBackup::from_shard(backup.shard))
+            .collect()
     }
 
     pub fn get_shard(
@@ -97,6 +108,15 @@ pub struct ShardBackup {
 }
 
 impl ShardBackup {
+    pub fn from_shard(shard: Vec<u8>) -> anyhow::Result<Self> {
+        let shard = Shard::decode(&shard).context("decode shard")?;
+        Ok(Self {
+            fingerprint: *shard.seed_fingerprint(),
+            timestamp: shard.timestamp() as u64,
+            shard: shard.encode(),
+        })
+    }
+
     fn shard_timestamp(&self) -> Option<u32> {
         Shard::decode(&self.shard)
             .inspect_err(|e| log::warn!("failed to decode stored shard {e:?}"))
@@ -116,6 +136,22 @@ impl ShardBackup {
         self.fingerprint == fingerprint
             && timestamp.is_none_or(|timestamp| self.shard_timestamp() == Some(timestamp))
     }
+}
+
+#[derive(Encode, Decode)]
+#[cbor(map)]
+struct LegacyShardBackup {
+    #[n(0)]
+    #[allow(dead_code)]
+    device_serial: String,
+    #[n(1)]
+    #[allow(dead_code)]
+    shard_identifier: String,
+    #[n(2)]
+    #[allow(dead_code)]
+    timestamp: u64,
+    #[n(3)]
+    shard: Vec<u8>,
 }
 
 #[test]
@@ -167,4 +203,63 @@ fn adding_shard() {
     assert_eq!(shard, Some(shard2));
 
     let _ = std::fs::remove_file(file_path);
+}
+
+#[test]
+fn shard_metadata_is_derived_from_encoded_shard() {
+    let fingerprint = [7; 32];
+    let mut shard = Shard::new([1; 32], fingerprint, vec![3; 10], 2, true);
+    shard.set_timestamp(42);
+    let encoded = shard.encode();
+
+    let backup = ShardBackup::from_shard(encoded.clone()).unwrap();
+
+    assert_eq!(backup.fingerprint, fingerprint);
+    assert_eq!(backup.timestamp, 42);
+    assert_eq!(backup.shard, encoded);
+}
+
+#[test]
+fn decode_bytes_uses_encoded_shard_metadata() {
+    let fingerprint = [7; 32];
+    let mut shard = Shard::new([1; 32], fingerprint, vec![3; 10], 2, true);
+    shard.set_timestamp(42);
+    let encoded_shard = shard.encode();
+    let backup_file = ShardBackupFile {
+        shards: vec![ShardBackup {
+            fingerprint,
+            timestamp: 1_714_321_234,
+            shard: encoded_shard.clone(),
+        }],
+    };
+
+    let data = backup_file.to_bytes().unwrap();
+    let decoded = ShardBackupFile::decode_bytes(data).unwrap();
+
+    assert_eq!(decoded.len(), 1);
+    assert_eq!(decoded[0].fingerprint, fingerprint);
+    assert_eq!(decoded[0].timestamp, 42);
+    assert_eq!(decoded[0].shard, encoded_shard);
+}
+
+#[test]
+fn decode_bytes_migrates_legacy_shard_file() {
+    let fingerprint = [9; 32];
+    let mut shard = Shard::new([1; 32], fingerprint, vec![3; 10], 2, true);
+    shard.set_timestamp(73);
+    let encoded_shard = shard.encode();
+    let legacy = vec![LegacyShardBackup {
+        device_serial: "serial".to_string(),
+        shard_identifier: "identifier".to_string(),
+        timestamp: 1,
+        shard: encoded_shard.clone(),
+    }];
+    let data = minicbor::to_vec(legacy).unwrap();
+
+    let decoded = ShardBackupFile::decode_bytes(data).unwrap();
+
+    assert_eq!(decoded.len(), 1);
+    assert_eq!(decoded[0].fingerprint, fingerprint);
+    assert_eq!(decoded[0].timestamp, 73);
+    assert_eq!(decoded[0].shard, encoded_shard);
 }

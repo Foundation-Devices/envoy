@@ -10,9 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 class FeeRateSatPerKvb {
   final BigInt field0;
 
-  const FeeRateSatPerKvb({
-    required this.field0,
-  });
+  const FeeRateSatPerKvb({required this.field0});
 
   @override
   int get hashCode => field0.hashCode;

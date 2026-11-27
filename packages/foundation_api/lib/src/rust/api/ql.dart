@@ -18,7 +18,7 @@ import '../third_party/foundation_api/api/scv.dart';
 import '../third_party/foundation_api/api/status.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `check_and_store`, `hash_data`, `should_track_arid`, `split_backup_into_chunks`, `split_fw_update_into_chunks`
+// These functions are ignored because they are not marked as `pub`: `check_and_store`, `hash_data`, `split_backup_into_chunks`, `split_fw_update_into_chunks`
 
 Future<EnvoyMasterDechunker> getDecoder() =>
     RustLib.instance.api.crateApiQlGetDecoder();
@@ -26,99 +26,112 @@ Future<EnvoyMasterDechunker> getDecoder() =>
 Future<EnvoyAridCache> getAridCache() =>
     RustLib.instance.api.crateApiQlGetAridCache();
 
-Future<Uint8List> serializeXid(
-        {required QuantumLinkIdentity quantumLinkIdentity}) =>
-    RustLib.instance.api
-        .crateApiQlSerializeXid(quantumLinkIdentity: quantumLinkIdentity);
+Future<Uint8List> serializeXid({
+  required QuantumLinkIdentity quantumLinkIdentity,
+}) => RustLib.instance.api.crateApiQlSerializeXid(
+  quantumLinkIdentity: quantumLinkIdentity,
+);
 
 Future<Uint8List> serializeXidDocument({required XidDocument xidDocument}) =>
-    RustLib.instance.api
-        .crateApiQlSerializeXidDocument(xidDocument: xidDocument);
+    RustLib.instance.api.crateApiQlSerializeXidDocument(
+      xidDocument: xidDocument,
+    );
 
 Future<XidDocument> deserializeXid({required List<int> data}) =>
     RustLib.instance.api.crateApiQlDeserializeXid(data: data);
 
-Future<Uint8List> serializeQlIdentity(
-        {required QuantumLinkIdentity quantumLinkIdentity}) =>
-    RustLib.instance.api.crateApiQlSerializeQlIdentity(
-        quantumLinkIdentity: quantumLinkIdentity);
+Future<Uint8List> serializeQlIdentity({
+  required QuantumLinkIdentity quantumLinkIdentity,
+}) => RustLib.instance.api.crateApiQlSerializeQlIdentity(
+  quantumLinkIdentity: quantumLinkIdentity,
+);
 
 Future<QuantumLinkIdentity> deserializeQlIdentity({required List<int> data}) =>
     RustLib.instance.api.crateApiQlDeserializeQlIdentity(data: data);
 
-Future<DecoderStatus> decode(
-        {required List<int> data,
-        required EnvoyMasterDechunker decoder,
-        required QuantumLinkIdentity quantumLinkIdentity,
-        required EnvoyAridCache aridCache}) =>
-    RustLib.instance.api.crateApiQlDecode(
-        data: data,
-        decoder: decoder,
-        quantumLinkIdentity: quantumLinkIdentity,
-        aridCache: aridCache);
+Future<DecoderStatus> decode({
+  required List<int> data,
+  required EnvoyMasterDechunker decoder,
+  required QuantumLinkIdentity quantumLinkIdentity,
+  required EnvoyAridCache aridCache,
+}) => RustLib.instance.api.crateApiQlDecode(
+  data: data,
+  decoder: decoder,
+  quantumLinkIdentity: quantumLinkIdentity,
+  aridCache: aridCache,
+);
 
-Future<List<Uint8List>> encode(
-        {required EnvoyMessage message,
-        required QuantumLinkIdentity sender,
-        required XidDocument recipient}) =>
-    RustLib.instance.api.crateApiQlEncode(
-        message: message, sender: sender, recipient: recipient);
+Future<List<Uint8List>> encode({
+  required EnvoyMessage message,
+  required QuantumLinkIdentity sender,
+  required XidDocument recipient,
+}) => RustLib.instance.api.crateApiQlEncode(
+  message: message,
+  sender: sender,
+  recipient: recipient,
+);
 
-Future<bool> encodeToMagicBackupFile(
-        {required List<int> payload,
-        required QuantumLinkIdentity sender,
-        required XidDocument recipient,
-        required String path,
-        required BigInt chunkSize,
-        required int timestamp}) =>
-    RustLib.instance.api.crateApiQlEncodeToMagicBackupFile(
-        payload: payload,
-        sender: sender,
-        recipient: recipient,
-        path: path,
-        chunkSize: chunkSize,
-        timestamp: timestamp);
+Future<bool> encodeToMagicBackupFile({
+  required List<int> payload,
+  required QuantumLinkIdentity sender,
+  required XidDocument recipient,
+  required String path,
+  required BigInt chunkSize,
+  required int timestamp,
+}) => RustLib.instance.api.crateApiQlEncodeToMagicBackupFile(
+  payload: payload,
+  sender: sender,
+  recipient: recipient,
+  path: path,
+  chunkSize: chunkSize,
+  timestamp: timestamp,
+);
 
-Future<bool> encodeToUpdateFile(
-        {required List<Uint8List> payload,
-        required QuantumLinkIdentity sender,
-        required XidDocument recipient,
-        required String path,
-        required BigInt chunkSize,
-        required int timestamp}) =>
-    RustLib.instance.api.crateApiQlEncodeToUpdateFile(
-        payload: payload,
-        sender: sender,
-        recipient: recipient,
-        path: path,
-        chunkSize: chunkSize,
-        timestamp: timestamp);
+Future<bool> encodeToUpdateFile({
+  required List<Uint8List> payload,
+  required QuantumLinkIdentity sender,
+  required XidDocument recipient,
+  required String path,
+  required BigInt chunkSize,
+  required int timestamp,
+}) => RustLib.instance.api.crateApiQlEncodeToUpdateFile(
+  payload: payload,
+  sender: sender,
+  recipient: recipient,
+  path: path,
+  chunkSize: chunkSize,
+  timestamp: timestamp,
+);
 
-Future<List<QuantumLinkMessage>> encodeToChunks(
-        {required List<Uint8List> payload,
-        required QuantumLinkIdentity sender,
-        required XidDocument recipient,
-        required BigInt chunkSize}) =>
-    RustLib.instance.api.crateApiQlEncodeToChunks(
-        payload: payload,
-        sender: sender,
-        recipient: recipient,
-        chunkSize: chunkSize);
+Future<List<QuantumLinkMessage>> encodeToChunks({
+  required List<Uint8List> payload,
+  required QuantumLinkIdentity sender,
+  required XidDocument recipient,
+  required BigInt chunkSize,
+}) => RustLib.instance.api.crateApiQlEncodeToChunks(
+  payload: payload,
+  sender: sender,
+  recipient: recipient,
+  chunkSize: chunkSize,
+);
 
 Future<QuantumLinkIdentity> generateQlIdentity() =>
     RustLib.instance.api.crateApiQlGenerateQlIdentity();
 
-Future<CollectBackupChunks> collectBackupChunks(
-        {required SeedFingerprint seedFingerprint,
-        required int totalChunks,
-        required U8Array32 backupHash}) =>
-    RustLib.instance.api.crateApiQlCollectBackupChunks(
-        seedFingerprint: seedFingerprint,
-        totalChunks: totalChunks,
-        backupHash: backupHash);
+Future<CollectBackupChunks> collectBackupChunks({
+  required SeedFingerprint seedFingerprint,
+  required int totalChunks,
+  required U8Array32 backupHash,
+}) => RustLib.instance.api.crateApiQlCollectBackupChunks(
+  seedFingerprint: seedFingerprint,
+  totalChunks: totalChunks,
+  backupHash: backupHash,
+);
 
-Future<PrimeBackupFile?> pushBackupChunk(
-        {required CollectBackupChunks this_, required BackupChunk chunk}) =>
+Future<PrimeBackupFile?> pushBackupChunk({
+  required CollectBackupChunks this_,
+  required BackupChunk chunk,
+}) =>
     RustLib.instance.api.crateApiQlPushBackupChunk(this_: this_, chunk: chunk);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<CollectBackupChunks>>
@@ -168,10 +181,7 @@ class DecoderStatus {
   final double progress;
   final PassportMessage? payload;
 
-  const DecoderStatus({
-    required this.progress,
-    this.payload,
-  });
+  const DecoderStatus({required this.progress, this.payload});
 
   @override
   int get hashCode => progress.hashCode ^ payload.hashCode;

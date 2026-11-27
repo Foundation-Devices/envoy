@@ -37,14 +37,41 @@ build-android-artifacts:
 verify-android-artifacts aab apk_input:
     ./reproducible-builds/verify-android-artifacts.sh "{{aab}}" "{{apk_input}}"
 
+vendor-keyos-apis keyos:
+    #!/usr/bin/env nu
+    let source = "{{keyos}}" | path expand
+    let workspace = open ($source | path join Cargo.toml)
+    let crates = $workspace.workspace.metadata.rpc.api_crates
+    let vendor = "packages/qlv2/rust/vendor/keyos"
+    if ($vendor | path exists) { rm --recursive $vendor }
+    for name in $crates {
+        let spec = $workspace.workspace.dependencies | get $name
+        let original = $source | path join $spec.path
+        let target = $vendor | path join $name
+        mkdir $target
+        cp --force ($original | path join Cargo.toml) $target
+        cp --recursive ($original | path join src) $target
+        for file in (glob ($target | path join "src/**/*.rs")) {
+            let text = open --raw $file | str replace --all --regex '(?m)^pub (struct|enum) ' "#[flutter_rust_bridge::frb(non_opaque)]\npub $1 "
+            $text | save --force $file
+        }
+        let manifest = (open --raw ($target | path join Cargo.toml) | str replace "[dependencies]\n" "[dependencies]\nflutter_rust_bridge = { workspace = true }\n") + "\n[lints.rust]\nunexpected_cfgs = { level = \"warn\", check-cfg = ['cfg(frb_expand)'] }\n"
+        $manifest | save --force ($target | path join Cargo.toml)
+    }
+    cp --force ($source | path join "LICENSES/Apache-2.0.txt") "LICENSES/Apache-2.0.txt"
+    cargo fmt --manifest-path packages/qlv2/rust/Cargo.toml --all
+    reuse lint
+
 fmt:
     cargo-fmt && \
+    cargo fmt --manifest-path packages/qlv2/rust/Cargo.toml --all && \
     ./scripts/format.sh
 
 lint: fmt
     reuse lint && \
     flutter analyze && \
-    cargo clippy -- -Dwarnings -A clippy::missing_safety_doc
+    cargo clippy -- -Dwarnings -A clippy::missing_safety_doc && \
+    cargo clippy --manifest-path packages/qlv2/rust/Cargo.toml -- -Dwarnings -A clippy::missing_safety_doc
 
 copy:
     localazy download

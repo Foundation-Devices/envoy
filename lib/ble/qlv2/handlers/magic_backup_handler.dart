@@ -143,7 +143,7 @@ class QLV2MagicBackupDownloadHandler
           qlv2.BackupMetadata(totalSize: BigInt.from(payload.length)),
         ),
       );
-      await rpc.field0.send(partHeader: const qlv2.Empty(), data: payload);
+      await rpc.field0.send(data: payload);
       await rpc.field0.finish();
     } catch (error) {
       await rpc.field0.start(header: _downloadError(error));
