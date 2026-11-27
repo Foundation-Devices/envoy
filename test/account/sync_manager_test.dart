@@ -164,6 +164,66 @@ void main() {
     expect(ConnectivityManager().serviceFailureCounters.electrum, 1);
   });
 
+  test('a node check blocks new sync requests until it is cancelled', () async {
+    final preparation = Completer<void>();
+    handler.preparation = preparation.future;
+    final sync = SyncManager().syncAccount(account);
+    await Future<void>.delayed(Duration.zero);
+    expect(handler.requests, isNotEmpty);
+
+    var isCurrent = true;
+    final probe = Completer<void>();
+    final checking = Settings().duringElectrumNodeCheck(
+      () => isCurrent,
+      () => probe.future,
+    );
+    try {
+      preparation.complete();
+      await sync;
+      expect(api.syncCalls, isEmpty);
+
+      await SyncManager().sync();
+      await SyncManager().syncAccount(account);
+      expect(api.syncCalls, isEmpty);
+
+      isCurrent = false;
+      await SyncManager().syncAccount(account);
+      expect(api.syncCalls, hasLength(2));
+    } finally {
+      probe.complete();
+      await checking;
+    }
+  });
+
+  test('a manual rescan waits for a node check that starts during preparation',
+      () async {
+    final preparation = Completer<void>();
+    handler.preparation = preparation.future;
+    bool? succeeded;
+    SyncManager().onFullScanFinished((_, success) => succeeded = success);
+    final scan = SyncManager().initiateAccountFullScan(account, 300);
+    await Future<void>.delayed(Duration.zero);
+    expect(handler.requests, isNotEmpty);
+
+    final probe = Completer<void>();
+    final checking = Settings().duringElectrumNodeCheck(
+      () => true,
+      () => probe.future,
+    );
+    try {
+      preparation.complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(api.scanCalls, isEmpty);
+      expect(succeeded, isNull);
+    } finally {
+      probe.complete();
+      await checking;
+      await scan;
+    }
+    expect(api.scanCalls, hasLength(2));
+    expect(succeeded, isTrue);
+  });
+
   test('periodic and manual refreshes share ownership during preparation',
       () async {
     ConnectivityManager().electrumConnected = true;
@@ -520,6 +580,7 @@ class _AccountHandler extends Fake
     if (addressType == failedRequest) throw StateError('Request unavailable');
     final request = _ScanRequest(addressType);
     requests.add(request);
+    await preparation;
     return request;
   }
 

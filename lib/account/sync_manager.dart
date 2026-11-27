@@ -48,6 +48,10 @@ class _ElectrumWorkChanged implements Exception {
   const _ElectrumWorkChanged();
 }
 
+class _ElectrumNodeCheckPending implements Exception {
+  const _ElectrumNodeCheckPending();
+}
+
 class SyncManager {
   static const _maxConcurrentTorRequests = 3;
   static const _backgroundWait = Duration(seconds: 30);
@@ -129,6 +133,7 @@ class SyncManager {
 
   Future<void> _syncAll() async {
     final settings = Settings();
+    if (settings.electrumNodeCheckInProgress) return;
     final probeOnly = !ConnectivityManager().electrumConnected;
     final endpoint = settings.electrumAddress(Network.bitcoin);
     final accounts = NgAccountManager().accounts;
@@ -232,6 +237,14 @@ class SyncManager {
     ElectrumPermitWaitBudget? waitBudget,
   }) async {
     final manualScan = stopGap != null;
+    if (Settings().electrumNodeCheckInProgress) {
+      if (!manualScan) return _notAttempted(account);
+      while (
+          Settings().electrumNodeCheckInProgress && !_currentLoading.isClosed) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      if (_currentLoading.isClosed) return _notAttempted(account);
+    }
     if (!manualScan && isAccountFullScanning(account.id)) {
       _trace(account, addressType, 'skip kind=${kind.name} reason=manual-scan');
       return _notAttempted(account);
@@ -275,6 +288,7 @@ class SyncManager {
     final elapsed = Stopwatch()..start();
     _trace(account, addressType, 'begin kind=${kind.name} stopGap=$stopGap');
     var result = _notAttempted(account);
+    var deferred = false;
     try {
       result = await _performRefresh(
         account,
@@ -283,6 +297,8 @@ class SyncManager {
         stopGap: stopGap,
         waitBudget: waitBudget ?? ElectrumPermitWaitBudget(_backgroundWait),
       );
+    } on _ElectrumNodeCheckPending {
+      deferred = true;
     } catch (error) {
       _logError(account, addressType, 'preparing refresh', error);
     } finally {
@@ -293,6 +309,10 @@ class SyncManager {
           addressType,
           'complete success=${result.success} fullScan=${result.fullScan} '
           'health=${result.reachability.name} elapsedMs=${elapsed.elapsedMilliseconds}');
+    }
+    if (deferred) {
+      return _refreshDescriptor(account, addressType, kind,
+          stopGap: stopGap, waitBudget: waitBudget);
     }
     return result;
   }
@@ -359,7 +379,11 @@ class SyncManager {
       for (var attempt = 0; attempt < 2; attempt++) {
         var attempted = false;
         void checkCurrent() {
+          if (stopGap != null && Settings().electrumNodeCheckInProgress) {
+            throw const _ElectrumNodeCheckPending();
+          }
           if (!isCurrent() ||
+              Settings().electrumNodeCheckInProgress ||
               (stopGap == null && isAccountFullScanning(account.id)) ||
               !route.isSameRoute(_electrumRoute(account.network, server))) {
             throw const _ElectrumWorkChanged();
@@ -439,6 +463,8 @@ class SyncManager {
           _trace(account, addressType,
               'network-complete request=${identityHashCode(request)}');
           break;
+        } on _ElectrumNodeCheckPending {
+          rethrow;
         } catch (error) {
           if (!isCurrent()) {
             _trace(account, addressType,

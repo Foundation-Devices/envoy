@@ -25,17 +25,12 @@ enum ConnectivityManagerEvent {
 enum PublicServer {
   blockstream("Blockstream", "ssl://blockstream.info:700"),
   diyNodes("DIYnodes", "ssl://electrum.diynodes.com:50022"),
-  bitaroo("Bitaroo", "ssl://electrum.bitaroo.net:50002",
-      selfSignedCertificate: true);
+  bitaroo("Bitaroo", "ssl://electrum.bitaroo.net:50002");
 
   final String label;
   final String address;
 
-  // The user has to accept the invalid-certificate warning before using it.
-  final bool selfSignedCertificate;
-
-  const PublicServer(this.label, this.address,
-      {this.selfSignedCertificate = false});
+  const PublicServer(this.label, this.address);
 
   static PublicServer? fromAddress(String address) {
     return PublicServer.values.firstWhereOrNull(

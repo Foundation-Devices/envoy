@@ -226,8 +226,10 @@ class Settings extends ChangeNotifier {
     store();
   }
 
-  void useDefaultElectrumServer(bool enabled) {
-    currentDefaultServer = selectRandomServerFrom(defaultServers);
+  void useDefaultElectrumServer(bool enabled, {bool rotateServer = true}) {
+    if (rotateServer) {
+      currentDefaultServer = selectRandomServerFrom(defaultServers);
+    }
     usingDefaultElectrumServer = enabled;
     notifyListeners();
     store();
@@ -235,6 +237,24 @@ class Settings extends ChangeNotifier {
 
   bool customElectrumEnabled() {
     return !usingDefaultElectrumServer;
+  }
+
+  final _electrumNodeChecks = <bool Function()>{};
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  bool get electrumNodeCheckInProgress =>
+      _electrumNodeChecks.any((isCurrent) => isCurrent());
+
+  Future<T> duringElectrumNodeCheck<T>(
+    bool Function() isCurrent,
+    Future<T> Function() check,
+  ) async {
+    _electrumNodeChecks.add(isCurrent);
+    try {
+      return await check();
+    } finally {
+      _electrumNodeChecks.remove(isCurrent);
+    }
   }
 
   // A new key, so restore() can tell settings saved before the Bitaroo fix.

@@ -27,6 +27,7 @@ class EnvoyDropdownOption {
 class EnvoyDropdown extends StatefulWidget {
   final List<EnvoyDropdownOption> options;
   final bool isDropdownActive;
+  final bool isLoading;
   final Function(EnvoyDropdownOption?)? onOptionChanged;
   final int initialIndex;
   final GlobalKey<EnvoyDropdownState>? dropdownKey;
@@ -38,6 +39,7 @@ class EnvoyDropdown extends StatefulWidget {
       {super.key,
       required this.options,
       this.isDropdownActive = true,
+      this.isLoading = false,
       this.onOptionChanged,
       this.initialIndex = 0,
       this.dropdownKey,
@@ -121,9 +123,11 @@ class EnvoyDropdownState extends State<EnvoyDropdown> {
             padding: const EdgeInsets.symmetric(
                 horizontal: EnvoySpacing.medium1,
                 vertical: EnvoySpacing.medium1),
-            onChanged: widget.isDropdownActive
+            onChanged: widget.isDropdownActive && !widget.isLoading
                 ? (EnvoyDropdownOption? newValue) {
-                    if (newValue == null ||
+                    if (!widget.isDropdownActive ||
+                        widget.isLoading ||
+                        newValue == null ||
                         newValue.type == EnvoyDropdownOptionType.sectionBreak) {
                       return;
                     }
@@ -256,6 +260,12 @@ class _EnvoyDropdownButtonState<T> extends State<_EnvoyDropdownButton<T>> {
   final ScrollController _scrollController = ScrollController();
 
   @override
+  void didUpdateWidget(covariant _EnvoyDropdownButton<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onChanged == null) _removeDropdown();
+  }
+
+  @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
@@ -381,7 +391,7 @@ class _EnvoyDropdownButtonState<T> extends State<_EnvoyDropdownButton<T>> {
         }
       },
       child: InkWell(
-        onTap: _toggleDropdown,
+        onTap: widget.onChanged == null ? null : _toggleDropdown,
         child: DefaultTextStyle(
           style: Theme.of(context).textTheme.bodyMedium!,
           child: Padding(
@@ -412,31 +422,9 @@ class _EnvoyDropdownButtonState<T> extends State<_EnvoyDropdownButton<T>> {
 }
 
 int getInitialElectrumDropdownIndex() {
-  bool isDiyNodes =
-      Settings().selectedElectrumAddress == PublicServer.diyNodes.address ||
-          Settings().personalElectrumAddress == PublicServer.diyNodes.address;
+  final settings = Settings();
+  if (settings.usingDefaultElectrumServer) return 0;
 
-  bool isBlockstream = Settings().selectedElectrumAddress ==
-          PublicServer.blockstream.address ||
-      Settings().personalElectrumAddress == PublicServer.blockstream.address;
-
-  bool isBitaroo =
-      Settings().selectedElectrumAddress == PublicServer.bitaroo.address ||
-          Settings().personalElectrumAddress == PublicServer.bitaroo.address;
-
-  if (Settings().usingDefaultElectrumServer) {
-    return 0;
-  } else if (!Settings().usingDefaultElectrumServer &&
-      !isDiyNodes &&
-      !isBlockstream &&
-      !isBitaroo) {
-    return 1;
-  } else if (isBlockstream) {
-    return 3;
-  } else if (isDiyNodes) {
-    return 4;
-  } else if (isBitaroo) {
-    return 5;
-  }
-  return 0;
+  final preset = PublicServer.fromAddress(settings.selectedElectrumAddress);
+  return preset == null ? 1 : 3 + preset.index;
 }

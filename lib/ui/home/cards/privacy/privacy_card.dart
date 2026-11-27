@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import 'package:envoy/business/connectivity_manager.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
@@ -37,10 +36,8 @@ class PrivacyCard extends ConsumerStatefulWidget {
 }
 
 class PrivacyCardState extends ConsumerState<PrivacyCard> {
-  bool _showPersonalNodeTextField = getInitialElectrumDropdownIndex() == 1;
   bool _showPersonalExplorerTextField = !Settings().usingDefaultBlockExplorer;
   bool _betterPerformance = !Settings().torEnabled();
-  final _nodeDropdownKey = GlobalKey<EnvoyDropdownState>();
 
   bool? _useLocalAuth = false;
   final ScrollController _scrollController = ScrollController();
@@ -81,57 +78,6 @@ class PrivacyCardState extends ConsumerState<PrivacyCard> {
       _keyboardSink.requestFocus();
     } else {
       FocusManager.instance.primaryFocus?.unfocus();
-    }
-  }
-
-  Future<void> _handleDropdownChange(EnvoyDropdownOption newOption) async {
-    if (newOption.value == "break") {
-      return;
-    }
-    if (newOption.value == "bitaroo" &&
-        !await confirmPublicServerCertificate(context, PublicServer.bitaroo)) {
-      // Back: show the server that is still in use.
-      final index = getInitialElectrumDropdownIndex();
-      _nodeDropdownKey.currentState?.setSelectedIndex(index);
-      if (mounted) {
-        setState(() => _showPersonalNodeTextField = index == 1);
-      }
-      return;
-    }
-    if (mounted) {
-      setState(() {
-        _showPersonalNodeTextField = newOption.value == "personalNode";
-      });
-    }
-
-    if (newOption.value == "foundation") {
-      Settings().useDefaultElectrumServer(true);
-      return;
-    }
-    if (newOption.value == "personalNode") {
-      Settings().useDefaultElectrumServer(false);
-
-      final personalNode = Settings().getPersonalElectrumAddress();
-
-      if (personalNode.isNotEmpty) {
-        Settings().setCustomElectrumAddress(personalNode);
-      }
-      return;
-    }
-    if (newOption.value == "blockStream") {
-      Settings().setCustomElectrumAddress(PublicServer.blockstream.address);
-      Settings().useDefaultElectrumServer(false);
-      return;
-    }
-    if (newOption.value == "diyNodes") {
-      Settings().setCustomElectrumAddress(PublicServer.diyNodes.address);
-      Settings().useDefaultElectrumServer(false);
-      return;
-    }
-    if (newOption.value == "bitaroo") {
-      Settings().setCustomElectrumAddress(PublicServer.bitaroo.address);
-      Settings().useDefaultElectrumServer(false);
-      return;
     }
   }
 
@@ -264,54 +210,7 @@ class PrivacyCardState extends ConsumerState<PrivacyCard> {
                         icon: EnvoyIcons.node,
                       ),
                       const SizedBox(height: EnvoySpacing.medium2),
-                      EnvoyDropdown(
-                        key: _nodeDropdownKey,
-                        initialIndex: getInitialElectrumDropdownIndex(),
-                        options: [
-                          EnvoyDropdownOption(
-                            label: S().privacy_node_nodeType_foundation,
-                            value: "foundation",
-                          ),
-                          EnvoyDropdownOption(
-                            label: S().privacy_node_nodeType_personal,
-                            value: "personalNode",
-                          ),
-                          EnvoyDropdownOption(
-                            label: S().privacy_node_nodeType_publicServers,
-                            value: "break",
-                            type: EnvoyDropdownOptionType.sectionBreak,
-                          ),
-                          EnvoyDropdownOption(
-                            label: PublicServer.blockstream.label,
-                            value: "blockStream",
-                          ),
-                          EnvoyDropdownOption(
-                            label: PublicServer.diyNodes.label,
-                            value: "diyNodes",
-                          ),
-                          EnvoyDropdownOption(
-                            label: PublicServer.bitaroo.label,
-                            value: "bitaroo",
-                          ),
-                        ],
-                        onOptionChanged: (selectedOption) {
-                          if (selectedOption != null) {
-                            _handleDropdownChange(selectedOption);
-                          }
-                        },
-                      ),
-                      if (_showPersonalNodeTextField)
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            top: EnvoySpacing.medium1,
-                          ),
-                          child: SingleChildScrollView(
-                            child: ElectrumServerEntry(
-                              Settings().getPersonalElectrumAddress,
-                              Settings().setPersonalElectrumAddress,
-                            ),
-                          ),
-                        ),
+                      const ElectrumNodeSelector(),
                       buildDivider(),
                       SettingsHeader(
                         title: S().privacy_explorer_title,
