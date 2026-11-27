@@ -113,3 +113,6 @@ jobs:
 
       - run: nix develop --command cargo test
         name: Run Rust tests
+
+      - run: nix develop --command flutter build apk --profile --target-platform android-arm64 --no-pub
+        name: Build Android app (Gradle and AGP)
