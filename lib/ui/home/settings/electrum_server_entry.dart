@@ -19,7 +19,7 @@ import 'package:envoy/ui/widgets/scanner/decoders/generic_qr_decoder.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:flutter/physics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http_tor/http_tor.dart';
 import 'package:ngwallet/ngwallet.dart';
@@ -47,8 +47,112 @@ Future<bool> confirmInvalidCertificate(BuildContext context) async {
 String _connectedToElectrum(ServerFeatures features) =>
     "${S().privacy_node_connectedTo} ${features.serverVersion}";
 
-Future<({ServerFeatures? features, bool unreachable})>
-    _checkCandidateElectrumServer(
+typedef _ElectrumStatusKey = (String, int?, bool);
+
+_ElectrumStatusKey _statusKey(String address, bool viaTor) => (
+      address,
+      viaTor ? Tor.instance.routeGeneration : null,
+      Settings().validateDomain(address, viaTor: viaTor),
+    );
+
+final _electrumStatusProvider = Provider((_) => _ElectrumStatusCache());
+
+class _CertificateConsentRequired implements Exception {
+  const _CertificateConsentRequired();
+}
+
+class _CertificateExceptionAccepted implements Exception {
+  const _CertificateExceptionAccepted();
+}
+
+class _ElectrumStatusCache {
+  static const _freshness = Duration(seconds: 30);
+  final _entries = <_ElectrumStatusKey,
+      ({Future<ServerFeatures?> result, DateTime? expiresAt})>{};
+
+  Future<ServerFeatures?> lookup(String address, bool viaTor) {
+    final now = DateTime.now();
+    _entries.removeWhere(
+      (_, entry) => entry.expiresAt?.isBefore(now) ?? false,
+    );
+    final key = _statusKey(address, viaTor);
+    final cached = _entries[key];
+    if (cached != null) return cached.result;
+
+    bool isCurrent() => viaTor == !Settings().onTorWhitelist(address);
+    final result = _runElectrumProbe(
+      address,
+      viaTor: viaTor,
+      isCurrent: isCurrent,
+      confirmCertificate: () async => throw const _CertificateConsentRequired(),
+    );
+    _entries[key] = (result: result, expiresAt: null);
+    void complete({bool requiresConsent = false}) {
+      if (_entries[key]?.result != result) return;
+      if (requiresConsent ||
+          !isCurrent() ||
+          key != _statusKey(address, viaTor)) {
+        _entries.remove(key);
+      } else {
+        _entries[key] = (
+          result: result,
+          expiresAt: DateTime.now().add(_freshness),
+        );
+      }
+    }
+
+    unawaited(result.then<void>(
+      (_) => complete(),
+      onError: (Object error) =>
+          complete(requiresConsent: error is _CertificateConsentRequired),
+    ));
+    return result;
+  }
+
+  void forget(String address, bool viaTor) {
+    _entries.remove(_statusKey(address, viaTor));
+  }
+
+  void remember(String address, bool viaTor, ServerFeatures features) {
+    assert(features.serverVersion != null && features.genesisHash != null);
+    _entries[_statusKey(address, viaTor)] = (
+      result: Future.value(features),
+      expiresAt: DateTime.now().add(_freshness),
+    );
+  }
+}
+
+Future<ServerFeatures?> _readElectrumStatus(
+  _ElectrumStatusCache cache,
+  String address, {
+  required bool viaTor,
+  required bool Function() isCurrent,
+  required Future<bool> Function() confirmCertificate,
+}) async {
+  try {
+    return await cache.lookup(address, viaTor);
+  } on _CertificateConsentRequired {
+    if (!isCurrent()) return null;
+    final features = await _runElectrumProbe(
+      address,
+      viaTor: viaTor,
+      isCurrent: isCurrent,
+      confirmCertificate: confirmCertificate,
+    );
+    if (features != null && isCurrent()) {
+      cache.remember(address, viaTor, features);
+    }
+    return features;
+  }
+}
+
+Future<
+    ({
+      ServerFeatures? features,
+      bool acceptedCertificate,
+      bool unreachable,
+      bool viaTor,
+    })> _checkCandidateElectrumServer(
   BuildContext context,
   String address, {
   required bool showCertificateWarning,
@@ -63,12 +167,31 @@ Future<({ServerFeatures? features, bool unreachable})>
       address,
       viaTor: viaTor,
       isCurrent: isCurrent,
+      switching:
+          address != parseNodeUrl(Settings().electrumAddress(Network.bitcoin)),
       confirmCertificate: () async =>
           showCertificateWarning && await confirmInvalidCertificate(context),
     );
-    return (features: features, unreachable: false);
+    return (
+      features: features,
+      acceptedCertificate: false,
+      unreachable: false,
+      viaTor: viaTor,
+    );
+  } on _CertificateExceptionAccepted {
+    return (
+      features: null,
+      acceptedCertificate: isCurrent(),
+      unreachable: false,
+      viaTor: viaTor,
+    );
   } catch (_) {
-    return (features: null, unreachable: isCurrent());
+    return (
+      features: null,
+      acceptedCertificate: false,
+      unreachable: isCurrent(),
+      viaTor: viaTor,
+    );
   }
 }
 
@@ -124,17 +247,45 @@ Future<ServerFeatures?> _probeElectrumServer(
   String address, {
   required bool viaTor,
   required bool Function() isCurrent,
+  required bool switching,
   required Future<bool> Function() confirmCertificate,
-}) =>
-    Settings().duringElectrumNodeCheck(
-      isCurrent,
+}) async {
+  if (!switching) {
+    return _runElectrumProbe(
+      address,
+      viaTor: viaTor,
+      isCurrent: isCurrent,
+      confirmCertificate: confirmCertificate,
+    );
+  }
+
+  var timedOut = false;
+  bool isLive() => !timedOut && isCurrent();
+  try {
+    return await Settings().duringElectrumNodeCheck(
+      isLive,
       () => _runElectrumProbe(
         address,
         viaTor: viaTor,
-        isCurrent: isCurrent,
-        confirmCertificate: confirmCertificate,
+        isCurrent: isLive,
+        confirmCertificate: () async =>
+            throw const _CertificateConsentRequired(),
+      ).timeout(
+        const Duration(seconds: 60),
+        onTimeout: () {
+          timedOut = true;
+          throw TimeoutException('Electrum node switch timed out');
+        },
       ),
     );
+  } on _CertificateConsentRequired {
+    // Consent happens after the bounded network check releases the sync pause.
+    if (isCurrent() && await confirmCertificate() && isCurrent()) {
+      throw const _CertificateExceptionAccepted();
+    }
+    return null;
+  }
+}
 
 Future<ServerFeatures?> _runElectrumProbe(
   String address, {
@@ -276,7 +427,8 @@ class _ElectrumNodeSelectorState extends ConsumerState<ElectrumNodeSelector> {
     });
     ServerFeatures? features;
     try {
-      features = await _probeElectrumServer(
+      features = await _readElectrumStatus(
+        ref.read(_electrumStatusProvider),
         address,
         viaTor: viaTor,
         isCurrent: isCurrent,
@@ -351,19 +503,28 @@ class _ElectrumNodeSelectorState extends ConsumerState<ElectrumNodeSelector> {
     final features = result.features;
     setState(() {
       _checkingPublicNode = false;
-      if (features == null) {
+      if (features == null && !result.acceptedCertificate) {
         _failedNodeLabel = result.unreachable ? newOption.label : null;
         _restoreNodeSelection();
       } else {
         _usingPersonalNode = false;
-        _activeNodeStatus = _ElectrumNodeStatus(
-          loading: false,
-          message: _connectedToElectrum(features),
-        );
+        if (features != null) {
+          _activeNodeStatus = _ElectrumNodeStatus(
+            loading: false,
+            message: _connectedToElectrum(features),
+          );
+        }
       }
     });
 
-    if (features == null) return;
+    if (features == null && !result.acceptedCertificate) return;
+    final cache = ref.read(_electrumStatusProvider);
+    if (result.acceptedCertificate) {
+      settings.addSkipCertValidation(address);
+      cache.forget(address, result.viaTor);
+    } else if (features != null) {
+      cache.remember(address, result.viaTor, features);
+    }
     if (widget.advanced) settings.nodeChangedInAdvanced = true;
     if (isFoundation) {
       _observedEndpoint = address;
@@ -374,6 +535,7 @@ class _ElectrumNodeSelectorState extends ConsumerState<ElectrumNodeSelector> {
         settings.useDefaultElectrumServer(false, rotateServer: false);
       }
     }
+    if (result.acceptedCertificate) unawaited(_checkActiveNode());
   }
 
   @override
@@ -824,19 +986,40 @@ class _ElectrumServerEntryState extends ConsumerState<_ElectrumServerEntry> {
         parseNodeUrl(_controller.text) == address;
 
     try {
-      final features = await _probeElectrumServer(
-        address,
-        viaTor: viaTor,
-        isCurrent: isCurrent,
-        confirmCertificate: () => confirmInvalidCertificate(context),
-      );
+      final cache = ref.read(_electrumStatusProvider);
+      final switching =
+          address != parseNodeUrl(Settings().electrumAddress(Network.bitcoin));
+      Future<bool> confirmCertificate() => confirmInvalidCertificate(context);
+      final features = switching
+          ? await _probeElectrumServer(
+              address,
+              viaTor: viaTor,
+              isCurrent: isCurrent,
+              switching: true,
+              confirmCertificate: confirmCertificate,
+            )
+          : await _readElectrumStatus(
+              cache,
+              address,
+              viaTor: viaTor,
+              isCurrent: isCurrent,
+              confirmCertificate: confirmCertificate,
+            );
       if (!isCurrent()) return;
       if (features != null) {
+        if (switching) cache.remember(address, viaTor, features);
         widget.setter(address);
-        _handleFeaturesSuccess(features, viaTor: viaTor);
+        if (switching) ConnectivityManager().electrumSuccess(viaTor: viaTor);
+        _handleFeaturesSuccess(features);
         return;
       }
       _handleElectrumFailure("Certificate validation failed.");
+    } on _CertificateExceptionAccepted {
+      if (!isCurrent()) return;
+      Settings().addSkipCertValidation(address);
+      ref.read(_electrumStatusProvider).forget(address, viaTor);
+      widget.setter(address);
+      unawaited(_checkElectrumServer(address));
     } catch (error) {
       if (!isCurrent()) return;
       _handleElectrumFailure(
@@ -855,15 +1038,13 @@ class _ElectrumServerEntryState extends ConsumerState<_ElectrumServerEntry> {
   }
 
   void _handleElectrumFailure(String message) {
-    _reportFailureForActiveNode();
     setState(() {
       _state = ElectrumServerEntryState.invalid;
       _textBelow = message;
     });
   }
 
-  void _handleFeaturesSuccess(ServerFeatures features, {required bool viaTor}) {
-    ConnectivityManager().electrumSuccess(viaTor: viaTor);
+  void _handleFeaturesSuccess(ServerFeatures features) {
     if (mounted) {
       setState(() {
         _state = ElectrumServerEntryState.valid;
