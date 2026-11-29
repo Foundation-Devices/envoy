@@ -11,11 +11,12 @@ import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/onboard/magic/magic_recover_wallet.dart';
 import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'package:envoy/util/envoy_storage.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
