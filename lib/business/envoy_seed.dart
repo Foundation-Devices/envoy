@@ -307,12 +307,19 @@ class EnvoySeed {
     return NgAccountManager().hotAccountsExist();
   }
 
+  static const _abandonedRecoverySeed = 'abandoned_recovery_seed';
+
   Future<void> store(String seed) async {
     final backupEnabled = Settings().syncToCloud;
     await MagicBackupStorage().storeSeed(
       seed,
       backupEnabled: backupEnabled,
     );
+    final prefs = EnvoyStorage();
+    if (await prefs.getNoBackUpPreference<bool>(_abandonedRecoverySeed) ==
+        true) {
+      await prefs.setNoBackUpPreference(_abandonedRecoverySeed, false);
+    }
   }
 
   Future<void> backupData({bool cloud = true}) async {
@@ -550,7 +557,7 @@ class EnvoySeed {
     // Try to get seed from device
     try {
       if (seed == null) {
-        seed = await get();
+        seed = await getAutomaticRecoverySeed();
         if (seed == null) {
           throw GetBackupException.seedNotFound;
         }
@@ -967,6 +974,23 @@ class EnvoySeed {
     return MagicBackupStorage().retrieveSeed(
       backupEnabled: Settings().syncToCloud,
     );
+  }
+
+  Future<String?> getAutomaticRecoverySeed() async {
+    if (await EnvoyStorage().getNoBackUpPreference<bool>(
+          _abandonedRecoverySeed,
+        ) ==
+        true) {
+      return null;
+    }
+    return get();
+  }
+
+  /// Skips automatic recovery on this installation after the user backs out
+  /// of a failed QR restore that already stored its seed. The marker preserves
+  /// the device-backup copy and is cleared the next time a seed is stored.
+  Future<void> markRecoverySeedAbandoned() async {
+    await EnvoyStorage().setNoBackUpPreference(_abandonedRecoverySeed, true);
   }
 
   EnvoyAccount? getWallet() {

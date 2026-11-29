@@ -38,7 +38,22 @@ import 'package:ngwallet/ngwallet.dart';
 import 'package:rive/rive.dart' as rive;
 
 class MagicRecoverWallet extends ConsumerStatefulWidget {
-  const MagicRecoverWallet({super.key});
+  const MagicRecoverWallet({super.key})
+      : _showRestoredWallet = false,
+        _failedScanSeed = null;
+
+  @visibleForTesting
+  const MagicRecoverWallet.restored({super.key})
+      : _showRestoredWallet = true,
+        _failedScanSeed = null;
+
+  @visibleForTesting
+  const MagicRecoverWallet.failedScan(String seed, {super.key})
+      : _showRestoredWallet = false,
+        _failedScanSeed = seed;
+
+  final bool _showRestoredWallet;
+  final String? _failedScanSeed;
 
   @override
   ConsumerState<MagicRecoverWallet> createState() => _MagicRecoverWalletState();
@@ -55,44 +70,6 @@ enum MagicRecoveryWalletState {
   accountRestoreFailed,
   validSeedNoBackup,
   readingBackup,
-}
-
-enum RecoveryBackAction {
-  stay,
-  leave,
-  undoLocalRestoreAndLeave,
-}
-
-/// Back never erases: the full erase also deletes the server backup and the
-/// device copy of the seed, which a restore just brought back.
-@visibleForTesting
-RecoveryBackAction recoveryBackAction(
-  MagicRecoveryWalletState state, {
-  required bool preserveRecoveredAccounts,
-}) {
-  // Retained partial-restore accounts must not leak into another recovery,
-  // and a retry in flight must settle before its buttons unlock.
-  if (preserveRecoveredAccounts) {
-    return RecoveryBackAction.stay;
-  }
-  // Exhaustive, so a new state has to choose; none may fall into the undo.
-  return switch (state) {
-    // A restored wallet is forward-only, like the wallet-creation success pages.
-    MagicRecoveryWalletState.success => RecoveryBackAction.stay,
-    // An attempt can take minutes over Tor, so back must still leave; the
-    // attempt finishes in the background, as it always has.
-    MagicRecoveryWalletState.recovering ||
-    MagicRecoveryWalletState.readingBackup =>
-      RecoveryBackAction.leave,
-    MagicRecoveryWalletState.backupNotFound ||
-    MagicRecoveryWalletState.serverNotReachable ||
-    MagicRecoveryWalletState.seedNotFound ||
-    MagicRecoveryWalletState.unableToDecryptBackup ||
-    MagicRecoveryWalletState.failure ||
-    MagicRecoveryWalletState.accountRestoreFailed ||
-    MagicRecoveryWalletState.validSeedNoBackup =>
-      RecoveryBackAction.undoLocalRestoreAndLeave,
-  };
 }
 
 class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
@@ -128,16 +105,26 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   bool _undoing = false;
 
   // Every seed scanned on this screen: any of them may have been stored
-  // locally by a restore that then failed with no account created.
+  // locally by a restore that then failed.
   final Set<String> _scannedSeeds = {};
 
-  // What storage held before the first scanned restore, so cleanup removes
-  // only a copy this screen stored, never a pre-existing one.
+  // What storage held before the first scanned restore, for rollback.
   String? _seedBeforeScan;
 
   @override
   void initState() {
     super.initState();
+    if (widget._showRestoredWallet) {
+      _state = MagicRecoveryWalletState.success;
+      return;
+    }
+    final failedScanSeed = widget._failedScanSeed;
+    if (failedScanSeed != null) {
+      _seed = failedScanSeed;
+      _scannedSeeds.add(failedScanSeed);
+      _state = MagicRecoveryWalletState.failure;
+      return;
+    }
     _initRive();
     // Hot accounts present on entry survived an earlier partial restore (no
     // entry point derives one first); back must never delete them.
@@ -276,31 +263,27 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   }
 
   Future<bool> _handleBackPress() async {
-    switch (recoveryBackAction(
-      _magicRecoverWalletState,
-      preserveRecoveredAccounts: _preserveRecoveredAccounts,
-    )) {
-      case RecoveryBackAction.stay:
-        return false;
-      case RecoveryBackAction.leave:
-        return true;
-      case RecoveryBackAction.undoLocalRestoreAndLeave:
-        // A second press during the undo would run it twice and pop twice.
-        if (_undoing) {
-          return false;
-        }
-        _undoing = true;
-        try {
-          await _undoLocalRestore();
-        } finally {
-          _undoing = false;
-        }
-        return true;
+    if (_magicRecoverWalletState == MagicRecoveryWalletState.success ||
+        _preserveRecoveredAccounts ||
+        _undoing) {
+      return false;
+    }
+    if (_magicRecoverWalletState == MagicRecoveryWalletState.recovering ||
+        _magicRecoverWalletState == MagicRecoveryWalletState.readingBackup) {
+      return true;
+    }
+
+    setState(() => _undoing = true);
+    try {
+      await _undoLocalRestore();
+      return true;
+    } finally {
+      if (mounted) {
+        setState(() => _undoing = false);
+      }
     }
   }
 
-  // Undoes only what a failed restore on this screen wrote to this phone,
-  // never the server backup or the device-backup copy of the seed.
   Future<void> _undoLocalRestore() async {
     // Hot accounts present on entry set _preserveRecoveredAccounts, so any
     // here came from this screen's restore.
@@ -311,28 +294,22 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
       );
       await NgAccountManager().deleteHotWalletAccounts();
     }
-    // A restore can store the scanned seed and then fail: put back the seed
-    // storage held before the first scan, or clear it if none.
-    final stored = _scannedSeeds.isEmpty ? null : await EnvoySeed().get();
-    // Whichever scan last wrote storage, not just the latest scan.
-    if (stored != null &&
-        stored != _seedBeforeScan &&
-        _scannedSeeds.contains(stored)) {
-      final previous = _seedBeforeScan;
-      if (previous != null) {
-        await EnvoyReport().log(
-          "Magic Backup",
-          "recovery screen restored the seed an unused scan replaced",
-        );
-        await EnvoySeed().store(previous);
-      } else {
-        await EnvoyReport().log(
-          "Magic Backup",
-          "recovery screen cleared an unused scanned seed",
-        );
-        await EnvoySeed().removeSeed();
-      }
+    if (_scannedSeeds.isEmpty || EnvoySeed().walletDerived()) {
+      return;
     }
+    final stored = await EnvoySeed().get();
+    final previous = _seedBeforeScan;
+    if (stored == null ||
+        stored == previous ||
+        !_scannedSeeds.contains(stored)) {
+      return;
+    }
+    if (previous != null) {
+      await EnvoySeed().store(previous);
+      return;
+    }
+    // Deleting the stored seed also removes its device-backup copy.
+    await EnvoySeed().markRecoverySeedAbandoned();
   }
 
   @override
@@ -347,7 +324,7 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
           return;
         }
         final router = GoRouter.of(context);
-        if (await _handleBackPress()) {
+        if (await _handleBackPress() && context.mounted) {
           router.pop();
         }
       },
@@ -430,6 +407,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   }
 
   Future _onSeedDetected(String seed, BuildContext context) async {
+    if (_undoing) {
+      return;
+    }
     _setIndeterminateState();
     setState(() {
       _magicRecoverWalletState = MagicRecoveryWalletState.recovering;
@@ -472,7 +452,7 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
     try {
       bool isValidSeed = await EnvoyBip39.validateSeed(seedWords: seed);
       if (_scannedSeeds.isEmpty) {
-        _seedBeforeScan = await EnvoySeed().get();
+        _seedBeforeScan = await EnvoySeed().getAutomaticRecoverySeed();
       }
       _seed = seed;
       _passphrase = passphrase;
@@ -581,7 +561,8 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   }
 
   Widget? getBottomButtons() {
-    if (_magicRecoverWalletState == MagicRecoveryWalletState.recovering ||
+    if (_undoing ||
+        _magicRecoverWalletState == MagicRecoveryWalletState.recovering ||
         _magicRecoverWalletState == MagicRecoveryWalletState.readingBackup) {
       return null;
     }
@@ -636,6 +617,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
             OnboardingButton(
               label: S().component_retry,
               onTap: () {
+                if (_undoing) {
+                  return;
+                }
                 setState(() {
                   _magicRecoverWalletState =
                       MagicRecoveryWalletState.recovering;
@@ -718,6 +702,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
             OnboardingButton(
               label: S().component_retry,
               onTap: () async {
+                if (_undoing) {
+                  return;
+                }
                 setState(() {
                   _magicRecoverWalletState =
                       MagicRecoveryWalletState.recovering;
@@ -751,6 +738,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
               label: S().magic_setup_recovery_fail_Android_CTA2,
               type: EnvoyButtonTypes.secondary,
               onTap: () async {
+                if (_undoing) {
+                  return;
+                }
                 _setUnhappyState();
                 setState(() {
                   _magicRecoverWalletState =
@@ -778,6 +768,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
                   label: S().component_retry,
                   type: EnvoyButtonTypes.primary,
                   onTap: () async {
+                    if (_undoing) {
+                      return;
+                    }
                     _setIndeterminateState();
                     setState(() {
                       _magicRecoverWalletState =
@@ -856,6 +849,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
             OnboardingButton(
               label: S().component_retry,
               onTap: () async {
+                if (_undoing) {
+                  return;
+                }
                 setState(() {
                   _magicRecoverWalletState =
                       MagicRecoveryWalletState.recovering;
@@ -1064,6 +1060,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
     String? passphrase,
     required VoidCallback onFailure,
   }) async {
+    if (_undoing) {
+      return;
+    }
     try {
       final navigator = Navigator.of(context);
       bool success = await openBackupFile(
@@ -1128,6 +1127,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
     String? seed, {
     String? passphrase,
   }) {
+    if (_undoing) {
+      return;
+    }
     showEnvoyDialog(
       context: context,
       dismissible: false,

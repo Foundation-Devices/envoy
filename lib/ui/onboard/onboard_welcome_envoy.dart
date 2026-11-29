@@ -287,7 +287,7 @@ class _OnboardEnvoyWelcomeScreenState
   void initState() {
     if (mounted) {
       Future.delayed(const Duration(milliseconds: 100)).then((value) async {
-        String? seed = await EnvoySeed().get();
+        final seed = await EnvoySeed().getAutomaticRecoverySeed();
 
         //while pop back to home, welcome screen will init again, so we need to check if we already tried automatic recovery
         if (mounted) {
@@ -327,7 +327,7 @@ class _OnboardEnvoyWelcomeScreenState
               try {
                 _checkedMagicBackUpInWelcomeScreen = true;
                 //make sure automatic recovery only once
-                if (await EnvoySeed().get() != null && mounted) {
+                if (seed != null && mounted) {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
