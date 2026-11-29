@@ -34,6 +34,8 @@ Future<void> finishPrimeOnboarding(String firmwareVersion) async {
     if (Settings().syncToCloud &&
         !Devices().hasNonPrimeDevices() &&
         !seed.walletDerived()) {
+      // Device restore can bring back the seed before any hot accounts exist.
+      if (await seed.get() != null) return;
       await seed.generate();
       unawaited(
         seed.backupData().catchError((Object e, StackTrace stack) {
