@@ -74,6 +74,9 @@ pub enum GetBackupException {
 
 pub struct Backup {}
 
+/// Not derived from any seed; only used to check that an archive is bound to one.
+const UNRELATED_KEY: [u8; 32] = [1; 32];
+
 // Implementations moved into associated/static functions on `Backup`.
 impl Backup {
     pub fn get_reqwest_client(proxy_port: i32) -> reqwest::Client {
@@ -295,6 +298,15 @@ impl Backup {
         data: Vec<u8>,
         secret: StaticSecret,
     ) -> anyhow::Result<Vec<(String, String)>> {
+        // MLA takes the layers and the ECIES ephemeral key from the archive's own header.
+        // An unencrypted archive, or one whose ephemeral key is a low-order point, opens
+        // under any private key, so refuse an archive that a key unrelated to this seed opens.
+        let mut unrelated = ArchiveReaderConfig::new();
+        unrelated.add_private_keys(&[StaticSecret::from(UNRELATED_KEY)]);
+        if ArchiveReader::from_config(io::Cursor::new(data.as_slice()), unrelated).is_ok() {
+            return Err(anyhow!("Backup archive isn't bound to this seed"));
+        }
+
         // Specify the key for the Reader
         let mut config = ArchiveReaderConfig::new();
         config.add_private_keys(&[secret]);
@@ -812,5 +824,90 @@ impl Backup {
             .map_err(|e| anyhow!("Failed to delete v2 backup: {e}"))?;
 
         Ok(res.status().as_u16())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use curve25519_parser::PublicKey;
+    use mla::Layers;
+
+    const SEED: &str =
+        "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
+    const OTHER_SEED: &str = "zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo zoo wrong";
+
+    fn files() -> Vec<(String, String)> {
+        vec![("accounts".to_string(), "[]".to_string())]
+    }
+
+    fn unencrypted_archive(files: Vec<(String, String)>) -> Vec<u8> {
+        let mut config = ArchiveWriterConfig::default();
+        config.disable_layer(Layers::ENCRYPT);
+        let mut archive = Vec::new();
+        {
+            let mut mla = ArchiveWriter::from_config(&mut archive, config).unwrap();
+            for (name, data) in files {
+                mla.add_file(&name, data.len() as u64, data.as_bytes())
+                    .unwrap();
+            }
+            mla.finalize().unwrap();
+        }
+        archive
+    }
+
+    /// Encrypted, but with the ECIES ephemeral key set to a low-order point, so the
+    /// shared secret is zero and the archive opens under every private key.
+    fn archive_any_key_opens(files: Vec<(String, String)>) -> Vec<u8> {
+        let mut config = ArchiveWriterConfig::default();
+        config.add_public_keys(&[PublicKey::from([0u8; 32])]);
+        let mut archive = Vec::new();
+        {
+            let mut mla = ArchiveWriter::from_config(&mut archive, config).unwrap();
+            for (name, data) in files {
+                mla.add_file(&name, data.len() as u64, data.as_bytes())
+                    .unwrap();
+            }
+            mla.finalize().unwrap();
+        }
+        // Header: "MLA", format version (u32), layers (u8), `Some` tag, ephemeral key.
+        archive[9..41].fill(0);
+        archive
+    }
+
+    #[test]
+    fn decrypts_a_backup_for_its_seed() {
+        let secret = Backup::get_static_secret(SEED).unwrap();
+        let archive = Backup::encrypt_backup(files(), &secret);
+
+        assert_eq!(Backup::decrypt_backup(archive, secret).unwrap(), files());
+    }
+
+    #[test]
+    fn rejects_an_unencrypted_archive() {
+        let secret = Backup::get_static_secret(SEED).unwrap();
+
+        assert!(Backup::decrypt_backup(unencrypted_archive(files()), secret).is_err());
+    }
+
+    #[test]
+    fn rejects_a_backup_for_another_seed() {
+        let other = Backup::get_static_secret(OTHER_SEED).unwrap();
+        let archive = Backup::encrypt_backup(files(), &other);
+        let secret = Backup::get_static_secret(SEED).unwrap();
+
+        assert!(Backup::decrypt_backup(archive, secret).is_err());
+    }
+
+    #[test]
+    fn rejects_an_archive_that_opens_under_any_key() {
+        let archive = archive_any_key_opens(files());
+        // MLA itself opens it with an arbitrary key, so the archive is what the test claims.
+        let mut arbitrary = ArchiveReaderConfig::new();
+        arbitrary.add_private_keys(&[StaticSecret::from([7; 32])]);
+        assert!(ArchiveReader::from_config(io::Cursor::new(archive.as_slice()), arbitrary).is_ok());
+
+        let secret = Backup::get_static_secret(SEED).unwrap();
+        assert!(Backup::decrypt_backup(archive, secret).is_err());
     }
 }
