@@ -12,6 +12,7 @@ import 'package:envoy/ui/onboard/routes/onboard_routes.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/envoy_method_channel.dart';
 import 'package:envoy/ui/onboard/onboard_page_wrapper.dart';
+import 'package:envoy/ui/onboard/onboard_welcome.dart';
 import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -134,6 +135,17 @@ class _MagicSetupGenerateState extends ConsumerState<MagicSetupGenerate> {
     if (!walletGenerated) {
       Settings().setSyncToCloud(true);
       Settings().store();
+
+      // A stored seed is a Magic Backup to recover, as the welcome screen's
+      // Recover button does, never one to replace with a new wallet.
+      if (await EnvoySeed().seedMayBeStored()) {
+        if (!mounted) return;
+        ref.read(triedAutomaticRecovery.notifier).state = false;
+        ref.read(successfulManualRecovery.notifier).state = false;
+        ref.read(successfulSetupWallet.notifier).state = false;
+        goRouter.pushReplacementNamed(ONBOARD_ENVOY_MAGIC_RECOVER_SETUP);
+        return;
+      }
 
       await EnvoySeed().generate();
       await Future.delayed(const Duration(seconds: 2));

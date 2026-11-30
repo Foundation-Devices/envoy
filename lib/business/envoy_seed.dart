@@ -115,7 +115,16 @@ class EnvoySeed {
 
   StreamController<bool> backupCompletedStream = StreamController.broadcast();
 
-  Future generate() async {
+  /// Never replaces a stored seed: with no hot wallet derived, it is a Magic
+  /// Backup still waiting to be recovered, and replacing it loses it.
+  Future<bool> generate() async {
+    if (await seedMayBeStored()) {
+      await EnvoyReport().log(
+        "EnvoySeed",
+        "kept the stored seed instead of generating a new one",
+      );
+      return false;
+    }
     final generatedSeed = await EnvoyBip39.generateSeed();
     return await deriveAndAddWallets(generatedSeed, requireScan: false);
   }
@@ -305,6 +314,20 @@ class EnvoySeed {
 
   bool walletDerived() {
     return NgAccountManager().hotAccountsExist();
+  }
+
+  /// Whether a seed is stored. A record that can't be read counts as stored:
+  /// it may still hold the user's seed, so nothing may write over it.
+  Future<bool> seedMayBeStored() async {
+    try {
+      return await get() != null;
+    } catch (e) {
+      await EnvoyReport().log(
+        "EnvoySeed",
+        "stored seed could not be read: ${e.runtimeType}",
+      );
+      return true;
+    }
   }
 
   Future<void> store(String seed) async {
@@ -1141,8 +1164,9 @@ class EnvoySeed {
         !Devices().hasNonPrimeDevices() &&
         !walletDerived()) {
       await EnvoyStorage().setBool(PREFS_ONBOARDED, true);
-      await generate();
-      await backupData();
+      if (await generate()) {
+        await backupData();
+      }
     }
   }
 }
