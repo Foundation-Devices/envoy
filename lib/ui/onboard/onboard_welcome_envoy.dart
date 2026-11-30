@@ -287,7 +287,7 @@ class _OnboardEnvoyWelcomeScreenState
   void initState() {
     if (mounted) {
       Future.delayed(const Duration(milliseconds: 100)).then((value) async {
-        final seed = await EnvoySeed().getAutomaticRecoverySeed();
+        final seed = await EnvoySeed().get();
 
         //while pop back to home, welcome screen will init again, so we need to check if we already tried automatic recovery
         if (mounted) {

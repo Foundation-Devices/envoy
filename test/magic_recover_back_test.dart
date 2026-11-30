@@ -11,12 +11,13 @@ import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/onboard/magic/magic_recover_wallet.dart';
 import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'package:envoy/util/envoy_storage.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoNavigationBarBackButton;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,41 +76,21 @@ void main() {
     return router;
   }
 
-  testWidgets('Back from a failed scan preserves and skips its seed', (
+  testWidgets('Android Back keeps the failed recovery screen and seed', (
     tester,
   ) async {
-    final router = await showRecovery(
-      tester,
-      const MagicRecoverWallet.failedScan(storedSeed),
-    );
-    final retry = find.widgetWithText(OnboardingButton, S().component_retry);
-    final retryAction = tester.widget<OnboardingButton>(retry).onTap;
-    expect(await tester.runAsync(seedStorage.getAutomaticRecoverySeed),
-        storedSeed);
+    await showRecovery(tester, const MagicRecoverWallet.failedScan(storedSeed));
 
-    expect(router.canPop(), isTrue);
-    await tester.runAsync(() async {
-      await tester.binding.handlePopRoute();
-      // Invoke the callback from the old frame before the buttons are hidden.
-      retryAction();
-      final deadline = DateTime.now().add(const Duration(seconds: 5));
-      while (await seedStorage.getAutomaticRecoverySeed() != null) {
-        if (DateTime.now().isAfter(deadline)) {
-          fail('Back did not finish marking the scanned seed as abandoned');
-        }
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-    });
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('Welcome'), findsNothing);
+    expect(
+      find.widgetWithText(OnboardingButton, S().component_retry),
+      findsOneWidget,
+    );
+    expect(find.byType(CupertinoNavigationBarBackButton), findsNothing);
     expect(await tester.runAsync(seedStorage.get), storedSeed);
-    expect(await tester.runAsync(seedStorage.getAutomaticRecoverySeed), isNull);
-
-    const replacement = 'replacement seed';
-    await tester.runAsync(() => seedStorage.store(replacement));
-    expect(await tester.runAsync(seedStorage.getAutomaticRecoverySeed),
-        replacement);
   });
 
   testWidgets('Android Back keeps the restored wallet screen and seed', (

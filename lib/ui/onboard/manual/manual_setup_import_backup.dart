@@ -102,10 +102,13 @@ class _ManualSetupImportBackupState extends State<ManualSetupImportBackup> {
   @override
   Widget build(BuildContext context) {
     if (_isRecoveryInProgress) {
-      return OnboardPageBackground(
-        child: Material(
-          color: Colors.transparent,
-          child: _recoveryInProgress(context),
+      return PopScope(
+        canPop: false,
+        child: OnboardPageBackground(
+          child: Material(
+            color: Colors.transparent,
+            child: _recoveryInProgress(context),
+          ),
         ),
       );
     }

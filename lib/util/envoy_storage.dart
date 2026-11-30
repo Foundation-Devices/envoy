@@ -842,7 +842,8 @@ class EnvoyStorage {
   }
 
   Future<bool> remove(String key) async {
-    var removed = await preferencesStore.record(key).delete(_db);
+    final removed = await preferencesStore.record(key).delete(_db);
+    _preferencesCache.remove(key);
     return removed == key;
   }
 
@@ -855,7 +856,7 @@ class EnvoyStorage {
   Future<bool> setString(String key, String value) async {
     final record = preferencesStore.record(key);
     await record.put(_db, value);
-    _updatePreferencesCache(_db);
+    await _updatePreferencesCache(_db);
     return true;
   }
 
