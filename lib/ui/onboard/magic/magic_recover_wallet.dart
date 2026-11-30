@@ -5,6 +5,8 @@
 import 'dart:io';
 
 import 'package:backup/backup.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoNavigationBarBackButton;
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:envoy/business/restore_account_metadata.dart';
 import 'package:envoy/business/settings.dart';
@@ -101,11 +103,6 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   String? _passphrase;
   bool _preserveRecoveredAccounts = false;
 
-  // Every seed scanned on this screen: any of them may have been stored
-  // locally by a restore that then failed.
-
-  // What storage held before the first scanned restore, for rollback.
-
   @override
   void initState() {
     super.initState();
@@ -120,8 +117,7 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
       return;
     }
     _initRive();
-    // Hot accounts present on entry survived an earlier partial restore (no
-    // entry point derives one first); back must never delete them.
+    // Keep Continue available for accounts from an earlier partial restore.
     _preserveRecoveredAccounts = EnvoySeed().walletDerived();
 
     Future.delayed(const Duration(milliseconds: 100)).then((_) {
@@ -259,8 +255,9 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   @override
   Widget build(BuildContext context) {
     bool isThereBottomButtons = getBottomButtons() != null;
+    final canGoBack = _isFailureState(_magicRecoverWalletState);
     return PopScope(
-      canPop: false,
+      canPop: canGoBack,
       child: Material(
         color: Colors.transparent,
         child: Builder(
@@ -278,6 +275,14 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          if (canGoBack)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: CupertinoNavigationBarBackButton(
+                                color: Colors.black,
+                                onPressed: () => Navigator.maybePop(context),
+                              ),
+                            ),
                           Container(
                             constraints: BoxConstraints.tight(
                               const Size.fromHeight(240),

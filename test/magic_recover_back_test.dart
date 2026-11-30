@@ -9,7 +9,6 @@ import 'package:envoy/business/local_storage.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/onboard/magic/magic_recover_wallet.dart';
-import 'package:envoy/ui/onboard/onboarding_page.dart';
 import 'package:envoy/util/envoy_storage.dart';
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoNavigationBarBackButton;
@@ -76,22 +75,25 @@ void main() {
     return router;
   }
 
-  testWidgets('Android Back keeps the failed recovery screen and seed', (
-    tester,
-  ) async {
-    await showRecovery(tester, const MagicRecoverWallet.failedScan(storedSeed));
+  for (final useBackButton in [false, true]) {
+    final action = useBackButton ? 'Back button' : 'Android Back';
+    testWidgets('$action leaves failed recovery and keeps the seed', (
+      tester,
+    ) async {
+      await showRecovery(
+          tester, const MagicRecoverWallet.failedScan(storedSeed));
 
-    await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+      if (useBackButton) {
+        await tester.tap(find.byType(CupertinoNavigationBarBackButton));
+      } else {
+        await tester.binding.handlePopRoute();
+      }
+      await tester.pumpAndSettle();
 
-    expect(find.text('Welcome'), findsNothing);
-    expect(
-      find.widgetWithText(OnboardingButton, S().component_retry),
-      findsOneWidget,
-    );
-    expect(find.byType(CupertinoNavigationBarBackButton), findsNothing);
-    expect(await tester.runAsync(seedStorage.get), storedSeed);
-  });
+      expect(find.text('Welcome'), findsOneWidget);
+      expect(await tester.runAsync(seedStorage.get), storedSeed);
+    });
+  }
 
   testWidgets('Android Back keeps the restored wallet screen and seed', (
     tester,
@@ -103,6 +105,7 @@ void main() {
     final heading = find.text(S().onboarding_magicUserMobileSuccess_header);
     expect(heading, findsOneWidget);
     expect(router.canPop(), isTrue);
+    expect(find.byType(CupertinoNavigationBarBackButton), findsNothing);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
