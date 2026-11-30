@@ -4,12 +4,20 @@
 
 import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/business/devices.dart';
+import 'package:envoy/business/prime_onboarding.dart';
 import 'package:envoy/channels/ql_connection.dart';
 import 'package:envoy/ui/envoy_colors.dart' as legacy_colors;
 import 'package:envoy/util/console.dart';
 import 'package:qlv2/qlv2.dart' as qlv2;
 
-Future<void> saveCompletedQlv2PassportDevice({
+typedef SaveCompletedQlv2PassportDevice = Future<qlv2.PassportDetailsResponse>
+    Function({
+  required QLConnection device,
+  required QLV2ProtocolHandler handler,
+  qlv2.PassportDetailsResponse? passportDetails,
+});
+
+Future<qlv2.PassportDetailsResponse> saveCompletedQlv2PassportDevice({
   required QLConnection device,
   required QLV2ProtocolHandler handler,
   qlv2.PassportDetailsResponse? passportDetails,
@@ -74,21 +82,25 @@ Future<void> saveCompletedQlv2PassportDevice({
   kPrint(
     "[PrimeOnboarding] qlv2_device_storage: saved device serial=$serial",
   );
+  return passportDetails;
 }
 
 Future<bool> prepareQlv2PassportDeviceAfterPairing({
   required QLConnection device,
   required QLV2ProtocolHandler handler,
+  SaveCompletedQlv2PassportDevice save = saveCompletedQlv2PassportDevice,
+  FinishPrimeOnboarding finish = finishPrimeOnboarding,
 }) async {
   final passportDetails = await handler.fetchPassportDetails();
   device.primeSerial = passportDetails.serial.field0;
   if (!passportDetails.onboardingComplete) return false;
 
-  await saveCompletedQlv2PassportDevice(
+  await save(
     device: device,
     handler: handler,
     passportDetails: passportDetails,
   );
+  await finish(passportDetails.firmwareVersion.field0);
   return true;
 }
 

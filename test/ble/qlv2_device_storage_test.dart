@@ -14,26 +14,53 @@ import 'package:qlv2/qlv2.dart' as qlv2;
 void main() {
   test('fresh QLv2 pairing keeps only the serial in memory', () async {
     final device = _FakeQLConnection();
-    final handler = _FakeQLV2ProtocolHandler(
-      const qlv2.PassportDetailsResponse(
-        deviceName: 'Prime',
-        model: qlv2.PassportModel.prime,
-        firmwareVersion: qlv2.PassportFirmwareVersion(field0: '2.0.0'),
-        serial: qlv2.PassportSerial(field0: 'prime-1'),
-        color: qlv2.PassportColor.light,
-        onboardingComplete: false,
-      ),
-    );
+    final handler =
+        _FakeQLV2ProtocolHandler(_details(onboardingComplete: false));
+    final finished = <String>[];
 
     final persisted = await prepareQlv2PassportDeviceAfterPairing(
       device: device,
       handler: handler,
+      finish: (firmwareVersion) async => finished.add(firmwareVersion),
     );
 
     expect(persisted, isFalse);
     expect(device.primeSerial, 'prime-1');
     expect(handler.readPairingCredentials, isFalse);
+    expect(finished, isEmpty);
   });
+
+  test('pairing an onboarded QLv2 Prime saves it and finishes onboarding',
+      () async {
+    final device = _FakeQLConnection();
+    final handler =
+        _FakeQLV2ProtocolHandler(_details(onboardingComplete: true));
+    final events = <String>[];
+
+    final persisted = await prepareQlv2PassportDeviceAfterPairing(
+      device: device,
+      handler: handler,
+      save: ({required device, required handler, passportDetails}) async {
+        events.add('save');
+        return passportDetails!;
+      },
+      finish: (firmwareVersion) async => events.add('finish $firmwareVersion'),
+    );
+
+    expect(persisted, isTrue);
+    expect(events, ['save', 'finish 2.0.0']);
+  });
+}
+
+qlv2.PassportDetailsResponse _details({required bool onboardingComplete}) {
+  return qlv2.PassportDetailsResponse(
+    deviceName: 'Prime',
+    model: qlv2.PassportModel.prime,
+    firmwareVersion: const qlv2.PassportFirmwareVersion(field0: '2.0.0'),
+    serial: const qlv2.PassportSerial(field0: 'prime-1'),
+    color: qlv2.PassportColor.light,
+    onboardingComplete: onboardingComplete,
+  );
 }
 
 class _FakeQLConnection extends Mock implements QLConnection {

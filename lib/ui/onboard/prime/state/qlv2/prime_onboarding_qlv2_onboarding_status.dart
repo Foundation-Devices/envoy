@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import 'package:envoy/ble/qlv2/rpc_dispatcher.dart';
+import 'package:envoy/business/prime_onboarding.dart';
 import 'package:envoy/channels/ql_connection.dart';
 import 'package:envoy/ui/onboard/prime/state/prime_onboarding_controller.dart';
 import 'package:envoy/ui/onboard/prime/state/qlv2/prime_onboarding_qlv2_device_storage.dart';
@@ -15,12 +16,19 @@ class PrimeOnboardingQlv2OnboardingStatusHandler
     this._controller, {
     Future<void> Function()? onCompleted,
     bool Function()? shouldHandle,
+    SaveCompletedQlv2PassportDevice save = saveCompletedQlv2PassportDevice,
+    FinishPrimeOnboarding finish = finishPrimeOnboarding,
   })  : _onCompleted = onCompleted,
-        _shouldHandle = shouldHandle ?? _alwaysHandle;
+        _shouldHandle = shouldHandle ?? _alwaysHandle,
+        _save = save,
+        _finish = finish;
 
   final PrimeOnboardingController _controller;
   final Future<void> Function()? _onCompleted;
   final bool Function() _shouldHandle;
+  final SaveCompletedQlv2PassportDevice _save;
+  final FinishPrimeOnboarding _finish;
+  String? _firmwareVersion;
   bool _storedCompletedDetails = false;
   bool _completionHandled = false;
   Future<bool>? _storeCompletedDetailsFuture;
@@ -43,6 +51,7 @@ class PrimeOnboardingQlv2OnboardingStatusHandler
       }
       if (_completionHandled) return;
       _completionHandled = true;
+      await _finish(_firmwareVersion!);
     }
     _controller.recordStep(step);
     if (step == PrimeOnboardingStep.completed) {
@@ -73,10 +82,8 @@ class PrimeOnboardingQlv2OnboardingStatusHandler
           throw StateError("No QL v2 session available for passport details.");
         }
 
-        await saveCompletedQlv2PassportDevice(
-          device: device,
-          handler: handler,
-        );
+        final details = await _save(device: device, handler: handler);
+        _firmwareVersion = details.firmwareVersion.field0;
         _storedCompletedDetails = true;
         kPrint(
           "[PrimeOnboarding] qlv2_onboarding: stored passport details",

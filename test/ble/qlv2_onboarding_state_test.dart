@@ -60,6 +60,32 @@ void main() {
     expect(controller.state.completedSteps, isEmpty);
   });
 
+  test('QL v2 completion saves the Prime and finishes onboarding once',
+      () async {
+    final controller = PrimeOnboardingController();
+    addTearDown(controller.dispose);
+    final events = <String>[];
+    final handler = PrimeOnboardingQlv2OnboardingStatusHandler(
+      controller,
+      onCompleted: () async => events.add('completed'),
+      save: ({required device, required handler, passportDetails}) async {
+        events.add('save');
+        return _onboardedPassport;
+      },
+      finish: (firmwareVersion) async => events.add('finish $firmwareVersion'),
+    );
+    final device = _QLConnectionWithV2();
+
+    await handler.handleEvent(qlv2.OnboardingState.completed, device);
+    await handler.handleEvent(qlv2.OnboardingState.completed, device);
+
+    expect(events, ['save', 'finish 2.0.0', 'completed']);
+    expect(
+      controller.state.completedSteps,
+      contains(PrimeOnboardingStep.completed),
+    );
+  });
+
   test('QL v1 and QL v2 map shared setup states identically', () {
     expect(
       mapQlv1OnboardingStep(qlv1.OnboardingState.firmwareUpdateScreen),
@@ -514,6 +540,22 @@ void main() {
 }
 
 class _MockQLConnection extends Mock implements QLConnection {}
+
+class _QLConnectionWithV2 extends Mock implements QLConnection {
+  @override
+  final QLV2ProtocolHandler v2Handler = _BareQLV2ProtocolHandler();
+}
+
+class _BareQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {}
+
+const _onboardedPassport = qlv2.PassportDetailsResponse(
+  deviceName: 'Prime',
+  model: qlv2.PassportModel.prime,
+  firmwareVersion: qlv2.PassportFirmwareVersion(field0: '2.0.0'),
+  serial: qlv2.PassportSerial(field0: 'prime-1'),
+  color: qlv2.PassportColor.light,
+  onboardingComplete: true,
+);
 
 class _MockQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   _MockQLV2ProtocolHandler({
