@@ -5,6 +5,8 @@
 import 'dart:io';
 
 import 'package:backup/backup.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoNavigationBarBackButton;
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:envoy/business/restore_account_metadata.dart';
 import 'package:envoy/business/settings.dart';
@@ -28,9 +30,7 @@ import 'package:envoy/ui/widgets/scanner/decoders/seed_decoder.dart';
 import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/build_context_extension.dart';
-import 'package:envoy/util/console.dart';
 import 'package:envoy/util/envoy_storage.dart';
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +38,22 @@ import 'package:ngwallet/ngwallet.dart';
 import 'package:rive/rive.dart' as rive;
 
 class MagicRecoverWallet extends ConsumerStatefulWidget {
-  const MagicRecoverWallet({super.key});
+  const MagicRecoverWallet({super.key})
+      : _showRestoredWallet = false,
+        _failedScanSeed = null;
+
+  @visibleForTesting
+  const MagicRecoverWallet.restored({super.key})
+      : _showRestoredWallet = true,
+        _failedScanSeed = null;
+
+  @visibleForTesting
+  const MagicRecoverWallet.failedScan(String seed, {super.key})
+      : _showRestoredWallet = false,
+        _failedScanSeed = seed;
+
+  final bool _showRestoredWallet;
+  final String? _failedScanSeed;
 
   @override
   ConsumerState<MagicRecoverWallet> createState() => _MagicRecoverWalletState();
@@ -88,20 +103,21 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   String? _passphrase;
   bool _preserveRecoveredAccounts = false;
 
-  // Every seed scanned on this screen: any of them may have been stored
-  // locally by a restore that then failed with no account created.
-  final Set<String> _scannedSeeds = {};
-
-  // What storage held before the first scanned restore, so cleanup removes
-  // only a copy this screen stored, never a pre-existing one.
-  String? _seedBeforeScan;
-
   @override
   void initState() {
     super.initState();
+    if (widget._showRestoredWallet) {
+      _state = MagicRecoveryWalletState.success;
+      return;
+    }
+    final failedScanSeed = widget._failedScanSeed;
+    if (failedScanSeed != null) {
+      _seed = failedScanSeed;
+      _state = MagicRecoveryWalletState.failure;
+      return;
+    }
     _initRive();
-    // Hot accounts present on entry survived an earlier partial restore (no
-    // entry point derives one first); back must never delete them.
+    // Keep Continue available for accounts from an earlier partial restore.
     _preserveRecoveredAccounts = EnvoySeed().walletDerived();
 
     Future.delayed(const Duration(milliseconds: 100)).then((_) {
@@ -236,76 +252,12 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
     stateMachine.boolean("unhappy")?.value = false;
   }
 
-  Future<bool> _handleBackPress() async {
-    final inFlight =
-        _magicRecoverWalletState == MagicRecoveryWalletState.recovering ||
-            _magicRecoverWalletState == MagicRecoveryWalletState.readingBackup;
-    // Retained partial-restore accounts must not leak into a different
-    // recovery started from the welcome flow, and a retry in flight must
-    // settle before its buttons unlock: two restores must never overlap.
-    if (_preserveRecoveredAccounts) {
-      return false;
-    }
-    // An attempt can take minutes over Tor, so back must still leave; the
-    // attempt finishes in the background, as it always has.
-    if (inFlight) {
-      return true;
-    }
-    //remove seed that recovered from qr
-    if (EnvoySeed().walletDerived()) {
-      await EnvoyReport().log(
-        "Magic Backup",
-        "recovery screen requested wallet seed deletion",
-      );
-      try {
-        EnvoySeed().delete();
-      } catch (exception) {
-        kPrint(exception);
-      }
-      return true;
-    }
-    // A restore can store the scanned seed and then fail before creating
-    // any account. Undo that local write (never the remote backup): put back
-    // the seed storage held before the first scan, or clear it if none.
-    final stored = _scannedSeeds.isEmpty ? null : await EnvoySeed().get();
-    // Whichever scan last wrote storage, not just the latest scan.
-    if (stored != null &&
-        stored != _seedBeforeScan &&
-        _scannedSeeds.contains(stored)) {
-      final previous = _seedBeforeScan;
-      if (previous != null) {
-        await EnvoyReport().log(
-          "Magic Backup",
-          "recovery screen restored the seed an unused scan replaced",
-        );
-        await EnvoySeed().store(previous);
-      } else {
-        await EnvoyReport().log(
-          "Magic Backup",
-          "recovery screen cleared an unused scanned seed",
-        );
-        await EnvoySeed().removeSeed();
-      }
-    }
-    return true;
-  }
-
   @override
   Widget build(BuildContext context) {
     bool isThereBottomButtons = getBottomButtons() != null;
+    final canGoBack = _isFailureState(_magicRecoverWalletState);
     return PopScope(
-      // The pop only proceeds when _handleBackPress allows it; without
-      // canPop false its verdicts were never enforced.
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) {
-          return;
-        }
-        final router = GoRouter.of(context);
-        if (await _handleBackPress()) {
-          router.pop();
-        }
-      },
+      canPop: canGoBack,
       child: Material(
         color: Colors.transparent,
         child: Builder(
@@ -323,28 +275,14 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              if (_magicRecoverWalletState !=
-                                      MagicRecoveryWalletState.success &&
-                                  _magicRecoverWalletState !=
-                                      MagicRecoveryWalletState.recovering &&
-                                  _magicRecoverWalletState !=
-                                      MagicRecoveryWalletState.readingBackup)
-                                CupertinoNavigationBarBackButton(
-                                  color: Colors.black,
-                                  onPressed: () {
-                                    _handleBackPress().then((proceed) {
-                                      if (proceed && context.mounted) {
-                                        context.pop();
-                                      }
-                                    });
-                                  },
-                                ),
-                            ],
-                          ),
+                          if (canGoBack)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: CupertinoNavigationBarBackButton(
+                                color: Colors.black,
+                                onPressed: () => Navigator.maybePop(context),
+                              ),
+                            ),
                           Container(
                             constraints: BoxConstraints.tight(
                               const Size.fromHeight(240),
@@ -426,12 +364,8 @@ class _MagicRecoverWalletState extends ConsumerState<MagicRecoverWallet> {
   Future _recoverFromSeed(String seed, String? passphrase) async {
     try {
       bool isValidSeed = await EnvoyBip39.validateSeed(seedWords: seed);
-      if (_scannedSeeds.isEmpty) {
-        _seedBeforeScan = await EnvoySeed().get();
-      }
       _seed = seed;
       _passphrase = passphrase;
-      _scannedSeeds.add(seed);
 
       bool success = await EnvoySeed().restoreData(
         seed: seed,
