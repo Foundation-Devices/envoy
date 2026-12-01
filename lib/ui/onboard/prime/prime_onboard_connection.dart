@@ -275,6 +275,7 @@ class _PrimeOnboardParingState extends ConsumerState<PrimeOnboardParing> {
     final isNetworkError = deviceCheck.errorType == ScvErrorType.networkError;
     final isChallengeError =
         deviceCheck.errorType == ScvErrorType.challengeError;
+    final canRetry = isNetworkError || isChallengeError;
 
     final onboardingQlConnection = ref.watch(onboardingDeviceProvider);
 
@@ -285,7 +286,8 @@ class _PrimeOnboardParingState extends ConsumerState<PrimeOnboardParing> {
           isNetworkError
               ? S().onboarding_connectionIntroErrorInternet_content
               : isChallengeError
-                  ? S().onboarding_connectionIntroErrorChallenge_content
+                  ? S()
+                      .onboarding_connectionIntroErrorSecurityIncomplete_content
                   : S().onboarding_connectionIntroError_content,
           style: EnvoyTypography.body.copyWith(
             color: EnvoyColors.copperLight500,
@@ -324,7 +326,7 @@ class _PrimeOnboardParingState extends ConsumerState<PrimeOnboardParing> {
         ),
         EnvoyButton(
           onTap: () {
-            if (isNetworkError) {
+            if (canRetry) {
               // Retry the security check
               ref
                   .read(onboardingDeviceProvider)
@@ -340,9 +342,7 @@ class _PrimeOnboardParingState extends ConsumerState<PrimeOnboardParing> {
               );
             }
           },
-          isNetworkError
-              ? S().common_button_retry
-              : S().common_button_contactSupport,
+          canRetry ? S().common_button_retry : S().common_button_contactSupport,
           type: EnvoyButtonTypes.primary,
         ),
       ],

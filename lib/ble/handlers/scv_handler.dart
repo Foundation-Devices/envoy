@@ -351,15 +351,19 @@ class ScvHandler extends PassportMessageHandler {
     }
     _cancelChallengeResponseWait();
     _logEvent(reason);
-    updateScvState(
-      S().onboarding_connectionIntroErrorChallenge_securityCheckPending,
-      EnvoyStepState.ERROR,
-      errorType: ScvErrorType.challengeError,
-    );
+    final before = _lastState;
     await _sendSecurityChallengeVerificationResult(
       api.VerificationResult.error(
         error: "Security challenge could not be completed",
       ),
+    );
+    // After the write, so Retry isn't dropped while it's in flight, unless a
+    // late response or retry has moved the check on meanwhile.
+    if (_disposed || !identical(_lastState, before)) return;
+    updateScvState(
+      S().onboarding_connectionIntroErrorInternet_securityCheckIncomplete,
+      EnvoyStepState.ERROR,
+      errorType: ScvErrorType.challengeError,
     );
   }
 
