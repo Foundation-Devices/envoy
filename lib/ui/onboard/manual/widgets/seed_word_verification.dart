@@ -114,9 +114,8 @@ class _VerifySeedPuzzleWidgetState extends State<VerifySeedPuzzleWidget>
                 child: PuzzleWidget(
                   puzzle: e,
                   onCorrectAnswer: () async {
-                    bool isLastQuestion = (_puzzleOptions.indexOf(e) + 1) ==
-                        _puzzleOptions.length;
-                    if (isLastQuestion) {
+                    final nextPage = index + 1;
+                    if (nextPage == _puzzleOptions.length) {
                       setState(() {
                         _finishedAnswers = true;
                       });
@@ -124,11 +123,12 @@ class _VerifySeedPuzzleWidgetState extends State<VerifySeedPuzzleWidget>
                     }
 
                     await Future.delayed(const Duration(milliseconds: 600));
+                    if (!mounted) return;
                     setState(() {
-                      _pageIndex++;
+                      _pageIndex = nextPage;
                     });
                     await _pageController.animateToPage(
-                      _puzzleOptions.indexOf(e) + 1,
+                      nextPage,
                       duration: const Duration(milliseconds: 320),
                       curve: EnvoyEasing.defaultEasing,
                     );
@@ -334,6 +334,7 @@ class _PuzzleWidgetState extends State<PuzzleWidget> {
   }
 
   void _selectOption(String option) {
+    if (chosenAnswer == widget.puzzle.answerString) return;
     setState(() {
       chosenAnswer = option;
     });
