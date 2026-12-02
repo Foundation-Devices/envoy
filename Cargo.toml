@@ -17,9 +17,9 @@ exclude = ["passport2/extmod/foundation-rust", "packages/qlv2/rust"]
 [workspace.dependencies]
 
 [patch.crates-io]
-pqcrypto-traits = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
-pqcrypto-mldsa = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
-pqcrypto-mlkem = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
+pqcrypto-traits = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
+pqcrypto-mldsa = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
+pqcrypto-mlkem = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
 
 [profile.release]
 lto = true

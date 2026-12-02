@@ -134,6 +134,21 @@ jobs:
         working-directory: packages/http_tor
 
       - run: |
+          # Git dependencies come from Foundation-Devices, pinned by rev, so no
+          # lock refresh can follow a moved branch or tag or another account.
+          q="[\"']"
+          manifests=$(git ls-files '*Cargo.toml' '*.cargo/config.toml' '*.cargo/config' \
+            | xargs -r grep -nE "^[^#]*git[[:space:]]*=[[:space:]]*$q" \
+            | grep -vE "git[[:space:]]*=[[:space:]]*${q}https://github\.com/Foundation-Devices/[^\"']+$q,[[:space:]]*rev[[:space:]]*=[[:space:]]*$q[0-9a-f]{40}$q" || true)
+          locks=$(git ls-files '*Cargo.lock' | xargs grep -nE '^source = "git\+' \
+            | grep -v '"git+https://github\.com/Foundation-Devices/' || true)
+          if [ -n "$manifests$locks" ]; then
+            printf 'Git dependencies must come from Foundation-Devices, pinned by rev:\n%s\n%s\n' "$manifests" "$locks"
+            exit 1
+          fi
+        name: Check Rust git dependencies
+
+      - run: |
           nix develop --command cargo fmt --all --check
           nix develop --command cargo fmt --manifest-path packages/qlv2/rust/Cargo.toml --all --check
         name: Check Rust formatting

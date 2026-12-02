@@ -13,12 +13,12 @@ crate-type = ["cdylib", "staticlib"]
 [dependencies]
 flutter_rust_bridge = "=2.11.1"
 
-foundation-api = { git = "https://github.com/Foundation-Devices/foundation-api", tag = "5.9.0", features = ["envoy"] }
-btp = { git = "https://github.com/Foundation-Devices/foundation-api", tag = "5.9.0" }
+foundation-api = { git = "https://github.com/Foundation-Devices/foundation-api", rev = "39d5e3f54707ba5e8f82cfa418ea022b065422c8", features = ["envoy"] } # 5.9.1
+btp = { git = "https://github.com/Foundation-Devices/foundation-api", rev = "39d5e3f54707ba5e8f82cfa418ea022b065422c8" } # 5.9.1
 chrono = "0.4"
 gstp = "0.11.0"
 
-foundation-ur = { git = "https://github.com/Foundation-Devices/foundation-rs", tag = "0.5.0" }
+foundation-ur = { git = "https://github.com/Foundation-Devices/foundation-rs", rev = "85984a453769c71b762bc0f2c5030450c4bc9166" } # 0.5.0
 sha2 = "0.10"
 
 tokio = { version = "1.34.0" , features = ["macros"]}
@@ -29,6 +29,6 @@ log = "0.4.26"
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 
 [patch.crates-io]
-pqcrypto-traits = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
-pqcrypto-mldsa = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
-pqcrypto-mlkem = { git = "https://github.com/icota/pqcrypto", branch = "aarch64-feature-detection" }
+pqcrypto-traits = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
+pqcrypto-mldsa = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
+pqcrypto-mlkem = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }

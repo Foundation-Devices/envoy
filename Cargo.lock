@@ -239,7 +239,7 @@ dependencies = [
 [[package]]
 name = "backup-shard"
 version = "0.3.0"
-source = "git+https://github.com/Foundation-Devices/foundation-api?tag=5.6.2#a67eb6d33b34dfa7fa3f25073d681a1ef41192ba"
+source = "git+https://github.com/Foundation-Devices/foundation-api?rev=a67eb6d33b34dfa7fa3f25073d681a1ef41192ba#a67eb6d33b34dfa7fa3f25073d681a1ef41192ba"
 dependencies = [
  "dcbor",
  "zeroize",
@@ -704,7 +704,7 @@ dependencies = [
 [[package]]
 name = "btp"
 version = "0.1.0"
-source = "git+https://github.com/Foundation-Devices/foundation-api?tag=5.9.0#a0615c64c778d615f83344d4e73600f4cdfe3f03"
+source = "git+https://github.com/Foundation-Devices/foundation-api?rev=39d5e3f54707ba5e8f82cfa418ea022b065422c8#39d5e3f54707ba5e8f82cfa418ea022b065422c8"
 dependencies = [
  "bytemuck",
  "consts",
@@ -853,7 +853,7 @@ checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
 [[package]]
 name = "consts"
 version = "2.0.0"
-source = "git+https://github.com/Foundation-Devices/prime-ble-firmware.git#846ece0906ae81b9f5d7ef6cf0ba3ccd1b381f2c"
+source = "git+https://github.com/Foundation-Devices/prime-ble-firmware.git?rev=6c29bc743e2986451f9ea5063be916eb0d55df6a#6c29bc743e2986451f9ea5063be916eb0d55df6a"
 
 [[package]]
 name = "core-foundation"
@@ -1402,7 +1402,7 @@ dependencies = [
 [[package]]
 name = "foundation-api"
 version = "2.0.0"
-source = "git+https://github.com/Foundation-Devices/foundation-api?tag=5.9.0#a0615c64c778d615f83344d4e73600f4cdfe3f03"
+source = "git+https://github.com/Foundation-Devices/foundation-api?rev=39d5e3f54707ba5e8f82cfa418ea022b065422c8#39d5e3f54707ba5e8f82cfa418ea022b065422c8"
 dependencies = [
  "bc-components",
  "bc-envelope",
@@ -1423,7 +1423,7 @@ source = "git+https://github.com/Foundation-Devices/foundation-rs.git?tag=0.6.2#
 [[package]]
 name = "foundation-ur"
 version = "0.4.0"
-source = "git+https://github.com/Foundation-Devices/foundation-rs?tag=0.5.0#85984a453769c71b762bc0f2c5030450c4bc9166"
+source = "git+https://github.com/Foundation-Devices/foundation-rs?rev=85984a453769c71b762bc0f2c5030450c4bc9166#85984a453769c71b762bc0f2c5030450c4bc9166"
 dependencies = [
  "bitcoin_hashes 0.15.0",
  "crc",
@@ -3014,7 +3014,7 @@ dependencies = [
 [[package]]
 name = "pqcrypto-internals"
 version = "0.2.10"
-source = "git+https://github.com/icota/pqcrypto?branch=aarch64-feature-detection#4de06ece91c627465c999284638c177fab0c0d86"
+source = "git+https://github.com/Foundation-Devices/pqcrypto?rev=4de06ece91c627465c999284638c177fab0c0d86#4de06ece91c627465c999284638c177fab0c0d86"
 dependencies = [
  "cc",
  "dunce",
@@ -3025,7 +3025,7 @@ dependencies = [
 [[package]]
 name = "pqcrypto-mldsa"
 version = "0.1.1"
-source = "git+https://github.com/icota/pqcrypto?branch=aarch64-feature-detection#4de06ece91c627465c999284638c177fab0c0d86"
+source = "git+https://github.com/Foundation-Devices/pqcrypto?rev=4de06ece91c627465c999284638c177fab0c0d86#4de06ece91c627465c999284638c177fab0c0d86"
 dependencies = [
  "cc",
  "glob",
@@ -3038,7 +3038,7 @@ dependencies = [
 [[package]]
 name = "pqcrypto-mlkem"
 version = "0.1.0"
-source = "git+https://github.com/icota/pqcrypto?branch=aarch64-feature-detection#4de06ece91c627465c999284638c177fab0c0d86"
+source = "git+https://github.com/Foundation-Devices/pqcrypto?rev=4de06ece91c627465c999284638c177fab0c0d86#4de06ece91c627465c999284638c177fab0c0d86"
 dependencies = [
  "cc",
  "glob",
@@ -3050,7 +3050,7 @@ dependencies = [
 [[package]]
 name = "pqcrypto-traits"
 version = "0.3.5"
-source = "git+https://github.com/icota/pqcrypto?branch=aarch64-feature-detection#4de06ece91c627465c999284638c177fab0c0d86"
+source = "git+https://github.com/Foundation-Devices/pqcrypto?rev=4de06ece91c627465c999284638c177fab0c0d86#4de06ece91c627465c999284638c177fab0c0d86"
 
 [[package]]
 name = "prettyplease"
@@ -3129,7 +3129,7 @@ dependencies = [
 [[package]]
 name = "quantum-link-macros"
 version = "0.1.0"
-source = "git+https://github.com/Foundation-Devices/foundation-api?tag=5.9.0#a0615c64c778d615f83344d4e73600f4cdfe3f03"
+source = "git+https://github.com/Foundation-Devices/foundation-api?rev=39d5e3f54707ba5e8f82cfa418ea022b065422c8#39d5e3f54707ba5e8f82cfa418ea022b065422c8"
 dependencies = [
  "proc-macro2",
  "quote",
