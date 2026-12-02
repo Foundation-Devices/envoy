@@ -358,7 +358,9 @@ void addPassportAccount(Binary binary, BuildContext context) async {
       EnvoyToast(
         replaceExisting: true,
         duration: const Duration(seconds: 6),
-        message: S().menu_toast_unexpectedError,
+        message: e is RejectedPassportImport
+            ? S().scanner_toast_notValidQr
+            : S().menu_toast_unexpectedError,
         isDismissible: true,
         onActionTap: () {
           EnvoyToast.dismissPreviousToasts(context);

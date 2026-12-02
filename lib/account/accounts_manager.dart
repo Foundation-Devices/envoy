@@ -28,6 +28,9 @@ import 'package:ngwallet/ngwallet.dart';
 
 class AccountAlreadyPaired implements Exception {}
 
+// A Passport import that is malformed or would change an account's keys.
+class RejectedPassportImport implements Exception {}
+
 extension AccountExtension on EnvoyAccount {
   EnvoyAccountHandler? get handler {
     return NgAccountManager().getHandler(this);
@@ -618,16 +621,27 @@ class NgAccountManager extends ChangeNotifier {
               getOrigin(newAccountDescriptor.internal);
     });
 
-    // If the account exists but is from a different device, delete it
-    bool existingAccountFromDifferentDevice = false;
+    // The QR is unauthenticated, so it must never change an account's keys.
     if (alreadyPairedAccount != null &&
-        alreadyPairedAccount.deviceSerial != config.deviceSerial) {
-      await NgAccountManager().deleteAccount(alreadyPairedAccount);
-      existingAccountFromDifferentDevice = true;
+        descriptorsConflict(
+            alreadyPairedAccount.descriptors, config.descriptors)) {
+      EnvoyReport().log("AccountManager",
+          "Rejected Passport import with conflicting keys for ${alreadyPairedAccount.name}");
+      throw RejectedPassportImport();
     }
+    // Registered only once the import is accepted, below.
+    final device = getDeviceFromJson(json);
+
+    // An account moving to a different device is replaced, see below.
+    final replacedAccount = alreadyPairedAccount != null &&
+            alreadyPairedAccount.deviceSerial != config.deviceSerial
+        ? alreadyPairedAccount
+        : null;
 
     final List<NgDescriptor> missingDescriptors = [];
-    if (alreadyPairedAccount != null && !existingAccountFromDifferentDevice) {
+    if (alreadyPairedAccount != null && replacedAccount == null) {
+      // Before the already-paired check, so a re-scan refreshes the device.
+      await Devices().add(device);
       if (alreadyPairedAccount.name != config.name) {
         await alreadyPairedAccount.handler?.renameAccount(name: config.name);
       }
@@ -695,16 +709,22 @@ class NgAccountManager extends ChangeNotifier {
       await dir.create(recursive: true);
     }
 
+    EnvoyAccountHandler handler;
     try {
-      final handler = await EnvoyAccountHandler.addAccountFromConfig(
+      handler = await EnvoyAccountHandler.addAccountFromConfig(
           config: config, dbPath: dir.path);
       await addAccount(await handler.state(), handler);
-      return (DeviceAccountResult.ADDED, (await handler.state()));
     } catch (e) {
       EnvoyReport().log("AccountManager", "Error Adding account: $e");
       kPrint("Error creating account directory: $e");
       return (DeviceAccountResult.ERROR, null);
     }
+    await Devices().add(device);
+    // Only once the replacement exists, so a failure above keeps the account.
+    if (replacedAccount != null) {
+      await deleteAccount(replacedAccount);
+    }
+    return (DeviceAccountResult.ADDED, (await handler.state()));
   }
 
   //due to ENV-2272, there is a user might have duplicated accounts

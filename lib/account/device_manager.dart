@@ -33,7 +33,6 @@ Future<NgAccountConfig> getPassportAccountFromJson(dynamic json) async {
   }
 
   Device device = getDeviceFromJson(json);
-  Devices().add(device);
 
   int accountNumber = json["acct_num"];
 
@@ -134,11 +133,18 @@ Device getDeviceFromJson(Map<String, dynamic> json) {
 }
 
 Future<NgDescriptor> getWalletFromJson(Map<String, dynamic> json) async {
-  String scriptType = json["derivation"].contains("86") ? "tr" : "wpkh";
+  // The QR is unauthenticated: accept only Passport's own shape, with the
+  // script type taken from the purpose, m/84'|86'/coin'/account'.
+  final path = RegExp(r"^m/(84|86)['h](/\d+['h]){2}$")
+      .firstMatch(json["derivation"].toString());
+  final xpub = json["xpub"].toString();
+  if (path == null || !RegExp(r"^[1-9A-HJ-NP-Za-km-z]+$").hasMatch(xpub)) {
+    throw RejectedPassportImport();
+  }
+  String scriptType = path[1] == "86" ? "tr" : "wpkh";
   String xfp = reverseXfpStringEndianness(json["xfp"].toRadixString(16));
   String derivation =
       json["derivation"].toString().replaceAll("'", "h").replaceAll("m", "");
-  String xpub = json["xpub"];
 
   var partialDescriptor = "$scriptType([$xfp$derivation]$xpub";
 
@@ -152,4 +158,36 @@ Future<NgDescriptor> getWalletFromJson(Map<String, dynamic> json) async {
       internal: internalDescriptor,
       external_: externalDescriptor,
       addressType: addressType);
+}
+
+// Origin and key of a single-key descriptor such as
+// `wpkh([xfp/84h/0h/0h]xpub/0/*)`, or null if it has neither.
+(String, String)? _descriptorKey(String? descriptor) {
+  final match =
+      RegExp(r"\[([0-9a-fA-F]+)((?:/\d+['hH]?)*)\]([1-9A-HJ-NP-Za-km-z]+)")
+          .firstMatch(descriptor ?? "");
+  if (match == null) return null;
+  final origin =
+      "${match[1]!.toLowerCase()}${match[2]!.replaceAll(RegExp("['H]"), "h")}";
+  return (origin, match[3]!);
+}
+
+/// Whether [imported] has different keys, or another type, for an address
+/// type or origin [existing] already holds. A genuine export never does.
+bool descriptorsConflict(
+    List<NgDescriptor> existing, List<NgDescriptor> imported) {
+  for (final descriptor in imported) {
+    for (final current in existing) {
+      final keys = [
+        descriptor.internal,
+        descriptor.external_,
+        current.internal,
+        current.external_,
+      ].nonNulls.map(_descriptorKey).toSet();
+      final sameType = current.addressType == descriptor.addressType;
+      if (!sameType && keys.map((key) => key?.$1).toSet().length > 1) continue;
+      if (!sameType || keys.length != 1 || keys.single == null) return true;
+    }
+  }
+  return false;
 }

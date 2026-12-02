@@ -75,6 +75,12 @@ class SingleImportPpScanPage extends OnboardingPage {
                           await Future.delayed(const Duration(seconds: 1));
                           goRouter.go("/");
                           return;
+                        } on RejectedPassportImport catch (_) {
+                          scaffold.showSnackBar(SnackBar(
+                            content: Text(S().scanner_toast_notValidQr),
+                          ));
+                          await Future.delayed(const Duration(seconds: 1));
+                          goRouter.go("/");
                         }
                       },
                     ));
