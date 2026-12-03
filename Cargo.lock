@@ -456,7 +456,7 @@ name = "bdk_chain"
 version = "0.23.0"
 source = "git+https://github.com/Foundation-Devices/bdk-1?rev=aa0cad567e9fa3553e5649b3a682f8dfad930946#aa0cad567e9fa3553e5649b3a682f8dfad930946"
 dependencies = [
- "bdk_core",
+ "bdk_core 0.6.0",
  "bitcoin 0.32.7",
  "miniscript 12.3.5",
  "rusqlite",
@@ -474,13 +474,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "bdk_electrum"
-version = "0.23.0"
-source = "git+https://github.com/Foundation-Devices/bdk-1?rev=aa0cad567e9fa3553e5649b3a682f8dfad930946#aa0cad567e9fa3553e5649b3a682f8dfad930946"
+name = "bdk_core"
+version = "0.6.2"
+source = "git+https://github.com/bitcoindevkit/bdk?tag=chain-0.23.2#8f281da1bf1cd461d0a33381f962cc4716960727"
 dependencies = [
- "bdk_core",
+ "bitcoin 0.32.7",
+]
+
+[[package]]
+name = "bdk_electrum"
+version = "0.23.2"
+source = "git+https://github.com/bitcoindevkit/bdk?tag=chain-0.23.2#8f281da1bf1cd461d0a33381f962cc4716960727"
+dependencies = [
+ "bdk_core 0.6.2",
  "electrum-client",
- "serde_json",
 ]
 
 [[package]]
@@ -1206,9 +1213,9 @@ checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
 
 [[package]]
 name = "electrum-client"
-version = "0.23.1"
+version = "0.24.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ed9a037f88aa61d3627a20af1c68fa0405ed5a16d9a0d9dc0e66adcda44afbe"
+checksum = "4dbd0717be286867521d8a650d7dab83c886b2ec28bf3a4741fb7f86173fafe8"
 dependencies = [
  "bitcoin 0.32.7",
  "byteorder",
@@ -1418,7 +1425,7 @@ dependencies = [
 [[package]]
 name = "foundation-arena"
 version = "0.1.0"
-source = "git+https://github.com/Foundation-Devices/foundation-rs.git?tag=0.6.2#34ad1acd6863c60f82e1b851e22951a0994425a3"
+source = "git+https://github.com/Foundation-Devices/foundation-rs.git?tag=0.6.4#034c037302c803891003fe33cb6ac5ae78e4f43e"
 
 [[package]]
 name = "foundation-ur"
@@ -1436,8 +1443,8 @@ dependencies = [
 
 [[package]]
 name = "foundation-urtypes"
-version = "0.5.0"
-source = "git+https://github.com/Foundation-Devices/foundation-rs.git?tag=0.6.2#34ad1acd6863c60f82e1b851e22951a0994425a3"
+version = "0.5.2"
+source = "git+https://github.com/Foundation-Devices/foundation-rs.git?tag=0.6.4#034c037302c803891003fe33cb6ac5ae78e4f43e"
 dependencies = [
  "faster-hex",
  "foundation-arena",
@@ -2558,10 +2565,10 @@ dependencies = [
 [[package]]
 name = "ngwallet"
 version = "1.1.1"
-source = "git+https://github.com/Foundation-Devices/ngwallet?rev=2888341591024c069113bc40bff53749806ebeca#2888341591024c069113bc40bff53749806ebeca"
+source = "git+https://github.com/Foundation-Devices/ngwallet?tag=3.11.0#a8264777d5ab5267cf02b0bb99a3b673b5754232"
 dependencies = [
  "anyhow",
- "bdk_core",
+ "bdk_core 0.6.2",
  "bdk_electrum",
  "bdk_wallet",
  "bip322",
@@ -4472,9 +4479,12 @@ dependencies = [
 
 [[package]]
 name = "webpki-roots"
-version = "0.25.4"
+version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f20c57d8d7db6d3b86154206ae5d8fba62dd39573114de97c2cb0578251f8e1"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
+dependencies = [
+ "rustls-pki-types",
+]
 
 [[package]]
 name = "whirlpool"
