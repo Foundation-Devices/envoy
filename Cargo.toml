@@ -21,6 +21,11 @@ pqcrypto-traits = { git = "https://github.com/Foundation-Devices/pqcrypto", rev 
 pqcrypto-mldsa = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
 pqcrypto-mlkem = { git = "https://github.com/Foundation-Devices/pqcrypto", rev = "4de06ece91c627465c999284638c177fab0c0d86" }
 
+# Use the same BDK commit as ngwallet 3.11.0 through Foundation's mirror.
+[patch."https://github.com/bitcoindevkit/bdk"]
+bdk_core = { git = "https://github.com/Foundation-Devices/bdk-1", rev = "8f281da1bf1cd461d0a33381f962cc4716960727" }
+bdk_electrum = { git = "https://github.com/Foundation-Devices/bdk-1", rev = "8f281da1bf1cd461d0a33381f962cc4716960727" }
+
 [profile.release]
 lto = true
 codegen-units = 1

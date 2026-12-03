@@ -476,7 +476,7 @@ dependencies = [
 [[package]]
 name = "bdk_core"
 version = "0.6.2"
-source = "git+https://github.com/bitcoindevkit/bdk?tag=chain-0.23.2#8f281da1bf1cd461d0a33381f962cc4716960727"
+source = "git+https://github.com/Foundation-Devices/bdk-1?rev=8f281da1bf1cd461d0a33381f962cc4716960727#8f281da1bf1cd461d0a33381f962cc4716960727"
 dependencies = [
  "bitcoin 0.32.7",
 ]
@@ -484,7 +484,7 @@ dependencies = [
 [[package]]
 name = "bdk_electrum"
 version = "0.23.2"
-source = "git+https://github.com/bitcoindevkit/bdk?tag=chain-0.23.2#8f281da1bf1cd461d0a33381f962cc4716960727"
+source = "git+https://github.com/Foundation-Devices/bdk-1?rev=8f281da1bf1cd461d0a33381f962cc4716960727#8f281da1bf1cd461d0a33381f962cc4716960727"
 dependencies = [
  "bdk_core 0.6.2",
  "electrum-client",
@@ -2565,7 +2565,7 @@ dependencies = [
 [[package]]
 name = "ngwallet"
 version = "1.1.1"
-source = "git+https://github.com/Foundation-Devices/ngwallet?tag=3.11.0#a8264777d5ab5267cf02b0bb99a3b673b5754232"
+source = "git+https://github.com/Foundation-Devices/ngwallet?rev=a8264777d5ab5267cf02b0bb99a3b673b5754232#a8264777d5ab5267cf02b0bb99a3b673b5754232"
 dependencies = [
  "anyhow",
  "bdk_core 0.6.2",
