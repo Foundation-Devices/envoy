@@ -450,7 +450,7 @@ extension RBFBumpFeeErrorPatterns on RBFBumpFeeError {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RBFBumpFeeError_InsufficientFunds value)?  insufficientFunds,TResult Function( RBFBumpFeeError_ComposeBumpTxError value)?  composeBumpTxError,TResult Function( RBFBumpFeeError_ComposeTxError value)?  composeTxError,TResult Function( RBFBumpFeeError_ChangeOutputLocked value)?  changeOutputLocked,TResult Function( RBFBumpFeeError_UnknownUtxo value)?  unknownUtxo,TResult Function( RBFBumpFeeError_TransactionNotFound value)?  transactionNotFound,TResult Function( RBFBumpFeeError_TransactionConfirmed value)?  transactionConfirmed,TResult Function( RBFBumpFeeError_IrreplaceableTransaction value)?  irreplaceableTransaction,TResult Function( RBFBumpFeeError_FeeRateUnavailable value)?  feeRateUnavailable,TResult Function( RBFBumpFeeError_UnableToAccessWallet value)?  unableToAccessWallet,TResult Function( RBFBumpFeeError_UnableToAddForeignUtxo value)?  unableToAddForeignUtxo,TResult Function( RBFBumpFeeError_WalletNotAvailable value)?  walletNotAvailable,TResult Function( RBFBumpFeeError_LockedUtxoSelected value)?  lockedUtxoSelected,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RBFBumpFeeError_InsufficientFunds value)?  insufficientFunds,TResult Function( RBFBumpFeeError_ComposeBumpTxError value)?  composeBumpTxError,TResult Function( RBFBumpFeeError_ComposeTxError value)?  composeTxError,TResult Function( RBFBumpFeeError_ChangeOutputLocked value)?  changeOutputLocked,TResult Function( RBFBumpFeeError_UnknownUtxo value)?  unknownUtxo,TResult Function( RBFBumpFeeError_TransactionNotFound value)?  transactionNotFound,TResult Function( RBFBumpFeeError_TransactionConfirmed value)?  transactionConfirmed,TResult Function( RBFBumpFeeError_IrreplaceableTransaction value)?  irreplaceableTransaction,TResult Function( RBFBumpFeeError_FeeRateUnavailable value)?  feeRateUnavailable,TResult Function( RBFBumpFeeError_UnableToAccessWallet value)?  unableToAccessWallet,TResult Function( RBFBumpFeeError_UnableToAddForeignUtxo value)?  unableToAddForeignUtxo,TResult Function( RBFBumpFeeError_WalletNotAvailable value)?  walletNotAvailable,TResult Function( RBFBumpFeeError_LockedUtxoSelected value)?  lockedUtxoSelected,TResult Function( RBFBumpFeeError_UnrecordedTransaction value)?  unrecordedTransaction,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds() when insufficientFunds != null:
@@ -466,7 +466,8 @@ return feeRateUnavailable(_that);case RBFBumpFeeError_UnableToAccessWallet() whe
 return unableToAccessWallet(_that);case RBFBumpFeeError_UnableToAddForeignUtxo() when unableToAddForeignUtxo != null:
 return unableToAddForeignUtxo(_that);case RBFBumpFeeError_WalletNotAvailable() when walletNotAvailable != null:
 return walletNotAvailable(_that);case RBFBumpFeeError_LockedUtxoSelected() when lockedUtxoSelected != null:
-return lockedUtxoSelected(_that);case _:
+return lockedUtxoSelected(_that);case RBFBumpFeeError_UnrecordedTransaction() when unrecordedTransaction != null:
+return unrecordedTransaction(_that);case _:
   return orElse();
 
 }
@@ -484,7 +485,7 @@ return lockedUtxoSelected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RBFBumpFeeError_InsufficientFunds value)  insufficientFunds,required TResult Function( RBFBumpFeeError_ComposeBumpTxError value)  composeBumpTxError,required TResult Function( RBFBumpFeeError_ComposeTxError value)  composeTxError,required TResult Function( RBFBumpFeeError_ChangeOutputLocked value)  changeOutputLocked,required TResult Function( RBFBumpFeeError_UnknownUtxo value)  unknownUtxo,required TResult Function( RBFBumpFeeError_TransactionNotFound value)  transactionNotFound,required TResult Function( RBFBumpFeeError_TransactionConfirmed value)  transactionConfirmed,required TResult Function( RBFBumpFeeError_IrreplaceableTransaction value)  irreplaceableTransaction,required TResult Function( RBFBumpFeeError_FeeRateUnavailable value)  feeRateUnavailable,required TResult Function( RBFBumpFeeError_UnableToAccessWallet value)  unableToAccessWallet,required TResult Function( RBFBumpFeeError_UnableToAddForeignUtxo value)  unableToAddForeignUtxo,required TResult Function( RBFBumpFeeError_WalletNotAvailable value)  walletNotAvailable,required TResult Function( RBFBumpFeeError_LockedUtxoSelected value)  lockedUtxoSelected,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RBFBumpFeeError_InsufficientFunds value)  insufficientFunds,required TResult Function( RBFBumpFeeError_ComposeBumpTxError value)  composeBumpTxError,required TResult Function( RBFBumpFeeError_ComposeTxError value)  composeTxError,required TResult Function( RBFBumpFeeError_ChangeOutputLocked value)  changeOutputLocked,required TResult Function( RBFBumpFeeError_UnknownUtxo value)  unknownUtxo,required TResult Function( RBFBumpFeeError_TransactionNotFound value)  transactionNotFound,required TResult Function( RBFBumpFeeError_TransactionConfirmed value)  transactionConfirmed,required TResult Function( RBFBumpFeeError_IrreplaceableTransaction value)  irreplaceableTransaction,required TResult Function( RBFBumpFeeError_FeeRateUnavailable value)  feeRateUnavailable,required TResult Function( RBFBumpFeeError_UnableToAccessWallet value)  unableToAccessWallet,required TResult Function( RBFBumpFeeError_UnableToAddForeignUtxo value)  unableToAddForeignUtxo,required TResult Function( RBFBumpFeeError_WalletNotAvailable value)  walletNotAvailable,required TResult Function( RBFBumpFeeError_LockedUtxoSelected value)  lockedUtxoSelected,required TResult Function( RBFBumpFeeError_UnrecordedTransaction value)  unrecordedTransaction,}){
 final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds():
@@ -500,7 +501,8 @@ return feeRateUnavailable(_that);case RBFBumpFeeError_UnableToAccessWallet():
 return unableToAccessWallet(_that);case RBFBumpFeeError_UnableToAddForeignUtxo():
 return unableToAddForeignUtxo(_that);case RBFBumpFeeError_WalletNotAvailable():
 return walletNotAvailable(_that);case RBFBumpFeeError_LockedUtxoSelected():
-return lockedUtxoSelected(_that);}
+return lockedUtxoSelected(_that);case RBFBumpFeeError_UnrecordedTransaction():
+return unrecordedTransaction(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -514,7 +516,7 @@ return lockedUtxoSelected(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RBFBumpFeeError_InsufficientFunds value)?  insufficientFunds,TResult? Function( RBFBumpFeeError_ComposeBumpTxError value)?  composeBumpTxError,TResult? Function( RBFBumpFeeError_ComposeTxError value)?  composeTxError,TResult? Function( RBFBumpFeeError_ChangeOutputLocked value)?  changeOutputLocked,TResult? Function( RBFBumpFeeError_UnknownUtxo value)?  unknownUtxo,TResult? Function( RBFBumpFeeError_TransactionNotFound value)?  transactionNotFound,TResult? Function( RBFBumpFeeError_TransactionConfirmed value)?  transactionConfirmed,TResult? Function( RBFBumpFeeError_IrreplaceableTransaction value)?  irreplaceableTransaction,TResult? Function( RBFBumpFeeError_FeeRateUnavailable value)?  feeRateUnavailable,TResult? Function( RBFBumpFeeError_UnableToAccessWallet value)?  unableToAccessWallet,TResult? Function( RBFBumpFeeError_UnableToAddForeignUtxo value)?  unableToAddForeignUtxo,TResult? Function( RBFBumpFeeError_WalletNotAvailable value)?  walletNotAvailable,TResult? Function( RBFBumpFeeError_LockedUtxoSelected value)?  lockedUtxoSelected,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RBFBumpFeeError_InsufficientFunds value)?  insufficientFunds,TResult? Function( RBFBumpFeeError_ComposeBumpTxError value)?  composeBumpTxError,TResult? Function( RBFBumpFeeError_ComposeTxError value)?  composeTxError,TResult? Function( RBFBumpFeeError_ChangeOutputLocked value)?  changeOutputLocked,TResult? Function( RBFBumpFeeError_UnknownUtxo value)?  unknownUtxo,TResult? Function( RBFBumpFeeError_TransactionNotFound value)?  transactionNotFound,TResult? Function( RBFBumpFeeError_TransactionConfirmed value)?  transactionConfirmed,TResult? Function( RBFBumpFeeError_IrreplaceableTransaction value)?  irreplaceableTransaction,TResult? Function( RBFBumpFeeError_FeeRateUnavailable value)?  feeRateUnavailable,TResult? Function( RBFBumpFeeError_UnableToAccessWallet value)?  unableToAccessWallet,TResult? Function( RBFBumpFeeError_UnableToAddForeignUtxo value)?  unableToAddForeignUtxo,TResult? Function( RBFBumpFeeError_WalletNotAvailable value)?  walletNotAvailable,TResult? Function( RBFBumpFeeError_LockedUtxoSelected value)?  lockedUtxoSelected,TResult? Function( RBFBumpFeeError_UnrecordedTransaction value)?  unrecordedTransaction,}){
 final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds() when insufficientFunds != null:
@@ -530,7 +532,8 @@ return feeRateUnavailable(_that);case RBFBumpFeeError_UnableToAccessWallet() whe
 return unableToAccessWallet(_that);case RBFBumpFeeError_UnableToAddForeignUtxo() when unableToAddForeignUtxo != null:
 return unableToAddForeignUtxo(_that);case RBFBumpFeeError_WalletNotAvailable() when walletNotAvailable != null:
 return walletNotAvailable(_that);case RBFBumpFeeError_LockedUtxoSelected() when lockedUtxoSelected != null:
-return lockedUtxoSelected(_that);case _:
+return lockedUtxoSelected(_that);case RBFBumpFeeError_UnrecordedTransaction() when unrecordedTransaction != null:
+return unrecordedTransaction(_that);case _:
   return null;
 
 }
@@ -547,7 +550,7 @@ return lockedUtxoSelected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  insufficientFunds,TResult Function( String field0)?  composeBumpTxError,TResult Function( String field0)?  composeTxError,TResult Function()?  changeOutputLocked,TResult Function( String field0)?  unknownUtxo,TResult Function()?  transactionNotFound,TResult Function( String field0)?  transactionConfirmed,TResult Function( String field0)?  irreplaceableTransaction,TResult Function()?  feeRateUnavailable,TResult Function()?  unableToAccessWallet,TResult Function( String field0)?  unableToAddForeignUtxo,TResult Function()?  walletNotAvailable,TResult Function( List<String> field0)?  lockedUtxoSelected,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  insufficientFunds,TResult Function( String field0)?  composeBumpTxError,TResult Function( String field0)?  composeTxError,TResult Function()?  changeOutputLocked,TResult Function( String field0)?  unknownUtxo,TResult Function()?  transactionNotFound,TResult Function( String field0)?  transactionConfirmed,TResult Function( String field0)?  irreplaceableTransaction,TResult Function()?  feeRateUnavailable,TResult Function()?  unableToAccessWallet,TResult Function( String field0)?  unableToAddForeignUtxo,TResult Function()?  walletNotAvailable,TResult Function( List<String> field0)?  lockedUtxoSelected,TResult Function()?  unrecordedTransaction,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds() when insufficientFunds != null:
 return insufficientFunds();case RBFBumpFeeError_ComposeBumpTxError() when composeBumpTxError != null:
@@ -562,7 +565,8 @@ return feeRateUnavailable();case RBFBumpFeeError_UnableToAccessWallet() when una
 return unableToAccessWallet();case RBFBumpFeeError_UnableToAddForeignUtxo() when unableToAddForeignUtxo != null:
 return unableToAddForeignUtxo(_that.field0);case RBFBumpFeeError_WalletNotAvailable() when walletNotAvailable != null:
 return walletNotAvailable();case RBFBumpFeeError_LockedUtxoSelected() when lockedUtxoSelected != null:
-return lockedUtxoSelected(_that.field0);case _:
+return lockedUtxoSelected(_that.field0);case RBFBumpFeeError_UnrecordedTransaction() when unrecordedTransaction != null:
+return unrecordedTransaction();case _:
   return orElse();
 
 }
@@ -580,7 +584,7 @@ return lockedUtxoSelected(_that.field0);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  insufficientFunds,required TResult Function( String field0)  composeBumpTxError,required TResult Function( String field0)  composeTxError,required TResult Function()  changeOutputLocked,required TResult Function( String field0)  unknownUtxo,required TResult Function()  transactionNotFound,required TResult Function( String field0)  transactionConfirmed,required TResult Function( String field0)  irreplaceableTransaction,required TResult Function()  feeRateUnavailable,required TResult Function()  unableToAccessWallet,required TResult Function( String field0)  unableToAddForeignUtxo,required TResult Function()  walletNotAvailable,required TResult Function( List<String> field0)  lockedUtxoSelected,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  insufficientFunds,required TResult Function( String field0)  composeBumpTxError,required TResult Function( String field0)  composeTxError,required TResult Function()  changeOutputLocked,required TResult Function( String field0)  unknownUtxo,required TResult Function()  transactionNotFound,required TResult Function( String field0)  transactionConfirmed,required TResult Function( String field0)  irreplaceableTransaction,required TResult Function()  feeRateUnavailable,required TResult Function()  unableToAccessWallet,required TResult Function( String field0)  unableToAddForeignUtxo,required TResult Function()  walletNotAvailable,required TResult Function( List<String> field0)  lockedUtxoSelected,required TResult Function()  unrecordedTransaction,}) {final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds():
 return insufficientFunds();case RBFBumpFeeError_ComposeBumpTxError():
@@ -595,7 +599,8 @@ return feeRateUnavailable();case RBFBumpFeeError_UnableToAccessWallet():
 return unableToAccessWallet();case RBFBumpFeeError_UnableToAddForeignUtxo():
 return unableToAddForeignUtxo(_that.field0);case RBFBumpFeeError_WalletNotAvailable():
 return walletNotAvailable();case RBFBumpFeeError_LockedUtxoSelected():
-return lockedUtxoSelected(_that.field0);}
+return lockedUtxoSelected(_that.field0);case RBFBumpFeeError_UnrecordedTransaction():
+return unrecordedTransaction();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -609,7 +614,7 @@ return lockedUtxoSelected(_that.field0);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  insufficientFunds,TResult? Function( String field0)?  composeBumpTxError,TResult? Function( String field0)?  composeTxError,TResult? Function()?  changeOutputLocked,TResult? Function( String field0)?  unknownUtxo,TResult? Function()?  transactionNotFound,TResult? Function( String field0)?  transactionConfirmed,TResult? Function( String field0)?  irreplaceableTransaction,TResult? Function()?  feeRateUnavailable,TResult? Function()?  unableToAccessWallet,TResult? Function( String field0)?  unableToAddForeignUtxo,TResult? Function()?  walletNotAvailable,TResult? Function( List<String> field0)?  lockedUtxoSelected,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  insufficientFunds,TResult? Function( String field0)?  composeBumpTxError,TResult? Function( String field0)?  composeTxError,TResult? Function()?  changeOutputLocked,TResult? Function( String field0)?  unknownUtxo,TResult? Function()?  transactionNotFound,TResult? Function( String field0)?  transactionConfirmed,TResult? Function( String field0)?  irreplaceableTransaction,TResult? Function()?  feeRateUnavailable,TResult? Function()?  unableToAccessWallet,TResult? Function( String field0)?  unableToAddForeignUtxo,TResult? Function()?  walletNotAvailable,TResult? Function( List<String> field0)?  lockedUtxoSelected,TResult? Function()?  unrecordedTransaction,}) {final _that = this;
 switch (_that) {
 case RBFBumpFeeError_InsufficientFunds() when insufficientFunds != null:
 return insufficientFunds();case RBFBumpFeeError_ComposeBumpTxError() when composeBumpTxError != null:
@@ -624,7 +629,8 @@ return feeRateUnavailable();case RBFBumpFeeError_UnableToAccessWallet() when una
 return unableToAccessWallet();case RBFBumpFeeError_UnableToAddForeignUtxo() when unableToAddForeignUtxo != null:
 return unableToAddForeignUtxo(_that.field0);case RBFBumpFeeError_WalletNotAvailable() when walletNotAvailable != null:
 return walletNotAvailable();case RBFBumpFeeError_LockedUtxoSelected() when lockedUtxoSelected != null:
-return lockedUtxoSelected(_that.field0);case _:
+return lockedUtxoSelected(_that.field0);case RBFBumpFeeError_UnrecordedTransaction() when unrecordedTransaction != null:
+return unrecordedTransaction();case _:
   return null;
 
 }
@@ -1291,6 +1297,38 @@ as List<String>,
 
 
 }
+
+/// @nodoc
+
+
+class RBFBumpFeeError_UnrecordedTransaction extends RBFBumpFeeError {
+  const RBFBumpFeeError_UnrecordedTransaction(): super._();
+
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RBFBumpFeeError_UnrecordedTransaction);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'RBFBumpFeeError.unrecordedTransaction()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 mixin _$TxComposeError {

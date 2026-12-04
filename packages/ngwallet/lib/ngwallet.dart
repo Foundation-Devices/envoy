@@ -26,7 +26,8 @@ export 'src/rust/api/errors.dart'
         BroadcastError_NetworkError,
         BroadcastError_ConsensusError,
         BroadcastError_Message;
-export 'src/rust/api/errors.dart' show RBFBumpFeeError;
+export 'src/rust/api/errors.dart'
+    show RBFBumpFeeError, RBFBumpFeeError_UnrecordedTransaction;
 export 'src/rust/api/envoy_wallet.dart' show SyncRequest;
 export 'src/rust/api/envoy_wallet.dart' show WalletUpdate;
 export 'src/rust/api/envoy_wallet.dart' show ServerFeatures;

@@ -9,7 +9,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'errors.freezed.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `fmt`, `from`, `from`
 
 @freezed
 sealed class BroadcastError with _$BroadcastError implements FrbException {
@@ -62,6 +62,8 @@ sealed class RBFBumpFeeError with _$RBFBumpFeeError implements FrbException {
       RBFBumpFeeError_WalletNotAvailable;
   const factory RBFBumpFeeError.lockedUtxoSelected(List<String> field0) =
       RBFBumpFeeError_LockedUtxoSelected;
+  const factory RBFBumpFeeError.unrecordedTransaction() =
+      RBFBumpFeeError_UnrecordedTransaction;
 }
 
 @freezed

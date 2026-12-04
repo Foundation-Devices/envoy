@@ -129,6 +129,7 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast({
+    required String accountDirectory,
     required List<int> psbt,
     required String electrumServer,
     int? torPort,
@@ -836,6 +837,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   @override
   Future<String> crateApiEnvoyWalletEnvoyAccountHandlerBroadcast({
+    required String accountDirectory,
     required List<int> psbt,
     required String electrumServer,
     int? torPort,
@@ -845,6 +847,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(accountDirectory, serializer);
           sse_encode_list_prim_u_8_loose(psbt, serializer);
           sse_encode_String(electrumServer, serializer);
           sse_encode_opt_box_autoadd_u_16(torPort, serializer);
@@ -861,7 +864,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_broadcast_error,
         ),
         constMeta: kCrateApiEnvoyWalletEnvoyAccountHandlerBroadcastConstMeta,
-        argValues: [psbt, electrumServer, torPort, validateDomain],
+        argValues: [
+          accountDirectory,
+          psbt,
+          electrumServer,
+          torPort,
+          validateDomain,
+        ],
         apiImpl: this,
       ),
     );
@@ -870,7 +879,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiEnvoyWalletEnvoyAccountHandlerBroadcastConstMeta =>
       const TaskConstMeta(
         debugName: "EnvoyAccountHandler_broadcast",
-        argNames: ["psbt", "electrumServer", "torPort", "validateDomain"],
+        argNames: [
+          "accountDirectory",
+          "psbt",
+          "electrumServer",
+          "torPort",
+          "validateDomain",
+        ],
       );
 
   @override
@@ -4096,6 +4111,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         return RBFBumpFeeError_LockedUtxoSelected(
           dco_decode_list_String(raw[1]),
         );
+      case 13:
+        return RBFBumpFeeError_UnrecordedTransaction();
       default:
         throw Exception("unreachable");
     }
@@ -5338,6 +5355,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case 12:
         var var_field0 = sse_decode_list_String(deserializer);
         return RBFBumpFeeError_LockedUtxoSelected(var_field0);
+      case 13:
+        return RBFBumpFeeError_UnrecordedTransaction();
       default:
         throw UnimplementedError('');
     }
@@ -6535,6 +6554,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       case RBFBumpFeeError_LockedUtxoSelected(field0: final field0):
         sse_encode_i_32(12, serializer);
         sse_encode_list_String(field0, serializer);
+      case RBFBumpFeeError_UnrecordedTransaction():
+        sse_encode_i_32(13, serializer);
     }
   }
 

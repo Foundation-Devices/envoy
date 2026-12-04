@@ -6,13 +6,14 @@ use crate::api::bip39::EnvoyBip39;
 use crate::api::envoy_account::EnvoyAccount;
 use crate::api::errors::{BroadcastError, RBFBumpFeeError, TxComposeError};
 use crate::api::migration::get_last_used_index;
+use crate::broadcast_history::{has_broadcast_txid, record_broadcast_txid};
 use crate::frb_generated::StreamSink;
 use chrono::Utc;
 use flutter_rust_bridge::frb;
 use log::{error, info};
 use ngwallet::account::{Descriptor, NgAccount};
 use ngwallet::bdk_electrum::electrum_client::{Client, ConfigBuilder, ElectrumApi, Socks5Config};
-use ngwallet::bdk_wallet::bitcoin::Address;
+use ngwallet::bdk_wallet::bitcoin::{Address, Transaction, Txid};
 pub use ngwallet::bdk_wallet::bitcoin::{Network, Psbt, ScriptBuf};
 use ngwallet::bdk_wallet::chain::spk_client::{FullScanRequest, SyncRequest};
 use ngwallet::bdk_wallet::rusqlite::Connection;
@@ -485,28 +486,24 @@ impl EnvoyAccountHandler {
     }
 
     pub fn update_broadcast_state(&mut self, draft_transaction: DraftTransaction) {
-        let tx = draft_transaction.transaction.clone();
+        let transaction = Self::extract_broadcast_transaction(&draft_transaction.psbt)
+            .expect("Failed to extract already-broadcast transaction");
+        let txid = transaction.compute_txid();
+        let draft = draft_transaction.transaction;
         {
             let account = self.ng_account.lock().unwrap();
-            if tx.note.is_some() {
+            if let Some(note) = draft.note {
                 account
-                    .set_note_unchecked(&tx.tx_id.to_string(), &tx.note.unwrap())
+                    .set_note_unchecked(&txid.to_string(), &note)
                     .unwrap();
             }
-            for output in tx.outputs.iter() {
-                if output.tag.is_some() {
+            for output in draft.outputs {
+                if let Some(tag) = output.tag {
                     account
-                        .set_tag(output.get_id().as_str(), &output.tag.clone().unwrap())
+                        .set_tag(&format!("{txid}:{}", output.vout), &tag)
                         .unwrap();
                 }
             }
-        }
-
-        let psbt = Psbt::deserialize(&draft_transaction.psbt)
-            .map_err(|er| anyhow::anyhow!("Failed to deserialize PSBT: {}", er))
-            .unwrap();
-        {
-            let account = self.ng_account.lock().unwrap();
             let std_time = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .unwrap_or(Duration::from_secs(0))
@@ -514,8 +511,8 @@ impl EnvoyAccountHandler {
 
             account
                 .get_coordinator_wallet()
-                .insert_tx(psbt.unsigned_tx.clone(), std_time + 1000);
-            account.mark_utxo_as_used(psbt.unsigned_tx.clone());
+                .insert_tx(transaction.clone(), std_time + 1000);
+            account.mark_utxo_as_used(transaction);
             account
                 .persist()
                 .expect("Failed to persist account after broadcast");
@@ -856,6 +853,7 @@ impl EnvoyAccountHandler {
         &mut self,
         bitcoin_transaction: transaction::BitcoinTransaction,
     ) -> Result<DraftTransaction, RBFBumpFeeError> {
+        self.require_recorded_broadcast(&bitcoin_transaction.tx_id)?;
         self.ng_account
             .lock()
             .unwrap()
@@ -863,11 +861,25 @@ impl EnvoyAccountHandler {
             .map_err(RBFBumpFeeError::from)
     }
 
+    fn require_recorded_broadcast(&self, txid: &str) -> Result<(), RBFBumpFeeError> {
+        // shortcut: Only local sends are eligible until ngwallet verifies unconfirmed spends.
+        let txid = Txid::from_str(txid).map_err(|_| RBFBumpFeeError::UnrecordedTransaction)?;
+        match has_broadcast_txid(Path::new(&self.directory_path), txid) {
+            Ok(true) => Ok(()),
+            Ok(false) => Err(RBFBumpFeeError::UnrecordedTransaction),
+            Err(error) => {
+                error!("Failed to read broadcast history: {error}");
+                Err(RBFBumpFeeError::UnrecordedTransaction)
+            }
+        }
+    }
+
     pub fn get_max_bump_fee_rates(
         &mut self,
         selected_outputs: Vec<transaction::Output>,
         bitcoin_transaction: transaction::BitcoinTransaction,
     ) -> Result<TransactionFeeResult, RBFBumpFeeError> {
+        self.require_recorded_broadcast(&bitcoin_transaction.tx_id)?;
         self.ng_account
             .lock()
             .unwrap()
@@ -883,6 +895,7 @@ impl EnvoyAccountHandler {
         note: Option<String>,
         tag: Option<String>,
     ) -> Result<DraftTransaction, RBFBumpFeeError> {
+        self.require_recorded_broadcast(&bitcoin_transaction.tx_id)?;
         self.ng_account
             .lock()
             .map_err(|_| RBFBumpFeeError::WalletNotAvailable)?
@@ -906,17 +919,17 @@ impl EnvoyAccountHandler {
     }
 
     pub fn broadcast(
+        account_directory: &str,
         psbt: &[u8],
         electrum_server: &str,
         tor_port: Option<u16>,
         validate_domain: Option<bool>,
     ) -> Result<String, BroadcastError> {
-        let psbt = Psbt::deserialize(psbt).map_err(|error| {
-            BroadcastError::Message(format!("Failed to deserialize PSBT: {error}"))
-        })?;
-        let transaction = psbt.extract_tx().map_err(|error| {
-            BroadcastError::Message(format!("Failed to extract transaction from PSBT: {error}"))
-        })?;
+        let transaction = Self::extract_broadcast_transaction(psbt)?;
+        let txid = transaction.compute_txid();
+        if let Err(error) = record_broadcast_txid(Path::new(account_directory), txid) {
+            error!("Failed to record broadcast history: {error}");
+        }
         let socks_proxy = tor_port.map(|port| format!("127.0.0.1:{port}"));
         let config = ConfigBuilder::new()
             .timeout(Some(30))
@@ -925,10 +938,24 @@ impl EnvoyAccountHandler {
             .validate_domain(validate_domain.unwrap_or(true))
             .build();
         let client = Client::from_config(electrum_server, config).map_err(BroadcastError::from)?;
-        client
+        let reported_txid = client
             .transaction_broadcast(&transaction)
-            .map_err(BroadcastError::from)
-            .map(|tx_id| tx_id.to_string())
+            .map_err(BroadcastError::from)?;
+        if reported_txid != txid {
+            return Err(BroadcastError::NetworkError(
+                "Electrum returned an unexpected transaction ID".to_string(),
+            ));
+        }
+        Ok(txid.to_string())
+    }
+
+    fn extract_broadcast_transaction(psbt: &[u8]) -> Result<Transaction, BroadcastError> {
+        let psbt = Psbt::deserialize(psbt).map_err(|error| {
+            BroadcastError::Message(format!("Failed to deserialize PSBT: {error}"))
+        })?;
+        psbt.extract_tx().map_err(|error| {
+            BroadcastError::Message(format!("Failed to extract transaction from PSBT: {error}"))
+        })
     }
     pub fn validate_address(address: &str, network: Option<Network>) -> bool {
         match Address::from_str(address) {
@@ -1278,14 +1305,78 @@ pub fn get_server_features(
 //
 #[cfg(test)]
 mod tests {
-    use super::{BroadcastError, EnvoyAccountHandler};
+    use super::*;
+    use ngwallet::bdk_wallet::bitcoin::{
+        bip32::{Xpriv, Xpub},
+        hashes::Hash,
+        secp256k1::Secp256k1,
+    };
 
     #[test]
     fn broadcast_rejects_malformed_psbt_before_network_use() {
         let result =
-            EnvoyAccountHandler::broadcast(&[0, 1, 2], "tcp://127.0.0.1:1", None, Some(false));
+            EnvoyAccountHandler::broadcast("", &[0, 1, 2], "tcp://127.0.0.1:1", None, Some(false));
 
         assert!(matches!(result, Err(BroadcastError::Message(_))));
+    }
+
+    #[test]
+    fn cancellation_requires_a_local_broadcast_record() -> anyhow::Result<()> {
+        let timestamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let directory = std::env::temp_dir().join(format!(
+            "envoy-cancel-history-{}-{timestamp}",
+            std::process::id()
+        ));
+        std::fs::create_dir(&directory)?;
+        let key = Xpriv::new_master(Network::Regtest, &[1; 32])?;
+        let xpub = Xpub::from_priv(&Secp256k1::new(), &key);
+        let mut handler = EnvoyAccountHandler::new_from_descriptor(
+            "Cancellation test".into(),
+            None,
+            None,
+            AddressType::P2wpkh,
+            String::new(),
+            0,
+            vec![NgDescriptor {
+                internal: format!("wpkh({xpub}/1/*)"),
+                external: Some(format!("wpkh({xpub}/0/*)")),
+                address_type: AddressType::P2wpkh,
+                export_addr_hint: None,
+            }],
+            directory.to_string_lossy().into_owned(),
+            Network::Regtest,
+            "cancel-test".into(),
+            false,
+        )?;
+        let txid = Txid::from_byte_array([2; 32]);
+        let transaction = transaction::BitcoinTransaction {
+            tx_id: txid.to_string(),
+            block_height: 0,
+            confirmations: 0,
+            is_confirmed: false,
+            fee: 100,
+            fee_rate: FeeRateSatPerKvb(1_000),
+            amount: -1_000,
+            inputs: vec![],
+            address: String::new(),
+            outputs: vec![],
+            note: None,
+            date: None,
+            vsize: 100,
+            account_id: "cancel-test".into(),
+        };
+
+        assert!(matches!(
+            handler.compose_cancellation_tx(transaction.clone()),
+            Err(RBFBumpFeeError::UnrecordedTransaction)
+        ));
+        record_broadcast_txid(&directory, txid)?;
+        assert!(matches!(
+            handler.compose_cancellation_tx(transaction),
+            Err(RBFBumpFeeError::ComposeBumpTxError(_))
+        ));
+        handler.delete_account()?;
+        Ok(())
     }
 }
 

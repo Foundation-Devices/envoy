@@ -6,4 +6,5 @@ extern crate alloc;
 extern crate core;
 
 pub mod api;
+mod broadcast_history;
 mod frb_generated;

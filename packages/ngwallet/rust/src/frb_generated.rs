@@ -497,6 +497,7 @@ fn wire__crate__api__envoy_wallet__EnvoyAccountHandler_broadcast_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_account_directory = <String>::sse_decode(&mut deserializer);
             let api_psbt = <Vec<u8>>::sse_decode(&mut deserializer);
             let api_electrum_server = <String>::sse_decode(&mut deserializer);
             let api_tor_port = <Option<u16>>::sse_decode(&mut deserializer);
@@ -505,6 +506,7 @@ fn wire__crate__api__envoy_wallet__EnvoyAccountHandler_broadcast_impl(
             move |context| {
                 transform_result_sse::<_, crate::api::errors::BroadcastError>((move || {
                     let output_ok = crate::api::envoy_wallet::EnvoyAccountHandler::broadcast(
+                        &api_account_directory,
                         &api_psbt,
                         &api_electrum_server,
                         api_tor_port,
@@ -4455,6 +4457,9 @@ impl SseDecode for crate::api::errors::RBFBumpFeeError {
                 let mut var_field0 = <Vec<String>>::sse_decode(deserializer);
                 return crate::api::errors::RBFBumpFeeError::LockedUtxoSelected(var_field0);
             }
+            13 => {
+                return crate::api::errors::RBFBumpFeeError::UnrecordedTransaction;
+            }
             _ => {
                 unimplemented!("");
             }
@@ -5674,6 +5679,9 @@ impl flutter_rust_bridge::IntoDart for crate::api::errors::RBFBumpFeeError {
             crate::api::errors::RBFBumpFeeError::LockedUtxoSelected(field0) => {
                 [12.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
+            crate::api::errors::RBFBumpFeeError::UnrecordedTransaction => {
+                [13.into_dart()].into_dart()
+            }
             _ => {
                 unimplemented!("");
             }
@@ -6611,6 +6619,9 @@ impl SseEncode for crate::api::errors::RBFBumpFeeError {
             crate::api::errors::RBFBumpFeeError::LockedUtxoSelected(field0) => {
                 <i32>::sse_encode(12, serializer);
                 <Vec<String>>::sse_encode(field0, serializer);
+            }
+            crate::api::errors::RBFBumpFeeError::UnrecordedTransaction => {
+                <i32>::sse_encode(13, serializer);
             }
             _ => {
                 unimplemented!("");

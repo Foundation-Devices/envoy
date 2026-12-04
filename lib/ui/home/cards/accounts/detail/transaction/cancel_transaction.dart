@@ -601,7 +601,8 @@ class _CancelTransactionProgressState
       );
 
       /// get the raw transaction from the database
-      await EnvoyAccountHandler.broadcast(
+      final txId = await EnvoyAccountHandler.broadcast(
+        accountDirectory: handler.getDirectoryPath(),
         psbt: cancelTx.psbt,
         electrumServer: server,
         torPort: port,
@@ -614,7 +615,7 @@ class _CancelTransactionProgressState
       await EnvoyStorage().addCancelState(
         RBFState(
           originalTxId: widget.originalTx.txId,
-          newTxId: cancelTx.transaction.txId,
+          newTxId: txId,
           oldFee: widget.originalTx.fee.toInt(),
           newFee: cancelTx.transaction.fee.toInt(),
           accountId: account.id,
@@ -625,7 +626,7 @@ class _CancelTransactionProgressState
       );
       await Future.delayed(const Duration(milliseconds: 100));
       // Re-read cancel state for both txids; the original was cached as null.
-      ref.invalidate(cancelTxStateFutureProvider(cancelTx.transaction.txId));
+      ref.invalidate(cancelTxStateFutureProvider(txId));
       ref.invalidate(cancelTxStateFutureProvider(widget.originalTx.txId));
       await Future.delayed(const Duration(milliseconds: 200));
       ref.read(rbfBroadCastedTxProvider.notifier).state = [

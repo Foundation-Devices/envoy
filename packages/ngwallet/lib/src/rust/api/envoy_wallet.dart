@@ -13,7 +13,7 @@ import 'envoy_account.dart';
 import 'errors.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `bdk_db_path`, `get_descriptor`, `get_descriptors`, `is_cert_error`, `setup_log_to_console`
+// These functions are ignored because they are not marked as `pub`: `bdk_db_path`, `extract_broadcast_transaction`, `get_descriptor`, `get_descriptors`, `is_cert_error`, `require_recorded_broadcast`, `setup_log_to_console`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`
 
 Future<ServerFeatures> getServerFeatures({
@@ -64,11 +64,13 @@ abstract class EnvoyAccountHandler implements RustOpaqueInterface {
   BigInt balance();
 
   static Future<String> broadcast({
+    required String accountDirectory,
     required List<int> psbt,
     required String electrumServer,
     int? torPort,
     bool? validateDomain,
   }) => RustLib.instance.api.crateApiEnvoyWalletEnvoyAccountHandlerBroadcast(
+    accountDirectory: accountDirectory,
     psbt: psbt,
     electrumServer: electrumServer,
     torPort: torPort,
