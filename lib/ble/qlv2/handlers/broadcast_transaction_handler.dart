@@ -18,7 +18,8 @@ class QLV2BroadcastTransactionHandler
   ) async {
     final request = rpc.field0.payload;
     final account = NgAccountManager().getAccountById(request.accountId);
-    if (account == null) {
+    final handler = account?.handler;
+    if (account == null || handler == null) {
       await _respondError(rpc, 'unknown_account');
       return;
     }
@@ -36,6 +37,7 @@ class QLV2BroadcastTransactionHandler
 
     try {
       final txid = await EnvoyAccountHandler.broadcast(
+        accountDirectory: handler.getDirectoryPath(),
         psbt: request.psbt,
         electrumServer: server,
         torPort: torPort,

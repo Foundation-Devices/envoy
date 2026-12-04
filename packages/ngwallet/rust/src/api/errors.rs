@@ -88,6 +88,7 @@ impl TxComposeError {
     }
 }
 
+#[derive(Debug)]
 pub enum BroadcastError {
     //network errors
     NetworkError(String),
@@ -170,6 +171,7 @@ pub enum RBFBumpFeeError {
     UnableToAddForeignUtxo(String),
     WalletNotAvailable,
     LockedUtxoSelected(Vec<String>),
+    UnrecordedTransaction,
 }
 
 impl From<BumpFeeError> for RBFBumpFeeError {

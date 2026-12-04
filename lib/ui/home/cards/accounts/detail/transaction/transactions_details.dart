@@ -83,6 +83,7 @@ class _TransactionsDetailsWidgetState
   bool showPaymentId = false;
   bool showStatusExpanded = false;
   bool _checkingBoost = true;
+  bool _boostUnavailable = false;
   bool _checkingCancel = true;
   DraftTransaction? _cancelTx;
   final GlobalKey _detailWidgetKey = GlobalKey();
@@ -94,7 +95,8 @@ class _TransactionsDetailsWidgetState
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       await Future.delayed(const Duration(milliseconds: 50));
       _fetchFee();
-      _checkForRBF();
+      _checkBoost();
+      _checkCancel();
     });
   }
 
@@ -124,33 +126,18 @@ class _TransactionsDetailsWidgetState
     }
   }
 
-  Future _checkForRBF() async {
-    // don't check boost/cancel on received tx's ˇˇˇˇˇ
-    if (widget.tx.confirmations == 0 && !(widget.tx.amount > 0)) {
-      try {
-        await _checkBoost();
-      } catch (e) {
-        kPrint(e);
-      }
-      try {
-        await _checkCancel();
-      } catch (e) {
-        kPrint(e);
-      }
-    }
-  }
-
   Future<void> _checkBoost() async {
+    if (!mounted || widget.tx.confirmations != 0 || widget.tx.amount > 0) {
+      return;
+    }
+
     try {
-      ref.watch(rbfSpendStateProvider.notifier).state = null;
+      ref.read(rbfSpendStateProvider.notifier).state = null;
       final account = ref.read(selectedAccountProvider);
       final handler = account?.handler;
       if (account == null || handler == null) {
         return;
       }
-      setState(() {
-        _checkingBoost = true;
-      });
       BitcoinTransaction originalTx = widget.tx;
 
       TransactionFeeResult result = await handler.getMaxBumpFeeRates(
@@ -158,9 +145,7 @@ class _TransactionsDetailsWidgetState
         bitcoinTransaction: originalTx,
       );
 
-      setState(() {
-        _checkingBoost = false;
-      });
+      if (!mounted) return;
       FeeRate minRate = FeeRate.fromBigInt(result.minFeeRate.field0);
       FeeRate maxRate = FeeRate.fromBigInt(result.maxFeeRate.field0);
       FeeRate fasterFeeRate = minRate + FeeRate.fromSatPerVb(1);
@@ -184,6 +169,10 @@ class _TransactionsDetailsWidgetState
         originalAmount: originalTx.amount,
         draftTx: result.draftTransaction,
       );
+    } on RBFBumpFeeError_UnrecordedTransaction {
+      _boostUnavailable = true;
+      EnvoyReport()
+          .log("RBF", "Boost unavailable for an unrecorded transaction");
     } catch (e) {
       EnvoyReport().log("RBF", "RBF check failed : $e");
     } finally {
@@ -196,11 +185,13 @@ class _TransactionsDetailsWidgetState
   }
 
   Future<void> _checkCancel() async {
-    if (mounted) {
-      setState(() {
-        _cancelTx = null;
-      });
+    if (!mounted || widget.tx.confirmations != 0 || widget.tx.amount > 0) {
+      return;
     }
+
+    setState(() {
+      _cancelTx = null;
+    });
 
     final selectedAccount = ref.read(selectedAccountProvider);
     final handler = selectedAccount?.handler;
@@ -716,9 +707,9 @@ class _TransactionsDetailsWidgetState
                             size: EnvoyIconSize.extraSmall,
                             color: EnvoyColors.textPrimary,
                           ),
-                          trailing: rbfPossible
-                              ? TxRBFButton(tx: tx, loading: _checkingBoost)
-                              : SizedBox.shrink(),
+                          trailing: _boostUnavailable
+                              ? const SizedBox.shrink()
+                              : TxRBFButton(tx: tx, loading: _checkingBoost),
                         )
                       : Container(),
                   if (tx is! RampTransaction) _renderFeeWidget(context, tx),

@@ -533,7 +533,8 @@ class TransactionModeNotifier extends StateNotifier<TransactionModel> {
       final syncManager = SyncManager();
       int? port = Settings().getTorPort(account.network, server);
 
-      final _ = await EnvoyAccountHandler.broadcast(
+      final txId = await EnvoyAccountHandler.broadcast(
+        accountDirectory: handler.getDirectoryPath(),
         psbt: state.draftTransaction!.psbt,
         electrumServer: server,
         torPort: port,
@@ -553,7 +554,6 @@ class TransactionModeNotifier extends StateNotifier<TransactionModel> {
       if (requiresSubSatConfirmation) {
         // Sub-sat txs may be silently dropped by the node if minrelaytxfee
         // is too high. Keep the original ~20s wall-clock polling budget.
-        final txId = state.draftTransaction!.transaction.txId;
         final deadline = DateTime.now().add(const Duration(seconds: 20));
         bool found = false;
         // A user-requested rescan owns this account's wallet refresh. Do not

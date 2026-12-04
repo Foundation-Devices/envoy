@@ -659,7 +659,8 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
       );
 
       /// get the raw transaction from the database
-      await EnvoyAccountHandler.broadcast(
+      final txId = await EnvoyAccountHandler.broadcast(
+        accountDirectory: handler.getDirectoryPath(),
         psbt: draftTransaction.psbt,
         electrumServer: server,
         torPort: port,
@@ -673,10 +674,10 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
       BitcoinTransaction originalTx = rbfState.originalTx;
       BitcoinTransaction bumpedTx = rbfState.getBumpedTransaction;
       await EnvoyStorage().addRBFBoost(
-        bumpedTx.txId,
+        txId,
         RBFState(
           originalTxId: originalTx.txId,
-          newTxId: bumpedTx.txId,
+          newTxId: txId,
           accountId: account.id,
           newFee: bumpedTx.fee.toInt(),
           oldFee: originalTx.fee.toInt(),
@@ -690,7 +691,7 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
       ];
       await Future.delayed(const Duration(milliseconds: 200));
       // Re-read boost state for both txids; the original was never refreshed.
-      ref.invalidate(rbfTxStateProvider(bumpedTx.txId));
+      ref.invalidate(rbfTxStateProvider(txId));
       ref.invalidate(rbfTxStateProvider(originalTx.txId));
       await Future.delayed(const Duration(milliseconds: 100));
       if (context.mounted) {
@@ -778,7 +779,12 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
       if (existingFeeRate != null) {
         ref.read(spendFeeRateProvider.notifier).state = existingFeeRate;
       }
-      EnvoyReport().log("RBF", "Rbf set-fee failed : ${stack.toString()}");
+      EnvoyReport().log(
+        "RBF",
+        e is RBFBumpFeeError_UnrecordedTransaction
+            ? "Boost unavailable for an unrecorded transaction"
+            : "Rbf set-fee failed : $stack",
+      );
     } finally {
       if (context.mounted) {
         setState(() {
@@ -843,7 +849,12 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
         preparedTx: transaction,
       );
     } catch (e) {
-      EnvoyReport().log("RBF:Unable to update Note/Tag", " $e");
+      EnvoyReport().log(
+        "RBF:Unable to update Note/Tag",
+        e is RBFBumpFeeError_UnrecordedTransaction
+            ? "Boost unavailable for an unrecorded transaction"
+            : " $e",
+      );
     }
   }
 
@@ -966,6 +977,12 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
           if (ref.read(getTransactionProvider(originalTx.txId))?.isConfirmed ==
                   true &&
               context.mounted) {
+            if (e is RBFBumpFeeError_UnrecordedTransaction) {
+              EnvoyReport().log(
+                "RBF",
+                "Boost unavailable for an unrecorded transaction",
+              );
+            }
             EnvoyToast(
               backgroundColor: EnvoyColors.danger,
               replaceExisting: true,
@@ -979,7 +996,12 @@ class _RBFSpendScreenState extends ConsumerState<RBFSpendScreen> {
             ).show(context);
             return;
           } else {
-            EnvoyReport().log("RBF", "Coin Selection Failure : $e");
+            EnvoyReport().log(
+              "RBF",
+              e is RBFBumpFeeError_UnrecordedTransaction
+                  ? "Boost unavailable for an unrecorded transaction"
+                  : "Coin Selection Failure : $e",
+            );
             if (context.mounted) {
               EnvoyToast(
                 backgroundColor: EnvoyColors.danger,

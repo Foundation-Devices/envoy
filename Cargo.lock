@@ -3452,6 +3452,7 @@ dependencies = [
  "log",
  "ngwallet",
  "oslog",
+ "serde_json",
  "sled",
 ]
 
