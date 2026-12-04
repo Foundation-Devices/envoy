@@ -83,7 +83,7 @@ class _TransactionsDetailsWidgetState
   bool showPaymentId = false;
   bool showStatusExpanded = false;
   bool _checkingBoost = true;
-  bool _boostUnavailable = false;
+  bool _replacementUnavailable = false;
   bool _checkingCancel = true;
   DraftTransaction? _cancelTx;
   final GlobalKey _detailWidgetKey = GlobalKey();
@@ -170,7 +170,7 @@ class _TransactionsDetailsWidgetState
         draftTx: result.draftTransaction,
       );
     } on RBFBumpFeeError_UnrecordedTransaction {
-      _boostUnavailable = true;
+      _showReplacementUnavailable();
       EnvoyReport()
           .log("RBF", "Boost unavailable for an unrecorded transaction");
     } catch (e) {
@@ -208,6 +208,10 @@ class _TransactionsDetailsWidgetState
       _cancelTx = await handler.composeCancellationTx(
         bitcoinTransaction: widget.tx,
       );
+    } on RBFBumpFeeError_UnrecordedTransaction {
+      _showReplacementUnavailable();
+      EnvoyReport().log(
+          "RBF:cancel", "Cancel unavailable for an unrecorded transaction");
     } catch (e, s) {
       EnvoyReport().log("RBF:cancel", e.toString(), stackTrace: s);
       if (e is RBFBumpFeeError) {
@@ -234,6 +238,23 @@ class _TransactionsDetailsWidgetState
         });
       }
     }
+  }
+
+  void _showReplacementUnavailable() {
+    if (!mounted || _replacementUnavailable) return;
+    setState(() {
+      _replacementUnavailable = true;
+    });
+    EnvoyToast(
+      backgroundColor: Colors.lightBlue,
+      replaceExisting: true,
+      duration: const Duration(seconds: 10),
+      message: "No local record. Check logs.",
+      icon: const EnvoyIcon(
+        EnvoyIcons.alert,
+        color: EnvoyColors.accentSecondary,
+      ),
+    ).show(context);
   }
 
   String _getConfirmationTimeString(int minutes) {
@@ -707,7 +728,7 @@ class _TransactionsDetailsWidgetState
                             size: EnvoyIconSize.extraSmall,
                             color: EnvoyColors.textPrimary,
                           ),
-                          trailing: _boostUnavailable
+                          trailing: _replacementUnavailable
                               ? const SizedBox.shrink()
                               : TxRBFButton(tx: tx, loading: _checkingBoost),
                         )
@@ -759,7 +780,9 @@ class _TransactionsDetailsWidgetState
                       trailing: NoteDisplay(note: note),
                     ),
                   ),
-                  rbfPossible && tx.vsize != BigInt.zero
+                  rbfPossible &&
+                          tx.vsize != BigInt.zero &&
+                          !_replacementUnavailable
                       ? CancelTxButton(
                           transaction: tx,
                           draftTransaction: _cancelTx,

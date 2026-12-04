@@ -853,6 +853,7 @@ impl EnvoyAccountHandler {
         &mut self,
         bitcoin_transaction: transaction::BitcoinTransaction,
     ) -> Result<DraftTransaction, RBFBumpFeeError> {
+        self.require_recorded_broadcast(&bitcoin_transaction.tx_id)?;
         self.ng_account
             .lock()
             .unwrap()
@@ -1304,7 +1305,12 @@ pub fn get_server_features(
 //
 #[cfg(test)]
 mod tests {
-    use super::{BroadcastError, EnvoyAccountHandler};
+    use super::*;
+    use ngwallet::bdk_wallet::bitcoin::{
+        bip32::{Xpriv, Xpub},
+        hashes::Hash,
+        secp256k1::Secp256k1,
+    };
 
     #[test]
     fn broadcast_rejects_malformed_psbt_before_network_use() {
@@ -1312,6 +1318,65 @@ mod tests {
             EnvoyAccountHandler::broadcast("", &[0, 1, 2], "tcp://127.0.0.1:1", None, Some(false));
 
         assert!(matches!(result, Err(BroadcastError::Message(_))));
+    }
+
+    #[test]
+    fn cancellation_requires_a_local_broadcast_record() -> anyhow::Result<()> {
+        let timestamp = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
+        let directory = std::env::temp_dir().join(format!(
+            "envoy-cancel-history-{}-{timestamp}",
+            std::process::id()
+        ));
+        std::fs::create_dir(&directory)?;
+        let key = Xpriv::new_master(Network::Regtest, &[1; 32])?;
+        let xpub = Xpub::from_priv(&Secp256k1::new(), &key);
+        let mut handler = EnvoyAccountHandler::new_from_descriptor(
+            "Cancellation test".into(),
+            None,
+            None,
+            AddressType::P2wpkh,
+            String::new(),
+            0,
+            vec![NgDescriptor {
+                internal: format!("wpkh({xpub}/1/*)"),
+                external: Some(format!("wpkh({xpub}/0/*)")),
+                address_type: AddressType::P2wpkh,
+                export_addr_hint: None,
+            }],
+            directory.to_string_lossy().into_owned(),
+            Network::Regtest,
+            "cancel-test".into(),
+            false,
+        )?;
+        let txid = Txid::from_byte_array([2; 32]);
+        let transaction = transaction::BitcoinTransaction {
+            tx_id: txid.to_string(),
+            block_height: 0,
+            confirmations: 0,
+            is_confirmed: false,
+            fee: 100,
+            fee_rate: FeeRateSatPerKvb(1_000),
+            amount: -1_000,
+            inputs: vec![],
+            address: String::new(),
+            outputs: vec![],
+            note: None,
+            date: None,
+            vsize: 100,
+            account_id: "cancel-test".into(),
+        };
+
+        assert!(matches!(
+            handler.compose_cancellation_tx(transaction.clone()),
+            Err(RBFBumpFeeError::UnrecordedTransaction)
+        ));
+        record_broadcast_txid(&directory, txid)?;
+        assert!(matches!(
+            handler.compose_cancellation_tx(transaction),
+            Err(RBFBumpFeeError::ComposeBumpTxError(_))
+        ));
+        handler.delete_account()?;
+        Ok(())
     }
 }
 
