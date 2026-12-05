@@ -941,6 +941,16 @@ class S {
     );
   }
 
+  /// `Pending backup to Foundation Servers`
+  String get backups_settingsAndMetadata_pendingServer {
+    return Intl.message(
+      'Pending backup to Foundation Servers',
+      name: 'backups_settingsAndMetadata_pendingServer',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Envoy Magic Backups`
   String get backups_toggle_envoy_magic_backups {
     return Intl.message(
@@ -5840,6 +5850,26 @@ class S {
     return Intl.message(
       'Envoy is uploading your encrypted wallet backup to Foundation servers.\n\nSince your backup is end-to-end encrypted, Foundation has no access to your backup or knowledge of its contents.',
       name: 'magic_setup_send_backup_to_envoy_server_subheading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backup Upload Failed`
+  String get magic_setup_upload_failed_heading {
+    return Intl.message(
+      'Backup Upload Failed',
+      name: 'magic_setup_upload_failed_heading',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your wallet is on this device. You can upload the backup later in Settings.`
+  String get magic_setup_upload_failed_subheading {
+    return Intl.message(
+      'Your wallet is on this device. You can upload the backup later in Settings.',
+      name: 'magic_setup_upload_failed_subheading',
       desc: '',
       args: [],
     );

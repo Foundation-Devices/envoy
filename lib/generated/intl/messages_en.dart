@@ -336,6 +336,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "backups_settingsAndMetadata": MessageLookupByLibrary.simpleMessage(
           "Settings & Metadata",
         ),
+        "backups_settingsAndMetadata_pendingServer":
+            MessageLookupByLibrary.simpleMessage(
+          "Pending backup to Foundation Servers",
+        ),
         "backups_toggle_envoy_magic_backups":
             MessageLookupByLibrary.simpleMessage(
           "Envoy Magic Backups",
@@ -1746,6 +1750,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "magic_setup_send_backup_to_envoy_server_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Envoy is uploading your encrypted wallet backup to Foundation servers.\n\nSince your backup is end-to-end encrypted, Foundation has no access to your backup or knowledge of its contents.",
+        ),
+        "magic_setup_upload_failed_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Backup Upload Failed",
+        ),
+        "magic_setup_upload_failed_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Your wallet is on this device. You can upload the backup later in Settings.",
         ),
         "magic_setup_tutorial_android_subheading":
             MessageLookupByLibrary.simpleMessage(

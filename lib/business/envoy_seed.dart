@@ -42,8 +42,6 @@ import 'package:uuid/uuid.dart';
 const String WALLET_DERIVED_PREFS = "wallet_derived";
 const String TAPROOT_WALLET_DERIVED_PREFS = "taproot_wallet_derived";
 
-const String LAST_BACKUP_PREFS = "last_backup";
-
 const int SECRET_LENGTH_BYTES = 16;
 const magicBackupVersion = 2;
 
@@ -114,6 +112,7 @@ class EnvoySeed {
   };
 
   StreamController<bool> backupCompletedStream = StreamController.broadcast();
+  Future<void>? _cloudBackupInProgress;
 
   /// Never replaces a stored seed: with no hot wallet derived, it is a Magic
   /// Backup still waiting to be recovered, and replacing it loses it.
@@ -338,57 +337,57 @@ class EnvoySeed {
     );
   }
 
-  Future<void> backupData({bool cloud = true}) async {
+  Future<void> backupData({bool cloud = true}) {
+    if (!cloud || !Settings().syncToCloud) {
+      return _backupData(cloud: false);
+    }
+
+    return _cloudBackupInProgress ??= _backupData(cloud: true).whenComplete(() {
+      _cloudBackupInProgress = null;
+    });
+  }
+
+  Future<void> _backupData({required bool cloud}) async {
     if (!NgAccountManager().hotAccountsExist()) {
       return;
     }
-    // Make sure we don't accidentally backup to Cloud
-    if (Settings().syncToCloud == false) {
-      cloud = false;
-    }
+    try {
+      final seed = await get();
+      if (seed == null) {
+        return;
+      }
 
-    final seed = await get();
-    if (seed == null) {
-      return;
-    }
-
-    Map<String, String> backupData = {};
-
-    // Add sembast DB
-    backupData[EnvoyStorage.dbName] = await EnvoyStorage().export();
-
-    //add accounts
-    backupData = await processBackupData(backupData, cloud);
-    await EnvoyReport().log("Magic Backup", "creating data backup");
-    return Backup.performBackupV2(
-      payload: backupData,
-      seedWords: seed,
-      v2ServerUrl: Settings().backupServerV2Address,
-      proxyPort: Tor.instance.port,
-      localBackup: encryptedBackupFilePath,
-      performCloud: cloud,
-    ).then((success) async {
-      if (cloud && success) {
-        // Only notify if we are doing an online backup
-        backupCompletedStream.sink.add(true);
-        await _storeLastBackupTimestamp();
-      } else if (!Settings().syncToCloud && success) {
-        await _storeLastBackupTimestamp();
-      } else if (cloud && !success) {
+      final payload = await processBackupData({
+        EnvoyStorage.dbName: await EnvoyStorage().export(),
+      }, cloud);
+      await EnvoyReport().log("Magic Backup", "creating data backup");
+      final success = await Backup.performBackupV2(
+        payload: payload,
+        seedWords: seed,
+        v2ServerUrl: Settings().backupServerV2Address,
+        proxyPort: Tor.instance.port,
+        localBackup: encryptedBackupFilePath,
+        performCloud: cloud,
+      );
+      if (!success) {
+        throw StateError("Data backup failed");
+      }
+      _recordBackupTime(cloud: cloud);
+    } catch (error, stack) {
+      if (cloud) {
         backupCompletedStream.sink.add(false);
       }
       await EnvoyReport().log(
         "Magic Backup",
-        "data backup completed: $success",
+        "${cloud ? 'Cloud' : 'Local'} data backup failed: ${error.runtimeType}",
+        stackTrace: stack,
       );
-    });
-  }
-
-  Future<void> _storeLastBackupTimestamp() async {
-    await LocalStorage().prefs.setString(
-          LAST_BACKUP_PREFS,
-          DateTime.now().toIso8601String(),
-        );
+      rethrow;
+    }
+    if (cloud) {
+      backupCompletedStream.sink.add(true);
+    }
+    await EnvoyReport().log("Magic Backup", "data backup completed: true");
   }
 
   Future<Map<String, String>> processBackupData(
@@ -518,7 +517,7 @@ class EnvoySeed {
       }
     }
 
-    await MagicBackupStorage().deleteAllSeedData();
+    await removeSeed();
     await NgAccountManager().deleteHotWalletAccounts();
     await EnvoyReport().log("Magic Backup", "wallet seed deleted");
     isDeleted = true;
@@ -547,6 +546,9 @@ class EnvoySeed {
       v2ServerUrl: Settings().backupServerV2Address,
       proxyPort: Tor.instance.port,
     );
+    if (v2Status == 202) {
+      _clearBackupTime(cloud: true);
+    }
     // Best-effort cleanup from v1 server
     try {
       await Backup.delete(
@@ -954,13 +956,38 @@ class EnvoySeed {
     }
   }
 
-  DateTime? getLastBackupTime() {
-    final string = LocalStorage().prefs.getString(LAST_BACKUP_PREFS);
-    if (string == null) {
+  File _backupTimestampFile({required bool cloud}) {
+    final directory = LocalStorage().appSupportDir;
+    final name = cloud ? "envoy_cloud_backup" : "envoy_local_backup";
+    return File("${directory.path}/$name.timestamp");
+  }
+
+  DateTime? getLastBackupTime({required bool cloud}) {
+    final file = _backupTimestampFile(cloud: cloud);
+    try {
+      return DateTime.tryParse(file.readAsStringSync());
+    } on FileSystemException {
       return null;
     }
+  }
 
-    return DateTime.parse(string);
+  void _recordBackupTime({required bool cloud}) {
+    final file = _backupTimestampFile(cloud: cloud);
+    try {
+      File("${file.path}.tmp")
+        ..writeAsStringSync(DateTime.now().toIso8601String(), flush: true)
+        ..renameSync(file.path);
+    } on FileSystemException catch (error) {
+      kPrint("Could not record backup time: ${error.osError}");
+    }
+  }
+
+  void _clearBackupTime({required bool cloud}) {
+    try {
+      _backupTimestampFile(cloud: cloud).deleteSync();
+    } on PathNotFoundException {
+      // No successful backup was recorded.
+    }
   }
 
   Future<void> saveOfflineData() async {
@@ -1013,6 +1040,8 @@ class EnvoySeed {
 
   Future<void> removeSeed() async {
     await MagicBackupStorage().deleteAllSeedData();
+    _clearBackupTime(cloud: true);
+    _clearBackupTime(cloud: false);
   }
 
   Future<DateTime?> getDeviceBackupTimestamp() async {

@@ -29,7 +29,6 @@ import 'package:envoy/ui/theme/envoy_icons.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/blur_dialog.dart';
-import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/string_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -91,21 +90,19 @@ class _BackupPageState extends ConsumerState<BackupPage>
   }
 
   Future createBackup() async {
+    setState(() {
+      _isBackupInProgress = true;
+    });
     try {
-      setState(() {
-        _isBackupInProgress = true;
-      });
       await EnvoySeed().backupData();
+    } catch (_) {
+      // backupData logs the failure and reports it to the backup toast.
+    } finally {
       if (mounted) {
         setState(() {
           _isBackupInProgress = false;
         });
       }
-    } catch (e) {
-      setState(() {
-        EnvoyReport().log("Backup", "error: $e");
-        _isBackupInProgress = false;
-      });
     }
   }
 
@@ -135,7 +132,7 @@ class _BackupPageState extends ConsumerState<BackupPage>
     final s = ref.watch(settingsProvider);
     final primeDevices = Devices().getPrimeDevices;
 
-    var lastEnvoyServerBackup = EnvoySeed().getLastBackupTime();
+    var lastEnvoyServerBackup = EnvoySeed().getLastBackupTime(cloud: true);
     var lastCloudBackup = EnvoySeed().getDeviceBackupTimestamp();
 
     final Locale activeLocale = Localizations.localeOf(context);
@@ -254,7 +251,7 @@ class _BackupPageState extends ConsumerState<BackupPage>
                                           .manual_toggle_on_seed_backup_in_progress_ios_backup_in_progress
                                       : lastEnvoyServerBackup == null
                                           ? S()
-                                              .manual_toggle_on_seed_not_backedup_pending_android_seed_pending_backup
+                                              .backups_settingsAndMetadata_pendingServer
                                           : "${timeago.format(lastEnvoyServerBackup, locale: activeLocale.languageCode).capitalize()} ${S().manual_toggle_on_seed_backedup_iOS_toFoundationServers}",
                                   color: EnvoyColors.textTertiary,
                                   maxLines: 2,
@@ -508,8 +505,7 @@ class _BackupPageState extends ConsumerState<BackupPage>
                         ? S()
                             .manual_toggle_on_seed_backup_in_progress_ios_backup_in_progress
                         : lastEnvoyServerBackup == null
-                            ? S()
-                                .manual_toggle_on_seed_not_backedup_pending_android_seed_pending_backup
+                            ? S().backups_settingsAndMetadata_pendingServer
                             : "${timeago.format(lastEnvoyServerBackup, locale: activeLocale.languageCode).capitalize()} ${S().manual_toggle_on_seed_backedup_iOS_toFoundationServers}",
                     color: EnvoyColors.textTertiary,
                     maxLines: 2,

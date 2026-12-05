@@ -21,6 +21,9 @@ class LocalStorage {
   final EnvoyStorage prefs = EnvoyStorage();
   late final Directory appSupportDir;
   late final Directory appDocumentsDir;
+  bool _initialized = false;
+
+  bool get initialized => _initialized;
 
   static final LocalStorage _instance = LocalStorage._internal();
 
@@ -44,6 +47,7 @@ class LocalStorage {
   Future<void> _initAsync() async {
     appSupportDir = await getApplicationSupportDirectory();
     appDocumentsDir = await getApplicationDocumentsDirectory();
+    _initialized = true;
     kPrint("Async members initialized!");
   }
 

@@ -8,8 +8,10 @@ import 'package:animations/animations.dart';
 import 'package:envoy/business/envoy_seed.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/generated/l10n.dart';
+import 'package:envoy/ui/components/pop_up.dart';
 import 'package:envoy/ui/onboard/routes/onboard_routes.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
+import 'package:envoy/ui/theme/envoy_icons.dart';
 import 'package:envoy/ui/envoy_method_channel.dart';
 import 'package:envoy/ui/onboard/onboard_page_wrapper.dart';
 import 'package:envoy/ui/onboard/onboard_welcome.dart';
@@ -20,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import 'package:rive/rive.dart' as rive;
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
+import 'package:envoy/ui/widgets/blur_dialog.dart';
 import 'package:envoy/ui/widgets/expandable_page_view.dart';
 import 'package:envoy/ui/envoy_button.dart';
 
@@ -149,37 +152,81 @@ class _MagicSetupGenerateState extends ConsumerState<MagicSetupGenerate> {
 
       await EnvoySeed().generate();
       await Future.delayed(const Duration(seconds: 2));
-      if (mounted) {
-        setState(() {
-          step = 1;
-        });
-      }
+      if (!mounted) return;
+      setState(() {
+        step = 1;
+      });
       _updateProgress();
       await Future.delayed(const Duration(seconds: 4));
     }
 
+    if (!mounted) return;
     setState(() {
       step = walletGenerated ? 1 : 2;
     });
 
-    Settings().setSyncToCloud(true);
     if (walletGenerated) {
+      Settings().setSyncToCloud(true);
       await EnvoySeed().enableMagicBackup();
     }
-    await EnvoySeed().backupData();
+    if (!mounted) return;
     _updateProgress();
+    await _uploadBackup();
+  }
 
+  Future<void> _uploadBackup() async {
+    while (mounted) {
+      try {
+        await EnvoySeed().backupData();
+        break;
+      } catch (_) {
+        if (!mounted) return;
+        var answered = false;
+        void closeDialog(BuildContext context, bool retry) {
+          if (answered) return;
+          answered = true;
+          Navigator.pop(context, retry);
+        }
+
+        final retry = await showEnvoyDialog<bool>(
+          context: context,
+          useRootNavigator: true,
+          dismissible: false,
+          dialog: EnvoyPopUp(
+            icon: EnvoyIcons.alert,
+            typeOfMessage: PopUpState.warning,
+            showCloseButton: false,
+            title: S().magic_setup_upload_failed_heading,
+            content: S().magic_setup_upload_failed_subheading,
+            primaryButtonLabel: S().component_retry,
+            onPrimaryButtonTap: (context) => closeDialog(context, true),
+            secondaryButtonLabel: S().component_continue,
+            onSecondaryButtonTap: (context) => closeDialog(context, false),
+          ),
+        );
+        if (!mounted || retry == null) return;
+        if (!retry) {
+          if (walletGenerated) {
+            context.go("/");
+          } else {
+            context.pushReplacementNamed(ONBOARD_ENVOY_MAGIC_WALLET_READY);
+          }
+          return;
+        }
+      }
+    }
     await Future.delayed(const Duration(seconds: 2));
-
-    Map<String, String> params = walletGenerated ? {"skip": "1"} : {};
-    goRouter.pushNamed(
+    if (!mounted) return;
+    context.pushNamed(
       ONBOARD_ENVOY_MAGIC_RECOVER_INFO,
-      queryParameters: params,
+      queryParameters: walletGenerated ? {"skip": "1"} : {},
     );
   }
 
   void _updateProgress() async {
-    if (_controller?.stateMachine == null) return;
+    if (_controller?.stateMachine == null || !_pageController.hasClients) {
+      return;
+    }
 
     final stateMachine = _controller!.stateMachine;
 
@@ -292,6 +339,7 @@ class _MagicSetupGenerateState extends ConsumerState<MagicSetupGenerate> {
 
   @override
   void dispose() {
+    _pageController.dispose();
     _controller?.dispose();
     super.dispose();
   }

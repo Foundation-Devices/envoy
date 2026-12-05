@@ -10,8 +10,10 @@ import 'package:envoy/account/envoy_transaction.dart';
 import 'package:envoy/business/blog_post.dart';
 import 'package:envoy/business/coins.dart';
 import 'package:envoy/business/envoy_seed.dart';
+import 'package:envoy/business/local_storage.dart';
 import 'package:envoy/business/media.dart';
 import 'package:envoy/business/prime_device.dart';
+import 'package:envoy/business/settings.dart';
 import 'package:envoy/business/video.dart';
 import 'package:envoy/ui/home/cards/accounts/detail/transaction/cancel_transaction.dart';
 import 'package:envoy/ui/state/home_page_state.dart';
@@ -230,6 +232,7 @@ class EnvoyStorage {
     });
 
     await _removeLegacyBuyBitcoinData(appDocumentDir);
+    await _deleteLegacyBackupTimestamps();
 
     await _updatePreferencesCache(_db);
 
@@ -256,7 +259,6 @@ class EnvoyStorage {
     for (var store in storesToBackUp.values) {
       store.addOnChangesListener(_db, (transaction, changes) {
         _possiblyBackUp();
-        //return null;
       });
     }
     removeOutstandingAztecoPendingTxs();
@@ -338,15 +340,15 @@ class EnvoyStorage {
   }
 
   void _possiblyBackUp() {
-    if (_backupInProgress) {
+    if (_backupInProgress || !LocalStorage().initialized) {
       return;
     }
 
     // Only back up if an hour has passed
-    DateTime lastBackUpTime = EnvoySeed().getLastBackupTime() ?? DateTime(2000);
-    if (lastBackUpTime
-        .add(const Duration(minutes: 60))
-        .isBefore(DateTime.now())) {
+    final lastBackUpTime =
+        EnvoySeed().getLastBackupTime(cloud: Settings().syncToCloud);
+    if (lastBackUpTime == null ||
+        lastBackUpTime.add(const Duration(hours: 1)).isBefore(DateTime.now())) {
       _backupInProgress = true;
       EnvoySeed().backupData().then((_) => _backupInProgress = false,
           onError: (_) => _backupInProgress = false);
@@ -806,13 +808,23 @@ class EnvoyStorage {
           )
           .toList();
     }
-
     final appDocumentDir = await getApplicationDocumentsDirectory();
     await _db.close();
     _db = await importDatabase(
         map, databaseFactoryIo, join(appDocumentDir.path, dbName));
 
+    await _deleteLegacyBackupTimestamps();
     await _updatePreferencesCache(_db);
+  }
+
+  // Old timestamps can come from a different device or an obsolete backup.
+  Future<void> _deleteLegacyBackupTimestamps() async {
+    await preferencesStore.delete(
+      _db,
+      finder: Finder(
+        filter: Filter.inList(Field.key, ['last_backup', 'last_cloud_backup']),
+      ),
+    );
   }
 
   // Since version 3 we migrate away from using shared_preferences
