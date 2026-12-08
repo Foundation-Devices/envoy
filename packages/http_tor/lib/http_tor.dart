@@ -150,6 +150,15 @@ class HttpTor {
     );
   }
 
+  Future<http.Response> getDirect(String uri, {bool foreground = false}) {
+    return _makeHttpRequest(
+      http.Verb.get_,
+      uri,
+      foreground: foreground,
+      useTor: false,
+    );
+  }
+
   Future<http.Response> post(
     String uri, {
     String? body,
@@ -214,10 +223,11 @@ class HttpTor {
     required String expectedSha256,
     required http.DownloadCancellationToken cancellationToken,
     void Function(http.Progress progress)? onProgress,
+    bool useTor = true,
   }) async {
     // The URI was selected for this route before the call. Keep that choice
     // stable and fail closed if Tor is disabled while the download is active.
-    final requiresTor = tor.enabled;
+    final requiresTor = useTor && tor.enabled;
     final elapsed = Stopwatch()..start();
     return runWithRouteReplacement(
       requiresTor: requiresTor,
@@ -303,8 +313,9 @@ class HttpTor {
     Uint8List? body,
     Map<String, String>? headers,
     bool foreground = false,
+    bool useTor = true,
   }) async {
-    final requiresTor = tor.enabled;
+    final requiresTor = useTor && tor.enabled;
     final torStartBudget = Stopwatch();
     var resolvedPort = -1;
 

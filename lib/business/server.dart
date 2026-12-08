@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/util/bug_report_helper.dart';
 import 'package:envoy/util/console.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
 import 'package:http_tor/http_tor.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -15,6 +16,10 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 class Server {
+  static const _primeFirmwareTestServer = kDebugMode
+      ? String.fromEnvironment('ENVOY_PRIME_FIRMWARE_TEST_SERVER')
+      : '';
+
   HttpTor? http;
   final String _serverAddress = Settings().envoyServerAddress;
 
@@ -39,17 +44,20 @@ class Server {
     String currentVersion, {
     bool foreground = false,
   }) async {
-    final channel = Settings().selectedBetaChannel;
+    final useTestServer = _primeFirmwareTestServer.isNotEmpty;
+    final address = useTestServer ? _primeFirmwareTestServer : _serverAddress;
+    final channel = useTestServer ? null : Settings().selectedBetaChannel;
     final channelParam =
         channel != null ? '&channel=${Uri.encodeQueryComponent(channel)}' : '';
     if (channel != null) {
       kPrint(
           "Fetching beta prime patches, url: '$_serverAddress/prime/patches?version=$currentVersion$channelParam'");
     }
+    final url = '$address/prime/patches?version=$currentVersion$channelParam';
     final get = foreground ? http!.getForeground : http!.get;
-    final response = await get(
-      '$_serverAddress/prime/patches?version=$currentVersion$channelParam',
-    );
+    final response = useTestServer
+        ? await http!.getDirect(url, foreground: foreground)
+        : await get(url);
 
     if (response.statusCode == 200) {
       final Map<String, dynamic> json = jsonDecode(response.body);
@@ -94,7 +102,13 @@ class Server {
   }
 
   String _primePatchUrl(PrimePatch patch) {
-    final path = Uri.parse(patch.url).pathSegments.skip(1).join('/');
+    final patchUri = Uri.parse(patch.url);
+    if (_primeFirmwareTestServer.isNotEmpty) {
+      return Uri.parse(_primeFirmwareTestServer)
+          .replace(path: patchUri.path)
+          .toString();
+    }
+    final path = patchUri.pathSegments.skip(1).join('/');
     return '${Settings().primeFirmwareServerAddress}/$path';
   }
 
@@ -126,6 +140,7 @@ class Server {
         expectedSha256: digest,
         cancellationToken: cancellationToken,
         onProgress: onProgress,
+        useTor: _primeFirmwareTestServer.isEmpty,
       );
       return await file.readAsBytes();
     } catch (e, stack) {
