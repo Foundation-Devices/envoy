@@ -11,6 +11,7 @@ import 'package:envoy/ui/home/cards/accounts/spend/send_qr_review.dart';
 import 'package:envoy/ui/home/home_page.dart';
 import 'package:envoy/ui/home/settings/backup/erase_warning.dart';
 import 'package:envoy/ui/onboard/manual/manual_setup.dart';
+import 'package:envoy/ui/onboard/prime/firmware_update/prime_fw_update_state.dart';
 import 'package:envoy/ui/onboard/prime/prime_routes.dart';
 import 'package:envoy/ui/onboard/routes/onboard_routes.dart';
 import 'package:envoy/ui/onboard/wallet_setup_success.dart';
@@ -78,16 +79,21 @@ final GoRouter mainRouter = GoRouter(
 
     final bool isOnboardingComplete =
         LocalStorage().prefs.getBool(PREFS_ONBOARDED) ?? false;
+    final resumingPrimeSetup =
+        state.extra == PrimeFirmwareHomeAction.resumeSetup;
 
     // If user tries to access home but hasn't onboarded yet → redirect to onboarding
-    if (state.fullPath == ROUTE_ACCOUNTS_HOME && !isOnboardingComplete) {
+    if (state.fullPath == ROUTE_ACCOUNTS_HOME &&
+        !isOnboardingComplete &&
+        !resumingPrimeSetup) {
       await WakelockPlus.enable(); // keep screen awake during onboarding
       isCurrentlyOnboarding = true;
       return state.namedLocation(ROUTE_SPLASH);
     }
 
     // If user has completed onboarding and goes to home → disable wakelock
-    if (isOnboardingComplete && state.fullPath == ROUTE_ACCOUNTS_HOME) {
+    if ((isOnboardingComplete || resumingPrimeSetup) &&
+        state.fullPath == ROUTE_ACCOUNTS_HOME) {
       isCurrentlyOnboarding = false;
       await WakelockPlus.disable();
     }
@@ -114,7 +120,8 @@ final GoRouter mainRouter = GoRouter(
         if (params.containsKey("p")) {
           WakelockPlus.enable();
           isCurrentlyOnboarding = true;
-          return state.namedLocation(ONBOARD_PRIME, queryParameters: params);
+          return state.namedLocation(primePairingRoute(params),
+              queryParameters: params);
         }
 
         if (params.containsKey("t")) {

@@ -119,10 +119,15 @@ void main() {
 
     await Future<void>.delayed(Duration.zero);
     queue.completePending(false);
+    var drained = false;
+    final handoff = queue.drained.then((_) => drained = true);
 
     expect(await pending, isFalse);
     expect(pendingStarted, isFalse);
+    expect(drained, isFalse);
     firstGate.complete(true);
     expect(await first, isTrue);
+    await handoff;
+    expect(drained, isTrue);
   });
 }

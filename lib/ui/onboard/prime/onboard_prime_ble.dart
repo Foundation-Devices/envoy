@@ -12,6 +12,7 @@ import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/business/devices.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/channels/ble_device_info.dart';
+import 'package:envoy/channels/ble_status.dart';
 import 'package:envoy/channels/bluetooth_channel.dart';
 import 'package:envoy/channels/ql_connection.dart';
 import 'package:envoy/generated/l10n.dart';
@@ -75,6 +76,7 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
   int colorWay = 1;
   String? bleDeviceName;
   String? qlv2PairingToken;
+  Device? _migrationTarget;
 
   Completer<QuantumLinkMessage_BroadcastTransaction>? _completer;
 
@@ -87,8 +89,8 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
   @override
   void initState() {
     super.initState();
-    unawaited(_listenForOnboardingSteps());
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final params = GoRouter.of(context).state.uri.queryParameters;
       setState(() {
         final param = params["c"] ?? "1";
@@ -98,9 +100,17 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         bleDeviceName = (name == null || name.isEmpty) ? null : name;
         qlv2PairingToken =
             params.containsKey("k") ? (params["k"] ?? "").trim() : null;
+        if (qlv2PairingToken != null) {
+          _migrationTarget = Devices().getQlv1PrimeBySerial(params["s"]);
+        }
       });
       if (GoRouter.of(context).state.extra is bool) {
         onboardingCompleted = GoRouter.of(context).state.extra as bool;
+      }
+      if (_migrationTarget != null) {
+        unawaited(_connectToPrime());
+      } else {
+        unawaited(_listenForOnboardingSteps());
       }
     });
   }
@@ -189,6 +199,10 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
     });
 
     try {
+      if (_migrationTarget case final target?) {
+        await _migrateToQlv2(target, bleId ?? "");
+        return;
+      }
       if (bleMacRegex.hasMatch(bleId ?? "")) {
         if (Platform.isIOS) {
           // On iOS, the system manages BLE accessories via the EAAccessory
@@ -394,12 +408,15 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
 
   @override
   Widget build(BuildContext context) {
-    startBluetoothDisconnectionListener(context, ref);
+    if (_migrationTarget == null) {
+      startBluetoothDisconnectionListener(context, ref);
+    }
     //TODO: update copy based on s.syncToCloud
     // bool enabledMagicBackup = s.syncToCloud;
     return PopScope(
-      canPop: canPop,
+      canPop: canPop || _migrationTarget != null,
       onPopInvokedWithResult: (didPop, result) async {
+        if (_migrationTarget != null) return;
         final providerScope = ProviderScope.containerOf(context);
         final onboardingQlConnection =
             providerScope.read(onboardingDeviceProvider);
@@ -566,6 +583,87 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
     return await _onboardingDevice?.pair(payload) ?? false;
   }
 
+  Future<void> _migrateToQlv2(Device target, String qrBleId) async {
+    final invite = decodeQlv2PairingInvite(qlv2PairingToken!);
+    final bluetooth = BluetoothChannel();
+    final id = Platform.isIOS ? target.peripheralId : target.bleId;
+    final pausedConnections = <QLConnection>[];
+    QLConnection? connection;
+    QLV2ProtocolHandler? handler;
+    var saved = false;
+    try {
+      try {
+        if (id.isEmpty) throw BleSetupException('Missing saved BLE identifier');
+        await bluetooth.prepareDevice(id);
+        if (!mounted) return;
+        final savedConnection = target.qlConnection();
+        await savedConnection.beginQlv2Migration();
+        pausedConnections.add(savedConnection);
+        final status = await savedConnection.getCurrentDeviceStatus();
+        if (!status.connected &&
+            savedConnection.lastDeviceStatus.type !=
+                BluetoothConnectionEventType.connectionAttempt) {
+          await bluetooth.reconnect(id).timeout(const Duration(seconds: 10));
+        }
+        await _waitForMigrationBle(savedConnection);
+        connection = savedConnection;
+      } on Exception {
+        if (!Platform.isIOS || !mounted || !bleMacRegex.hasMatch(qrBleId)) {
+          rethrow;
+        }
+        connection = await bluetooth.setupBle(
+          qrBleId,
+          colorWay,
+          deviceName: bleDeviceName,
+        );
+        await connection.beginQlv2Migration();
+        pausedConnections.add(connection);
+        await _waitForMigrationBle(connection);
+      }
+
+      if (!mounted) return;
+      handler = await QLV2ProtocolHandler.create(
+        transport: connection,
+        autoConnect: false,
+      );
+      if (!mounted) return;
+      connection.v2Handler = handler;
+      await handler.pair(invite).timeout(const Duration(seconds: 30));
+      await _waitForQlv2Active(handler);
+      final details = await handler
+          .fetchPassportDetails()
+          .timeout(const Duration(seconds: 10));
+      if (!mounted) return;
+      await saveCompletedQlv2PassportDevice(
+        device: connection,
+        handler: handler,
+        passportDetails: details,
+        replacingQlv1: target,
+      );
+      saved = true;
+      if (!mounted) return;
+      ref.read(onboardingDeviceProvider.notifier).state = connection;
+      context.goNamed(ONBOARD_REPAIRING);
+    } finally {
+      if (!saved && handler != null) {
+        if (connection?.v2Handler == handler) {
+          connection!.v2Handler = null;
+        } else {
+          handler.dispose();
+        }
+      }
+      for (final paused in pausedConnections) {
+        paused.endQlv2Migration();
+      }
+    }
+  }
+
+  Future<void> _waitForMigrationBle(QLConnection connection) async {
+    await connection.deviceStatusStream
+        .firstWhere((status) => status.readyForWrite)
+        .timeout(const Duration(seconds: 10));
+  }
+
   Future<void> _pairWithPrimeQlv2(
     BuildContext context,
     String pairingToken,
@@ -606,7 +704,14 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         stopOnboardingPrimeQlv2Scope(device);
         if (context.mounted) context.goNamed(ONBOARD_REPAIRING);
       } else if (context.mounted) {
-        context.goNamed(ONBOARD_PRIME_PAIR);
+        if (onboardingCompleted) {
+          await setOnboardingPrimeQlv2Session(
+            container: ProviderScope.containerOf(context),
+            device: device,
+            handler: handler,
+          );
+        }
+        if (context.mounted) context.goNamed(ONBOARD_PRIME_PAIR);
       }
     } catch (_) {
       if (device.v2Handler == handler) device.v2Handler = null;

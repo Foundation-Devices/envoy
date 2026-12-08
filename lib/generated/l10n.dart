@@ -5223,6 +5223,36 @@ class S {
     );
   }
 
+  /// `After Passport Prime restarts, follow the instructions on your Passport to pair it with Envoy. Scan the QR code when it appears.`
+  String get firmware_rebootReconnect_content {
+    return Intl.message(
+      'After Passport Prime restarts, follow the instructions on your Passport to pair it with Envoy. Scan the QR code when it appears.',
+      name: 'firmware_rebootReconnect_content',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `After Passport Prime restarts, you’ll need to start setup from the beginning. Follow the instructions on your Passport, then scan the QR code on its screen.`
+  String get firmware_rebootSetup_content {
+    return Intl.message(
+      'After Passport Prime restarts, you’ll need to start setup from the beginning. Follow the instructions on your Passport, then scan the QR code on its screen.',
+      name: 'firmware_rebootSetup_content',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set Up Passport Prime`
+  String get firmware_rebootSetup_header {
+    return Intl.message(
+      'Set Up Passport Prime',
+      name: 'firmware_rebootSetup_header',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Unable to reconnect to Passport Prime.`
   String get firmware_updateModalConnectionLostToast_unableToReconnect {
     return Intl.message(

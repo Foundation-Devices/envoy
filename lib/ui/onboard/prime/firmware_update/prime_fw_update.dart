@@ -711,42 +711,52 @@ class PrimeFwFlashProgress extends ConsumerStatefulWidget {
 }
 
 class _PrimeFwFlashProgressState extends ConsumerState<PrimeFwFlashProgress> {
-  ProviderSubscription<(bool, PrimeFwUpdateStep)>? _settingsRebootSubscription;
-  bool _closingForSettingsReboot = false;
+  ProviderSubscription<(bool, PrimeFwUpdateStep, String, String)>?
+      _rebootSubscription;
+  bool _closingForReboot = false;
 
   @override
   void initState() {
     super.initState();
-    _settingsRebootSubscription = ref.listenManual(
+    _rebootSubscription = ref.listenManual(
       primeOnboardingControllerProvider.select(
         (state) => (
           state.isSettingsFirmwareUpdate,
           state.firmwareUpdateStep,
+          state.currentFirmwareVersion,
+          state.targetFirmwareVersion,
         ),
       ),
       (_, next) {
-        if (next.$1 && next.$2 == PrimeFwUpdateStep.rebooting) {
-          _closeAfterSettingsReboot();
+        final (isSettingsUpdate, step, current, target) = next;
+        if (step != PrimeFwUpdateStep.rebooting) return;
+        final action = crossesPrimeQlv2FirmwareBoundary(current, target)
+            ? (isSettingsUpdate
+                ? PrimeFirmwareHomeAction.reconnect
+                : PrimeFirmwareHomeAction.resumeSetup)
+            : null;
+        if (isSettingsUpdate || action != null) {
+          _closeAfterReboot(action);
         }
       },
       fireImmediately: true,
     );
   }
 
-  void _closeAfterSettingsReboot() {
-    if (_closingForSettingsReboot) return;
-    _closingForSettingsReboot = true;
+  void _closeAfterReboot(PrimeFirmwareHomeAction? action) {
+    if (_closingForReboot) return;
+    _closingForReboot = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       await clearOnboardingPrimeSession(ProviderScope.containerOf(context));
       if (!mounted) return;
-      context.go(ROUTE_ACCOUNTS_HOME);
+      context.go(ROUTE_ACCOUNTS_HOME, extra: action);
     });
   }
 
   @override
   void dispose() {
-    _settingsRebootSubscription?.close();
+    _rebootSubscription?.close();
     super.dispose();
   }
 

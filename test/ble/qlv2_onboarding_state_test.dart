@@ -9,6 +9,7 @@ import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/ble/qlv2/session_controller.dart';
 import 'package:envoy/channels/ql_connection.dart';
 import 'package:envoy/generated/l10n.dart';
+import 'package:envoy/ui/onboard/prime/firmware_update/prime_firmware_reboot_dialog.dart';
 import 'package:envoy/ui/onboard/prime/firmware_update/prime_fw_update.dart';
 import 'package:envoy/ui/onboard/prime/firmware_update/prime_fw_update_state.dart';
 import 'package:envoy/ui/onboard/prime/state/ble_onboarding_state.dart';
@@ -18,6 +19,8 @@ import 'package:envoy/ui/onboard/prime/state/qlv2/prime_onboarding_qlv2_onboardi
 import 'package:envoy/ui/routes/accounts_router.dart';
 import 'package:envoy/ui/widgets/envoy_gradient_progress.dart';
 import 'package:envoy/ui/widgets/envoy_step_item.dart';
+import 'package:envoy/ui/widgets/scanner/qr_scanner.dart';
+import 'package:envoy/util/rive_util.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,9 +29,22 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mockito/mockito.dart';
 import 'package:qlv2/qlv2.dart' as qlv2;
+import 'package:ur/src/rust/api/ur.dart' show UrDecoderWrapper;
+import 'package:ur/src/rust/frb_generated.dart' as ur;
 
 void main() {
-  setUpAll(() => S.load(const Locale('en')));
+  setUpAll(() async {
+    await S.load(const Locale('en'));
+    ur.RustLib.initMock(api: _MockUrApi());
+  });
+
+  test('the QR handoff only applies across the KeyOS 1.5.0 boundary', () {
+    expect(crossesPrimeQlv2FirmwareBoundary('v1.4.1', '1.5.0'), isTrue);
+    expect(crossesPrimeQlv2FirmwareBoundary('1.3.0', '1.5.1'), isTrue);
+    expect(crossesPrimeQlv2FirmwareBoundary('1.4.0', '1.4.1'), isFalse);
+    expect(crossesPrimeQlv2FirmwareBoundary('1.5.0', '1.5.1'), isFalse);
+    expect(crossesPrimeQlv2FirmwareBoundary('', '1.5.0'), isFalse);
+  });
 
   test('QL v2 onboarding events update the shared onboarding state', () async {
     final controller = PrimeOnboardingController();
@@ -479,6 +495,98 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  for (final action in PrimeFirmwareHomeAction.values) {
+    testWidgets('a QL v2 update shows the ${action.name} prompt and opens Scan',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(360, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final container = ProviderContainer(
+        overrides: [animatedQrScannerRiveProvider.overrideWithValue(null)],
+      );
+      addTearDown(container.dispose);
+      final controller =
+          container.read(primeOnboardingControllerProvider.notifier);
+      final reconnect = action == PrimeFirmwareHomeAction.reconnect;
+      controller
+        ..setSettingsFirmwareUpdate(reconnect)
+        ..updateFirmwareMetadata(
+          currentVersion: '1.4.1',
+          targetVersion: '1.5.0',
+          estimatedTime: '',
+          changelogs: [],
+        )
+        ..recordFirmwareUpdateStep(PrimeFwUpdateStep.installing);
+      late WidgetRef homeRef;
+      final router = GoRouter(
+        initialLocation: '/update',
+        routes: [
+          GoRoute(
+            path: '/update',
+            builder: (_, __) => const Scaffold(body: PrimeFwFlashProgress()),
+          ),
+          GoRoute(
+            path: ROUTE_ACCOUNTS_HOME,
+            builder: (_, __) => Consumer(
+              builder: (_, ref, __) {
+                homeRef = ref;
+                return const Scaffold(body: Text('Home'));
+              },
+            ),
+          ),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(routerConfig: router),
+        ),
+      );
+      expect(find.text('Home'), findsNothing);
+
+      controller.recordFirmwareUpdateStep(PrimeFwUpdateStep.rebooting);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Home'), findsOneWidget);
+      expect(router.state.extra, action);
+      final dialog = showPrimeFirmwareRebootDialog(
+        tester.element(find.text('Home')),
+        homeRef,
+        action,
+      );
+      await tester.pumpAndSettle();
+      final title = find.text(reconnect
+          ? S().device_deviceDetailsPrimeRemoved_reconnectPassport
+          : S().firmware_rebootSetup_header);
+      expect(title, findsOneWidget);
+      expect(
+        find.text(reconnect
+            ? S().firmware_rebootReconnect_content
+            : S().firmware_rebootSetup_content),
+        findsOneWidget,
+      );
+      expect(container.read(primeUpdateStateProvider), PrimeFwUpdateStep.idle);
+
+      final close = find.byIcon(Icons.close);
+      expect(find.text(S().component_dismiss), findsNothing);
+      expect(close, findsOneWidget);
+      expect(tester.getRect(title).right, lessThan(tester.getRect(close).left));
+      await tester.tap(find.text(S().receive_tx_list_scan));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(QrScanner), findsOneWidget);
+      await dialog;
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.runAsync(() async {
+        await GoogleFonts.pendingFonts();
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
+    });
+  }
+
   testWidgets('QL v2 transfer uses indeterminate progress', (tester) async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -538,6 +646,13 @@ void main() {
     );
   });
 }
+
+class _MockUrApi extends Mock implements ur.RustLibApi {
+  @override
+  UrDecoderWrapper crateApiUrUrDecoderWrapperNew() => _MockUrDecoder();
+}
+
+class _MockUrDecoder extends Mock implements UrDecoderWrapper {}
 
 class _MockQLConnection extends Mock implements QLConnection {}
 

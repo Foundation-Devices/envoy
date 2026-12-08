@@ -2,13 +2,28 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import 'package:envoy/business/updates_manager.dart';
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/onboard/prime/state/ble_onboarding_state.dart';
 import 'package:envoy/ui/widgets/envoy_step_item.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pub_semver/pub_semver.dart';
 
 export 'package:envoy/ui/onboard/prime/state/prime_onboarding_controller.dart'
     show PrimeFwUpdateStep;
+
+/// The Home dialog to show after a firmware upgrade from QL v1 to QL v2.
+enum PrimeFirmwareHomeAction { resumeSetup, reconnect }
+
+bool crossesPrimeQlv2FirmwareBoundary(String current, String target) {
+  final firstQlv2Version = Version(1, 5, 0);
+  try {
+    return Version.parse(sanitizeVersion(current)) < firstQlv2Version &&
+        Version.parse(sanitizeVersion(target)) >= firstQlv2Version;
+  } on FormatException {
+    return false;
+  }
+}
 
 final primeUpdateStateProvider = Provider<PrimeFwUpdateStep>((ref) {
   return ref.watch(primeOnboardingControllerProvider).firmwareUpdateStep;

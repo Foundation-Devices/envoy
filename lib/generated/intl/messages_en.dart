@@ -1538,6 +1538,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "firmware_downloadingUpdate_transferring":
             MessageLookupByLibrary.simpleMessage(
                 "Transferring to Passport Prime"),
+        "firmware_rebootReconnect_content":
+            MessageLookupByLibrary.simpleMessage(
+          "After Passport Prime restarts, follow the instructions on your Passport to pair it with Envoy. Scan the QR code when it appears.",
+        ),
+        "firmware_rebootSetup_content": MessageLookupByLibrary.simpleMessage(
+          "After Passport Prime restarts, you’ll need to start setup from the beginning. Follow the instructions on your Passport, then scan the QR code on its screen.",
+        ),
+        "firmware_rebootSetup_header": MessageLookupByLibrary.simpleMessage(
+          "Set Up Passport Prime",
+        ),
         "firmware_updateAvailable_content2": m8,
         "firmware_updateAvailable_estimatedUpdateTime": m9,
         "firmware_updateAvailable_header": MessageLookupByLibrary.simpleMessage(

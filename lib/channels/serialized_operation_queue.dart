@@ -10,6 +10,8 @@ class SerializedOperationQueue<T> {
   Future<void> _tail = Future.value();
   final Set<Completer<T>> _pending = {};
 
+  Future<void> get drained => _tail;
+
   Future<T> enqueue(
     Future<T> Function() operation, {
     Duration? timeout,

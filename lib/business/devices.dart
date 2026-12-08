@@ -12,6 +12,7 @@ import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/business/local_storage.dart';
 import 'package:envoy/channels/bluetooth_channel.dart';
 import 'package:envoy/channels/ql_connection.dart';
+import 'package:envoy/channels/serialized_operation_queue.dart';
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/util/color_serializer.dart';
 import 'package:envoy/util/console.dart';
@@ -168,6 +169,7 @@ class Devices extends ChangeNotifier {
 
   List<Device> devices = [];
   final LocalStorage _ls = LocalStorage();
+  final _deviceWrites = SerializedOperationQueue<void>();
 
   static const String DEVICES_PREFS = "devices";
   static final Devices _instance = Devices._internal();
@@ -226,10 +228,14 @@ class Devices extends ChangeNotifier {
       for (final device in primes) {
         final deviceId =
             Platform.isAndroid ? device.bleId : device.peripheralId;
-        if (deviceId.isEmpty) continue;
+        if (deviceId.isEmpty ||
+            !identical(device, getDeviceBySerial(device.serial))) {
+          continue;
+        }
 
         try {
           final hadChannel = BluetoothChannel().hasDeviceChannel(deviceId);
+          if (hadChannel && device.qlConnection().isMigratingToQlv2) continue;
 
           final shouldResetChannel = Platform.isAndroid &&
               hadChannel &&
@@ -321,30 +327,54 @@ class Devices extends ChangeNotifier {
     restore();
   }
 
-  Future<void> add(Device device) async {
-    final existingIndex = devices.indexWhere((d) => d.serial == device.serial);
+  Future<void> add(Device device, {Device? replacingQlv1}) =>
+      _deviceWrites.enqueue(() async {
+        final existingIndex =
+            devices.indexWhere((d) => d.serial == device.serial);
 
-    if (existingIndex != -1) {
-      final existing = devices[existingIndex];
-      device.pairedAccountIds = existing.pairedAccountIds;
-      device.primeBackupEnabled ??= existing.primeBackupEnabled;
-      device.primeFiatCurrency ??= existing.primeFiatCurrency;
-      devices[existingIndex] = device;
-    } else {
-      devices.add(device);
-    }
-    await storeDevices();
-    notifyListeners();
-  }
+        if (replacingQlv1 != null &&
+            (existingIndex == -1 ||
+                !identical(devices[existingIndex], replacingQlv1) ||
+                replacingQlv1.protocol != PrimeConnectionProtocol.qlV1 ||
+                device.protocol != PrimeConnectionProtocol.qlV2)) {
+          throw StateError('The saved QL v1 pairing changed during re-pairing');
+        }
+
+        if (existingIndex != -1) {
+          final existing = devices[existingIndex];
+          device.pairedAccountIds = existing.pairedAccountIds;
+          device.primeBackupEnabled ??= existing.primeBackupEnabled;
+          device.primeFiatCurrency ??= existing.primeFiatCurrency;
+          if (replacingQlv1 != null) {
+            final updated = [...devices]..[existingIndex] = device;
+            await _writeDevices(updated);
+            final currentIndex = devices.indexOf(existing);
+            if (currentIndex == -1) {
+              throw StateError(
+                  'The saved QL v1 pairing was removed during re-pairing');
+            }
+            devices[currentIndex] = device;
+            notifyListeners();
+            return;
+          }
+          devices[existingIndex] = device;
+        } else {
+          devices.add(device);
+        }
+        await _writeDevices(devices);
+        notifyListeners();
+      });
 
   //ignore:unused_element
   void _clearDevices() {
     _ls.prefs.remove(DEVICES_PREFS);
   }
 
-  Future storeDevices() async {
-    String json = jsonEncode(devices);
-    await _ls.prefs.setString(DEVICES_PREFS, json);
+  Future<void> storeDevices() =>
+      _deviceWrites.enqueue(() => _writeDevices(devices));
+
+  Future<void> _writeDevices(List<Device> snapshot) async {
+    await _ls.prefs.setString(DEVICES_PREFS, jsonEncode(snapshot));
   }
 
   Future restore({bool hasExitingSetup = false}) async {
@@ -514,6 +544,16 @@ class Devices extends ChangeNotifier {
 
   Device? getDeviceBySerial(String serialNumber) {
     return devices.firstWhereOrNull((device) => device.serial == serialNumber);
+  }
+
+  Device? getQlv1PrimeBySerial(String? serial) {
+    if (serial == null || serial.isEmpty) return null;
+    final device = getDeviceBySerial(serial);
+    if (device?.type == DeviceType.passportPrime &&
+        device?.protocol == PrimeConnectionProtocol.qlV1) {
+      return device;
+    }
+    return null;
   }
 
   Future updatePrimeBackupStatus(bool isEnabled, Device targetDevice) async {
