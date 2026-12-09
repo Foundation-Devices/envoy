@@ -29,7 +29,7 @@ use ql_codec::{Decode, Encode};
 use ql_common::StreamInfo;
 use ql_common::QID;
 use ql_fsm::PairingInvite;
-use ql_keyos::PeerPermissions;
+use ql_keyos::{AppId, PeerPermissions};
 use ql_rpc::{Router, SendSpawner, Spawner};
 use ql_runtime::{QlStream, RuntimeConfig, RuntimeHandle};
 use ql_wire::{PairingToken, PeerBundle, QlIdentity};
@@ -235,6 +235,10 @@ impl QLSession {
                 update_rpc::APP_ID,
                 bitcoin_rpc::APP_ID,
                 system_rpc::debug::APP_ID,
+                // gui-app-launcher
+                AppId::from_hex("0x6775692d6170702d6c61756e63686572"),
+                // gui-app-settings
+                AppId::from_hex("0xc192b79230473875f159d4423d74d00f"),
             ],
         };
         self.request_peer_permissions(PeerPermissionsParams(peermetadata))
