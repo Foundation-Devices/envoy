@@ -111,13 +111,11 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     _v2Handler = handler;
     if (handler != null) {
       _cancelPairingRetry();
-      _qlv2ActiveSubscription = handler.activeStream.listen((active) {
-        _emitQLActive(active);
+      _qlv2ActiveSubscription = handler.activeStream.listen((_) {
+        _emitQLActiveIfChanged();
       });
-      _emitQLActive(handler.isActive);
-    } else {
-      _emitQLActiveIfChanged();
     }
+    _emitQLActiveIfChanged();
     if (!_v2HandlerChanges.isClosed) _v2HandlerChanges.add(handler);
   }
 
@@ -140,6 +138,35 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
   int _pairingGeneration = 0;
 
   bool _firmwareTransferInProgress = false;
+  bool _migratingToQlv2 = false;
+
+  bool get isMigratingToQlv2 => _migratingToQlv2;
+
+  Future<void> beginQlv2Migration() async {
+    if (_migratingToQlv2 ||
+        _v2Handler != null ||
+        _firmwareTransferInProgress ||
+        _readController.isClosed) {
+      throw StateError('Prime is busy');
+    }
+    _migratingToQlv2 = true;
+    _cancelPairingRetry();
+    _stopAutoReconnect();
+    _postTransferLivenessTimer?.cancel();
+    qlHandler.heartbeatHandler.lastHeartbeat = null;
+    _emitQLActiveIfChanged();
+    _writeQueue.completePending(false);
+    await _writeQueue.drained;
+  }
+
+  void endQlv2Migration() {
+    _migratingToQlv2 = false;
+    if (_readController.isClosed) return;
+    _emitQLActiveIfChanged();
+    if (!_lastDeviceStatus.connected && getDevice() != null) {
+      _startAutoReconnect();
+    }
+  }
 
   /// Serial number of the connected Prime device, set synchronously when the
   /// pairing response is received (before the async [getDevice] lookup works).
@@ -258,7 +285,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
       final handler = _v2Handler;
       if (handler != null) {
         unawaited(handler.handleBleData(data));
-      } else {
+      } else if (!_migratingToQlv2) {
         unawaited(_handleData(data));
       }
     });
@@ -278,7 +305,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     //   recipient: _recipientXid!,
     // );
     final message = await _decode(data, _qlIdentity!);
-    if (message != null) {
+    if (message != null && !_migratingToQlv2 && _v2Handler == null) {
       if (message.message is api.QuantumLinkMessage_PairingResponse) {
         _cancelPairingRetry();
       }
@@ -335,6 +362,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
   }
 
   bool isQLActive() {
+    if (_migratingToQlv2) return false;
     final handler = _v2Handler;
     if (handler != null) return handler.isActive;
     final lastHeartbeat = qlHandler.heartbeatHandler.lastHeartbeat;
@@ -377,7 +405,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     _lastQLActive = isActive;
     _qlActiveController.add(isActive);
 
-    if (_v2Handler == null && wasActive && !isActive) {
+    if (_v2Handler == null && !_migratingToQlv2 && wasActive && !isActive) {
       unawaited(_reconnectAfterQLStall());
     }
   }
@@ -410,7 +438,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
   }
 
   Future<void> _reconnectAfterQLStall() async {
-    if (_v2Handler != null) {
+    if (_v2Handler != null || _migratingToQlv2) {
       return;
     }
     if (_autoReconnectInFlight) {
@@ -431,12 +459,14 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     _autoReconnectInFlight = true;
     var nativeReconnectStarted = false;
     try {
-      if (await isConnected() && !_firmwareTransferInProgress) {
+      if (await isConnected() &&
+          !_firmwareTransferInProgress &&
+          !_migratingToQlv2) {
         kPrint(
           "[$deviceId] QL heartbeat stalled while BLE is connected; forcing BLE reconnect",
         );
         await reconnect(device);
-        if (_qlIdentity == null || _recipientXid == null) {
+        if (_qlIdentity == null || _recipientXid == null || _migratingToQlv2) {
           return;
         }
         await BluetoothChannel().reconnect(deviceId);
@@ -482,6 +512,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
 
   Future<void> _autoReconnect() async {
     if (_autoReconnectInFlight ||
+        (_migratingToQlv2 && _v2Handler == null) ||
         _lastDeviceStatus.connected ||
         _lastDeviceStatus.type ==
             BluetoothConnectionEventType.connectionAttempt) {
@@ -500,9 +531,12 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     var nativeReconnectStarted = false;
     try {
       kPrint("[$deviceId] Auto-reconnecting BLE");
-      if (device != null && device.protocol == PrimeConnectionProtocol.qlV1) {
+      if (!_migratingToQlv2 &&
+          device != null &&
+          device.protocol == PrimeConnectionProtocol.qlV1) {
         await reconnect(device);
       }
+      if (_migratingToQlv2 && _v2Handler == null) return;
       if (_v2Handler == null &&
           (_qlIdentity == null || _recipientXid == null)) {
         return;
@@ -724,6 +758,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
 
   @override
   Future<bool> writeMessage(api.QuantumLinkMessage message) async {
+    if (_migratingToQlv2) return false;
     if (_v2Handler != null) {
       throw StateError(
         'Cannot send a QL v1 message through an active QL v2 session',
@@ -731,9 +766,9 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
     }
     return _writeQueue.enqueue(
       () async {
-        if (_readController.isClosed) return false;
+        if (_readController.isClosed || _migratingToQlv2) return false;
         final data = await encodeMessage(message: message);
-        if (_readController.isClosed) return false;
+        if (_readController.isClosed || _migratingToQlv2) return false;
         kPrint("Encoded message! Size: ${data.length}");
         if (Platform.isIOS || Platform.isAndroid) {
           final success = await writeAll(data);
@@ -785,13 +820,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
   Future<Stream<double>> writeMessageWithProgress(
     api.QuantumLinkMessage message,
   ) async {
-    if (_v2Handler != null) {
-      throw StateError(
-        'Cannot send a QL v1 message through an active QL v2 session',
-      );
-    }
-    final data = await encodeMessage(message: message);
-    await writeAll(data);
+    await writeMessage(message);
     return Stream.empty();
   }
 
@@ -968,7 +997,7 @@ class QLConnection with EnvoyMessageWriter implements QLBleTransport {
   /// Set up the QuantumLink identity for an existing connection.
   /// The actual BLE connection is handled by BluetoothChannel.reconnect().
   Future<void> reconnect(Device device) async {
-    if (device.protocol != PrimeConnectionProtocol.qlV1) {
+    if (_migratingToQlv2 || device.protocol != PrimeConnectionProtocol.qlV1) {
       return;
     }
     _qlIdentity = await device.getQlIdentity();

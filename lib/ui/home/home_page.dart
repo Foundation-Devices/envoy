@@ -29,6 +29,8 @@ import 'package:envoy/ui/home/migration_dialogs.dart';
 import 'package:envoy/ui/home/top_bar_home.dart';
 import 'package:envoy/ui/lock/session_manager.dart';
 import 'package:envoy/ui/migrations/migration_manager.dart';
+import 'package:envoy/ui/onboard/prime/firmware_update/prime_firmware_reboot_dialog.dart';
+import 'package:envoy/ui/onboard/prime/firmware_update/prime_fw_update_state.dart';
 import 'package:envoy/ui/onboard/prime/prime_routes.dart';
 import 'package:envoy/ui/onboard/prime/state/ble_onboarding_state.dart';
 import 'package:envoy/ui/routes/accounts_router.dart';
@@ -137,6 +139,7 @@ class HomePageState extends ConsumerState<HomePage>
   bool _serverDownWarningDisplayedMoreThan5minAgo = true;
   Timer? _backupWarningTimer;
   bool _backupWarningDisplayedMoreThan2minAgo = true;
+  PrimeFirmwareHomeAction? _primeFirmwareHomeAction;
 
   void _resetTorWarningTimer() async {
     _torWarningTimer = Timer.periodic(const Duration(minutes: 5), (_) async {
@@ -161,6 +164,7 @@ class HomePageState extends ConsumerState<HomePage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _checkPrimeFirmwareRebootAction();
 
     /// env-2049-shield-does-not-return-to-original-place
 
@@ -184,9 +188,23 @@ class HomePageState extends ConsumerState<HomePage>
     }
   }
 
-  @override
-  void didUpdateWidget(covariant HomePage oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  void _checkPrimeFirmwareRebootAction() {
+    final state = GoRouterState.of(context);
+    final action = switch (state.extra) {
+      final PrimeFirmwareHomeAction action
+          when state.uri.path == ROUTE_ACCOUNTS_HOME =>
+        action,
+      _ => null,
+    };
+    if (action == _primeFirmwareHomeAction) return;
+    _primeFirmwareHomeAction = action;
+    if (action == null) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _primeFirmwareHomeAction == action) {
+        unawaited(showPrimeFirmwareRebootDialog(context, ref, action));
+      }
+    });
   }
 
   @override

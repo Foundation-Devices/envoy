@@ -288,7 +288,9 @@ class BleAccountHandler extends PassportMessageHandler {
 
   Future<void> handleQlv2Unpair() async {
     final device = qlConnection.getDevice();
-    if (device == null) return;
+    if (device == null || device.protocol != PrimeConnectionProtocol.qlV2) {
+      return;
+    }
     _unpairRequestStream.add(const api.UnpairingRequest());
     await Devices().clearDeviceQLKeys(device);
     await qlConnection.disconnect();

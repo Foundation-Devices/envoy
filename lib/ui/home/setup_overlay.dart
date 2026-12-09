@@ -287,7 +287,7 @@ void scanForDevice(BuildContext context, WidgetRef ref) async {
         final uri = Uri.parse(payload);
         final params = uri.queryParameters;
         if (params.containsKey("p")) {
-          context.pushNamed(ONBOARD_PRIME, queryParameters: params);
+          context.pushNamed(primePairingRoute(params), queryParameters: params);
         } else if (params.containsKey("t")) {
           context.pushNamed(ONBOARD_PASSPORT_TOU, queryParameters: params);
         } else {

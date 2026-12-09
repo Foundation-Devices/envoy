@@ -84,7 +84,7 @@ class _PrimeReconnectState extends ConsumerState<PrimeReconnect> {
       }
       Devices devices = Devices();
       final targetBleId = currentOnboardingDevice.deviceId;
-      bool foundDevice = false;
+      bool foundDevice = currentOnboardingDevice.getDevice() != null;
 
       _deviceListener = () {
         final primes = devices.getPrimeDevices;

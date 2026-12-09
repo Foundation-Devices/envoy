@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // ignore_for_file: constant_identifier_names
 
+import 'package:envoy/business/devices.dart';
 import 'package:envoy/ui/onboard/prime/firmware_update/prime_fw_update.dart';
 import 'package:envoy/ui/onboard/prime/onboard_prime.dart';
 import 'package:envoy/ui/onboard/prime/onboard_prime_ble.dart';
@@ -22,6 +23,14 @@ const ONBOARD_PRIME_CONTINUING_SETUP = "continuing_setup";
 const ONBOARD_PRIME_CONNECTED_SUCCESS = "connected_success";
 const ONBOARD_BLUETOOTH_DENIED = "bluetooth_denied";
 const ONBOARD_REPAIRING = "prime_repair";
+
+String primePairingRoute(Map<String, String> params) {
+  if (params.containsKey("k") &&
+      Devices().getQlv1PrimeBySerial(params["s"]) != null) {
+    return ONBOARD_PRIME_BLUETOOTH;
+  }
+  return ONBOARD_PRIME;
+}
 
 final primeRoutes = GoRoute(
   path: "prime",

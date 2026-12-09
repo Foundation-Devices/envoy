@@ -151,6 +151,9 @@ class _EnvoyPopUpState extends State<EnvoyPopUp> {
         }
         break;
     }
+    final titleSidePadding = widget.showCloseButton && widget.icon == null
+        ? EnvoySpacing.large2
+        : 0.0;
     return Semantics(
       identifier: 'Envoy PopUp',
       container: true,
@@ -187,8 +190,12 @@ class _EnvoyPopUpState extends State<EnvoyPopUp> {
                       ),
                     if (widget.title != null)
                       Padding(
-                        padding:
-                            const EdgeInsets.only(bottom: EnvoySpacing.medium1),
+                        padding: EdgeInsets.fromLTRB(
+                          titleSidePadding,
+                          0,
+                          titleSidePadding,
+                          EnvoySpacing.medium1,
+                        ),
                         child: Text(
                           widget.title!,
                           maxLines: 2,

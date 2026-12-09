@@ -21,8 +21,14 @@ Future<qlv2.PassportDetailsResponse> saveCompletedQlv2PassportDevice({
   required QLConnection device,
   required QLV2ProtocolHandler handler,
   qlv2.PassportDetailsResponse? passportDetails,
+  Device? replacingQlv1,
 }) async {
   passportDetails ??= await handler.fetchPassportDetails();
+  final serial = passportDetails.serial.field0;
+  if (replacingQlv1 != null &&
+      (serial != replacingQlv1.serial || !passportDetails.onboardingComplete)) {
+    throw StateError('The QR does not identify the saved onboarded Passport');
+  }
   final identityBytes = await handler.ownIdentity();
   final peerBundleBytes = await handler.getPersistedPeer();
   if (identityBytes.isEmpty ||
@@ -30,10 +36,9 @@ Future<qlv2.PassportDetailsResponse> saveCompletedQlv2PassportDevice({
       peerBundleBytes.isEmpty) {
     throw StateError('QL v2 pairing credentials are incomplete.');
   }
-  final serial = passportDetails.serial.field0;
-  device.primeSerial = serial;
-  final existingDevice =
-      Devices().getDeviceBySerial(serial) ?? device.getDevice();
+  final existingDevice = replacingQlv1 ??
+      Devices().getDeviceBySerial(serial) ??
+      device.getDevice();
 
   final deviceName = existingDevice?.name ??
       (passportDetails.deviceName.trim().isEmpty
@@ -77,7 +82,9 @@ Future<qlv2.PassportDetailsResponse> saveCompletedQlv2PassportDevice({
       primeBackupEnabled: existingDevice?.primeBackupEnabled,
       onboardingComplete: true,
     ),
+    replacingQlv1: replacingQlv1,
   );
+  device.primeSerial = serial;
 
   kPrint(
     "[PrimeOnboarding] qlv2_device_storage: saved device serial=$serial",
