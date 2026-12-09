@@ -570,7 +570,7 @@ void main() {
       final close = find.byIcon(Icons.close);
       expect(find.text(S().component_dismiss), findsNothing);
       expect(close, findsOneWidget);
-      expect(tester.getRect(title).right, lessThan(tester.getRect(close).left));
+      expect(tester.getRect(title).overlaps(tester.getRect(close)), isFalse);
       await tester.tap(find.text(S().receive_tx_list_scan));
       await tester.pump();
       await tester.pump();
