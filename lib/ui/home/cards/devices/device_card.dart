@@ -636,8 +636,9 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                         type: EnvoyButtonTypes.primaryModal,
                         enabled: canSave,
                         onTap: () async {
-                          if (saving || name.isEmpty || name == initialName)
+                          if (saving || name.isEmpty || name == initialName) {
                             return;
+                          }
                           setDialogState(() {
                             saving = true;
                             renameError = null;
