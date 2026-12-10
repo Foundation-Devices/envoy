@@ -5,6 +5,7 @@
 import 'package:envoy/generated/l10n.dart';
 import 'package:envoy/ui/envoy_button.dart';
 import 'package:envoy/ui/onboard/onboard_page_wrapper.dart';
+import 'package:envoy/ui/onboard/prime/onboarding_icon_loader.dart';
 import 'package:envoy/ui/onboard/prime/prime_routes.dart';
 import 'package:envoy/ui/onboard/prime/state/ble_onboarding_state.dart';
 import 'package:envoy/ui/routes/accounts_router.dart';
@@ -22,8 +23,15 @@ import 'onboarding_page.dart';
 
 class WalletSetupSuccess extends ConsumerStatefulWidget {
   final bool isPrimeWallet;
+  final bool waitingForPrimeApproval;
+  final VoidCallback? onCancelPrimeApproval;
 
-  const WalletSetupSuccess({super.key, this.isPrimeWallet = false});
+  const WalletSetupSuccess({
+    super.key,
+    this.isPrimeWallet = false,
+    this.waitingForPrimeApproval = false,
+    this.onCancelPrimeApproval,
+  });
 
   @override
   ConsumerState<WalletSetupSuccess> createState() => _WalletSetupSuccessState();
@@ -35,12 +43,14 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
   @override
   void initState() {
     super.initState();
+    if (widget.waitingForPrimeApproval) return;
     _onboardingStepSubscription = ref.listenManual<PrimeOnboardingStep?>(
       primeOnboardingStepProvider,
       (_, next) => _routeFromOnboardingStep(next),
       fireImmediately: true,
     );
     Future.delayed(const Duration(milliseconds: 100)).then((_) {
+      if (!mounted) return;
       ref.read(successfulSetupWallet.notifier).state = true;
     });
     EnvoyStorage().setBool(PREFS_ONBOARDED, true);
@@ -76,6 +86,9 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) widget.onCancelPrimeApproval?.call();
+      },
       child: OnboardPageBackground(
         child: Material(
           color: Colors.transparent,
@@ -89,18 +102,26 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(height: EnvoySpacing.xl),
-                      Image.asset("assets/images/check_info.png", height: 184),
+                      if (widget.waitingForPrimeApproval)
+                        const IconLoader(state: IconLoaderState.indeterminate)
+                      else
+                        Image.asset("assets/images/check_info.png",
+                            height: 184),
                       const SizedBox(height: EnvoySpacing.medium3),
                       Text(
-                        widget.isPrimeWallet
-                            ? S().finish_connectedSuccess_header
-                            : S().onboarding_magicUserMobileSuccess_header,
+                        widget.waitingForPrimeApproval
+                            ? S().send_quantumBuildOutOfRange_waitingForPassport
+                            : widget.isPrimeWallet
+                                ? S().finish_connectedSuccess_header
+                                : S().onboarding_magicUserMobileSuccess_header,
                         style: EnvoyTypography.heading,
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: EnvoySpacing.medium3),
                       Text(
-                        S().wallet_setup_success_subheading,
+                        widget.waitingForPrimeApproval
+                            ? S().onboarding_bluetoothApproval_content
+                            : S().wallet_setup_success_subheading,
                         textAlign: TextAlign.center,
                         style: EnvoyTypography.body.copyWith(
                           color: EnvoyColors.textTertiary,
@@ -110,7 +131,7 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
                   ),
                 ),
               ),
-              if (!widget.isPrimeWallet)
+              if (!widget.isPrimeWallet || widget.onCancelPrimeApproval != null)
                 Padding(
                   padding: const EdgeInsets.only(
                     bottom: EnvoySpacing.medium2,
@@ -118,14 +139,19 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
                     right: EnvoySpacing.xs,
                   ),
                   child: OnboardingButton(
-                    label: S().component_continue,
-                    type: EnvoyButtonTypes.primary,
-                    onTap: () {
-                      Settings().updateAccountsViewSettings();
-                      if (mounted) {
-                        GoRouter.of(context).go(ROUTE_ACCOUNTS_HOME);
-                      }
-                    },
+                    label: widget.waitingForPrimeApproval
+                        ? S().component_cancel
+                        : S().component_continue,
+                    type: widget.waitingForPrimeApproval
+                        ? EnvoyButtonTypes.secondary
+                        : EnvoyButtonTypes.primary,
+                    onTap: widget.onCancelPrimeApproval ??
+                        () {
+                          Settings().updateAccountsViewSettings();
+                          if (mounted) {
+                            GoRouter.of(context).go(ROUTE_ACCOUNTS_HOME);
+                          }
+                        },
                   ),
                 ),
             ],

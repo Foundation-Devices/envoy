@@ -408,7 +408,7 @@ class Devices extends ChangeNotifier {
         device.protocol == PrimeConnectionProtocol.qlV2) {
       final handler = device.qlConnection().v2Handler;
       if (handler == null) {
-        throw StateError('Passport Quantum Link is inactive');
+        throw const QLV2SessionInactive();
       }
       // Passport details events own the stored name, including after reconnect.
       await handler.updateDeviceName(

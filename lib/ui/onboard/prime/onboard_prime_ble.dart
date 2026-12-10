@@ -25,6 +25,7 @@ import 'package:envoy/ui/onboard/prime/connection_lost_dialog.dart';
 import 'package:envoy/ui/onboard/prime/prime_routes.dart';
 import 'package:envoy/ui/onboard/prime/state/ble_onboarding_state.dart';
 import 'package:envoy/ui/onboard/prime/state/qlv2/prime_onboarding_qlv2_device_storage.dart';
+import 'package:envoy/ui/onboard/wallet_setup_success.dart';
 import 'package:envoy/ui/routes/accounts_router.dart';
 import 'package:envoy/ui/theme/envoy_colors.dart';
 import 'package:envoy/ui/theme/envoy_icons.dart';
@@ -73,6 +74,8 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
   bool onboardingCompleted = false;
   BleConnectState bleConnectState = BleConnectState.idle;
   bool _connectInFlight = false;
+  bool _showQlv2Approval = false;
+  Completer<void>? _cancelQlv2Approval;
   int colorWay = 1;
   String? bleDeviceName;
   String? qlv2PairingToken;
@@ -133,6 +136,7 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
 
   @override
   void dispose() {
+    _cancelPrimeApproval();
     _onboardingStepSubscription?.close();
     _passportMessagesSubscription?.cancel();
     _connectionMonitorSubscription?.cancel();
@@ -155,6 +159,9 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
       await _connectToPrimeOnce();
     } finally {
       _connectInFlight = false;
+      if (mounted && _showQlv2Approval) {
+        setState(() => _showQlv2Approval = false);
+      }
     }
   }
 
@@ -315,7 +322,9 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         throw Exception("Invalid Prime Serial");
       }
     } catch (e, stack) {
-      String message = S().onboarding_modalBluetoothUnableConnect_content;
+      String message = e is QLV2ApprovalTimeout
+          ? S().onboarding_bluetoothApproval_timeout
+          : S().onboarding_modalBluetoothUnableConnect_content;
       if (e is PlatformException) {
         if (e.code == "BLUETOOTH_DISABLED") {
           final bool? allowed = await BluetoothChannel().requestEnableBle();
@@ -408,6 +417,14 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
 
   @override
   Widget build(BuildContext context) {
+    if (_showQlv2Approval) {
+      return WalletSetupSuccess(
+        isPrimeWallet: true,
+        waitingForPrimeApproval: true,
+        onCancelPrimeApproval:
+            _cancelQlv2Approval == null ? null : _cancelPrimeApproval,
+      );
+    }
     if (_migrationTarget == null) {
       startBluetoothDisconnectionListener(context, ref);
     }
@@ -628,8 +645,13 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
       );
       if (!mounted) return;
       connection.v2Handler = handler;
-      await handler.pair(invite).timeout(const Duration(seconds: 30));
-      await _waitForQlv2Active(handler);
+      if (!await _pairWithQlv2Approval(
+        handler,
+        invite,
+        pairingTimeout: const Duration(seconds: 30),
+      )) {
+        return;
+      }
       final details = await handler
           .fetchPassportDetails()
           .timeout(const Duration(seconds: 10));
@@ -674,6 +696,7 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
     }
 
     QLV2ProtocolHandler? handler;
+    var handedOff = false;
     try {
       final invite = decodeQlv2PairingInvite(pairingToken);
       handler = await QLV2ProtocolHandler.create(
@@ -693,8 +716,9 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         handler: handler,
         isRepair: onboardingCompleted,
       );
-      await handler.pair(invite);
-      await _waitForQlv2Active(handler);
+      if (!context.mounted || !await _pairWithQlv2Approval(handler, invite)) {
+        return;
+      }
       final alreadyOnboarded = await prepareQlv2PassportDeviceAfterPairing(
         device: device,
         handler: handler,
@@ -713,23 +737,55 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         }
         if (context.mounted) context.goNamed(ONBOARD_PRIME_PAIR);
       }
-    } catch (_) {
-      if (device.v2Handler == handler) device.v2Handler = null;
-      handler?.dispose();
-      if (context.mounted) {
-        await ProviderScope.containerOf(context)
-            .read(primeOnboardingControllerProvider.notifier)
-            .clearSession();
+      handedOff = true;
+    } finally {
+      if (!handedOff) {
+        if (handler != null && device.v2Handler == handler) {
+          device.v2Handler = null;
+        } else {
+          handler?.dispose();
+        }
+        if (context.mounted) {
+          await ProviderScope.containerOf(context)
+              .read(primeOnboardingControllerProvider.notifier)
+              .clearSession();
+        }
       }
-      rethrow;
     }
   }
 
-  Future<void> _waitForQlv2Active(QLV2ProtocolHandler handler) async {
-    if (handler.isActive) return;
-    await handler.activeStream
-        .firstWhere((active) => active)
-        .timeout(const Duration(seconds: 30));
+  Future<bool> _pairWithQlv2Approval(
+    QLV2ProtocolHandler handler,
+    Uint8List invite, {
+    Duration? pairingTimeout,
+  }) async {
+    final cancellation = Completer<void>();
+    setState(() {
+      _showQlv2Approval = true;
+      _cancelQlv2Approval = cancellation;
+    });
+    try {
+      final approved = await handler.pairWithApproval(
+        invite,
+        cancelled: cancellation.future,
+        pairingTimeout: pairingTimeout,
+      );
+      if (!approved && mounted) {
+        setState(() => bleConnectState = BleConnectState.idle);
+      }
+      return approved && mounted;
+    } finally {
+      if (mounted) {
+        setState(() => _cancelQlv2Approval = null);
+      }
+    }
+  }
+
+  void _cancelPrimeApproval() {
+    final cancellation = _cancelQlv2Approval;
+    if (cancellation != null && !cancellation.isCompleted) {
+      cancellation.complete();
+    }
   }
 
   Future<void> showCommunicationModal(BuildContext context) async {

@@ -96,6 +96,18 @@ class QLV2ProtocolError {
   final StackTrace stackTrace;
 }
 
+class QLV2SessionInactive implements Exception {
+  const QLV2SessionInactive();
+
+  @override
+  String toString() => 'Passport QuantumLink is inactive';
+}
+
+class QLV2ApprovalTimeout extends TimeoutException {
+  QLV2ApprovalTimeout(Duration duration)
+      : super('Passport approval timed out', duration);
+}
+
 class _QLV2AppActivityHandler
     implements QLV2SessionEventHandler<qlv2.AppActivityEventKind> {
   const _QLV2AppActivityHandler(this._handle);
@@ -217,7 +229,7 @@ class QLV2ProtocolHandler {
     required String expectedName,
     required String newName,
   }) async {
-    if (!isActive) throw StateError('Passport Quantum Link is inactive');
+    if (!isActive) throw const QLV2SessionInactive();
     final updated = await _session
         .updateDeviceName(qlv2.UpdateDeviceNameParams(
           expectedName: expectedName,
@@ -281,6 +293,60 @@ class QLV2ProtocolHandler {
     // Pairing owns the initial handshake. Subsequent BLE reconnects should use
     // the normal QL connect command rather than re-running pairing.
     _qlConnectRequested = true;
+  }
+
+  Future<bool> pairWithApproval(
+    Uint8List invite, {
+    required Future<void> cancelled,
+    Duration approvalTimeout = const Duration(minutes: 2),
+    Duration? pairingTimeout,
+  }) async {
+    final approval = Completer<void>();
+    Timer? timer;
+    final peer = peerStatusStream.listen((event) {
+      if (approval.isCompleted) return;
+      if (event.isActive) {
+        approval.complete();
+      } else if (event.permissionStatus ==
+              qlv2.PeerPermissionsResponse.denied ||
+          event.status == qlv2.ConnectionStatus.unpair) {
+        approval.completeError(StateError('Passport declined QL v2 pairing'));
+      }
+    }, onDone: () {
+      if (!approval.isCompleted) {
+        approval.completeError(StateError('Passport QL v2 session closed'));
+      }
+    });
+    final transport = _transport.deviceStatusStream.listen((status) {
+      if (!approval.isCompleted &&
+          status.type == BluetoothConnectionEventType.deviceDisconnected) {
+        approval.completeError(StateError('Passport Bluetooth disconnected'));
+      }
+    });
+    try {
+      final pairing = pair(invite);
+      final paired =
+          (pairingTimeout == null ? pairing : pairing.timeout(pairingTimeout))
+              .then((_) {
+        if (isActive && !approval.isCompleted) approval.complete();
+        if (approval.isCompleted) return;
+        timer = Timer(approvalTimeout, () {
+          if (!approval.isCompleted) {
+            approval.completeError(QLV2ApprovalTimeout(approvalTimeout));
+          }
+        });
+      });
+      return await Future.any([
+        Future.wait([paired, approval.future], eagerError: true)
+            .then((_) => true),
+        cancelled.then((_) => false),
+      ]);
+    } finally {
+      timer?.cancel();
+      if (!approval.isCompleted) approval.complete();
+      await peer.cancel();
+      await transport.cancel();
+    }
   }
 
   void addDisposeCallback(void Function() callback) {

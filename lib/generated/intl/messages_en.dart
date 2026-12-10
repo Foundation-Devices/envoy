@@ -1877,6 +1877,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "manage_device_details_unpaired": MessageLookupByLibrary.simpleMessage(
           "Unpaired",
         ),
+        "manage_device_rename_modal_connectionRequired":
+            MessageLookupByLibrary.simpleMessage(
+          "Connect to Passport Prime, then try again.",
+        ),
         "manage_device_rename_modal_heading":
             MessageLookupByLibrary.simpleMessage(
           "Rename your Passport",
@@ -2213,6 +2217,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "onboarding_appclip_subheaderPrime":
             MessageLookupByLibrary.simpleMessage(
           "Install Envoy to set up your Passport Prime.",
+        ),
+        "onboarding_bluetoothApproval_content":
+            MessageLookupByLibrary.simpleMessage(
+          "Approve the connection request on Passport Prime.",
+        ),
+        "onboarding_bluetoothApproval_timeout":
+            MessageLookupByLibrary.simpleMessage(
+          "The connection request timed out. Try again.",
         ),
         "onboarding_bluetoothDisabled_content":
             MessageLookupByLibrary.simpleMessage(

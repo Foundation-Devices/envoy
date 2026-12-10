@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:envoy/ble/bluetooth_manager.dart';
+import 'package:envoy/ble/qlv2/protocol_handler.dart';
 import 'package:envoy/business/devices.dart';
 import 'package:envoy/channels/ble_device_info.dart';
 import 'package:envoy/channels/bluetooth_channel.dart';
@@ -583,7 +584,7 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
             var focusRequested = false;
             var name = expectedName.trim();
             var saving = false;
-            var failed = false;
+            String? renameError;
 
             await showEnvoyDialog(
               context: context,
@@ -602,6 +603,7 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                     title: S().manage_device_rename_modal_heading,
                     content: Column(
                       mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         textEntry ??= TextEntry(
                           focusNode: focusNode,
@@ -609,10 +611,21 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                           placeholder: expectedName,
                           onChanged: (value) => setDialogState(() {
                             name = value.trim();
-                            failed = false;
+                            renameError = null;
                           }),
                         ),
-                        if (failed) Text(S().menu_toast_unexpectedError),
+                        if (renameError case final message?) ...[
+                          const SizedBox(height: EnvoySpacing.small),
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              message,
+                              style: EnvoyTypography.info.copyWith(
+                                color: EnvoyColors.danger,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                     actions: [
@@ -624,7 +637,7 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                           if (saving || name.isEmpty) return;
                           setDialogState(() {
                             saving = true;
-                            failed = false;
+                            renameError = null;
                           });
                           try {
                             await Devices().renameDevice(
@@ -638,7 +651,10 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                             if (dialogOpen && context.mounted) {
                               setDialogState(() {
                                 saving = false;
-                                failed = true;
+                                renameError = error is QLV2SessionInactive
+                                    ? S()
+                                        .manage_device_rename_modal_connectionRequired
+                                    : S().menu_toast_unexpectedError;
                               });
                             }
                             return;

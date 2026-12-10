@@ -99,6 +99,83 @@ void main() {
     handler.dispose();
   });
 
+  test('pairing waits for Passport approval without pairing again', () async {
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: session,
+    );
+    addTearDown(handler.dispose);
+    final approval = handler.pairWithApproval(
+      Uint8List(0),
+      cancelled: Completer<void>().future,
+    );
+
+    await Future<void>.delayed(Duration.zero);
+    expect(handler.isActive, isFalse);
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(status: qlv2.ConnectionStatus.connected),
+    );
+
+    expect(await approval, isTrue);
+    expect(session.pairCount, 1);
+  });
+
+  test('pairing approval expires at its deadline', () async {
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: _FakeSessionDriver(),
+    );
+    addTearDown(handler.dispose);
+    final approval = handler.pairWithApproval(
+      Uint8List(0),
+      cancelled: Completer<void>().future,
+      approvalTimeout: const Duration(milliseconds: 10),
+    );
+    await expectLater(approval, throwsA(isA<QLV2ApprovalTimeout>()));
+  });
+
+  test('pairing approval can be cancelled', () async {
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: _FakeSessionDriver(),
+    );
+    addTearDown(handler.dispose);
+    final cancelled = Completer<void>();
+    final approval = handler.pairWithApproval(
+      Uint8List(0),
+      cancelled: cancelled.future,
+    );
+
+    cancelled.complete();
+    expect(await approval, isFalse);
+  });
+
+  test('pairing approval fails immediately when Passport unpairs', () async {
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: session,
+    );
+    addTearDown(handler.dispose);
+    final approval = handler.pairWithApproval(
+      Uint8List(0),
+      cancelled: Completer<void>().future,
+    );
+
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(status: qlv2.ConnectionStatus.unpair),
+    );
+    await expectLater(
+      approval,
+      throwsA(isA<StateError>().having(
+        (error) => error.message,
+        'message',
+        'Passport declined QL v2 pairing',
+      )),
+    );
+  });
+
   test('sends a rename with the expected name and reports a refusal', () async {
     final session = _FakeSessionDriver();
     final handler = QLV2ProtocolHandler.createForTransportTest(
@@ -106,6 +183,12 @@ void main() {
       sessionDriver: session,
     );
     addTearDown(handler.dispose);
+    await expectLater(
+      handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault'),
+      throwsA(isA<QLV2SessionInactive>()),
+    );
+    expect(session.deviceNameRequest, isNull);
+
     final active = handler.activeStream.firstWhere((value) => value);
     session.peerStatus.add(
       const qlv2.PeerStatusEvent(status: qlv2.ConnectionStatus.connected),

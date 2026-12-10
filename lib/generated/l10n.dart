@@ -6245,6 +6245,16 @@ class S {
     );
   }
 
+  /// `Connect to Passport Prime, then try again.`
+  String get manage_device_rename_modal_connectionRequired {
+    return Intl.message(
+      'Connect to Passport Prime, then try again.',
+      name: 'manage_device_rename_modal_connectionRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Rename your Passport`
   String get manage_device_rename_modal_heading {
     return Intl.message(
@@ -7348,6 +7358,26 @@ class S {
     return Intl.message(
       'Install Envoy to set up your Passport Prime.',
       name: 'onboarding_appclip_subheaderPrime',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approve the connection request on Passport Prime.`
+  String get onboarding_bluetoothApproval_content {
+    return Intl.message(
+      'Approve the connection request on Passport Prime.',
+      name: 'onboarding_bluetoothApproval_content',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The connection request timed out. Try again.`
+  String get onboarding_bluetoothApproval_timeout {
+    return Intl.message(
+      'The connection request timed out. Try again.',
+      name: 'onboarding_bluetoothApproval_timeout',
       desc: '',
       args: [],
     );
