@@ -88,7 +88,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -2034973956;
+  int get rustContentHash => -579071617;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -505,6 +505,11 @@ abstract class RustLibApi extends BaseApi {
   Stream<PassportMagicBackupEnabled>
   crateApiQlLinkQlSessionSubscribePassportMagicBackupEnabled({
     required QlSession that,
+  });
+
+  Future<bool> crateApiQlLinkQlSessionUpdateDeviceName({
+    required QlSession that,
+    required UpdateDeviceNameParams request,
   });
 
   Future<Uint8List> crateApiQlLinkQlSessionXid({required QlSession that});
@@ -4059,6 +4064,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<bool> crateApiQlLinkQlSessionUpdateDeviceName({
+    required QlSession that,
+    required UpdateDeviceNameParams request,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQLSession(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_update_device_name_params(request, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 89,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+        constMeta: kCrateApiQlLinkQlSessionUpdateDeviceNameConstMeta,
+        argValues: [that, request],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiQlLinkQlSessionUpdateDeviceNameConstMeta =>
+      const TaskConstMeta(
+        debugName: "QlSession_update_device_name",
+        argNames: ["that", "request"],
+      );
+
+  @override
   Future<Uint8List> crateApiQlLinkQlSessionXid({required QlSession that}) {
     return handler.executeNormal(
       NormalTask(
@@ -4071,7 +4114,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 89,
+            funcId: 90,
             port: port_,
           );
         },
@@ -4101,7 +4144,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             that,
             serializer,
           );
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 90)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 91)!;
         },
         codec: SseCodec(
           decodeSuccessData:
@@ -4138,7 +4181,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             inner,
             serializer,
           );
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 91)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 92)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_unit,
@@ -4166,7 +4209,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_app_activity_event(event, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 92)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 93)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_app_activity_event_kind,
@@ -4202,7 +4245,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 93,
+            funcId: 94,
             port: port_,
           );
         },
@@ -4230,7 +4273,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 94,
+            funcId: 95,
             port: port_,
           );
         },
@@ -4257,7 +4300,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 95,
+            funcId: 96,
             port: port_,
           );
         },
@@ -4283,7 +4326,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(name, serializer);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 96)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 97)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -4308,7 +4351,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 97,
+            funcId: 98,
             port: port_,
           );
         },
@@ -4335,7 +4378,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 98,
+            funcId: 99,
             port: port_,
           );
         },
@@ -4365,7 +4408,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 99,
+              funcId: 100,
               port: port_,
             );
           },
@@ -5740,6 +5783,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  UpdateDeviceNameParams dco_decode_box_autoadd_update_device_name_params(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_update_device_name_params(raw);
+  }
+
+  @protected
   UploadMagicBackupResponse dco_decode_box_autoadd_upload_magic_backup_response(
     dynamic raw,
   ) {
@@ -6608,6 +6659,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void dco_decode_unit(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return;
+  }
+
+  @protected
+  UpdateDeviceNameParams dco_decode_update_device_name_params(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return UpdateDeviceNameParams(
+      expectedName: dco_decode_String(arr[0]),
+      newName: dco_decode_String(arr[1]),
+    );
   }
 
   @protected
@@ -8027,6 +8090,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  UpdateDeviceNameParams sse_decode_box_autoadd_update_device_name_params(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_update_device_name_params(deserializer));
+  }
+
+  @protected
   UploadMagicBackupResponse sse_decode_box_autoadd_upload_magic_backup_response(
     SseDeserializer deserializer,
   ) {
@@ -8948,6 +9019,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_decode_unit(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+  }
+
+  @protected
+  UpdateDeviceNameParams sse_decode_update_device_name_params(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_expectedName = sse_decode_String(deserializer);
+    var var_newName = sse_decode_String(deserializer);
+    return UpdateDeviceNameParams(
+      expectedName: var_expectedName,
+      newName: var_newName,
+    );
   }
 
   @protected
@@ -10636,6 +10720,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_update_device_name_params(
+    UpdateDeviceNameParams self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_update_device_name_params(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_upload_magic_backup_response(
     UploadMagicBackupResponse self,
     SseSerializer serializer,
@@ -11481,6 +11574,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_unit(void self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+  }
+
+  @protected
+  void sse_encode_update_device_name_params(
+    UpdateDeviceNameParams self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.expectedName, serializer);
+    sse_encode_String(self.newName, serializer);
   }
 
   @protected
@@ -12530,6 +12633,12 @@ class QlSessionImpl extends RustOpaque implements QlSession {
           .crateApiQlLinkQlSessionSubscribePassportMagicBackupEnabled(
             that: this,
           );
+
+  Future<bool> updateDeviceName({required UpdateDeviceNameParams request}) =>
+      RustLib.instance.api.crateApiQlLinkQlSessionUpdateDeviceName(
+        that: this,
+        request: request,
+      );
 
   /// Returns the 16-byte XID for this device.
   Future<Uint8List> xid() =>

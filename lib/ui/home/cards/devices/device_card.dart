@@ -24,6 +24,7 @@ import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/theme/new_envoy_color.dart';
 import 'package:envoy/ui/widgets/blur_dialog.dart';
+import 'package:envoy/util/console.dart';
 import 'package:envoy/util/list_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -562,14 +563,6 @@ class DeviceOptions extends ConsumerStatefulWidget {
 }
 
 class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
-  late TextEntry textEntry;
-  FocusNode focusNode = FocusNode();
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
   @override
   Widget build(context) {
     final navigator = Navigator.of(context);
@@ -580,41 +573,79 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
         MenuItem(
           label: S().manage_device_details_menu_editDevice,
           icon: EnvoyIcons.edit,
-          onTap: () {
+          onTap: () async {
+            final device = widget.device;
+            final expectedName = device.name;
             navigator.pop();
-            bool isKeyboardShown = false;
-            showEnvoyDialog(
+            final focusNode = FocusNode();
+            TextEntry? textEntry;
+            var dialogOpen = true;
+            var focusRequested = false;
+            var name = expectedName.trim();
+            var saving = false;
+            var failed = false;
+
+            await showEnvoyDialog(
               context: context,
-              dialog: Builder(
-                builder: (BuildContext context) {
-                  if (!isKeyboardShown) {
-                    Future.delayed(const Duration(milliseconds: 200)).then((
-                      value,
-                    ) {
-                      if (context.mounted) {
-                        FocusScope.of(context).requestFocus(focusNode);
+              onDispose: focusNode.dispose,
+              dialog: StatefulBuilder(
+                builder: (context, setDialogState) {
+                  if (!focusRequested) {
+                    focusRequested = true;
+                    Future.delayed(const Duration(milliseconds: 200), () {
+                      if (dialogOpen && context.mounted) {
+                        focusNode.requestFocus();
                       }
                     });
-                    isKeyboardShown = true;
-                    textEntry = TextEntry(
-                      focusNode: focusNode,
-                      maxLength: 20,
-                      placeholder: widget.device.name,
-                    );
                   }
                   return EnvoyDialog(
                     title: S().manage_device_rename_modal_heading,
-                    content: textEntry,
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        textEntry ??= TextEntry(
+                          focusNode: focusNode,
+                          maxLength: 20,
+                          placeholder: expectedName,
+                          onChanged: (value) => setDialogState(() {
+                            name = value.trim();
+                            failed = false;
+                          }),
+                        ),
+                        if (failed) Text(S().menu_toast_unexpectedError),
+                      ],
+                    ),
                     actions: [
                       EnvoyButton(
                         S().component_save,
                         type: EnvoyButtonTypes.primaryModal,
-                        onTap: () {
-                          Devices().renameDevice(
-                            widget.device,
-                            textEntry.enteredText,
-                          );
-                          Navigator.pop(context);
+                        enabled: name.isNotEmpty && !saving,
+                        onTap: () async {
+                          if (saving || name.isEmpty) return;
+                          setDialogState(() {
+                            saving = true;
+                            failed = false;
+                          });
+                          try {
+                            await Devices().renameDevice(
+                              device,
+                              name,
+                              expectedName: expectedName,
+                            );
+                          } catch (error, stack) {
+                            kPrint('Failed to rename Passport: $error',
+                                stackTrace: stack);
+                            if (dialogOpen && context.mounted) {
+                              setDialogState(() {
+                                saving = false;
+                                failed = true;
+                              });
+                            }
+                            return;
+                          }
+                          if (dialogOpen && context.mounted) {
+                            Navigator.pop(context);
+                          }
                         },
                       ),
                     ],
@@ -622,6 +653,7 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                 },
               ),
             );
+            dialogOpen = false;
           },
         ),
         MenuItem(

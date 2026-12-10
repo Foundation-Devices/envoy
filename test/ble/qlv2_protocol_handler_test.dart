@@ -99,6 +99,30 @@ void main() {
     handler.dispose();
   });
 
+  test('sends a rename with the expected name and reports a refusal', () async {
+    final session = _FakeSessionDriver();
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: session,
+    );
+    addTearDown(handler.dispose);
+    final active = handler.activeStream.firstWhere((value) => value);
+    session.peerStatus.add(
+      const qlv2.PeerStatusEvent(status: qlv2.ConnectionStatus.connected),
+    );
+    await active;
+
+    await handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault');
+    expect(session.deviceNameRequest?.expectedName, 'Prime');
+    expect(session.deviceNameRequest?.newName, 'Vault');
+
+    session.deviceNameAccepted = false;
+    await expectLater(
+      handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault'),
+      throwsStateError,
+    );
+  });
+
   test('restores balanced priority when a benchmark fails', () async {
     final transport = _FakeTransport();
     final session = _FakeSessionDriver()
@@ -617,6 +641,8 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   final incoming = <int>[];
   var concurrentIncoming = 0;
   var maxConcurrentIncoming = 0;
+  qlv2.UpdateDeviceNameParams? deviceNameRequest;
+  var deviceNameAccepted = true;
   var permissionRequests = 0;
   var permissionFailures = 0;
   var pairCount = 0;
@@ -720,6 +746,12 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   @override
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
       throw UnimplementedError();
+
+  @override
+  Future<bool> updateDeviceName(qlv2.UpdateDeviceNameParams request) async {
+    deviceNameRequest = request;
+    return deviceNameAccepted;
+  }
 
   @override
   Future<qlv2.SignPsbtResponse> requestSignPsbt(

@@ -772,6 +772,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt dco_decode_box_autoadd_u_64(dynamic raw);
 
   @protected
+  UpdateDeviceNameParams dco_decode_box_autoadd_update_device_name_params(
+    dynamic raw,
+  );
+
+  @protected
   UploadMagicBackupResponse dco_decode_box_autoadd_upload_magic_backup_response(
     dynamic raw,
   );
@@ -1019,6 +1024,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void dco_decode_unit(dynamic raw);
+
+  @protected
+  UpdateDeviceNameParams dco_decode_update_device_name_params(dynamic raw);
 
   @protected
   UploadMagicBackupParams dco_decode_upload_magic_backup_params(dynamic raw);
@@ -1742,6 +1750,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BigInt sse_decode_box_autoadd_u_64(SseDeserializer deserializer);
 
   @protected
+  UpdateDeviceNameParams sse_decode_box_autoadd_update_device_name_params(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   UploadMagicBackupResponse sse_decode_box_autoadd_upload_magic_backup_response(
     SseDeserializer deserializer,
   );
@@ -2035,6 +2048,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_decode_unit(SseDeserializer deserializer);
+
+  @protected
+  UpdateDeviceNameParams sse_decode_update_device_name_params(
+    SseDeserializer deserializer,
+  );
 
   @protected
   UploadMagicBackupParams sse_decode_upload_magic_backup_params(
@@ -2877,6 +2895,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_u_64(BigInt self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_update_device_name_params(
+    UpdateDeviceNameParams self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_upload_magic_backup_response(
     UploadMagicBackupResponse self,
     SseSerializer serializer,
@@ -3247,6 +3271,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_update_device_name_params(
+    UpdateDeviceNameParams self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_upload_magic_backup_params(

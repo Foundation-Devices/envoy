@@ -53,7 +53,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -2034973956;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -579071617;
 
 // Section: executor
 
@@ -4560,6 +4560,66 @@ let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decod
                     })().await)
                 } })
 }
+fn wire__crate__api__ql_link__QlSession_update_device_name_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "QlSession_update_device_name",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<QLSession>,
+            >>::sse_decode(&mut deserializer);
+            let api_request = <system_rpc::UpdateDeviceNameParams>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let mut api_that_guard = None;
+                        let decode_indices_ =
+                            flutter_rust_bridge::for_generated::lockable_compute_decode_order(
+                                vec![flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                    &api_that, 0, false,
+                                )],
+                            );
+                        for i in decode_indices_ {
+                            match i {
+                                0 => {
+                                    api_that_guard =
+                                        Some(api_that.lockable_decode_async_ref().await)
+                                }
+                                _ => unreachable!(),
+                            }
+                        }
+                        let api_that_guard = api_that_guard.unwrap();
+                        let output_ok = crate::api::ql_link::QLSession::update_device_name(
+                            &*api_that_guard,
+                            api_request,
+                        )
+                        .await?;
+                        Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
 fn wire__crate__api__ql_link__QlSession_xid_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -5270,6 +5330,11 @@ const _: fn() = || {
         let TimezoneResponse = None::<system_rpc::time::TimezoneResponse>.unwrap();
         let _: i32 = TimezoneResponse.offset_minutes;
         let _: String = TimezoneResponse.zone;
+    }
+    {
+        let UpdateDeviceNameParams = None::<system_rpc::UpdateDeviceNameParams>.unwrap();
+        let _: String = UpdateDeviceNameParams.expected_name;
+        let _: String = UpdateDeviceNameParams.new_name;
     }
     {
         let UploadMagicBackupParams = None::<backup_rpc::UploadMagicBackupParams>.unwrap();
@@ -7111,6 +7176,18 @@ impl SseDecode for () {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {}
 }
 
+impl SseDecode for system_rpc::UpdateDeviceNameParams {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_expectedName = <String>::sse_decode(deserializer);
+        let mut var_newName = <String>::sse_decode(deserializer);
+        return system_rpc::UpdateDeviceNameParams {
+            expected_name: var_expectedName,
+            new_name: var_newName,
+        };
+    }
+}
+
 impl SseDecode for backup_rpc::UploadMagicBackupParams {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7529,18 +7606,24 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        89 => wire__crate__api__ql_link__QlSession_xid_impl(port, ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__btp__decode_impl(port, ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__btp__encode_impl(port, ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__btp__get_decoder_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__ql_link__init_app_impl(port, ptr, rust_vec_len, data_len),
-        98 => wire__crate__api__ql_link__setup_default_user_utils_impl(
+        89 => wire__crate__api__ql_link__QlSession_update_device_name_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__api__rust_log__stream_rust_logs_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__ql_link__QlSession_xid_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__btp__decode_impl(port, ptr, rust_vec_len, data_len),
+        95 => wire__crate__api__btp__encode_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__btp__get_decoder_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__ql_link__init_app_impl(port, ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__ql_link__setup_default_user_utils_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        100 => wire__crate__api__rust_log__stream_rust_logs_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -7581,10 +7664,10 @@ fn pde_ffi_dispatcher_sync_impl(
 51 => wire__crate__api__platform__OutBoundWrite_auto_accessor_set_payload_impl(ptr, rust_vec_len, data_len),
 59 => wire__crate__api__ql_link__QlSession_generate_xid_impl(ptr, rust_vec_len, data_len),
 76 => wire__crate__api__ql_link__QlSession_set_router_enabled_impl(ptr, rust_vec_len, data_len),
-90 => wire__crate__api__rpc__RouterState_auto_accessor_get_inner_impl(ptr, rust_vec_len, data_len),
-91 => wire__crate__api__rpc__RouterState_auto_accessor_set_inner_impl(ptr, rust_vec_len, data_len),
-92 => wire__crate__api__rpc__status__app_activity_event_kind_impl(ptr, rust_vec_len, data_len),
-96 => wire__crate__api__ql_link__greet_impl(ptr, rust_vec_len, data_len),
+91 => wire__crate__api__rpc__RouterState_auto_accessor_get_inner_impl(ptr, rust_vec_len, data_len),
+92 => wire__crate__api__rpc__RouterState_auto_accessor_set_inner_impl(ptr, rust_vec_len, data_len),
+93 => wire__crate__api__rpc__status__app_activity_event_kind_impl(ptr, rust_vec_len, data_len),
+97 => wire__crate__api__ql_link__greet_impl(ptr, rust_vec_len, data_len),
                         _ => unreachable!(),
                     }
 }
@@ -9373,6 +9456,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::time::TimezoneResp
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::UpdateDeviceNameParams> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.expected_name.into_into_dart().into_dart(),
+            self.0.new_name.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<system_rpc::UpdateDeviceNameParams>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<system_rpc::UpdateDeviceNameParams>>
+    for system_rpc::UpdateDeviceNameParams
+{
+    fn into_into_dart(self) -> FrbWrapper<system_rpc::UpdateDeviceNameParams> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<backup_rpc::UploadMagicBackupParams> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -11091,6 +11195,14 @@ impl SseEncode for [u8; 32] {
 impl SseEncode for () {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
+}
+
+impl SseEncode for system_rpc::UpdateDeviceNameParams {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.expected_name, serializer);
+        <String>::sse_encode(self.new_name, serializer);
+    }
 }
 
 impl SseEncode for backup_rpc::UploadMagicBackupParams {

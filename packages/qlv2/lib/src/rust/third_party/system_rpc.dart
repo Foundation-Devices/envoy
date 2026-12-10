@@ -126,3 +126,24 @@ class PeerPermissionsParams {
 }
 
 enum PeerPermissionsResponse { updated, denied }
+
+class UpdateDeviceNameParams {
+  final String expectedName;
+  final String newName;
+
+  const UpdateDeviceNameParams({
+    required this.expectedName,
+    required this.newName,
+  });
+
+  @override
+  int get hashCode => expectedName.hashCode ^ newName.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UpdateDeviceNameParams &&
+          runtimeType == other.runtimeType &&
+          expectedName == other.expectedName &&
+          newName == other.newName;
+}

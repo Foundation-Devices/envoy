@@ -21,7 +21,20 @@ ql_keyos::app_routes! {
         RequestPeerPermissions: Request = 6,
         RequestInstallPeerBundles: Request = 7,
         RequestAttachRouter: Request = 8,
+        UpdateDeviceName: Request = 9,
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, ql_codec::Codec)]
+#[flutter_rust_bridge::frb(non_opaque)]
+pub struct UpdateDeviceNameParams {
+    pub expected_name: String,
+    pub new_name: String,
+}
+
+impl Request for UpdateDeviceName {
+    type Request = UpdateDeviceNameParams;
+    type Response = bool;
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, ql_codec::Codec)]

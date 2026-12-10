@@ -40,10 +40,10 @@ Future<qlv2.PassportDetailsResponse> saveCompletedQlv2PassportDevice({
       Devices().getDeviceBySerial(serial) ??
       device.getDevice();
 
-  final deviceName = existingDevice?.name ??
-      (passportDetails.deviceName.trim().isEmpty
-          ? "Passport Prime"
-          : passportDetails.deviceName.trim());
+  final reportedName = passportDetails.deviceName.trim();
+  final deviceName = reportedName.isNotEmpty
+      ? reportedName
+      : existingDevice?.name ?? "Passport Prime";
   final peripheralId = device.lastDeviceStatus.peripheralId;
   final deviceType = _mapQlv2PassportModel(
     passportDetails.model,

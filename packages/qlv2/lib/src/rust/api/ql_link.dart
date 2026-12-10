@@ -134,6 +134,8 @@ abstract class QlSession implements RustOpaqueInterface {
 
   Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled();
 
+  Future<bool> updateDeviceName({required UpdateDeviceNameParams request});
+
   /// Returns the 16-byte XID for this device.
   Future<Uint8List> xid();
 }

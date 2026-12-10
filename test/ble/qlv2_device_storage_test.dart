@@ -76,7 +76,29 @@ void main() {
     expect(primePairingRoute(qr.queryParameters), ONBOARD_PRIME);
     expect(saved.serial, existing.serial);
     expect(saved.protocol, PrimeConnectionProtocol.qlV2);
-    expect(saved.name, existing.name);
+    expect(saved.name, 'Prime');
+    final connected = _ConnectedQlv2Device(saved.name, connection);
+    connection.v2Handler = handler;
+    await devices.renameDevice(connected, '    ');
+    expect(handler.renameRequest, isNull);
+    await devices.renameDevice(connected, '  Vault  ', expectedName: 'Prime');
+    expect(handler.renameRequest, ('Prime', 'Vault'));
+    expect(connected.name, 'Prime');
+
+    await devices.updatePrimeDetails(
+      serial: saved.serial,
+      name: '  Vault  ',
+      firmwareVersion: '2.0.0',
+      onboardingComplete: true,
+    );
+    expect(saved.name, 'Vault');
+    await devices.updatePrimeDetails(
+      serial: saved.serial,
+      name: '  ',
+      firmwareVersion: '2.0.0',
+      onboardingComplete: true,
+    );
+    expect(saved.name, 'Vault');
     expect(saved.datePaired, existing.datePaired);
     expect(saved.color, existing.color);
     expect(saved.pairedAccountIds, existing.pairedAccountIds);
@@ -167,7 +189,28 @@ qlv2.PassportDetailsResponse _details({required bool onboardingComplete}) {
   );
 }
 
+class _ConnectedQlv2Device extends Fake implements Device {
+  _ConnectedQlv2Device(this.name, this.connection);
+
+  final QLConnection connection;
+
+  @override
+  String name;
+
+  @override
+  DeviceType get type => DeviceType.passportPrime;
+
+  @override
+  PrimeConnectionProtocol get protocol => PrimeConnectionProtocol.qlV2;
+
+  @override
+  QLConnection qlConnection() => connection;
+}
+
 class _FakeQLConnection extends Mock implements QLConnection {
+  @override
+  QLV2ProtocolHandler? v2Handler;
+
   @override
   String? primeSerial;
 
@@ -185,6 +228,15 @@ class _FakeQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   final qlv2.PassportDetailsResponse details;
   final bool hasCredentials;
   bool readPairingCredentials = false;
+  (String, String)? renameRequest;
+
+  @override
+  Future<void> updateDeviceName({
+    required String expectedName,
+    required String newName,
+  }) async {
+    renameRequest = (expectedName, newName);
+  }
 
   @override
   Future<qlv2.PassportDetailsResponse> fetchPassportDetails() async => details;

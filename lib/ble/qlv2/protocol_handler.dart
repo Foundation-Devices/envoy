@@ -71,6 +71,7 @@ abstract interface class QLV2SessionDriver {
     required int receiveWindow,
   });
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest();
+  Future<bool> updateDeviceName(qlv2.UpdateDeviceNameParams request);
   Future<qlv2.SignPsbtResponse> requestSignPsbt(
     String accountId,
     List<int> psbt,
@@ -211,6 +212,21 @@ class QLV2ProtocolHandler {
   Future<Uint8List> xid() => _session.xid();
   Future<qlv2.PassportDetailsResponse> fetchPassportDetails() =>
       _session.passportDetailsRequest();
+
+  Future<void> updateDeviceName({
+    required String expectedName,
+    required String newName,
+  }) async {
+    if (!isActive) throw StateError('Passport Quantum Link is inactive');
+    final updated = await _session
+        .updateDeviceName(qlv2.UpdateDeviceNameParams(
+          expectedName: expectedName,
+          newName: newName,
+        ))
+        .timeout(const Duration(seconds: 10));
+    if (!updated) throw StateError('Passport rejected the device name update');
+  }
+
   Future<qlv2.SignPsbtResponse> requestSignPsbt({
     required String accountId,
     required Uint8List psbt,
@@ -1061,6 +1077,10 @@ class _RustQLV2SessionDriver implements QLV2SessionDriver {
   @override
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
       _session.requestPassportDetails();
+
+  @override
+  Future<bool> updateDeviceName(qlv2.UpdateDeviceNameParams request) =>
+      _session.updateDeviceName(request: request);
   @override
   Future<qlv2.SignPsbtResponse> requestSignPsbt(
     String accountId,

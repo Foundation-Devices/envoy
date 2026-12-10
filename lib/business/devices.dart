@@ -397,7 +397,27 @@ class Devices extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future renameDevice(Device device, String newName) async {
+  Future<void> renameDevice(
+    Device device,
+    String newName, {
+    String? expectedName,
+  }) async {
+    newName = newName.trim();
+    if (newName.isEmpty) return;
+    if (device.type == DeviceType.passportPrime &&
+        device.protocol == PrimeConnectionProtocol.qlV2) {
+      final handler = device.qlConnection().v2Handler;
+      if (handler == null) {
+        throw StateError('Passport Quantum Link is inactive');
+      }
+      // Passport details events own the stored name, including after reconnect.
+      await handler.updateDeviceName(
+        expectedName: expectedName ?? device.name,
+        newName: newName,
+      );
+      return;
+    }
+
     if (device.name == newName) return;
     device.name = newName;
     await storeDevices();
@@ -450,7 +470,8 @@ class Devices extends ChangeNotifier {
     if (device == null || device.type != DeviceType.passportPrime) {
       return false;
     }
-    device.name = name;
+    name = name.trim();
+    if (name.isNotEmpty) device.name = name;
     device.firmwareVersion = firmwareVersion;
     device.onboardingComplete = onboardingComplete;
     await storeDevices();
