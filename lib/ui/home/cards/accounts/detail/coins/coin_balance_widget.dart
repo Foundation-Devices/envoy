@@ -341,14 +341,14 @@ class CoinTagBalanceWidget extends ConsumerWidget {
                 alignment: const Alignment(0.0, -.6),
                 useRootNavigator: true,
                 builder: Builder(
-                  builder: (context) {
+                  builder: (dialogContext) {
                     return CoinLockWarning(
                       buttonTitle: S().coincontrol_lock_coin_modal_cta1,
                       promptType: DismissiblePrompt.coinLockWarning,
                       warningMessage:
                           S().coincontrol_lock_coin_modal_subheading,
                       onContinue: () async {
-                        Navigator.pop(context);
+                        Navigator.pop(dialogContext);
                         //wait for dialog to close so that the lock icon animation is not interrupted
                         await Future.delayed(const Duration(milliseconds: 250));
                         if (context.mounted) {
