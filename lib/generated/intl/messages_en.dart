@@ -2222,6 +2222,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Approve the connection request on Passport Prime.",
         ),
+        "onboarding_bluetoothApproval_dismissOnPassport":
+            MessageLookupByLibrary.simpleMessage(
+          "If the connection request is still on Passport Prime, dismiss it before trying again.",
+        ),
+        "onboarding_bluetoothApproval_finishing":
+            MessageLookupByLibrary.simpleMessage("Finishing connection…"),
         "onboarding_bluetoothApproval_timeout":
             MessageLookupByLibrary.simpleMessage(
           "The connection request timed out. Try again.",

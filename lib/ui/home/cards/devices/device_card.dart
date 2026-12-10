@@ -576,13 +576,13 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
           icon: EnvoyIcons.edit,
           onTap: () async {
             final device = widget.device;
-            final expectedName = device.name;
+            final initialName = device.name.trim();
             navigator.pop();
             final focusNode = FocusNode();
             TextEntry? textEntry;
             var dialogOpen = true;
             var focusRequested = false;
-            var name = expectedName.trim();
+            var name = initialName;
             var saving = false;
             String? renameError;
 
@@ -599,6 +599,8 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                       }
                     });
                   }
+                  final canSave =
+                      name.isNotEmpty && name != initialName && !saving;
                   return EnvoyDialog(
                     title: S().manage_device_rename_modal_heading,
                     content: Column(
@@ -608,7 +610,7 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                         textEntry ??= TextEntry(
                           focusNode: focusNode,
                           maxLength: 20,
-                          placeholder: expectedName,
+                          placeholder: initialName,
                           onChanged: (value) => setDialogState(() {
                             name = value.trim();
                             renameError = null;
@@ -632,19 +634,16 @@ class _DeviceOptionsState extends ConsumerState<DeviceOptions> {
                       EnvoyButton(
                         S().component_save,
                         type: EnvoyButtonTypes.primaryModal,
-                        enabled: name.isNotEmpty && !saving,
+                        enabled: canSave,
                         onTap: () async {
-                          if (saving || name.isEmpty) return;
+                          if (saving || name.isEmpty || name == initialName)
+                            return;
                           setDialogState(() {
                             saving = true;
                             renameError = null;
                           });
                           try {
-                            await Devices().renameDevice(
-                              device,
-                              name,
-                              expectedName: expectedName,
-                            );
+                            await Devices().renameDevice(device, name);
                           } catch (error, stack) {
                             kPrint('Failed to rename Passport: $error',
                                 stackTrace: stack);

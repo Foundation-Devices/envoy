@@ -84,6 +84,8 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
 
   @override
   Widget build(BuildContext context) {
+    final finishingPrimeConnection =
+        widget.waitingForPrimeApproval && widget.onCancelPrimeApproval == null;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -109,24 +111,30 @@ class _WalletSetupSuccessState extends ConsumerState<WalletSetupSuccess> {
                             height: 184),
                       const SizedBox(height: EnvoySpacing.medium3),
                       Text(
-                        widget.waitingForPrimeApproval
-                            ? S().send_quantumBuildOutOfRange_waitingForPassport
-                            : widget.isPrimeWallet
-                                ? S().finish_connectedSuccess_header
-                                : S().onboarding_magicUserMobileSuccess_header,
+                        finishingPrimeConnection
+                            ? S().onboarding_bluetoothApproval_finishing
+                            : widget.waitingForPrimeApproval
+                                ? S()
+                                    .send_quantumBuildOutOfRange_waitingForPassport
+                                : widget.isPrimeWallet
+                                    ? S().finish_connectedSuccess_header
+                                    : S()
+                                        .onboarding_magicUserMobileSuccess_header,
                         style: EnvoyTypography.heading,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: EnvoySpacing.medium3),
-                      Text(
-                        widget.waitingForPrimeApproval
-                            ? S().onboarding_bluetoothApproval_content
-                            : S().wallet_setup_success_subheading,
-                        textAlign: TextAlign.center,
-                        style: EnvoyTypography.body.copyWith(
-                          color: EnvoyColors.textTertiary,
+                      if (!finishingPrimeConnection) ...[
+                        const SizedBox(height: EnvoySpacing.medium3),
+                        Text(
+                          widget.waitingForPrimeApproval
+                              ? S().onboarding_bluetoothApproval_content
+                              : S().wallet_setup_success_subheading,
+                          textAlign: TextAlign.center,
+                          style: EnvoyTypography.body.copyWith(
+                            color: EnvoyColors.textTertiary,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),

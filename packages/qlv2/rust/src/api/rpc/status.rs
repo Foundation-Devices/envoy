@@ -6,7 +6,7 @@ use bitcoin_rpc::APP_ID as BITCOIN_APP_ID;
 use flutter_rust_bridge::frb;
 use system_rpc::{
     AppActivityEvent, PassportDetailsResponse, RequestPassportDetails, SubscribeAppActivity,
-    SubscribePassportDetails, UpdateDeviceName, UpdateDeviceNameParams,
+    SubscribePassportDetails, UpdateDeviceName,
 };
 
 use crate::api::rpc_macros::{rpc_request, rpc_subscription};
@@ -43,7 +43,7 @@ rpc_request!(
     DeviceNameUpdate,
     direction = outbound,
     route = UpdateDeviceName,
-    params = UpdateDeviceNameParams,
+    params = String,
     response = bool
 );
 

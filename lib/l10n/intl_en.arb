@@ -745,6 +745,8 @@
   "onboarding_appclip_subheaderCore": "Install Envoy to set up your Passport Core.",
   "onboarding_appclip_subheaderPrime": "Install Envoy to set up your Passport Prime.",
   "onboarding_bluetoothApproval_content": "Approve the connection request on Passport Prime.",
+  "onboarding_bluetoothApproval_dismissOnPassport": "If the connection request is still on Passport Prime, dismiss it before trying again.",
+  "onboarding_bluetoothApproval_finishing": "Finishing connection…",
   "onboarding_bluetoothApproval_timeout": "The connection request timed out. Try again.",
   "onboarding_bluetoothDisabled_content": "Passport Prime requires Bluetooth for initial setup with QuantumLink. This allows for syncing of date and time, firmware updates, security checks, backups, and more.\n\nPlease enable Bluetooth permissions in Envoy settings.",
   "onboarding_bluetoothDisabled_enable": "Enable in Settings",

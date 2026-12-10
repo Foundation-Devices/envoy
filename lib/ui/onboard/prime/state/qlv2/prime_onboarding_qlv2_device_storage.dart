@@ -98,7 +98,7 @@ Future<bool> prepareQlv2PassportDeviceAfterPairing({
   SaveCompletedQlv2PassportDevice save = saveCompletedQlv2PassportDevice,
   FinishPrimeOnboarding finish = finishPrimeOnboarding,
 }) async {
-  final passportDetails = await handler.fetchPassportDetails();
+  final passportDetails = await handler.fetchPassportDetailsAfterPairing();
   device.primeSerial = passportDetails.serial.field0;
   if (!passportDetails.onboardingComplete) return false;
 

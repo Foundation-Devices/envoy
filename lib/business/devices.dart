@@ -397,13 +397,9 @@ class Devices extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> renameDevice(
-    Device device,
-    String newName, {
-    String? expectedName,
-  }) async {
+  Future<void> renameDevice(Device device, String newName) async {
     newName = newName.trim();
-    if (newName.isEmpty) return;
+    if (newName.isEmpty || device.name == newName) return;
     if (device.type == DeviceType.passportPrime &&
         device.protocol == PrimeConnectionProtocol.qlV2) {
       final handler = device.qlConnection().v2Handler;
@@ -411,14 +407,10 @@ class Devices extends ChangeNotifier {
         throw const QLV2SessionInactive();
       }
       // Passport details events own the stored name, including after reconnect.
-      await handler.updateDeviceName(
-        expectedName: expectedName ?? device.name,
-        newName: newName,
-      );
+      await handler.updateDeviceName(newName);
       return;
     }
 
-    if (device.name == newName) return;
     device.name = newName;
     await storeDevices();
     notifyListeners();

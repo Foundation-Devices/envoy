@@ -11,7 +11,7 @@ use crate::router::{Peer, BUNDLE_BYTES, ROUTER};
 use crate::{
     api::{
         btp::{get_decoder, BtpDechunker},
-        platform::{Channels, LinkPlatform},
+        platform::{Channels, LinkPlatform, PairingCancellation},
         rpc::{InboundRpc, RouterState},
         rust_log::setup_log_to_console,
     },
@@ -259,6 +259,7 @@ impl QLSession {
 
         let channels = Arc::new(Channels {
             peer_bundle: Mutex::new(None),
+            pairing_cancellation: Mutex::new(None),
             peer_status_tx,
             inbound_tx,
             write_tx,
@@ -440,6 +441,26 @@ impl QLSession {
         );
         self.handle.start_pairing(invite);
         Ok(())
+    }
+
+    /// Abandons a provisional pairing and waits for the terminal BLE write.
+    pub async fn cancel_pairing(&self) -> bool {
+        let (result, written) = oneshot::channel();
+        {
+            let mut pending = self.channels.pairing_cancellation.lock().unwrap();
+            if pending.is_some() {
+                return false;
+            }
+            *pending = Some(PairingCancellation {
+                unpaired: false,
+                result,
+            });
+        }
+        self.handle.unpair();
+        matches!(
+            tokio::time::timeout(Duration::from_secs(3), written).await,
+            Ok(Ok(true))
+        )
     }
 
     /// Delivers one incoming BTP chunk (a single BLE notification) into the runtime.
@@ -682,6 +703,45 @@ mod tests {
         let session = QLSession::new();
 
         assert!(session.pair(Vec::new()).is_err());
+    }
+
+    #[tokio::test]
+    async fn cancelling_pairing_unpairs_the_remote_session() {
+        use super::{ConnectionStatus, OutBoundWrite};
+        use tokio::sync::mpsc;
+
+        async fn forward(mut writes: mpsc::Receiver<OutBoundWrite>, peer: &QLSession) {
+            while let Some(mut write) = writes.recv().await {
+                for chunk in write.chunks() {
+                    peer.send_incoming(chunk).await.unwrap();
+                }
+                write.notify_status(true);
+            }
+        }
+
+        let envoy = QLSession::new();
+        let passport = QLSession::new();
+        let envoy_writes = envoy.write_rx.lock().unwrap().take().unwrap();
+        let passport_writes = passport.write_rx.lock().unwrap().take().unwrap();
+        let mut envoy_status = envoy.peer_status_rx.lock().unwrap().take().unwrap();
+        let mut passport_status = passport.peer_status_rx.lock().unwrap().take().unwrap();
+
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::select! {
+                _ = forward(envoy_writes, &passport) => panic!("Envoy transport closed"),
+                _ = forward(passport_writes, &envoy) => panic!("Passport transport closed"),
+                _ = async {
+                    envoy.pair(passport.arm_pairing().await).unwrap();
+                    while !matches!(envoy_status.recv().await.unwrap().status, ConnectionStatus::Connected) {}
+                    while !matches!(passport_status.recv().await.unwrap().status, ConnectionStatus::Connected) {}
+
+                    assert!(envoy.cancel_pairing().await);
+                    assert!(matches!(passport_status.recv().await.unwrap().status, ConnectionStatus::Unpair));
+                } => {}
+            }
+        })
+        .await
+        .expect("pairing cancellation timed out");
     }
 
     #[test]

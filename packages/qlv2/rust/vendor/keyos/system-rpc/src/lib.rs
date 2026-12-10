@@ -25,15 +25,8 @@ ql_keyos::app_routes! {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, ql_codec::Codec)]
-#[flutter_rust_bridge::frb(non_opaque)]
-pub struct UpdateDeviceNameParams {
-    pub expected_name: String,
-    pub new_name: String,
-}
-
 impl Request for UpdateDeviceName {
-    type Request = UpdateDeviceNameParams;
+    type Request = String;
     type Response = bool;
 }
 

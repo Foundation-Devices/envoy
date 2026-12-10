@@ -80,9 +80,10 @@ void main() {
     final connected = _ConnectedQlv2Device(saved.name, connection);
     connection.v2Handler = handler;
     await devices.renameDevice(connected, '    ');
+    await devices.renameDevice(connected, '  Prime  ');
     expect(handler.renameRequest, isNull);
-    await devices.renameDevice(connected, '  Vault  ', expectedName: 'Prime');
-    expect(handler.renameRequest, ('Prime', 'Vault'));
+    await devices.renameDevice(connected, '  Vault  ');
+    expect(handler.renameRequest, 'Vault');
     expect(connected.name, 'Prime');
 
     await devices.updatePrimeDetails(
@@ -228,18 +229,19 @@ class _FakeQLV2ProtocolHandler extends Mock implements QLV2ProtocolHandler {
   final qlv2.PassportDetailsResponse details;
   final bool hasCredentials;
   bool readPairingCredentials = false;
-  (String, String)? renameRequest;
+  String? renameRequest;
 
   @override
-  Future<void> updateDeviceName({
-    required String expectedName,
-    required String newName,
-  }) async {
-    renameRequest = (expectedName, newName);
+  Future<void> updateDeviceName(String newName) async {
+    renameRequest = newName;
   }
 
   @override
   Future<qlv2.PassportDetailsResponse> fetchPassportDetails() async => details;
+
+  @override
+  Future<qlv2.PassportDetailsResponse> fetchPassportDetailsAfterPairing() =>
+      fetchPassportDetails();
 
   @override
   Future<Uint8List> ownIdentity() async {

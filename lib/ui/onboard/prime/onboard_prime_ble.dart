@@ -322,9 +322,13 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
         throw Exception("Invalid Prime Serial");
       }
     } catch (e, stack) {
-      String message = e is QLV2ApprovalTimeout
-          ? S().onboarding_bluetoothApproval_timeout
-          : S().onboarding_modalBluetoothUnableConnect_content;
+      String message = switch (e) {
+        QLV2PairingCancellationIncomplete() =>
+          S().onboarding_bluetoothApproval_dismissOnPassport,
+        TimeoutException() when qlv2PairingToken != null =>
+          S().onboarding_bluetoothApproval_timeout,
+        _ => S().onboarding_modalBluetoothUnableConnect_content,
+      };
       if (e is PlatformException) {
         if (e.code == "BLUETOOTH_DISABLED") {
           final bool? allowed = await BluetoothChannel().requestEnableBle();
@@ -652,9 +656,7 @@ class _OnboardPrimeBluetoothState extends ConsumerState<OnboardPrimeBluetooth>
       )) {
         return;
       }
-      final details = await handler
-          .fetchPassportDetails()
-          .timeout(const Duration(seconds: 10));
+      final details = await handler.fetchPassportDetailsAfterPairing();
       if (!mounted) return;
       await saveCompletedQlv2PassportDevice(
         device: connection,

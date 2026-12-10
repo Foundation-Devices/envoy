@@ -7373,6 +7373,26 @@ class S {
     );
   }
 
+  /// `If the connection request is still on Passport Prime, dismiss it before trying again.`
+  String get onboarding_bluetoothApproval_dismissOnPassport {
+    return Intl.message(
+      'If the connection request is still on Passport Prime, dismiss it before trying again.',
+      name: 'onboarding_bluetoothApproval_dismissOnPassport',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Finishing connection…`
+  String get onboarding_bluetoothApproval_finishing {
+    return Intl.message(
+      'Finishing connection…',
+      name: 'onboarding_bluetoothApproval_finishing',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `The connection request timed out. Try again.`
   String get onboarding_bluetoothApproval_timeout {
     return Intl.message(

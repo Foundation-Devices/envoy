@@ -73,9 +73,15 @@ impl OutBoundWrite {
 
 pub(crate) struct Channels {
     pub(crate) peer_bundle: Mutex<Option<PeerBundle>>,
+    pub(crate) pairing_cancellation: Mutex<Option<PairingCancellation>>,
     pub(crate) peer_status_tx: tokio::sync::mpsc::Sender<PeerStatusEvent>,
     pub(crate) inbound_tx: tokio::sync::mpsc::Sender<(StreamInfo, QlStream)>,
     pub(crate) write_tx: tokio::sync::mpsc::Sender<OutBoundWrite>,
+}
+
+pub(crate) struct PairingCancellation {
+    pub(crate) unpaired: bool,
+    pub(crate) result: oneshot::Sender<bool>,
 }
 
 // ─── LinkPlatform ─────────────────────────────────────────────────────────────
@@ -109,6 +115,13 @@ impl QlPlatform for LinkPlatform {
     }
 
     fn write_message(&self, message: Vec<u8>) -> Self::WriteMessageFut<'_> {
+        // The runtime queues the terminal record before any further FSM writes.
+        let cancellation = self
+            .channels
+            .pairing_cancellation
+            .lock()
+            .unwrap()
+            .take_if(|pending| pending.unpaired);
         let message_len = message.len();
         let (tx, rx) = oneshot::channel();
         let send = self.channels.write_tx.send(OutBoundWrite {
@@ -117,7 +130,7 @@ impl QlPlatform for LinkPlatform {
         });
         Box::pin(async move {
             let _ = send.await;
-            match rx.await {
+            let status = match rx.await {
                 Ok(status) => {
                     if !status {
                         log::warn!(
@@ -132,7 +145,11 @@ impl QlPlatform for LinkPlatform {
                     // );
                     false
                 }
+            };
+            if let Some(cancellation) = cancellation {
+                let _ = cancellation.result.send(status);
             }
+            status
         })
     }
 
@@ -148,6 +165,12 @@ impl QlPlatform for LinkPlatform {
     }
 
     fn handle_peer_status(&self, peer: Option<QID>, status: PeerStatus) {
+        if status == PeerStatus::Unpaired {
+            let mut cancellation = self.channels.pairing_cancellation.lock().unwrap();
+            if let Some(cancellation) = cancellation.as_mut() {
+                cancellation.unpaired = true;
+            }
+        }
         let _ = self.channels.peer_status_tx.try_send(PeerStatusEvent {
             xid: peer.map(|peer| peer.0.to_vec()),
             status: match status {

@@ -122,9 +122,10 @@ void main() {
   });
 
   test('pairing approval expires at its deadline', () async {
+    final session = _FakeSessionDriver();
     final handler = QLV2ProtocolHandler.createForTransportTest(
       transport: _FakeTransport(),
-      sessionDriver: _FakeSessionDriver(),
+      sessionDriver: session,
     );
     addTearDown(handler.dispose);
     final approval = handler.pairWithApproval(
@@ -133,12 +134,42 @@ void main() {
       approvalTimeout: const Duration(milliseconds: 10),
     );
     await expectLater(approval, throwsA(isA<QLV2ApprovalTimeout>()));
+    expect(session.cancelPairingCount, 1);
   });
 
-  test('pairing approval can be cancelled', () async {
+  test('pairing cancellation waits for the terminal BLE write', () async {
+    final writeStarted = Completer<void>();
+    final releaseWrite = Completer<void>();
+    final session = _FakeSessionDriver()..writePairingCancellation = true;
     final handler = QLV2ProtocolHandler.createForTransportTest(
-      transport: _FakeTransport(),
-      sessionDriver: _FakeSessionDriver(),
+      transport: _FakeTransport(
+        writeStarted: writeStarted,
+        releaseWrite: releaseWrite,
+      ),
+      sessionDriver: session,
+    );
+    addTearDown(handler.dispose);
+    final cancelled = Completer<void>();
+    final approval = handler.pairWithApproval(
+      Uint8List(0),
+      cancelled: cancelled.future,
+    );
+
+    var returned = false;
+    unawaited(approval.then((_) => returned = true));
+    cancelled.complete();
+    await writeStarted.future;
+    expect(returned, isFalse);
+    releaseWrite.complete();
+    expect(await approval, isFalse);
+    expect(session.cancelPairingCount, 1);
+  });
+
+  test('pairing cancellation reports a failed terminal BLE write', () async {
+    final session = _FakeSessionDriver()..writePairingCancellation = true;
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport()..writeResults.addAll([false, false]),
+      sessionDriver: session,
     );
     addTearDown(handler.dispose);
     final cancelled = Completer<void>();
@@ -148,7 +179,10 @@ void main() {
     );
 
     cancelled.complete();
-    expect(await approval, isFalse);
+    await expectLater(
+      approval,
+      throwsA(isA<QLV2PairingCancellationIncomplete>()),
+    );
   });
 
   test('pairing approval fails immediately when Passport unpairs', () async {
@@ -176,7 +210,27 @@ void main() {
     );
   });
 
-  test('sends a rename with the expected name and reports a refusal', () async {
+  testWidgets('a stalled post-approval details request cancels pairing',
+      (tester) async {
+    final session = _FakeSessionDriver()
+      ..passportDetailsRequestResult =
+          Completer<qlv2.PassportDetailsResponse>().future;
+    final handler = QLV2ProtocolHandler.createForTransportTest(
+      transport: _FakeTransport(),
+      sessionDriver: session,
+    );
+    addTearDown(handler.dispose);
+
+    final failure = expectLater(
+      handler.fetchPassportDetailsAfterPairing(),
+      throwsA(isA<TimeoutException>()),
+    );
+    await tester.pump(const Duration(seconds: 10));
+    await failure;
+    expect(session.cancelPairingCount, 1);
+  });
+
+  test('sends a new name and reports a refusal', () async {
     final session = _FakeSessionDriver();
     final handler = QLV2ProtocolHandler.createForTransportTest(
       transport: _FakeTransport(),
@@ -184,7 +238,7 @@ void main() {
     );
     addTearDown(handler.dispose);
     await expectLater(
-      handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault'),
+      handler.updateDeviceName('Vault'),
       throwsA(isA<QLV2SessionInactive>()),
     );
     expect(session.deviceNameRequest, isNull);
@@ -195,13 +249,12 @@ void main() {
     );
     await active;
 
-    await handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault');
-    expect(session.deviceNameRequest?.expectedName, 'Prime');
-    expect(session.deviceNameRequest?.newName, 'Vault');
+    await handler.updateDeviceName('Vault');
+    expect(session.deviceNameRequest, 'Vault');
 
     session.deviceNameAccepted = false;
     await expectLater(
-      handler.updateDeviceName(expectedName: 'Prime', newName: 'Vault'),
+      handler.updateDeviceName('Vault'),
       throwsStateError,
     );
   });
@@ -724,11 +777,14 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   final incoming = <int>[];
   var concurrentIncoming = 0;
   var maxConcurrentIncoming = 0;
-  qlv2.UpdateDeviceNameParams? deviceNameRequest;
+  String? deviceNameRequest;
   var deviceNameAccepted = true;
   var permissionRequests = 0;
   var permissionFailures = 0;
   var pairCount = 0;
+  var cancelPairingCount = 0;
+  var writePairingCancellation = false;
+  Future<qlv2.PassportDetailsResponse>? passportDetailsRequestResult;
   var connectCount = 0;
   var routerProvisionCount = 0;
   var onboardingSubscriptions = 0;
@@ -827,11 +883,22 @@ class _FakeSessionDriver implements QLV2SessionDriver {
   }
 
   @override
-  Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
-      throw UnimplementedError();
+  Future<bool> cancelPairing() async {
+    cancelPairingCount++;
+    if (!writePairingCancellation) return true;
+    final result = Completer<bool>();
+    outgoing.add(_writeRequest([
+      [1]
+    ], result));
+    return result.future;
+  }
 
   @override
-  Future<bool> updateDeviceName(qlv2.UpdateDeviceNameParams request) async {
+  Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
+      passportDetailsRequestResult ?? (throw UnimplementedError());
+
+  @override
+  Future<bool> updateDeviceName(String request) async {
     deviceNameRequest = request;
     return deviceNameAccepted;
   }

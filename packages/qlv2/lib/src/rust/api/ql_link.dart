@@ -41,6 +41,9 @@ abstract class QlSession implements RustOpaqueInterface {
   /// Must be called before `connect()`.
   Future<void> bindPeer({required List<int> peerBundleBytes});
 
+  /// Abandons a provisional pairing and waits for the terminal BLE write.
+  Future<bool> cancelPairing();
+
   /// Sends a connect command to the runtime.
   Future<void> connect();
 
@@ -134,7 +137,7 @@ abstract class QlSession implements RustOpaqueInterface {
 
   Stream<PassportMagicBackupEnabled> subscribePassportMagicBackupEnabled();
 
-  Future<bool> updateDeviceName({required UpdateDeviceNameParams request});
+  Future<bool> updateDeviceName({required String request});
 
   /// Returns the 16-byte XID for this device.
   Future<Uint8List> xid();
