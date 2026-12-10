@@ -11,6 +11,7 @@ class TextEntry extends StatelessWidget {
   final FocusNode? focusNode;
   final int? maxLength;
   final TextAlign textAlign;
+  final ValueChanged<String>? onChanged;
 
   TextEntry({
     super.key,
@@ -18,6 +19,7 @@ class TextEntry extends StatelessWidget {
     this.focusNode,
     this.maxLength,
     this.textAlign = TextAlign.start,
+    this.onChanged,
   }) {
     _controller.text = placeholder;
   }
@@ -38,6 +40,7 @@ class TextEntry extends StatelessWidget {
             controller: _controller,
             maxLength: maxLength,
             textAlign: textAlign,
+            onChanged: onChanged,
             validator: (value) {
               return null;
             },

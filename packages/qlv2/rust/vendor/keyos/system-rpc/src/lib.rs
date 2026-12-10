@@ -21,7 +21,13 @@ ql_keyos::app_routes! {
         RequestPeerPermissions: Request = 6,
         RequestInstallPeerBundles: Request = 7,
         RequestAttachRouter: Request = 8,
+        UpdateDeviceName: Request = 9,
     }
+}
+
+impl Request for UpdateDeviceName {
+    type Request = String;
+    type Response = bool;
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, ql_codec::Codec)]

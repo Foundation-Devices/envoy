@@ -58,6 +58,7 @@ abstract interface class QLV2SessionDriver {
   Future<void> setPersistedPeer(List<int> bytes);
   Future<void> bindPeer(List<int> peerBundleBytes);
   Future<void> pair(List<int> invite);
+  Future<bool> cancelPairing();
   Future<qlv2.PeerPermissionsResponse> requestPermissions();
   Future<void> provisionRouter();
   void setRouterEnabled(bool enabled);
@@ -71,6 +72,7 @@ abstract interface class QLV2SessionDriver {
     required int receiveWindow,
   });
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest();
+  Future<bool> updateDeviceName(String request);
   Future<qlv2.SignPsbtResponse> requestSignPsbt(
     String accountId,
     List<int> psbt,
@@ -93,6 +95,22 @@ class QLV2ProtocolError {
   final String message;
   final Object error;
   final StackTrace stackTrace;
+}
+
+class QLV2SessionInactive implements Exception {
+  const QLV2SessionInactive();
+
+  @override
+  String toString() => 'Passport QuantumLink is inactive';
+}
+
+class QLV2ApprovalTimeout extends TimeoutException {
+  QLV2ApprovalTimeout(Duration duration)
+      : super('Passport approval timed out', duration);
+}
+
+class QLV2PairingCancellationIncomplete implements Exception {
+  const QLV2PairingCancellationIncomplete();
 }
 
 class _QLV2AppActivityHandler
@@ -181,6 +199,7 @@ class QLV2ProtocolHandler {
   bool _disposed = false;
   bool _isActive = false;
   bool _isPeerConnected = false;
+  bool _awaitingPairingApproval = false;
   bool _permissionRequestInFlight = false;
   bool _permissionResolved = false;
   bool _qlConnectRequested = false;
@@ -211,6 +230,26 @@ class QLV2ProtocolHandler {
   Future<Uint8List> xid() => _session.xid();
   Future<qlv2.PassportDetailsResponse> fetchPassportDetails() =>
       _session.passportDetailsRequest();
+
+  /// Abandons the provisional pairing on failure, before credentials are saved.
+  Future<qlv2.PassportDetailsResponse>
+      fetchPassportDetailsAfterPairing() async {
+    try {
+      return await fetchPassportDetails().timeout(const Duration(seconds: 10));
+    } catch (_) {
+      await _cancelProvisionalPairing();
+      rethrow;
+    }
+  }
+
+  Future<void> updateDeviceName(String newName) async {
+    if (!isActive) throw const QLV2SessionInactive();
+    final updated = await _session
+        .updateDeviceName(newName)
+        .timeout(const Duration(seconds: 10));
+    if (!updated) throw StateError('Passport rejected the device name update');
+  }
+
   Future<qlv2.SignPsbtResponse> requestSignPsbt({
     required String accountId,
     required Uint8List psbt,
@@ -265,6 +304,87 @@ class QLV2ProtocolHandler {
     // Pairing owns the initial handshake. Subsequent BLE reconnects should use
     // the normal QL connect command rather than re-running pairing.
     _qlConnectRequested = true;
+  }
+
+  Future<bool> pairWithApproval(
+    Uint8List invite, {
+    required Future<void> cancelled,
+    Duration approvalTimeout = const Duration(minutes: 2),
+    Duration? pairingTimeout,
+  }) async {
+    if (_awaitingPairingApproval) {
+      throw StateError('Passport pairing is already in progress');
+    }
+    _awaitingPairingApproval = true;
+    final approval = Completer<void>();
+    Timer? timer;
+    final peer = peerStatusStream.listen((event) {
+      if (approval.isCompleted) return;
+      if (event.isActive) {
+        approval.complete();
+      } else if (event.permissionStatus ==
+              qlv2.PeerPermissionsResponse.denied ||
+          event.status == qlv2.ConnectionStatus.unpair) {
+        approval.completeError(StateError('Passport declined QL v2 pairing'));
+      }
+    }, onDone: () {
+      if (!approval.isCompleted) {
+        approval.completeError(StateError('Passport QL v2 session closed'));
+      }
+    });
+    final transport = _transport.deviceStatusStream.listen((status) {
+      if (!approval.isCompleted &&
+          status.type == BluetoothConnectionEventType.deviceDisconnected) {
+        approval.completeError(const QLV2PairingCancellationIncomplete());
+      }
+    });
+    final pairing = pair(invite);
+    try {
+      final paired =
+          (pairingTimeout == null ? pairing : pairing.timeout(pairingTimeout))
+              .then((_) {
+        if (isActive && !approval.isCompleted) approval.complete();
+        if (approval.isCompleted) return;
+        timer = Timer(approvalTimeout, () {
+          if (!approval.isCompleted) {
+            approval.completeError(QLV2ApprovalTimeout(approvalTimeout));
+          }
+        });
+      });
+      final approved = await Future.any([
+        Future.wait([paired, approval.future], eagerError: true)
+            .then((_) => true),
+        cancelled.then((_) => false),
+      ]);
+      if (!approved) await _cancelProvisionalPairing(pairing: pairing);
+      return approved;
+    } on TimeoutException {
+      await _cancelProvisionalPairing(pairing: pairing);
+      rethrow;
+    } finally {
+      timer?.cancel();
+      if (!approval.isCompleted) approval.complete();
+      await peer.cancel();
+      await transport.cancel();
+      _awaitingPairingApproval = false;
+    }
+  }
+
+  Future<void> _cancelProvisionalPairing({Future<void>? pairing}) async {
+    try {
+      await pairing?.timeout(const Duration(seconds: 3));
+      _qlConnectRequested = false;
+      _cancelQlRetryTimer();
+      if (!_disposed &&
+          _transport.lastDeviceStatus.readyForWrite &&
+          await _session.cancelPairing()) {
+        return;
+      }
+    } catch (error, stack) {
+      _reportError(
+          'Could not send Passport pairing cancellation', error, stack);
+    }
+    throw const QLV2PairingCancellationIncomplete();
   }
 
   void addDisposeCallback(void Function() callback) {
@@ -440,7 +560,9 @@ class QLV2ProtocolHandler {
         _permissionResolved = false;
         _permissionStatus = null;
         final device = _device;
-        if (device != null) {
+        if (device != null &&
+            _qlConnectRequested &&
+            !_awaitingPairingApproval) {
           unawaited(device.qlHandler.bleAccountHandler.handleQlv2Unpair());
         }
       } else {
@@ -1028,6 +1150,8 @@ class _RustQLV2SessionDriver implements QLV2SessionDriver {
   @override
   Future<void> pair(List<int> invite) => _session.pair(invite: invite);
   @override
+  Future<bool> cancelPairing() => _session.cancelPairing();
+  @override
   Future<qlv2.PeerPermissionsResponse> requestPermissions() =>
       _session.requestPermissions();
   @override
@@ -1061,6 +1185,10 @@ class _RustQLV2SessionDriver implements QLV2SessionDriver {
   @override
   Future<qlv2.PassportDetailsResponse> passportDetailsRequest() =>
       _session.requestPassportDetails();
+
+  @override
+  Future<bool> updateDeviceName(String request) =>
+      _session.updateDeviceName(request: request);
   @override
   Future<qlv2.SignPsbtResponse> requestSignPsbt(
     String accountId,

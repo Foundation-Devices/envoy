@@ -30,12 +30,18 @@ class _IconLoaderState extends State<IconLoader> {
   }
 
   void _initRive() async {
-    _riveFile = await rive.File.asset(
+    final file = await rive.File.asset(
       "assets/envoy_loader.riv",
       riveFactory: rive.Factory.rive,
     );
+    if (file == null) return;
+    if (!mounted) {
+      file.dispose();
+      return;
+    }
+    _riveFile = file;
     _controller = rive.RiveWidgetController(
-      _riveFile!,
+      file,
       stateMachineSelector: rive.StateMachineSelector.byName('STM'),
     );
 
