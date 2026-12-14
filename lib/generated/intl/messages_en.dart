@@ -1761,14 +1761,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Envoy is uploading your encrypted wallet backup to Foundation servers.\n\nSince your backup is end-to-end encrypted, Foundation has no access to your backup or knowledge of its contents.",
         ),
-        "magic_setup_upload_failed_heading":
-            MessageLookupByLibrary.simpleMessage(
-          "Backup Upload Failed",
-        ),
-        "magic_setup_upload_failed_subheading":
-            MessageLookupByLibrary.simpleMessage(
-          "Your wallet is on this device. You can upload the backup later in Settings.",
-        ),
         "magic_setup_tutorial_android_subheading":
             MessageLookupByLibrary.simpleMessage(
           "The easiest way to create a new Bitcoin wallet while maintaining your sovereignty.\n\nMagic Backups automatically backs up your wallet and settings with Android Auto Backup, 100% end-to-end encrypted. \n\n[[Learn more]].",
@@ -1785,6 +1777,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "magic_setup_tutorial_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
           "The easiest way to create a new Bitcoin wallet while maintaining your sovereignty.\n\nMagic Backups automatically back up your wallet and settings with iCloud Keychain, 100% end-to-end encrypted. \n\n[[Learn more]].",
+        ),
+        "magic_setup_upload_failed_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Backup Upload Failed",
+        ),
+        "magic_setup_upload_failed_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Your wallet is on this device. You can upload the backup later in Settings.",
         ),
         "manage_account_address_card_subheading":
             MessageLookupByLibrary.simpleMessage(

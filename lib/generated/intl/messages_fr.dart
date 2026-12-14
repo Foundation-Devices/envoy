@@ -242,7 +242,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "azteco_note": MessageLookupByLibrary.simpleMessage("Bon Azteco"),
         "azteco_pendingVoucher": MessageLookupByLibrary.simpleMessage(
-          "Bon Azteco en Cours de Traitement",
+          "Bon Azteco en Attente",
         ),
         "azteco_redeem_modal__voucher_code":
             MessageLookupByLibrary.simpleMessage(
@@ -296,7 +296,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Exporter le Fichier Paramètres & Métadonnées",
         ),
         "backups_erase_mobile_wallet": MessageLookupByLibrary.simpleMessage(
-          "Supprimer le Portefeuille Mobile",
+          "Effacer le Portefeuille Mobile",
         ),
         "backups_erase_wallets_and_backups":
             MessageLookupByLibrary.simpleMessage(
@@ -347,6 +347,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "backups_settingsAndMetadata": MessageLookupByLibrary.simpleMessage(
           "Paramètres et Métadonnées",
+        ),
+        "backups_settingsAndMetadata_pendingServer":
+            MessageLookupByLibrary.simpleMessage(
+          "À sauvegarder sur les Serveurs de Foundation",
         ),
         "backups_toggle_envoy_magic_backups":
             MessageLookupByLibrary.simpleMessage(
@@ -439,7 +443,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
                 "Désactivé dans les paramètres."),
         "buy_bitcoin_buyOptions_card_inEnvoy_heading":
-            MessageLookupByLibrary.simpleMessage("Achat Via Envoy"),
+            MessageLookupByLibrary.simpleMessage("Acheter dans Envoy"),
         "buy_bitcoin_buyOptions_card_inEnvoy_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Achetez du Bitcoin en un instant sur vos comptes Passport ou portefeuille mobile.",
@@ -521,7 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "buy_bitcoin_buyOptions_vouchers_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Achetez des bons Bitcoin en ligne ou sur place. Échangez-les avec le scanner de n’importe quel compte.",
+          "Achetez des bons Bitcoin en ligne ou sur place. Utilisez-les avec le scanner de n’importe quel compte.",
         ),
         "buy_bitcoin_defineLocation_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -769,7 +773,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "coindetails_overlay_confirmationIn":
             MessageLookupByLibrary.simpleMessage(
-          "Confirmée dans",
+          "Confirmation dans",
         ),
         "coindetails_overlay_confirmationIn_day":
             MessageLookupByLibrary.simpleMessage("jour"),
@@ -945,7 +949,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "create_first_tag_modal_2_2_ie_text_field":
             MessageLookupByLibrary.simpleMessage(
-          "Nouvelle étiquette, Ex. : Plateforme",
+          "Nouvelle étiquette, ex. : Plateforme",
         ),
         "create_first_tag_modal_2_2_suggest":
             MessageLookupByLibrary.simpleMessage(
@@ -1136,7 +1140,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Les Magic Backups sont le moyen le plus simple de configurer et de sauvegarder un portefeuille mobile Bitcoin. Elles conservent la phrase de récupération de votre portefeuille mobile dans le Trousseau iCloud ou la sauvegarde automatique Android, avec un chiffrement de bout en bout. Toutes les données de l’application sont chiffrées à l’aide de cette phrase, puis stockées sur les serveurs de Foundation. Configurez votre portefeuille en 60 secondes et restaurez-le automatiquement si vous perdez votre téléphone !",
         ),
         "envoy_faq_answer_5": MessageLookupByLibrary.simpleMessage(
-          "Les Magic Backups sont entièrement facultatives si vous souhaitez utiliser Envoy comme portefeuille mobile. Si vous préférez gérer vous-même les mots de récupération et le fichier de sauvegarde de votre portefeuille mobile, choisissez « Configurer Manuellement les Mots de Récupération » lors de la configuration du portefeuille.",
+          "Les Magic Backups sont entièrement facultatives si vous souhaitez utiliser Envoy comme portefeuille mobile. Si vous préférez gérer vous-même les mots de récupération et le fichier de sauvegarde de votre portefeuille mobile, choisissez « Configurer Manuellement la Phrase » lors de la configuration du portefeuille.",
         ),
         "envoy_faq_answer_6": MessageLookupByLibrary.simpleMessage(
           "Le fichier de sauvegarde Envoy contient les paramètres de l’application, les informations des comptes et les libellés des transactions. Il est chiffré à l’aide des mots de récupération de votre portefeuille mobile. Si vous utilisez les Magic Backups, ce fichier est stocké entièrement chiffré sur le serveur de Foundation. Si vous effectuez vos sauvegardes manuellement dans Envoy, vous pouvez télécharger le fichier et le conserver où vous le souhaitez : sur votre téléphone, sur un serveur cloud personnel ou sur un support physique, comme une carte microSD ou une clé USB. Vous pouvez aussi combiner ces emplacements.",
@@ -1258,7 +1262,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Autorisez Envoy à copier des fichiers sur la carte microSD. Appuyez sur Parcourir, PASSPORT-SD, puis Ouvrir.",
         ),
         "envoy_fw_microsd_fails_cta2": MessageLookupByLibrary.simpleMessage(
-          "Télécharger Depuis GitHub",
+          "Télécharger sur GitHub",
         ),
         "envoy_fw_microsd_fails_heading": MessageLookupByLibrary.simpleMessage(
           "Désolé, nous ne pouvons pas récupérer la mise à jour du micrologiciel pour le moment.",
@@ -1419,7 +1423,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Activer Magic Backups",
         ),
         "envoy_welcome_screen_cta2": MessageLookupByLibrary.simpleMessage(
-          "Configurer Manuellement",
+          "Configurer Manuellement la Phrase",
         ),
         "envoy_welcome_screen_heading": MessageLookupByLibrary.simpleMessage(
           "Créer un Portefeuille",
@@ -1490,7 +1494,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Afficher le Code QR",
         ),
         "export_seed_modal_QR_code_CTA2": MessageLookupByLibrary.simpleMessage(
-          "Afficher les Mots",
+          "Afficher la Phrase",
         ),
         "export_seed_modal_QR_code_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1583,7 +1587,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "firmware_downloadingUpdate_timeRemaining": m7,
         "firmware_downloadingUpdate_transferring":
             MessageLookupByLibrary.simpleMessage(
-                "Transfert Vers Passport Prime"),
+                "Transfert sur Passport Prime"),
         "firmware_updateAvailable_content2": m8,
         "firmware_updateAvailable_estimatedUpdateTime": m9,
         "firmware_updateAvailable_header": MessageLookupByLibrary.simpleMessage(
@@ -1612,7 +1616,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Impossible de se reconnecter à Passport Prime.",
         ),
         "firmware_updateModalConnectionLost_exit":
-            MessageLookupByLibrary.simpleMessage("Quitter l’Assistant"),
+            MessageLookupByLibrary.simpleMessage("Quitter l’Installation"),
         "firmware_updateModalConnectionLost_header":
             MessageLookupByLibrary.simpleMessage("Connexion Perdue"),
         "firmware_updateModalConnectionLost_reconnecting":
@@ -1634,11 +1638,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Téléchargement en Cours"),
         "firmware_updatingDownload_header":
             MessageLookupByLibrary.simpleMessage(
-          "Mise à jour",
+          "Mise à Jour",
         ),
         "firmware_updatingDownload_transfer":
             MessageLookupByLibrary.simpleMessage(
-          "Transférer Vers Passport Prime",
+          "Transférer sur Passport Prime",
         ),
         "firmware_updatingPrime_content2": MessageLookupByLibrary.simpleMessage(
           "La configuration reprendra une fois Prime redémarré.",
@@ -1722,7 +1726,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Résultats",
         ),
         "learning_center_search_input": MessageLookupByLibrary.simpleMessage(
-          "Rechercher…",
+          "Chercher…",
         ),
         "learning_center_title_blog":
             MessageLookupByLibrary.simpleMessage("Blog"),
@@ -1759,7 +1763,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "magic_setup_recovery_fail_Android_CTA1":
             MessageLookupByLibrary.simpleMessage("Réessayer"),
         "magic_setup_recovery_fail_Android_CTA2":
-            MessageLookupByLibrary.simpleMessage("Récupérer Via Code QR"),
+            MessageLookupByLibrary.simpleMessage("Récupérer par Code QR"),
         "magic_setup_recovery_fail_Android_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Envoy ne trouve aucune Magic Backup.\n\nVeuillez vérifier que vous êtes connecté avec le bon compte Google et que vous avez restauré la dernière sauvegarde de votre appareil.",
@@ -1810,6 +1814,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "magic_setup_tutorial_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Le moyen le plus simple de créer un nouveau portefeuille Bitcoin, en toute souveraineté.\n\nMagic Backups : portefeuille et paramètres copiés automatiquement via le Trousseau iCloud, 100 % chiffrés de bout en bout. \n\n[[En savoir plus]].",
+        ),
+        "magic_setup_upload_failed_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Échec d’Envoi de Sauvegarde",
+        ),
+        "magic_setup_upload_failed_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Votre portefeuille est ici. Envoyez la sauvegarde plus tard dans les Paramètres.",
         ),
         "manage_account_address_card_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -2203,7 +2215,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Phrase de récupération supprimée.",
         ),
         "menu_toast_logsCopied": MessageLookupByLibrary.simpleMessage(
-          "Logs copiés dans le presse-papiers.",
+          "Journaux copiés dans le presse-papiers.",
         ),
         "menu_toast_securityCheckDisabled":
             MessageLookupByLibrary.simpleMessage(
@@ -2256,7 +2268,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_bluetoothDisabled_enable":
             MessageLookupByLibrary.simpleMessage(
-          "Activer Via les Paramètres",
+          "Activer dans les Paramètres",
         ),
         "onboarding_bluetoothDisabled_header":
             MessageLookupByLibrary.simpleMessage(
@@ -2264,7 +2276,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_bluetoothIntro_connect":
             MessageLookupByLibrary.simpleMessage(
-          "Se connecter avec QuantumLink",
+          "Se Connecter avec QuantumLink",
         ),
         "onboarding_bluetoothIntro_content":
             MessageLookupByLibrary.simpleMessage(
@@ -2284,12 +2296,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Envoy n’a pas pu se connecter aux serveurs de Foundation. Veuillez vérifier votre connexion Internet.",
         ),
-        "onboarding_connectionIntroErrorChallenge_content":
-            MessageLookupByLibrary.simpleMessage(
-          "Passport could not complete the security check. Make sure it is nearby and that your phone\'s date and time are set automatically, then try again.",
-        ),
-        "onboarding_connectionIntroErrorChallenge_securityCheckPending":
-            MessageLookupByLibrary.simpleMessage("Security Check Interrupted"),
         "onboarding_connectionIntroErrorInternet_content":
             MessageLookupByLibrary.simpleMessage(
           "Impossible de communiquer avec le serveur de sécurité. Vérifiez votre connexion Internet, puis réessayez.",
@@ -2358,7 +2364,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_magicUserMobileCreating_header":
             MessageLookupByLibrary.simpleMessage(
-          "Création de la Clé du Portefeuille",
+          "Création de la Clé de Portefeuille Mobile",
         ),
         "onboarding_magicUserMobileEncrypting_content":
             MessageLookupByLibrary.simpleMessage(
@@ -2381,7 +2387,8 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_magicUserMobileIntro_learnMoreMagicBackups":
             MessageLookupByLibrary.simpleMessage(
-                "En savoir plus sur Magic Backup"),
+          "En savoir plus sur les Magic Backups",
+        ),
         "onboarding_magicUserMobileSuccess_content":
             MessageLookupByLibrary.simpleMessage(
           "Envoy est configuré et prêt pour vos bitcoins !",
@@ -2532,7 +2539,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Verrouillage de l’app",
         ),
         "privacy_applicationLock_unlock": MessageLookupByLibrary.simpleMessage(
-          "Débloquer par biométrie ou code PIN",
+          "Déverrouiller par biométrie ou PIN",
         ),
         "privacy_blockExplorer_couldNotReachBlockExplorer":
             MessageLookupByLibrary.simpleMessage(
@@ -2585,7 +2592,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Nœud inaccessible."),
         "privacy_node_connection_localAddress_warning":
             MessageLookupByLibrary.simpleMessage(
-          "Même lorsque l’option « Confidentialité Accrue » est activée, Envoy ne peut pas empêcher les interférences d’appareils compromis présents sur votre réseau local.",
+          "Même avec l’option « Vie Privée Renforcée » activée, Envoy ne peut pas empêcher les interférences d’appareils compromis sur votre réseau local.",
         ),
         "privacy_node_nodeAddress": MessageLookupByLibrary.simpleMessage(
           "Saisissez l’adresse de votre nœud",
@@ -2862,7 +2869,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "scv_cameraModalUnexpectedQrFormat_header":
             MessageLookupByLibrary.simpleMessage("Format de Code QR Inattendu"),
         "scv_checkingDeviceSecurity": MessageLookupByLibrary.simpleMessage(
-          "Vérification de Sécurité",
+          "Vérification de la Sécurité de l’Appareil",
         ),
         "send_QrReview_viewDetails": MessageLookupByLibrary.simpleMessage(
           "Voir les Détails",

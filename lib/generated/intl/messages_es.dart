@@ -21,7 +21,7 @@ class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'es';
 
   static String m0(MB_name) =>
-      "Copia de Seguridad Mágica de Passport Prime\n\"${MB_name}\"";
+      "Copia de Seguridad Mágica de Passport Prime\n“${MB_name}”";
 
   static String m1(period) =>
       "Este cupón caducó el ${period}. \n\n\nPonte en contacto con el emisor si tienes alguna pregunta relacionada con el cupón.";
@@ -124,7 +124,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Testnet",
         ),
         "accounts_empty_text_explainer": MessageLookupByLibrary.simpleMessage(
-          "Cartera móvil con Copia de Seguridad Mágica.",
+          "Crear cartera móvil con Copia de Seguridad Mágica.",
         ),
         "accounts_empty_text_learn_more": MessageLookupByLibrary.simpleMessage(
           "Comenzar",
@@ -176,7 +176,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Signet Global"),
         "accounts_upgradeBdkTestnetModal_content":
             MessageLookupByLibrary.simpleMessage(
-          "\'Testnet3\' ha quedado obsoleto y Envoy ahora usa \'testnet4\'. Tus cuentas anteriores de testnet3 han sido eliminadas. \n\nPara empezar a usar testnet4, ve a Ajustes y activa el botón Testnet.",
+          "‘Testnet3’ ha quedado obsoleto y Envoy ahora usa ‘testnet4’. Tus cuentas anteriores de testnet3 han sido eliminadas. \n\nPara empezar a usar testnet4, ve a Ajustes y activa el botón Testnet.",
         ),
         "accounts_upgradeBdkTestnetModal_header":
             MessageLookupByLibrary.simpleMessage("Presentamos testnet4"),
@@ -227,7 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Android realiza automáticamente una copia de seguridad de tus datos de Envoy cada 24 horas.\n\nPara asegurarte de que tu primera Copia de Seguridad Mágica esté completa, te recomendamos que realices una copia de seguridad manual en los [[Ajustes]] de tu dispositivo.",
         ),
         "appstore_description": MessageLookupByLibrary.simpleMessage(
-          "Envoy es una cartera Bitcoin simple con funciones potentes de gestión de cuentas y privacidad.\n\nUsa Envoy con tu cartera hardware Passport para configurarla, actualizar el firmware y más.\n\nEnvoy ofrece las siguientes funciones:\n\n1. Copias de Seguridad Mágicas. Empieza con la autocustodia en solo 60 segundos con copias de seguridad encriptadas automáticas. Palabras semilla opcionales.\n\n2. Gestiona las cuentas de tu cartera móvil y de tu cartera hardware Passport en la misma aplicación.\n\n3. Envía y recibe Bitcoin con una interfaz totalmente zen.\n\n4. Conecta tu cartera hardware Passport para configuración, actualizaciones de firmware y vídeos de soporte. Usa Envoy como cartera de software conectada a tu Passport.\n\n5. Código totalmente abierto y preservación de la privacidad. Envoy puede conectarse a Internet con Tor para máxima privacidad.\n\n6. Si quieres, conecta tu propio nodo de Bitcoin.",
+          "Envoy es una cartera Bitcoin simple con funciones potentes de gestión de cuentas y privacidad.\n\nUsa Envoy con tu cartera de hardware Passport para configurarla, actualizar el firmware y más.\n\nEnvoy ofrece las siguientes funciones:\n\n1. Copias de Seguridad Mágicas. Empieza con la autocustodia en solo 60 segundos con copias de seguridad encriptadas automáticas. Palabras semilla opcionales.\n\n2. Gestiona las cuentas de tu cartera móvil y de tu cartera de hardware Passport en la misma app.\n\n3. Envía y recibe Bitcoin con una interfaz totalmente zen.\n\n4. Conecta tu cartera de hardware Passport para configuración, actualizaciones de firmware y vídeos de soporte. Usa Envoy como cartera de software conectada a tu Passport.\n\n5. Código totalmente abierto y preservación de la privacidad. Envoy puede conectarse a Internet con Tor para máxima privacidad.\n\n6. Si quieres, conecta tu propio nodo de Bitcoin.",
         ),
         "azteco_account_tx_history_pending_voucher":
             MessageLookupByLibrary.simpleMessage("Cupón Azteco pendiente"),
@@ -246,7 +246,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "CÓDIGO DE CUPÓN",
         ),
         "azteco_redeem_modal_amount": MessageLookupByLibrary.simpleMessage(
-          "Importe",
+          "Cantidad",
         ),
         "azteco_redeem_modal_cta1":
             MessageLookupByLibrary.simpleMessage("Canjear"),
@@ -292,11 +292,11 @@ class MessageLookup extends MessageLookupByLibrary {
           "Descargar Copia de Configuración y Datos",
         ),
         "backups_erase_mobile_wallet": MessageLookupByLibrary.simpleMessage(
-          "Eliminar Cartera Móvil",
+          "Borrar Cartera Móvil",
         ),
         "backups_erase_wallets_and_backups":
             MessageLookupByLibrary.simpleMessage(
-          "Eliminar Cartera Móvil y Copias",
+          "Borrar Cartera Móvil y Copias",
         ),
         "backups_erase_wallets_and_backups_modal_1_2_android_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -343,6 +343,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "backups_settingsAndMetadata": MessageLookupByLibrary.simpleMessage(
           "Configuración y Datos",
         ),
+        "backups_settingsAndMetadata_pendingServer":
+            MessageLookupByLibrary.simpleMessage(
+          "Copia pendiente en Servidores de Foundation",
+        ),
         "backups_toggle_envoy_magic_backups":
             MessageLookupByLibrary.simpleMessage(
           "Copias de Seguridad Mágicas de Envoy",
@@ -382,7 +386,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Red Incorrecta"),
         "btcpay_redeem_modal_wrongNetwork_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Este es un cupón on-chain. No se puede canjear en una cuenta de Testnet o Signet.",
+          "Este es un cupón onchain. No se puede canjear en una cuenta de Testnet o Signet.",
         ),
         "btn_firmware_version":
             MessageLookupByLibrary.simpleMessage("Firmware"),
@@ -390,7 +394,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Elige otra cuenta"),
         "buy_bitcoin_accountSelection_heading":
             MessageLookupByLibrary.simpleMessage(
-          "¿Dónde quieres ingresar tus Bitcoin?",
+          "¿Dónde quieres recibir tus Bitcoin?",
         ),
         "buy_bitcoin_accountSelection_modal_heading":
             MessageLookupByLibrary.simpleMessage("Saliendo de Envoy"),
@@ -692,14 +696,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "coincontrol_tx_detail_fee_alert": m3,
         "coincontrol_tx_detail_fee_custom":
             MessageLookupByLibrary.simpleMessage(
-          "Otro",
+          "Personalizada",
         ),
         "coincontrol_tx_detail_fee_fast": MessageLookupByLibrary.simpleMessage(
           "Rápida",
         ),
         "coincontrol_tx_detail_fee_faster":
             MessageLookupByLibrary.simpleMessage(
-          "Rápido",
+          "Rápida",
         ),
         "coincontrol_tx_detail_fee_slow": MessageLookupByLibrary.simpleMessage(
           "Lenta",
@@ -761,7 +765,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "coindetails_overlay_confirmationIn":
             MessageLookupByLibrary.simpleMessage(
-          "Confirma en",
+          "Se confirma en",
         ),
         "coindetails_overlay_confirmationIn_day":
             MessageLookupByLibrary.simpleMessage("día"),
@@ -782,7 +786,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "coindetails_overlay_date":
             MessageLookupByLibrary.simpleMessage("Fecha"),
         "coindetails_overlay_explorer": MessageLookupByLibrary.simpleMessage(
-          "Explorar",
+          "Explorador",
         ),
         "coindetails_overlay_heading": MessageLookupByLibrary.simpleMessage(
           "DETALLES DE LA MONEDA",
@@ -811,7 +815,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "coindetails_overlay_notes":
             MessageLookupByLibrary.simpleMessage("Nota"),
         "coindetails_overlay_paymentID": MessageLookupByLibrary.simpleMessage(
-          "ID de pago",
+          "ID de Pago",
         ),
         "coindetails_overlay_rampFee": MessageLookupByLibrary.simpleMessage(
           "Comisiones Ramp",
@@ -887,9 +891,9 @@ class MessageLookup extends MessageLookupByLibrary {
           "Problema de conectividad Tor",
         ),
         "component_ok": MessageLookupByLibrary.simpleMessage("OK"),
-        "component_recover": MessageLookupByLibrary.simpleMessage("Restaurar"),
+        "component_recover": MessageLookupByLibrary.simpleMessage("Recuperar"),
         "component_recoverWithQR": MessageLookupByLibrary.simpleMessage(
-          "Restaurar con Código QR",
+          "Recuperar con Código QR",
         ),
         "component_redeem": MessageLookupByLibrary.simpleMessage("Canjear"),
         "component_reset": MessageLookupByLibrary.simpleMessage("Restablecer"),
@@ -951,7 +955,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "delete_wallet_for_good_error_content":
             MessageLookupByLibrary.simpleMessage(
-          "Envoy no ha podido ponerse en contacto con el servidor de la Foundation para eliminar los datos encriptados de tu cartera. Por favor, vuelve a intentarlo o ponte en contacto con el servicio técnico.",
+          "Envoy no ha podido ponerse en contacto con el servidor de Foundation para eliminar los datos encriptados de tu cartera. Por favor, vuelve a intentarlo o ponte en contacto con el servicio técnico.",
         ),
         "delete_wallet_for_good_error_title":
             MessageLookupByLibrary.simpleMessage(
@@ -1056,7 +1060,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Por favor, revisa y acepta los Términos de Uso de Passport",
         ),
         "envoy_cameraPermissionRequest": MessageLookupByLibrary.simpleMessage(
-          "Envoy requiere acceso a la cámara para escanear códigos QR. Vete a Ajustes y concede los permisos de la cámara.",
+          "Envoy requiere acceso a la cámara para escanear códigos QR. Ve a Ajustes y concede los permisos de la cámara.",
         ),
         "envoy_cameraPermissionRequest_Header":
             MessageLookupByLibrary.simpleMessage("Permiso necesario"),
@@ -1079,16 +1083,16 @@ class MessageLookup extends MessageLookupByLibrary {
           "Sí, simplemente ten en cuenta que cualquier información específica de la cartera, como las etiquetas de direcciones o de UTXO, no se copiará hacia o desde Envoy.",
         ),
         "envoy_faq_answer_15": MessageLookupByLibrary.simpleMessage(
-          "Es posible, ya que la mayoría de las carteras hardware que utilizan códigos QR se comunican de manera muy similar. Sin embargo, no es algo que esté explícitamente soportado. Como Envoy es de código abierto, ¡invitamos a otras carteras hardware basadas en QR a que añadan el soporte!",
+          "Es posible, ya que la mayoría de las carteras de hardware que utilizan códigos QR se comunican de manera muy similar. Sin embargo, no es algo que esté explícitamente soportado. Como Envoy es de código abierto, ¡invitamos a otras carteras de hardware basadas en QR a que añadan el soporte!",
         ),
         "envoy_faq_answer_16": MessageLookupByLibrary.simpleMessage(
-          "De momento, Envoy solo funciona con Bitcoin \'onchain\'. Planeamos soportar Lightning en el futuro.",
+          "De momento, Envoy solo funciona con Bitcoin ‘onchain’. Planeamos soportar Lightning en el futuro.",
         ),
         "envoy_faq_answer_17": MessageLookupByLibrary.simpleMessage(
           "Cualquier persona que encuentre tu teléfono primero tendría que superar el código PIN del sistema operativo de tu teléfono o la autenticación biométrica para acceder a Envoy. En el improbable caso de que logre esto, el atacante podría enviar fondos desde tu Cartera Móvil de Envoy y ver la cantidad de Bitcoin almacenada en cualquier cuenta de Passport conectada. Sin embargo, estos fondos de Passport no estarían en peligro ya que cualquier transacción debe ser autorizada por el dispositivo Passport emparejado.",
         ),
         "envoy_faq_answer_18": MessageLookupByLibrary.simpleMessage(
-          "Si se utiliza con un Passport, Envoy actúa como una cartera de \'solo lectura\' conectada a tu cartera hardware. Esto significa que Envoy puede preparar transacciones, pero son inútiles sin la autorización relevante, que solo Passport puede proporcionar. Passport es el \'almacenamiento en frío\', ¡y Envoy es simplemente la interfaz conectada a Internet! Si utilizas Envoy para crear una cartera móvil, donde la clave se almacena de forma segura en tu teléfono, esa cartera móvil no se consideraría almacenamiento en frío. Esto no tiene ningún efecto en la seguridad de las cuentas conectadas a Passport.",
+          "Si se utiliza con un Passport, Envoy actúa como una cartera de ‘solo lectura’ conectada a tu cartera de hardware. Esto significa que Envoy puede preparar transacciones, pero son inútiles sin la autorización relevante, que solo Passport puede proporcionar. Passport es el \'almacenamiento en frío\', ¡y Envoy es simplemente la interfaz conectada a Internet! Si utilizas Envoy para crear una cartera móvil, donde la clave se almacena de forma segura en tu teléfono, esa cartera móvil no se consideraría almacenamiento en frío. Esto no tiene ningún efecto en la seguridad de las cuentas conectadas a Passport.",
         ),
         "envoy_faq_answer_19": MessageLookupByLibrary.simpleMessage(
           "Sí, Envoy puede conectarse a nodos personales utilizando los protocolos de servidor Electrum o Esplora. Para conectarte a tu propio servidor, escanea el código QR o escribe la URL proporcionada en la configuración de red en Envoy.",
@@ -1106,7 +1110,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "En este momento Envoy no admite gastos por lotes (\"Batch spending\").",
         ),
         "envoy_faq_answer_23": MessageLookupByLibrary.simpleMessage(
-          "Sí. A partir de la versión 1.4.0, Envoy permite personalizar la comisión de minería totalmente, y mantiene dos opciones rápidas de selección de comisión: \'Estándar\' y \'Más rápido\'. \'Estándar\' tiene como objetivo finalizar tu transacción en un plazo de 60 minutos y \'Más rápido\' en unos 10 minutos. Estas son estimaciones basadas en la congestión de la red en el momento en que se construye la transacción y siempre se te mostrará el coste de cada una de las opciones antes de finalizar la transacción.",
+          "Sí. A partir de la versión 1.4.0, Envoy permite personalizar la comisión de minería totalmente, y mantiene dos opciones rápidas de selección de comisión: ‘Estándar’ y ‘Más rápido’. \'Estándar\' tiene como objetivo finalizar tu transacción en un plazo de 60 minutos y \'Más rápido\' en unos 10 minutos. Estas son estimaciones basadas en la congestión de la red en el momento en que se construye la transacción y siempre se te mostrará el coste de cada una de las opciones antes de finalizar la transacción.",
         ),
         "envoy_faq_answer_24": MessageLookupByLibrary.simpleMessage(
           "¡Sí! A partir de la versión 1.7.0, ya puedes comprar Bitcoin en Envoy y hacer que se depositen automáticamente en tu cuenta móvil o en cualquier cuenta de Passport conectada. Solo tienes que hacer clic en el botón de compra de la pantalla principal de Cuentas.",
@@ -1163,7 +1167,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "¿Puedo usar Envoy en paralelo con otro software como Sparrow Wallet?",
         ),
         "envoy_faq_question_15": MessageLookupByLibrary.simpleMessage(
-          "¿Puedo gestionar otras carteras físicas con Envoy?",
+          "¿Puedo gestionar otras carteras de hardware con Envoy?",
         ),
         "envoy_faq_question_16": MessageLookupByLibrary.simpleMessage(
           "¿Es Envoy compatible con la Lightning Network?",
@@ -1172,7 +1176,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "¿Qué pasa si pierdo mi teléfono con Envoy instalado?",
         ),
         "envoy_faq_question_18": MessageLookupByLibrary.simpleMessage(
-          "¿Se considera Envoy \"Almacenamiento en Frío\"?",
+          "¿Se considera Envoy ‘Almacenamiento en Frío’?",
         ),
         "envoy_faq_question_19": MessageLookupByLibrary.simpleMessage(
           "¿Puedo conectar Envoy a mi propio nodo Bitcoin?",
@@ -1256,7 +1260,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "envoy_fw_passport_onboarded_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Mete la tarjeta microSD en Passport y vete a Settings -> Firmware -> Update Firmware.\n\nAsegúrate de que Passport tenga una carga adecuada de la batería antes de realizar esta operación.",
+          "Mete la tarjeta microSD en Passport y ve a Settings -> Firmware -> Update Firmware.\n\nAsegúrate de que Passport tenga una carga adecuada de la batería antes de realizar esta operación.",
         ),
         "envoy_fw_passport_subheading": MessageLookupByLibrary.simpleMessage(
           "Mete la tarjeta microSD en Passport y luego sigue las instrucciones. \n\nAsegúrate de que Passport tenga una carga adecuada de la batería antes de realizar esta operación.",
@@ -1291,7 +1295,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Passport hará una copia de seguridad de tu semilla y de la configuración del dispositivo en una tarjeta microSD encriptada.",
         ),
         "envoy_pp_new_seed_heading": MessageLookupByLibrary.simpleMessage(
-          "En Passport, selecciona \nCrear Nueva Semilla",
+          "En Passport, selecciona \nCreate New Seed",
         ),
         "envoy_pp_new_seed_subheading": MessageLookupByLibrary.simpleMessage(
           "Avalanche Noise Source de Passport, un generador de números verdaderamente aleatorios de código abierto, ayuda a crear una semilla fuerte.",
@@ -1400,7 +1404,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "envoy_support_telegram":
             MessageLookupByLibrary.simpleMessage("Telegram"),
         "envoy_welcome_screen_cta1": MessageLookupByLibrary.simpleMessage(
-          "Habilitar Copia de Seguridad Mágica",
+          "Activar Copia Mágica",
         ),
         "envoy_welcome_screen_cta2": MessageLookupByLibrary.simpleMessage(
           "Configurar Semilla Manualmente",
@@ -1417,7 +1421,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Eliminar Cuentas aun así"),
         "erase_wallet_with_balance_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Por favor, vacía tus Cuentas antes de eliminar la Cartera Envoy. \nVe a Copias de seguridad > Eliminar Carteras y Copias de Seguridad una vez que lo hayas hecho.",
+          "Por favor, vacía tus Cuentas antes de eliminar la Cartera Envoy. \nVe a Copias de seguridad > Borrar Carteras y Copias de Seguridad una vez que lo hayas hecho.",
         ),
         "exploreAddresses_listFilter_unused":
             MessageLookupByLibrary.simpleMessage(
@@ -1479,7 +1483,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "export_seed_modal_QR_code_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Para usar este código QR en Envoy en un teléfono nuevo, ve a Configurar Cartera Envoy > Restaurar Copia de Seguridad Mágica > Restaurar con código QR",
+          "Para usar este código QR en Envoy en un teléfono nuevo, ve a Configurar Cartera Envoy > Recuperar Copia de Seguridad Mágica > Recuperar con código QR",
         ),
         "export_seed_modal_QR_code_subheading_passphrase":
             MessageLookupByLibrary.simpleMessage(
@@ -1604,7 +1608,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Reintentar Conexión"),
         "firmware_updateSuccess_content1": m11,
         "firmware_updateSuccess_content2": MessageLookupByLibrary.simpleMessage(
-          "Continúa con la inicialización en Passport Prime.",
+          "Continúa con la configuración en Passport Prime.",
         ),
         "firmware_updateSuccess_header": MessageLookupByLibrary.simpleMessage(
           "Actualización Completada",
@@ -1624,7 +1628,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Transferir a Passport Prime",
         ),
         "firmware_updatingPrime_content2": MessageLookupByLibrary.simpleMessage(
-          "La inicialización se reanudará después de que Passport Prime se haya reiniciado.",
+          "La configuración se reanudará después de que Passport Prime se haya reiniciado.",
         ),
         "firmware_updatingPrime_installUpdate":
             MessageLookupByLibrary.simpleMessage("Instalar Actualización"),
@@ -1742,7 +1746,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "magic_setup_recovery_fail_Android_CTA1":
             MessageLookupByLibrary.simpleMessage("Reintentar"),
         "magic_setup_recovery_fail_Android_CTA2":
-            MessageLookupByLibrary.simpleMessage("Restaurar con Código QR"),
+            MessageLookupByLibrary.simpleMessage("Recuperar con Código QR"),
         "magic_setup_recovery_fail_Android_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Envoy no puede encontrar una Copia de Seguridad Mágica.\n\nPor favor, confirma que has iniciado sesión con la cuenta de Google correcta y que has restaurado la última copia de seguridad de tu dispositivo.",
@@ -1753,7 +1757,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "magic_setup_recovery_fail_backup_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Envoy no puede localizar una Copia de Seguridad Mágica en los servidores de Foundation.\n\nAsegúrate de que estás restaurando una cartera que anteriormente usaba la Copia de Seguridad Mágica.",
+          "Envoy no puede localizar una Copia de Seguridad Mágica en los servidores de Foundation.\n\nAsegúrate de que estás recuperando una cartera que anteriormente usaba la Copia de Seguridad Mágica.",
         ),
         "magic_setup_recovery_fail_connectivity_heading":
             MessageLookupByLibrary.simpleMessage("Error de Conexión"),
@@ -1763,7 +1767,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "magic_setup_recovery_fail_heading":
             MessageLookupByLibrary.simpleMessage(
-          "Restauración Fallida",
+          "Recuperación Fallida",
         ),
         "magic_setup_recovery_fail_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1771,10 +1775,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "magic_setup_recovery_retry_header":
             MessageLookupByLibrary.simpleMessage(
-          "Restaurando tu cartera Envoy",
+          "Recuperando tu cartera Envoy",
         ),
         "magic_setup_send_backup_to_envoy_server_heading":
-            MessageLookupByLibrary.simpleMessage("Cargando Copia de Seguridad"),
+            MessageLookupByLibrary.simpleMessage("Subiendo Copia de Seguridad"),
         "magic_setup_send_backup_to_envoy_server_subheading":
             MessageLookupByLibrary.simpleMessage(
           "Envoy está subiendo la copia de seguridad encriptada de tu cartera a los servidores de Foundation.\n\nComo la copia de seguridad está encriptada de extremo a extremo, Foundation no tiene acceso a la copia de seguridad ni conocimiento de su contenido.",
@@ -1784,17 +1788,25 @@ class MessageLookup extends MessageLookupByLibrary {
           "La forma más fácil de crear una cartera nueva de Bitcoin manteniendo tu soberanía.\n\nLa Copia de Seguridad Mágica guarda automáticamente tu cartera y configuración en la Copia de Seguridad de Android, 100% encriptada de extremo a extremo. \n\n[[Más información]].",
         ),
         "magic_setup_tutorial_heading": MessageLookupByLibrary.simpleMessage(
-          "Copia de Seguridad Mágica",
+          "Copias Mágicas",
         ),
         "magic_setup_tutorial_ios_CTA1": MessageLookupByLibrary.simpleMessage(
-          "Crear Copia de Seguridad Mágica",
+          "Crear Copia Mágica",
         ),
         "magic_setup_tutorial_ios_CTA2": MessageLookupByLibrary.simpleMessage(
-          "Restaurar Copia de Seguridad Mágica",
+          "Recuperar Copia Mágica",
         ),
         "magic_setup_tutorial_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
           "La forma más fácil de crear una cartera nueva de Bitcoin manteniendo tu soberanía.\n\nLa Copia de Seguridad Mágica guarda automáticamente tu cartera y configuración en tu Llavero iCloud, 100% encriptada de extremo a extremo. \n\n[[Más información]].",
+        ),
+        "magic_setup_upload_failed_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Error al Subir la Copia",
+        ),
+        "magic_setup_upload_failed_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "Tu cartera está en este dispositivo. Puedes subir la copia más tarde en Ajustes.",
         ),
         "manage_account_address_card_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1904,7 +1916,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cartera Existente Detectada"),
         "manual_onboardDisableMB_magicBackupDetected_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Envoy encontró una cartera existente en tu nube personal y la restaurará ahora. Para desactivar la Copia de Seguridad Mágica o eliminar esta cartera permanentemente, visita el menú de copias de seguridad.",
+          "Envoy encontró una cartera existente en tu nube personal y la recuperará ahora. Para desactivar la Copia de Seguridad Mágica o borrar esta cartera permanentemente, visita el menú de copias de seguridad.",
         ),
         "manual_setup_change_from_magic_header":
             MessageLookupByLibrary.simpleMessage(
@@ -1912,7 +1924,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "manual_setup_change_from_magic_modal_subheader":
             MessageLookupByLibrary.simpleMessage(
-          "Tu Copia de Seguridad Mágica está a punto de eliminarse de forma permanente. Asegúrate de tener una copia de seguridad segura de tu semilla y de descargar tu Copia de Seguridad de Envoy.\n\nEsta acción eliminará permanentemente tu semilla de Envoy de tu cuenta de Apple o Google, y también eliminará tus datos encriptados de Envoy de los servidores de Foundation tras un periodo de 24 horas.",
+          "Tu Copia de Seguridad Mágica está a punto de borrarse de forma permanente. Asegúrate de tener una copia de seguridad segura de tu semilla y de descargar tu Copia de Seguridad de Envoy.\n\nEsta acción eliminará permanentemente tu semilla de Envoy de tu cuenta de Apple o Google, y también eliminará tus datos encriptados de Envoy de los servidores de Foundation tras un periodo de 24 horas.",
         ),
         "manual_setup_change_from_magic_subheaderApple":
             MessageLookupByLibrary.simpleMessage(
@@ -1932,7 +1944,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Entendido"),
         "manual_setup_create_and_store_backup_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Tu Copia de Seguridad de Envoy está encriptada por tus palabras semilla. \n\nSi pierdes el acceso a tus palabras semilla, no podrás restaurar la copia de seguridad.",
+          "Tu Copia de Seguridad de Envoy está encriptada por tus palabras semilla. \n\nSi pierdes el acceso a tus palabras semilla, no podrás recuperar la copia de seguridad.",
         ),
         "manual_setup_create_and_store_backup_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1983,7 +1995,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Crear Copia de Seguridad de Envoy",
         ),
         "manual_setup_import_backup_CTA2": MessageLookupByLibrary.simpleMessage(
-          "Importar Copia de Seguridad Envoy",
+          "Importar Copia de Seguridad de Envoy",
         ),
         "manual_setup_import_backup_fails_modal_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -2022,7 +2034,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "manual_setup_import_seed_passport_warning":
             MessageLookupByLibrary.simpleMessage(
-          "No escribas tu semilla de Passport en las siguientes pantallas.",
+          "Nunca importes tu semilla de Passport en las siguientes pantallas.",
         ),
         "manual_setup_import_seed_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -2122,9 +2134,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Deshabilitado con Semilla Manual ",
         ),
         "manual_toggle_off_download_wallet_data":
-            MessageLookupByLibrary.simpleMessage(
-          "Descargar Copia de Seguridad de Envoy",
-        ),
+            MessageLookupByLibrary.simpleMessage("Descargar Copia de Envoy"),
         "manual_toggle_off_view_wallet_seed":
             MessageLookupByLibrary.simpleMessage(
           "Ver Semilla Envoy",
@@ -2134,7 +2144,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Guardada en la Copia de Seguridad de Android",
         ),
         "manual_toggle_on_seed_backedup_android_wallet_data":
-            MessageLookupByLibrary.simpleMessage("Copia de Seguridad de Envoy"),
+            MessageLookupByLibrary.simpleMessage("Copia de Envoy"),
         "manual_toggle_on_seed_backedup_android_wallet_seed":
             MessageLookupByLibrary.simpleMessage("Semilla Envoy"),
         "manual_toggle_on_seed_backedup_iOS_backup_now":
@@ -2179,11 +2189,12 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "menu_about": MessageLookupByLibrary.simpleMessage("Acerca de"),
         "menu_backups":
-            MessageLookupByLibrary.simpleMessage("Copias de seguridad"),
+            MessageLookupByLibrary.simpleMessage("Copias de Seguridad"),
         "menu_heading": MessageLookupByLibrary.simpleMessage("ENVOY"),
         "menu_privacy": MessageLookupByLibrary.simpleMessage("Privacidad"),
         "menu_settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
-        "menu_support": MessageLookupByLibrary.simpleMessage("Ayuda"),
+        "menu_support":
+            MessageLookupByLibrary.simpleMessage("Servicio Técnico"),
         "menu_toast_accountAlreadyConnected":
             MessageLookupByLibrary.simpleMessage(
           "Cuenta ya conectada.",
@@ -2224,11 +2235,11 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_advanced_magicBackupSwitchText":
             MessageLookupByLibrary.simpleMessage(
-          "Copias de seguridad sencillas y seguras",
+          "Copia y recuperación sencillas y seguras",
         ),
         "onboarding_advanced_magicBackups":
             MessageLookupByLibrary.simpleMessage(
-          "Copias Mágicas",
+          "Copias de Seguridad Mágicas",
         ),
         "onboarding_advanced_magicBackupsContent":
             MessageLookupByLibrary.simpleMessage(
@@ -2275,17 +2286,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "onboarding_connectionChecking_SecurityPassed":
             MessageLookupByLibrary.simpleMessage("Test de Seguridad Superado"),
         "onboarding_connectionChecking_forUpdates":
-            MessageLookupByLibrary.simpleMessage("Comprobando Actualizaciones"),
+            MessageLookupByLibrary.simpleMessage("Buscando Actualizaciones"),
         "onboarding_connectionIntroError2_content":
             MessageLookupByLibrary.simpleMessage(
           "Envoy no pudo conectar con los Servidores de Foundation. Asegúrate de estar conectado a internet.",
         ),
-        "onboarding_connectionIntroErrorChallenge_content":
-            MessageLookupByLibrary.simpleMessage(
-          "Passport could not complete the security check. Make sure it is nearby and that your phone\'s date and time are set automatically, then try again.",
-        ),
-        "onboarding_connectionIntroErrorChallenge_securityCheckPending":
-            MessageLookupByLibrary.simpleMessage("Security Check Interrupted"),
         "onboarding_connectionIntroErrorInternet_content":
             MessageLookupByLibrary.simpleMessage(
           "No se pudo comunicar con el servidor de seguridad. Comprueba tu conexión a internet e inténtalo de nuevo.",
@@ -2301,10 +2306,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_connectionIntroError_content":
             MessageLookupByLibrary.simpleMessage(
-          "Este dispositivo podría no ser original o haber sido manipulado durante el envío. Pide ayuda al Servicio Técnico.",
+          "Este dispositivo podría no ser genuino o haber sido manipulado durante el envío. Pide ayuda al Servicio Técnico.",
         ),
         "onboarding_connectionIntroError_exitSetup":
-            MessageLookupByLibrary.simpleMessage("Cerrar Inicialización"),
+            MessageLookupByLibrary.simpleMessage("Salir de la Configuración"),
         "onboarding_connectionIntroError_securityCheckFailed":
             MessageLookupByLibrary.simpleMessage("Test de Seguridad Fallido"),
         "onboarding_connectionIntroError_securityCheckPending":
@@ -2314,7 +2319,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Asegúrate de que Passport Prime esté encendido y cerca de tu teléfono.",
         ),
         "onboarding_connectionIntroWarning_header":
-            MessageLookupByLibrary.simpleMessage("Inicialización Pausada"),
+            MessageLookupByLibrary.simpleMessage("Configuración Pausada"),
         "onboarding_connectionIntro_checkForUpdates":
             MessageLookupByLibrary.simpleMessage("Buscar Actualizaciones"),
         "onboarding_connectionIntro_checkingDeviceSecurity":
@@ -2342,7 +2347,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onboarding_connectionNoUpdates_noUpdates":
             MessageLookupByLibrary.simpleMessage("No Hay Actualizaciones"),
         "onboarding_connectionUpdatesAvailable_updatesAvailable":
-            MessageLookupByLibrary.simpleMessage("Nueva Versión Disponible"),
+            MessageLookupByLibrary.simpleMessage("Hay Nueva Actualización"),
         "onboarding_magicUserMobileCreating_content":
             MessageLookupByLibrary.simpleMessage(
           "Envoy está creando una clave segura para utilizar con tu Cartera Móvil de Bitcoin, que se almacenará encriptada de extremo a extremo en tu cuenta de Apple o Google.",
@@ -2360,7 +2365,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_magicUserMobileIntro_content1":
             MessageLookupByLibrary.simpleMessage(
-          "También conocida como \"cartera caliente\". Para poder gastar de esta cartera, solo se requiere la autorización del teléfono.",
+          "También conocida como “cartera caliente”. Para poder gastar de esta cartera, solo se requiere la autorización del teléfono.",
         ),
         "onboarding_magicUserMobileIntro_content2":
             MessageLookupByLibrary.simpleMessage(
@@ -2385,7 +2390,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Envoy está subiendo la copia de seguridad encriptada de tu cartera a los servidores de Foundation.\n\nComo la copia de seguridad está encriptada de extremo a extremo, Foundation no tiene acceso a la copia de seguridad ni conocimiento de su contenido.",
         ),
         "onboarding_magicUserMobileUploading_header":
-            MessageLookupByLibrary.simpleMessage("Cargando Copia de Seguridad"),
+            MessageLookupByLibrary.simpleMessage("Subiendo Copia de Seguridad"),
         "onboarding_migrating_xOfYSynced": m12,
         "onboarding_modalBluetoothUnableConnect_content":
             MessageLookupByLibrary.simpleMessage(
@@ -2411,7 +2416,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_sovereignUserMobileIntro_content1":
             MessageLookupByLibrary.simpleMessage(
-          "También conocida como \"cartera caliente\". Para poder gastar de esta cartera, solo se requiere la autorización del teléfono.",
+          "También conocida como “cartera caliente”. Para poder gastar de esta cartera, solo se requiere la autorización del teléfono.",
         ),
         "onboarding_sovereignUserMobileIntro_content2":
             MessageLookupByLibrary.simpleMessage(
@@ -2421,13 +2426,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Configurar Cartera Móvil"),
         "onboarding_tutorialColdWallet_content":
             MessageLookupByLibrary.simpleMessage(
-          "También conocida como \"cartera fría\". Para autorizar gastos con esta cartera necesitas utilizar tu Passport. \n\nTu Clave Maestra de Passport siempre se guarda de forma segura sin conexión a Internet.\n\nUsa esta cartera para asegurar la mayoría de tus ahorros en Bitcoin.",
+          "También conocida como “cartera fría”. Para autorizar gastos con esta cartera necesitas utilizar tu Passport. \n\nTu Clave Maestra de Passport siempre se guarda de forma segura sin conexión a Internet.\n\nUsa esta cartera para asegurar la mayoría de tus ahorros en Bitcoin.",
         ),
         "onboarding_tutorialColdWallet_header":
             MessageLookupByLibrary.simpleMessage("Cartera Passport"),
         "onboarding_tutorialHotWallet_content":
             MessageLookupByLibrary.simpleMessage(
-          "También conocida como \"cartera caliente\". Para autorizar gastos desde esta cartera, solo necesitas tu teléfono.\n\nComo tu Cartera Móvil está conectada a Internet, utilízala para almacenar pequeñas cantidades de Bitcoin para transacciones frecuentes.",
+          "También conocida como “cartera caliente”. Para autorizar gastos desde esta cartera, solo necesitas tu teléfono.\n\nComo tu Cartera Móvil está conectada a Internet, utilízala para almacenar pequeñas cantidades de Bitcoin para transacciones frecuentes.",
         ),
         "onboarding_tutorialHotWallet_header":
             MessageLookupByLibrary.simpleMessage(
@@ -2574,7 +2579,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "privacy_node_connection_localAddress_warning":
             MessageLookupByLibrary.simpleMessage(
-          "Incluso con la opción \"Mejor Privacidad\" activada, Envoy no puede evitar las interferencias en caso de que haya algún dispositivo comprometido en tu red local.",
+          "Incluso con la opción ‘Mejor Privacidad’ activada, Envoy no puede evitar las interferencias en caso de que haya algún dispositivo comprometido en tu red local.",
         ),
         "privacy_node_nodeAddress": MessageLookupByLibrary.simpleMessage(
           "Introduce la dirección de tu nodo",
@@ -2672,10 +2677,12 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cambio"),
         "receive_tx_list_receive":
             MessageLookupByLibrary.simpleMessage("Recibir"),
-        "receive_tx_list_scan": MessageLookupByLibrary.simpleMessage("Leer"),
+        "receive_tx_list_scan":
+            MessageLookupByLibrary.simpleMessage("Escanear"),
         "receive_tx_list_send": MessageLookupByLibrary.simpleMessage("Enviar"),
-        "receive_tx_list_transfer":
-            MessageLookupByLibrary.simpleMessage("Mover"),
+        "receive_tx_list_transfer": MessageLookupByLibrary.simpleMessage(
+          "Transferir",
+        ),
         "receive_verifyModalCore_content": m16,
         "receive_verifyModalPrime_content": m17,
         "recovery_scenario_Android_instruction1":
@@ -2683,10 +2690,10 @@ class MessageLookup extends MessageLookupByLibrary {
           "Inicia sesión en Google y restaura tus datos de copia de seguridad",
         ),
         "recovery_scenario_heading": MessageLookupByLibrary.simpleMessage(
-          "¿Cómo Restaurar?",
+          "¿Cómo Recuperar?",
         ),
         "recovery_scenario_instruction2": MessageLookupByLibrary.simpleMessage(
-          "Instala Envoy y pulsa \"Configurar Cartera Envoy\"",
+          "Instala Envoy y pulsa “Configurar Cartera Envoy”",
         ),
         "recovery_scenario_ios_instruction1":
             MessageLookupByLibrary.simpleMessage(
@@ -2697,7 +2704,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "A continuación, Envoy restaurará automáticamente tu Copia de Seguridad Mágica",
         ),
         "recovery_scenario_subheading": MessageLookupByLibrary.simpleMessage(
-          "Para restaurar tu cartera Envoy, sigue estas sencillas instrucciones.",
+          "Para recuperar tu cartera Envoy, sigue estas sencillas instrucciones.",
         ),
         "replaceByFee_boost_chosenFeeAddCoinsWarning":
             MessageLookupByLibrary.simpleMessage(
@@ -2747,7 +2754,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cantidad a Recibir"),
         "replaceByFee_cancel_overlay_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Reemplaza la transacción no confirmada por una que contenga una comisión más alta y devuelva los fondos a tu cartera.",
+          "Reemplaza la transacción sin confirmar por una que contenga una comisión más alta y devuelva los fondos a tu cartera.",
         ),
         "replaceByFee_cancel_success_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -2759,7 +2766,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "replaceByFee_coindetails_overlayNotice":
             MessageLookupByLibrary.simpleMessage(
-          "Las funciones Acelerar y Cancelar estarán disponibles después de que la transacción haya terminado de emitirse.",
+          "Las funciones Acelerar y Cancelar estarán disponibles después de que la transacción haya terminado de transmitirse.",
         ),
         "replaceByFee_coindetails_overlay_boost":
             MessageLookupByLibrary.simpleMessage("Acelerar"),
@@ -2859,7 +2866,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "send_QrScan_saveToFile": MessageLookupByLibrary.simpleMessage(
           "Guardar en Archivo",
         ),
-        "send_build_amount": MessageLookupByLibrary.simpleMessage("Importe"),
+        "send_build_amount": MessageLookupByLibrary.simpleMessage("Cantidad"),
         "send_build_header": MessageLookupByLibrary.simpleMessage(
           "Revisar Detalles de Transacción",
         ),
@@ -2873,10 +2880,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Activar"),
         "send_editTxDetailsSubsatModal_content":
             MessageLookupByLibrary.simpleMessage(
-          "Comprueba que el nodo conectado pueda usar comisiones por debajo de 1 sat/vb antes de continuar.",
+          "Comprueba que el nodo conectado pueda usar tasas de comisión por debajo de 1 sat/vb antes de continuar.",
         ),
         "send_editTxDetailsSubsatModal_header":
-            MessageLookupByLibrary.simpleMessage("Comisiones bajo 1 sat/vb"),
+            MessageLookupByLibrary.simpleMessage(
+                "Tasas de Comisión bajo 1 sat/vb"),
         "send_editTxDetails_addNoteExample":
             MessageLookupByLibrary.simpleMessage(
           "p. ej. Bitcoin P2P comprado",
@@ -2893,7 +2901,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Dirección de Cambio",
         ),
         "send_editTxDetails_changeAmount": MessageLookupByLibrary.simpleMessage(
-          "Importe de Cambio",
+          "Cantidad de Cambio",
         ),
         "send_editTxDetails_feeNoEstimatePossible":
             MessageLookupByLibrary.simpleMessage("Sin estimación"),
@@ -3134,7 +3142,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "stalls_before_sending_tx_scanning_broadcasting_fail_subsat_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Asegúrate de que el nodo conectado pueda transmitir transacciones con comisiones sub-sat.",
+          "Asegúrate de que el nodo conectado pueda transmitir transacciones con tasas de comisión sub-sat.",
         ),
         "stalls_before_sending_tx_scanning_broadcasting_success_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -3209,7 +3217,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "toast_repairingSuccessful_content":
             MessageLookupByLibrary.simpleMessage(
-          "Revinculación con Prime correcta.",
+          "Se ha vuelto a emparejar con Prime correctamente.",
         ),
         "torToast_learnMore_retryTorConnection":
             MessageLookupByLibrary.simpleMessage("Reintentar la Conexión Tor"),
@@ -3251,11 +3259,11 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "wallet_security_modal_3_4_android_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Para restaurar tu cartera, inicia sesión en tu cuenta de Google. Envoy descargará automáticamente tu semilla y copia de seguridad.\n\nTe recomendamos que protejas tu cuenta de Google con una contraseña segura y 2FA.",
+          "Para recuperar tu cartera, inicia sesión en tu cuenta de Google. Envoy descargará automáticamente tu semilla y copia de seguridad.\n\nTe recomendamos que protejas tu cuenta de Google con una contraseña segura y 2FA.",
         ),
         "wallet_security_modal_3_4_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Para restaurar tu cartera, inicia sesión en tu cuenta de iCloud. Envoy descargará automáticamente tu semilla y copia de seguridad.\n\nTe recomendamos que protejas tu cuenta de iCloud con una contraseña segura y 2FA.",
+          "Para recuperar tu cartera, inicia sesión en tu cuenta de iCloud. Envoy descargará automáticamente tu semilla y copia de seguridad.\n\nTe recomendamos que protejas tu cuenta de iCloud con una contraseña segura y 2FA.",
         ),
         "wallet_security_modal_4_4_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -3266,7 +3274,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Si prefieres no usar la Copia de Seguridad Mágica y, en su lugar, proteger manualmente la semilla y los datos de tu cartera, ¡no hay problema!\n\nSimplemente vuelve a la pantalla anterior y desactiva la Copia de Seguridad Mágica.",
         ),
         "wallet_security_modal_HowToRecoverYourWallet":
-            MessageLookupByLibrary.simpleMessage("Cómo Restaurar tu Cartera"),
+            MessageLookupByLibrary.simpleMessage("Cómo Recuperar tu Cartera"),
         "wallet_security_modal_HowYourDatatIsSecured":
             MessageLookupByLibrary.simpleMessage(
                 "Cómo Están Protegidos tus Datos"),
