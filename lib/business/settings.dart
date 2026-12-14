@@ -361,17 +361,13 @@ class Settings extends ChangeNotifier {
       case Environment.staging:
         return "https://staging.envoy.foundation.xyz";
       case Environment.production:
-        return usingTor
-            ? "http://fgkicj7w3crfvmtrqssfjeixelrdarbzcofxhaffqce42gu2cqhea7ad.onion"
-            : "https://envoy.foundation.xyz";
+        return "https://envoy.foundation.xyz";
     }
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   String get primeFirmwareServerAddress {
-    return usingTor
-        ? "http://bdaflgz3cpxttbpoflx66srrlrgyfrtwxouly3ulgjrd6cbla5yun3id.onion"
-        : "https://firmware.foundation.xyz";
+    return "https://firmware.foundation.xyz";
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -384,17 +380,13 @@ class Settings extends ChangeNotifier {
       case Environment.staging:
         return "https://staging.backup.foundation.xyz";
       case Environment.production:
-        return usingTor
-            ? "http://ba4zofa5gj4a7rofj6q5viu4xs7kzwfcvo3o3nrwu3kfb2fwwcyld6ad.onion"
-            : "https://backup.foundation.xyz";
+        return "https://backup.foundation.xyz";
     }
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   String get nguServerAddress {
-    return usingTor
-        ? "http://jx5qk3ryqh2u3logjmmkixhcmc4hypyxynnh5ft7voi57sysqna6x3qd.onion"
-        : "https://ngu.foundation.xyz";
+    return "https://ngu.foundation.xyz";
   }
 
   @JsonKey(defaultValue: true)

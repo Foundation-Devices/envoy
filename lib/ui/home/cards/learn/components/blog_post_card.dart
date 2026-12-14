@@ -20,7 +20,7 @@ import 'package:html/parser.dart' as html_parser;
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:envoy/business/locale.dart';
 import 'package:envoy/ui/components/linear_gradient.dart';
-import 'package:envoy/business/feed_manager.dart';
+import 'package:envoy/business/media.dart';
 import 'package:envoy/business/settings.dart';
 
 const double blogThumbnailHeight = 172.0;
@@ -171,7 +171,11 @@ class BlogPostCardState extends State<BlogPostCard> {
                 const SizedBox(height: EnvoySpacing.medium1),
                 FutureBuilder<String>(
                   future: Future(() async {
-                    final document = html_parser.parse(widget.blog.description);
+                    final document = html_parser.parse(
+                      replaceLegacyFoundationFeedOrigin(
+                        widget.blog.description ?? '',
+                      ),
+                    );
                     final imageTags = document.getElementsByTagName('img');
                     final torClient = HttpTor();
 
@@ -189,11 +193,7 @@ class BlogPostCardState extends State<BlogPostCard> {
                         if (srcsetUrls.isNotEmpty) {
                           if (Settings().torEnabled()) {
                             try {
-                              final firstSrcsetUrl =
-                                  FeedManager.rewriteToOnionIfUsingTor(
-                                          srcsetUrls.first)
-                                      .toString();
-                              final img = await torClient.get(firstSrcsetUrl);
+                              final img = await torClient.get(srcsetUrls.first);
                               final dataUri =
                                   'data:image/png;base64,${base64Encode(img.bodyBytes)}';
                               imgTag.attributes['src'] = dataUri;

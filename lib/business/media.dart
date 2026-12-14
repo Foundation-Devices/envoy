@@ -10,6 +10,12 @@ import 'package:crypto/crypto.dart';
 import 'package:envoy/business/local_storage.dart';
 import 'package:http_tor/http_tor.dart';
 
+// Older versions cached RSS content and thumbnails under the former onion URL.
+String replaceLegacyFoundationFeedOrigin(String value) => value.replaceAll(
+      'http://cyvvcadakurbyybon5zyk3kxch3rdt5h4sawsqkugdmqe5shnevjmlad.onion/',
+      'https://foundation.xyz/',
+    );
+
 class Media {
   final String title;
   final String? description;
@@ -65,7 +71,8 @@ class Media {
     if (thumbnail == null || thumbnail.isEmpty) return;
 
     try {
-      final response = await HttpTor().get(thumbnail);
+      final response =
+          await HttpTor().get(replaceLegacyFoundationFeedOrigin(thumbnail));
       if (response.statusCode != 200) return;
 
       final bytes = response.bodyBytes;

@@ -49,8 +49,6 @@ class ScvServer implements PrimeSecurityCheckService {
   static HttpTor http = HttpTor();
   static String serverAddress = "https://validate.foundation.xyz";
   static String primeSecurityCheckUrl = "https://security-check.foundation.xyz";
-  static String primeSecurityCheckOnion =
-      "http://oqddiudwag2hnt7kmt4nvhrsdfmi4noar7c3fuusf4ld3yegh3teyaid.onion";
 
   /// Security-check server key (compressed P-256). It signs every /verify
   /// answer, and Passport Prime checks challenges against the same key.
@@ -169,9 +167,7 @@ class ScvServer implements PrimeSecurityCheckService {
   /// Returns true if we can connect to the server, false otherwise.
   Future<bool> canReachPrimeServer() async {
     final torEnabled = Settings().torEnabled();
-    final baseUrl = torEnabled
-        ? ScvServer.primeSecurityCheckOnion
-        : ScvServer.primeSecurityCheckUrl;
+    final baseUrl = primeSecurityCheckUrl;
     final uri = Uri.parse(baseUrl);
     final transport = torEnabled ? "tor" : "clearnet";
     _report("Prime server connectivity check started transport=$transport");
@@ -214,9 +210,7 @@ class ScvServer implements PrimeSecurityCheckService {
   @override
   Future<ChallengeRequest?> getPrimeChallenge() async {
     final torEnabled = Settings().torEnabled();
-    final baseUrl = torEnabled
-        ? ScvServer.primeSecurityCheckOnion
-        : ScvServer.primeSecurityCheckUrl;
+    final baseUrl = primeSecurityCheckUrl;
     final transport = torEnabled ? "tor" : "clearnet";
     _report("Prime challenge request started transport=$transport");
     try {
@@ -262,9 +256,7 @@ class ScvServer implements PrimeSecurityCheckService {
     }
 
     final torEnabled = Settings().torEnabled();
-    final baseUrl = torEnabled
-        ? ScvServer.primeSecurityCheckOnion
-        : ScvServer.primeSecurityCheckUrl;
+    final baseUrl = primeSecurityCheckUrl;
     final uri = '$baseUrl/verify';
     final transport = torEnabled ? "tor" : "clearnet";
     _report(
