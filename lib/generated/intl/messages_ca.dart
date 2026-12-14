@@ -31,7 +31,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m3(number) => "Comissió: ${number}% de l\'import total";
 
   static String m4(tagName) =>
-      "La teva etiqueta ${tagName} està buida. Vols eliminar-la?";
+      "La teva etiqueta ${tagName} està buida. Vols suprimir-la?";
 
   static String m5(number) => "ADREÇA #${number}";
 
@@ -301,15 +301,15 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "backups_erase_wallets_and_backups_modal_1_2_android_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Estàs a punt d\'eliminar permanentment la teva cartera Envoy.\n\nSi uses Còpies Màgiques, la clau d\'Envoy també s\'eliminarà de la Còpia de Seguretat Automàtica d\'Android. ",
+          "Estàs a punt de suprimir permanentment la teva cartera Envoy.\n\nSi uses Còpies Màgiques, la clau d\'Envoy també se suprimirà de la Còpia de Seguretat Automàtica d\'Android. ",
         ),
         "backups_erase_wallets_and_backups_modal_1_2_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Estàs a punt d\'eliminar permanentment la teva cartera Envoy.\n\nSi fas servir Còpies de Seguretat Màgiques, la clau d\'Envoy també s\'eliminarà del Clauer d\'iCloud. ",
+          "Estàs a punt de suprimir permanentment la teva cartera Envoy.\n\nSi fas servir Còpies de Seguretat Màgiques, la clau d\'Envoy també se suprimirà del Clauer d\'iCloud. ",
         ),
         "backups_erase_wallets_and_backups_modal_2_2_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Els comptes Passport connectats no se suprimiran en aquest procés.\n\nAbans de suprimir la cartera Envoy, assegurem-nos que la clau i el fitxer de còpia estiguin desats.\n",
+          "Els comptes Passport connectats no s\'eliminaran en aquest procés.\n\nAbans de suprimir la cartera Envoy, assegurem-nos que la clau i el fitxer de còpia estiguin desats.\n",
         ),
         "backups_erase_wallets_and_backups_show_seed_CTA":
             MessageLookupByLibrary.simpleMessage("Mostra la Clau"),
@@ -342,6 +342,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "backups_settingsAndMetadata": MessageLookupByLibrary.simpleMessage(
           "Configuració i Metadades",
+        ),
+        "backups_settingsAndMetadata_pendingServer":
+            MessageLookupByLibrary.simpleMessage(
+          "Còpia pendent als Servidors de Foundation",
         ),
         "backups_toggle_envoy_magic_backups":
             MessageLookupByLibrary.simpleMessage(
@@ -527,7 +531,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "EDITA LA REGIÓ",
         ),
         "buy_bitcoin_exit_modal_heading": MessageLookupByLibrary.simpleMessage(
-          "Cancel·Lar Procés de Compra",
+          "Cancel·lar Procés de Compra",
         ),
         "buy_bitcoin_exit_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -660,7 +664,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Edita la Transacció",
         ),
         "coincontrol_tx_detail_custom_fee_cta":
-            MessageLookupByLibrary.simpleMessage("Valida la Comissió"),
+            MessageLookupByLibrary.simpleMessage("Confirma la Comissió"),
         "coincontrol_tx_detail_custom_fee_insufficients_funds_25_prompt":
             MessageLookupByLibrary.simpleMessage("Més del 25%"),
         "coincontrol_tx_detail_destination":
@@ -693,7 +697,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "coincontrol_tx_detail_fee_alert": m3,
         "coincontrol_tx_detail_fee_custom":
             MessageLookupByLibrary.simpleMessage(
-          "Altres",
+          "Personalitzat",
         ),
         "coincontrol_tx_detail_fee_fast": MessageLookupByLibrary.simpleMessage(
           "Ràpid",
@@ -750,7 +754,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "coindetails_overlay_address": MessageLookupByLibrary.simpleMessage(
           "Adreça",
         ),
-        "coindetails_overlay_at": MessageLookupByLibrary.simpleMessage("a"),
+        "coindetails_overlay_at": MessageLookupByLibrary.simpleMessage("a les"),
         "coindetails_overlay_block":
             MessageLookupByLibrary.simpleMessage("Bloc"),
         "coindetails_overlay_boostedFees": MessageLookupByLibrary.simpleMessage(
@@ -804,7 +808,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "coindetails_overlay_noCancelNoFunds_heading":
             MessageLookupByLibrary.simpleMessage(
-          "No es Pot Cancel·Lar la Transacció",
+          "No es Pot Cancel·lar la Transacció",
         ),
         "coindetails_overlay_noCanceltNoFunds_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -875,11 +879,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "component_exit": MessageLookupByLibrary.simpleMessage("Surt"),
         "component_filter": MessageLookupByLibrary.simpleMessage("Filtra"),
-        "component_filter_button_all": MessageLookupByLibrary.simpleMessage(
-          "Totes",
-        ),
+        "component_filter_button_all":
+            MessageLookupByLibrary.simpleMessage("Tot"),
         "component_goToSettings": MessageLookupByLibrary.simpleMessage(
-          "Vés a Configuració",
+          "Ves a Configuració",
         ),
         "component_learnMore":
             MessageLookupByLibrary.simpleMessage("Aprèn més"),
@@ -896,7 +899,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Recupera amb Codi QR",
         ),
         "component_redeem": MessageLookupByLibrary.simpleMessage("Bescanvia"),
-        "component_reset": MessageLookupByLibrary.simpleMessage("Reinicia"),
+        "component_reset": MessageLookupByLibrary.simpleMessage("Restableix"),
         "component_resetFilter": MessageLookupByLibrary.simpleMessage(
           "Restableix filtre",
         ),
@@ -978,7 +981,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "delete_wallet_for_good_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Confirmes que vols ELIMINAR la teva cartera Envoy?",
+          "Confirmes que vols SUPRIMIR la teva cartera Envoy?",
         ),
         "delete_wallet_for_good_success_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -1116,7 +1119,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "En aquest moment, Envoy no admet despeses en lot.",
         ),
         "envoy_faq_answer_23": MessageLookupByLibrary.simpleMessage(
-          "Sí. A partir de la versió 1.4.0, Envoy permet personalitzar totalment les comissions dels miners, així com dues opcions ràpides de selecció de comissions: ‘Estàndard’ i ‘Ràpid’. \'Estàndard\' té com a objectiu finalitzar la teva transacció en un termini de 60 minuts i \'Més ràpid\' en 10 minuts. Aquestes són estimacions basades en la congestió de la xarxa en el moment de construir la transacció i sempre et mostrarem el cost de les dues opcions abans de finalitzar la transacció.",
+          "Sí. A partir de la versió 1.4.0, Envoy permet personalitzar totalment les comissions dels miners, així com dues opcions ràpides de selecció de comissions: ‘Normal’ i ‘Ràpid’. \'Normal\' té com a objectiu finalitzar la teva transacció en un termini de 60 minuts i \'Ràpid\' en 10 minuts. Aquestes són estimacions basades en la congestió de la xarxa en el moment de construir la transacció i sempre et mostrarem el cost de les dues opcions abans de finalitzar la transacció.",
         ),
         "envoy_faq_answer_24": MessageLookupByLibrary.simpleMessage(
           "Sí! A partir de la v1.7.0 ara pots comprar Bitcoin dins d\'Envoy i dipositar-lo automàticament al teu compte mòbil o a qualsevol compte de Passport connectat. Només cal que facis clic al botó de compra des de la pantalla principal de Comptes.",
@@ -1128,7 +1131,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Les Còpies de Seguretat Màgiques són la manera més fàcil de configurar i fer una còpia de seguretat d\'una cartera mòbil de Bitcoin. La Còpia de Seguretat Màgica emmagatzema la clau privada de la teva cartera mòbil xifrada d\'extrem a extrem a Clauer d\'iCloud o Còpia de Seguretat Automàtica d\'Android. Totes les dades de l\'aplicació estan xifrades per la teva clau privada i s\'emmagatzemen als Servidors de Foundation. Configura la teva cartera en 60 segons i restaura automàticament si perds el telèfon!",
         ),
         "envoy_faq_answer_5": MessageLookupByLibrary.simpleMessage(
-          "Les Còpies de Seguretat Màgiques són completament opcionals per als usuaris que vulguin aprofitar Envoy com a cartera mòbil. Si prefereixes gestionar les teves pròpies paraules de clau de la cartera mòbil i el fitxer de còpia de seguretat, selecciona \'Configura Manualment les Paraules de Clau\' durant la configuració de la cartera.",
+          "Les Còpies de Seguretat Màgiques són completament opcionals per als usuaris que vulguin aprofitar Envoy com a cartera mòbil. Si prefereixes gestionar les teves pròpies paraules de clau de la cartera mòbil i el fitxer de còpia de seguretat, selecciona \'Configura Manualment la Clau\' durant la configuració de la cartera.",
         ),
         "envoy_faq_answer_6": MessageLookupByLibrary.simpleMessage(
           "El fitxer de còpia de seguretat d\'Envoy conté la configuració de l\'aplicació, la informació del compte i les etiquetes de les transaccions. El fitxer està xifrat amb les paraules de clau de la teva cartera mòbil. Per als usuaris de Còpia de Seguretat Màgica, això s\'emmagatzema totalment xifrat en el servidor de Foundation. Els usuaris d\'Envoy amb còpia de seguretat manual poden descarregar i emmagatzemar el fitxer de còpia de seguretat on vulguin. Això pot ser qualsevol combinació del teu telèfon, un servidor personal de núvol o alguna cosa física com una targeta microSD o una unitat USB.",
@@ -1301,7 +1304,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Passport farà una còpia de seguretat de la teva clau i de la configuració del dispositiu en una targeta microSD xifrada.",
         ),
         "envoy_pp_new_seed_heading": MessageLookupByLibrary.simpleMessage(
-          "A Passport, selecciona\nCrear Nova Clau",
+          "A Passport, selecciona\nCreate New Seed",
         ),
         "envoy_pp_new_seed_subheading": MessageLookupByLibrary.simpleMessage(
           "L\'Avalanche Noise Source de Passport, un generador de nombres veritablement aleatoris de codi obert, ajuda a crear una clau privada forta.",
@@ -1315,7 +1318,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "A continuació, connectarem Envoy i Passport.",
         ),
         "envoy_pp_restore_backup_heading": MessageLookupByLibrary.simpleMessage(
-          "A Passport, tria\nRestaura Còpia",
+          "A Passport, tria\nRestore Backup",
         ),
         "envoy_pp_restore_backup_password_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -1334,7 +1337,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "El teu Fitxer de Còpia de Seguretat s\'ha restaurat correctament",
         ),
         "envoy_pp_restore_seed_heading": MessageLookupByLibrary.simpleMessage(
-          "A Passport, tria\nRestaura Clau",
+          "A Passport, tria\nRestore Seed",
         ),
         "envoy_pp_restore_seed_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1395,7 +1398,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Aquest codi QR completa la validació i comparteix informació de Passport amb Envoy.",
         ),
         "envoy_scv_show_qr_heading": MessageLookupByLibrary.simpleMessage(
-          "A Passport, selecciona l\'aplicació Envoy i escaneja aquest Codi QR",
+          "A Passport, selecciona Envoy App i escaneja aquest Codi QR",
         ),
         "envoy_scv_show_qr_subheading": MessageLookupByLibrary.simpleMessage(
           "Aquest codi QR dona informació per a la validació i configuració.",
@@ -1427,7 +1430,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Elimina Comptes igualment"),
         "erase_wallet_with_balance_modal_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Abans d\'eliminar la teva cartera Envoy, buida els teus Comptes. \nVes a Còpies de Seguretat > Esborra Carteres i Còpies de Seguretat quan hagis acabat.",
+          "Abans de suprimir la teva cartera Envoy, buida els teus Comptes. \nVes a Còpies de Seguretat > Esborra Carteres i Còpies de Seguretat quan hagis acabat.",
         ),
         "exploreAddresses_listFilter_unused":
             MessageLookupByLibrary.simpleMessage(
@@ -1566,7 +1569,8 @@ class MessageLookup extends MessageLookupByLibrary {
           "Això cancel·larà l\'actualització del firmware. Passport Prime continuarà amb la versió actual.",
         ),
         "firmware_connectionModalCancelUpdate_header":
-            MessageLookupByLibrary.simpleMessage("Cancel·la l\'Actualització?"),
+            MessageLookupByLibrary.simpleMessage(
+                "Cancel·lar l\'Actualització?"),
         "firmware_downloadingUpdate_aboutOneMin":
             MessageLookupByLibrary.simpleMessage("Queda aproximadament 1 min"),
         "firmware_downloadingUpdate_downloaded":
@@ -1596,7 +1600,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "firmware_updateError_installFailed":
             MessageLookupByLibrary.simpleMessage(
-          "Instal·Lació Fallida",
+          "Instal·lació Fallida",
         ),
         "firmware_updateError_receivingFailed":
             MessageLookupByLibrary.simpleMessage("Transferència Fallida"),
@@ -1635,7 +1639,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "firmware_updatingDownload_transfer":
             MessageLookupByLibrary.simpleMessage(
-          "Transferint a Passport Prime",
+          "Transfereix a Passport Prime",
         ),
         "firmware_updatingPrime_content2": MessageLookupByLibrary.simpleMessage(
           "La configuració continuarà quan Prime es reiniciï.",
@@ -1643,7 +1647,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "firmware_updatingPrime_installUpdate":
             MessageLookupByLibrary.simpleMessage("Instal·la"),
         "firmware_updatingPrime_installingUpdate":
-            MessageLookupByLibrary.simpleMessage("Instal·Lant"),
+            MessageLookupByLibrary.simpleMessage("Instal·lant"),
         "firmware_updatingPrime_primeRestarting":
             MessageLookupByLibrary.simpleMessage("Passport Prime es reinicia"),
         "firmware_updatingPrime_restartPrime":
@@ -1651,7 +1655,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Reinicia Passport Prime",
         ),
         "firmware_updatingPrime_updateInstalled":
-            MessageLookupByLibrary.simpleMessage("Instal·Lada"),
+            MessageLookupByLibrary.simpleMessage("Instal·lada"),
         "firmware_updatingPrime_verified": MessageLookupByLibrary.simpleMessage(
           "Verificada",
         ),
@@ -1768,7 +1772,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "magic_setup_recovery_fail_backup_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Envoy no pot trobar cap fitxer de Còpia Màgica al servidor de Foundation.\n\nComprova que estàs recuperant una cartera que abans utilitzava Còpies Màgiques.",
+          "Envoy no pot trobar cap fitxer de Còpia de Seguretat Màgica al servidor de Foundation.\n\nComprova que estàs recuperant una cartera que abans utilitzava Còpies de Seguretat Màgiques.",
         ),
         "magic_setup_recovery_fail_connectivity_heading":
             MessageLookupByLibrary.simpleMessage("Problema de Connexió"),
@@ -1809,7 +1813,15 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "magic_setup_tutorial_ios_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "La manera més senzilla de crear una cartera Bitcoin nova mantenint la teva sobirania.\n\nLes Còpies Màgiques fan còpia automàtica de la cartera i la configuració amb el Clauer d\'iCloud, 100% xifrada d\'extrem a extrem.\n\n[[Aprèn més]].",
+          "La manera més senzilla de crear una cartera Bitcoin nova mantenint la teva sobirania.\n\nLa Còpia de Seguretat Màgica desa automàticament la cartera i la configuració al Clauer d\'iCloud, 100% xifrada d\'extrem a extrem.\n\n[[Aprèn més]].",
+        ),
+        "magic_setup_upload_failed_heading":
+            MessageLookupByLibrary.simpleMessage(
+          "Error en Pujar la Còpia",
+        ),
+        "magic_setup_upload_failed_subheading":
+            MessageLookupByLibrary.simpleMessage(
+          "La cartera és en aquest dispositiu. Pots pujar la còpia més tard a Configuració.",
         ),
         "manage_account_address_card_subheading":
             MessageLookupByLibrary.simpleMessage(
@@ -1918,7 +1930,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Cartera Existent Detectada"),
         "manual_onboardDisableMB_magicBackupDetected_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Envoy ha trobat una cartera existent al teu núvol personal i la recuperarà ara. Per desactivar les Còpies Màgiques o esborrar aquesta cartera permanentment, visita el menú de còpies.",
+          "Envoy ha trobat una cartera existent al teu núvol personal i la recuperarà ara. Per desactivar les Còpies de Seguretat Màgiques o esborrar aquesta cartera permanentment, visita el menú de còpies.",
         ),
         "manual_setup_change_from_magic_header":
             MessageLookupByLibrary.simpleMessage(
@@ -2281,7 +2293,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_bluetoothIntro_header":
             MessageLookupByLibrary.simpleMessage(
-          "Protegeix Bluetooth amb\nQuantumLink",
+          "Bluetooth Segur amb\nQuantumLink",
         ),
         "onboarding_connectionChecking_SecurityPassed":
             MessageLookupByLibrary.simpleMessage(
@@ -2293,12 +2305,6 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Envoy no ha pogut connectar amb els servidors de Foundation. Assegura\'t que tens connexió a Internet.",
         ),
-        "onboarding_connectionIntroErrorChallenge_content":
-            MessageLookupByLibrary.simpleMessage(
-          "Passport could not complete the security check. Make sure it is nearby and that your phone\'s date and time are set automatically, then try again.",
-        ),
-        "onboarding_connectionIntroErrorChallenge_securityCheckPending":
-            MessageLookupByLibrary.simpleMessage("Security Check Interrupted"),
         "onboarding_connectionIntroErrorInternet_content":
             MessageLookupByLibrary.simpleMessage(
           "No s\'ha pogut comunicar amb el servidor de seguretat. Comprova la connexió a Internet i torna-ho a provar.",
@@ -2313,11 +2319,11 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_connectionIntroErrorSecurityIncomplete_content":
             MessageLookupByLibrary.simpleMessage(
-          "Mantén Passport a prop, comprova la connexió a internet i assegura\'t que la data i l\'hora del telèfon estiguin configurades automàticament. Després, torna-ho a provar.",
+          "Mantén Passport a prop, comprova la connexió a Internet i assegura\'t que la data i l\'hora del telèfon estiguin configurades automàticament. Després, torna-ho a provar.",
         ),
         "onboarding_connectionIntroError_content":
             MessageLookupByLibrary.simpleMessage(
-          "Aquest dispositiu podria no ser genuí o haver estat manipulat durant l\'enviament. Contacta amb el servei tècnic per rebre ajuda.",
+          "Aquest dispositiu podria no ser genuí o haver estat manipulat durant l\'enviament. Contacta amb el suport per rebre ajuda.",
         ),
         "onboarding_connectionIntroError_exitSetup":
             MessageLookupByLibrary.simpleMessage("Surt de la Configuració"),
@@ -2338,7 +2344,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "onboarding_connectionIntro_checkForUpdates":
             MessageLookupByLibrary.simpleMessage("Cerca Actualitzacions"),
         "onboarding_connectionIntro_checkingDeviceSecurity":
-            MessageLookupByLibrary.simpleMessage("Comprovant la Seguretat"),
+            MessageLookupByLibrary.simpleMessage(
+          "Comprovant la Seguretat del Dispositiu",
+        ),
         "onboarding_connectionIntro_connectedToPrime":
             MessageLookupByLibrary.simpleMessage("Connectat a Passport Prime"),
         "onboarding_connectionIntro_header":
@@ -2350,13 +2358,13 @@ class MessageLookup extends MessageLookupByLibrary {
           "Continua només si vols perdre tot el progrés i reiniciar la configuració de Passport des del principi.",
         ),
         "onboarding_connectionModalAbort_header":
-            MessageLookupByLibrary.simpleMessage("Deixar l\'Assistent?"),
+            MessageLookupByLibrary.simpleMessage("Sortir de l\'Assistent?"),
         "onboarding_connectionModalExitOnboarding_content":
             MessageLookupByLibrary.simpleMessage(
-          "Això esborrarà tot el progrés. Hauràs de començar la configuració de Passport Prime des del principi.",
+          "Això esborrarà tot el progrés de la configuració. Hauràs de començar la configuració de Passport Prime des del principi.",
         ),
         "onboarding_connectionModalExitOnboarding_header":
-            MessageLookupByLibrary.simpleMessage("Deixar l\'Assistent?"),
+            MessageLookupByLibrary.simpleMessage("Sortir de l\'Assistent?"),
         "onboarding_connectionNoUpdates_noUpdates":
             MessageLookupByLibrary.simpleMessage("Cap Actualització"),
         "onboarding_connectionUpdatesAvailable_updatesAvailable":
@@ -2384,7 +2392,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "onboarding_magicUserMobileIntro_header":
             MessageLookupByLibrary.simpleMessage(
-          "Configura una Cartera Mòbil amb Còpies Màgiques",
+          "Configura una Cartera Mòbil amb Còpies de Seguretat Màgiques",
         ),
         "onboarding_magicUserMobileIntro_learnMoreMagicBackups":
             MessageLookupByLibrary.simpleMessage(
@@ -2468,7 +2476,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "pair_existing_device_intro_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "A Passport, selecciona Gestiona el Compte > Connecta la Cartera > Envoy.",
+          "A Passport, selecciona Manage Account > Connect Wallet > Envoy.",
         ),
         "pair_new_device_QR_code_heading": MessageLookupByLibrary.simpleMessage(
           "Escaneja aquest codi QR amb Passport per validar",
@@ -2485,11 +2493,11 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "pair_new_device_address_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Si reps un missatge d\'èxit a Passport, la configuració ja s\'ha completat.\n\nSi Passport no ha pogut verificar l\'adreça, torna-ho a provar o contacta amb el servei tècnic.",
+          "Si reps un missatge d\'èxit a Passport, la configuració ja s\'ha completat.\n\nSi Passport no ha pogut verificar l\'adreça, torna-ho a provar o contacta amb el suport.",
         ),
         "pair_new_device_intro_connect_envoy_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Aquest pas permet a Envoy generar adreces de rebuda per Passport i proposar transaccions que Passport ha d\'autoritzar.",
+          "Aquest pas permet a Envoy generar adreces de recepció per Passport i proposar transaccions que Passport ha d\'autoritzar.",
         ),
         "pair_new_device_scan_heading": MessageLookupByLibrary.simpleMessage(
           "Escaneja el codi QR que genera Passport",
@@ -2540,10 +2548,10 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "privacy_blockExplorer_couldNotReachBlockExplorer":
             MessageLookupByLibrary.simpleMessage(
-          "No s\'ha pogut accedir al Block Explorer",
+          "No s\'ha pogut accedir a l\'Explorador de Blocs",
         ),
         "privacy_blockExplorer_success": MessageLookupByLibrary.simpleMessage(
-          "Connexió correcta al Block Explorer",
+          "Connexió correcta a l\'Explorador de Blocs",
         ),
         "privacy_blockExplorer_urlError": MessageLookupByLibrary.simpleMessage(
           "Falta el prefix http:// o https:// a l\'URL",
@@ -2556,9 +2564,10 @@ class MessageLookup extends MessageLookupByLibrary {
           "Introdueix l\'adreça de l\'explorador",
         ),
         "privacy_explorer_explorerType_personal":
-            MessageLookupByLibrary.simpleMessage("Block Explorer Personal"),
+            MessageLookupByLibrary.simpleMessage(
+                "Explorador de Blocs Personal"),
         "privacy_explorer_title": MessageLookupByLibrary.simpleMessage(
-          "Block Explorer",
+          "Explorador de Blocs",
         ),
         "privacy_invalidCertificateModal_connectAnyway":
             MessageLookupByLibrary.simpleMessage("Connecta Igualment"),
@@ -2756,10 +2765,10 @@ class MessageLookup extends MessageLookupByLibrary {
           "No s\'ha pogut cancel·lar la teva transacció",
         ),
         "replaceByFee_cancel_overlay_modal_cancelationFees":
-            MessageLookupByLibrary.simpleMessage("Comissió d\'Anul·lació"),
+            MessageLookupByLibrary.simpleMessage("Comissió de Cancel·lació"),
         "replaceByFee_cancel_overlay_modal_proceedWithCancelation":
             MessageLookupByLibrary.simpleMessage(
-                "Continueu amb la Cancel·Lació"),
+                "Continua amb la Cancel·lació"),
         "replaceByFee_cancel_overlay_modal_receivingAmount":
             MessageLookupByLibrary.simpleMessage("Import de Recepció"),
         "replaceByFee_cancel_overlay_modal_subheading":
@@ -2814,7 +2823,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "replaceByFee_ramp_incompleteTransactionAutodeleteWarning":
             MessageLookupByLibrary.simpleMessage(
-          "Les compres incompletes se suprimiran automàticament al cap de 5 dies",
+          "Les compres incompletes s\'eliminaran automàticament al cap de 5 dies",
         ),
         "replaceByFee_toastCoinSelection_failed":
             MessageLookupByLibrary.simpleMessage(
@@ -2868,7 +2877,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "scv_cameraModalUnexpectedQrFormat_header":
             MessageLookupByLibrary.simpleMessage("Format QR Inesperat"),
         "scv_checkingDeviceSecurity": MessageLookupByLibrary.simpleMessage(
-          "Comprovant la Seguretat",
+          "Comprovant la Seguretat del Dispositiu",
         ),
         "send_QrReview_viewDetails": MessageLookupByLibrary.simpleMessage(
           "Veure Detalls",
@@ -2890,10 +2899,11 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Activa"),
         "send_editTxDetailsSubsatModal_content":
             MessageLookupByLibrary.simpleMessage(
-          "Comprova que el node connectat pot gestionar comissions per sota d\'1 sat/vb abans de continuar.",
+          "Comprova que el node connectat pot gestionar taxes de comissió per sota d\'1 sat/vb abans de continuar.",
         ),
         "send_editTxDetailsSubsatModal_header":
-            MessageLookupByLibrary.simpleMessage("Comissions sota 1 sat/vb"),
+            MessageLookupByLibrary.simpleMessage(
+                "Taxes de Comissió sota 1 sat/vb"),
         "send_editTxDetails_addNoteExample":
             MessageLookupByLibrary.simpleMessage(
           "p. ex. Bitcoin P2P comprat",
@@ -3151,7 +3161,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
         "stalls_before_sending_tx_scanning_broadcasting_fail_subsat_subheading":
             MessageLookupByLibrary.simpleMessage(
-          "Assegura\'t que el node connectat pot transmetre transaccions amb comissions sub-sat.",
+          "Assegura\'t que el node connectat pot transmetre transaccions amb taxes de comissió sub-sat.",
         ),
         "stalls_before_sending_tx_scanning_broadcasting_success_heading":
             MessageLookupByLibrary.simpleMessage(
