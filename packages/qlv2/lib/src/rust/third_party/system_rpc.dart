@@ -6,16 +6,21 @@
 import '../frb_generated.dart';
 import '../lib.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
-import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
-part 'system_rpc.freezed.dart';
 
-@freezed
-sealed class AppActivityEvent with _$AppActivityEvent {
-  const AppActivityEvent._();
+class AppActivityEvent {
+  final List<AppId> appIds;
 
-  const factory AppActivityEvent.opened(AppId field0) = AppActivityEvent_Opened;
-  const factory AppActivityEvent.closed(AppId field0) = AppActivityEvent_Closed;
-  const factory AppActivityEvent.unknown() = AppActivityEvent_Unknown;
+  const AppActivityEvent({required this.appIds});
+
+  @override
+  int get hashCode => appIds.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AppActivityEvent &&
+          runtimeType == other.runtimeType &&
+          appIds == other.appIds;
 }
 
 enum PassportColor { light, dark, unknown }

@@ -11,4 +11,4 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 AppActivityEventKind appActivityEventKind({required AppActivityEvent event}) =>
     RustLib.instance.api.crateApiRpcStatusAppActivityEventKind(event: event);
 
-enum AppActivityEventKind { bitcoinOpened, bitcoinClosed, other }
+enum AppActivityEventKind { bitcoinOpened, bitcoinClosed }

@@ -15,19 +15,14 @@ use crate::api::rpc_macros::{rpc_request, rpc_subscription};
 pub enum AppActivityEventKind {
     BitcoinOpened,
     BitcoinClosed,
-    Other,
 }
 
 #[frb(sync)]
 pub fn app_activity_event_kind(event: AppActivityEvent) -> AppActivityEventKind {
-    match event {
-        AppActivityEvent::Opened(app_id) if app_id == BITCOIN_APP_ID => {
-            AppActivityEventKind::BitcoinOpened
-        }
-        AppActivityEvent::Closed(app_id) if app_id == BITCOIN_APP_ID => {
-            AppActivityEventKind::BitcoinClosed
-        }
-        _ => AppActivityEventKind::Other,
+    if event.app_ids.contains(&BITCOIN_APP_ID) {
+        AppActivityEventKind::BitcoinOpened
+    } else {
+        AppActivityEventKind::BitcoinClosed
     }
 }
 
@@ -66,20 +61,24 @@ rpc_subscription!(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use ql_codec::Decode;
 
     #[test]
-    fn classifies_bitcoin_app_activity() {
+    fn classifies_keyos_activity_snapshots() {
+        // KeyOS encodes the payload length, app count, then 16 bytes per app ID.
+        let without_bitcoin = b"\x21\x02gui-app-launcher0123456789abcdef";
+        let with_bitcoin = b"\x31\x03gui-app-launcher0123456789abcdefBitcoin Wallet\0\0";
         assert!(matches!(
-            app_activity_event_kind(AppActivityEvent::Opened(BITCOIN_APP_ID)),
-            AppActivityEventKind::BitcoinOpened,
-        ));
-        assert!(matches!(
-            app_activity_event_kind(AppActivityEvent::Closed(BITCOIN_APP_ID)),
+            app_activity_event_kind(AppActivityEvent::decode_bytes(&without_bitcoin[..]).unwrap()),
             AppActivityEventKind::BitcoinClosed,
         ));
         assert!(matches!(
-            app_activity_event_kind(AppActivityEvent::Opened(system_rpc::APP_ID)),
-            AppActivityEventKind::Other,
+            app_activity_event_kind(AppActivityEvent::decode_bytes(&with_bitcoin[..]).unwrap()),
+            AppActivityEventKind::BitcoinOpened,
+        ));
+        assert!(matches!(
+            app_activity_event_kind(AppActivityEvent { app_ids: vec![] }),
+            AppActivityEventKind::BitcoinClosed,
         ));
     }
 }

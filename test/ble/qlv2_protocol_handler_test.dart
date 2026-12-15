@@ -363,7 +363,7 @@ void main() {
     handler.dispose();
   });
 
-  test('listens for Bitcoin subscriptions only while the app is open',
+  test('updates Bitcoin subscriptions only when snapshot membership changes',
       () async {
     final transport = _FakeTransport();
     final session = _FakeSessionDriver();
@@ -386,7 +386,7 @@ void main() {
     expect(session.accountUpdateSubscriptions, 0);
     expect(session.activeSeedFingerprintSubscriptions, 0);
 
-    session.appActivityEvents.add(qlv2.AppActivityEventKind.other);
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
     await Future<void>.delayed(Duration.zero);
     expect(session.accountUpdateSubscriptions, 0);
     expect(session.activeSeedFingerprintSubscriptions, 0);
@@ -397,6 +397,11 @@ void main() {
     expect(session.activeSeedFingerprintSubscriptions, 1);
     expect(session.accountUpdates.hasListener, isTrue);
     expect(session.activeSeedFingerprints.hasListener, isTrue);
+
+    session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinOpened);
+    await Future<void>.delayed(Duration.zero);
+    expect(session.accountUpdateSubscriptions, 1);
+    expect(session.activeSeedFingerprintSubscriptions, 1);
 
     session.appActivityEvents.add(qlv2.AppActivityEventKind.bitcoinClosed);
     await Future<void>.delayed(Duration.zero);

@@ -888,6 +888,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstallErrorStage dco_decode_install_error_stage(dynamic raw);
 
   @protected
+  List<AppId>
+  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    dynamic raw,
+  );
+
+  @protected
   List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -1878,6 +1884,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   InstallErrorStage sse_decode_install_error_stage(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<AppId>
+  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
     SseDeserializer deserializer,
   );
 
@@ -3040,6 +3052,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_install_error_stage(
     InstallErrorStage self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void
+  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    List<AppId> self,
     SseSerializer serializer,
   );
 

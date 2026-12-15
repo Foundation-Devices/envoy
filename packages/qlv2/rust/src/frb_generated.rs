@@ -5132,14 +5132,9 @@ const _: fn() = || {
         let _: String = ActiveSeedFingerprint.fingerprint;
         let _: bool = ActiveSeedFingerprint.has_passphrase;
     }
-    match None::<system_rpc::AppActivityEvent>.unwrap() {
-        system_rpc::AppActivityEvent::Opened(field0) => {
-            let _: AppId = field0;
-        }
-        system_rpc::AppActivityEvent::Closed(field0) => {
-            let _: AppId = field0;
-        }
-        system_rpc::AppActivityEvent::Unknown => {}
+    {
+        let AppActivityEvent = None::<system_rpc::AppActivityEvent>.unwrap();
+        let _: Vec<AppId> = AppActivityEvent.app_ids;
     }
     {
         let BackupMetadata = None::<backup_rpc::BackupMetadata>.unwrap();
@@ -6172,23 +6167,10 @@ impl SseDecode for bitcoin_rpc::ActiveSeedFingerprint {
 impl SseDecode for system_rpc::AppActivityEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut tag_ = <i32>::sse_decode(deserializer);
-        match tag_ {
-            0 => {
-                let mut var_field0 = <AppId>::sse_decode(deserializer);
-                return system_rpc::AppActivityEvent::Opened(var_field0);
-            }
-            1 => {
-                let mut var_field0 = <AppId>::sse_decode(deserializer);
-                return system_rpc::AppActivityEvent::Closed(var_field0);
-            }
-            2 => {
-                return system_rpc::AppActivityEvent::Unknown;
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
+        let mut var_appIds = <Vec<AppId>>::sse_decode(deserializer);
+        return system_rpc::AppActivityEvent {
+            app_ids: var_appIds,
+        };
     }
 }
 
@@ -6199,7 +6181,6 @@ impl SseDecode for crate::api::rpc::status::AppActivityEventKind {
         return match inner {
             0 => crate::api::rpc::status::AppActivityEventKind::BitcoinOpened,
             1 => crate::api::rpc::status::AppActivityEventKind::BitcoinClosed,
-            2 => crate::api::rpc::status::AppActivityEventKind::Other,
             _ => unreachable!("Invalid variant for AppActivityEventKind: {}", inner),
         };
     }
@@ -6702,6 +6683,18 @@ impl SseDecode for update_rpc::InstallErrorStage {
             3 => update_rpc::InstallErrorStage::Unknown,
             _ => unreachable!("Invalid variant for InstallErrorStage: {}", inner),
         };
+    }
+}
+
+impl SseDecode for Vec<AppId> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<AppId>::sse_decode(deserializer));
+        }
+        return ans_;
     }
 }
 
@@ -8173,18 +8166,7 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<bitcoin_rpc::ActiveSeedFingerp
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<system_rpc::AppActivityEvent> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self.0 {
-            system_rpc::AppActivityEvent::Opened(field0) => {
-                [0.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            system_rpc::AppActivityEvent::Closed(field0) => {
-                [1.into_dart(), field0.into_into_dart().into_dart()].into_dart()
-            }
-            system_rpc::AppActivityEvent::Unknown => [2.into_dart()].into_dart(),
-            _ => {
-                unimplemented!("");
-            }
-        }
+        [self.0.app_ids.into_into_dart().into_dart()].into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
@@ -8204,7 +8186,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::rpc::status::AppActivityEvent
         match self {
             Self::BitcoinOpened => 0.into_dart(),
             Self::BitcoinClosed => 1.into_dart(),
-            Self::Other => 2.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -10301,22 +10282,7 @@ impl SseEncode for bitcoin_rpc::ActiveSeedFingerprint {
 impl SseEncode for system_rpc::AppActivityEvent {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        match self {
-            system_rpc::AppActivityEvent::Opened(field0) => {
-                <i32>::sse_encode(0, serializer);
-                <AppId>::sse_encode(field0, serializer);
-            }
-            system_rpc::AppActivityEvent::Closed(field0) => {
-                <i32>::sse_encode(1, serializer);
-                <AppId>::sse_encode(field0, serializer);
-            }
-            system_rpc::AppActivityEvent::Unknown => {
-                <i32>::sse_encode(2, serializer);
-            }
-            _ => {
-                unimplemented!("");
-            }
-        }
+        <Vec<AppId>>::sse_encode(self.app_ids, serializer);
     }
 }
 
@@ -10327,7 +10293,6 @@ impl SseEncode for crate::api::rpc::status::AppActivityEventKind {
             match self {
                 crate::api::rpc::status::AppActivityEventKind::BitcoinOpened => 0,
                 crate::api::rpc::status::AppActivityEventKind::BitcoinClosed => 1,
-                crate::api::rpc::status::AppActivityEventKind::Other => 2,
                 _ => {
                     unimplemented!("");
                 }
@@ -10766,6 +10731,16 @@ impl SseEncode for update_rpc::InstallErrorStage {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for Vec<AppId> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <AppId>::sse_encode(item, serializer);
+        }
     }
 }
 
