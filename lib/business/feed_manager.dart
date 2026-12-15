@@ -4,6 +4,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'package:envoy/business/media.dart';
 import 'package:envoy/business/settings.dart';
 import 'package:envoy/business/video.dart';
 import 'package:envoy/util/bug_report_helper.dart';
@@ -14,9 +15,7 @@ import 'package:http_tor/http_tor.dart';
 import 'package:envoy/business/blog_post.dart';
 
 class FeedManager {
-  static const _clearnetFeed = 'https://foundation.xyz/feed';
-  static const _onionFeed =
-      'http://cyvvcadakurbyybon5zyk3kxch3rdt5h4sawsqkugdmqe5shnevjmlad.onion/feed/';
+  static const _feedUrl = 'https://foundation.xyz/feed';
 
   List<Video> videos = [];
   List<BlogPost> blogs = [];
@@ -39,9 +38,7 @@ class FeedManager {
 
     _addVideosFromServer();
 
-    final feedUrl = Settings().usingTor ? _onionFeed : _clearnetFeed;
-
-    HttpTor().get(feedUrl).then((response) {
+    HttpTor().get(_feedUrl).then((response) {
       RssFeed feed = RssFeed.parse(response.body);
       _addBlogPostsFromRssFeed(feed);
     }).catchError((error) {
@@ -133,27 +130,11 @@ class FeedManager {
     return currentVideos;
   }
 
-  static Uri rewriteToOnionIfUsingTor(String url) {
-    final originalUri = Uri.parse(url);
-
-    // Only rewrite when we’re in Tor mode
-    if (!Settings().usingTor) return originalUri;
-    // only rewrite URLs that point to foundation.xyz.
-    if (originalUri.host != 'foundation.xyz') return originalUri;
-
-    final onionHost = Uri.parse(_onionFeed).host;
-
-    return originalUri.replace(scheme: 'http', host: onionHost);
-  }
-
   Future<void> _addBlogPostsFromRssFeed(RssFeed feed) async {
     List<BlogPost> currentBlogPosts = [];
 
     for (RssItem item in feed.items!) {
-      String? thumbnailUrl = item.content?.images.firstOrNull;
-      if (thumbnailUrl != null) {
-        thumbnailUrl = rewriteToOnionIfUsingTor(thumbnailUrl).toString();
-      }
+      final thumbnailUrl = item.content?.images.firstOrNull;
       String htmlContent = item.content!.value;
 
       List<String> tags = [];
@@ -232,8 +213,10 @@ class FeedManager {
 
   Future<void> updateBlogPosts(List<BlogPost> currentBlogPosts) async {
     for (var blog in currentBlogPosts) {
+      final url = replaceLegacyFoundationFeedOrigin(blog.url);
       for (var storedBlogPosts in blogs) {
-        if (blog.url == storedBlogPosts.url && storedBlogPosts.read != null) {
+        if (url == replaceLegacyFoundationFeedOrigin(storedBlogPosts.url) &&
+            storedBlogPosts.read != null) {
           blog.read = storedBlogPosts.read;
           storeBlogPosts();
         }

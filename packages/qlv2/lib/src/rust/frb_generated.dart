@@ -5572,24 +5572,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   AppActivityEvent dco_decode_app_activity_event(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    switch (raw[0]) {
-      case 0:
-        return AppActivityEvent_Opened(
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-            raw[1],
+    final arr = raw as List<dynamic>;
+    if (arr.length != 1)
+      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
+    return AppActivityEvent(
+      appIds:
+          dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+            arr[0],
           ),
-        );
-      case 1:
-        return AppActivityEvent_Closed(
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-            raw[1],
-          ),
-        );
-      case 2:
-        return AppActivityEvent_Unknown();
-      default:
-        throw Exception("unreachable");
-    }
+    );
   }
 
   @protected
@@ -6267,6 +6258,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   InstallErrorStage dco_decode_install_error_stage(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return InstallErrorStage.values[raw as int];
+  }
+
+  @protected
+  List<AppId>
+  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(
+          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId,
+        )
+        .toList();
   }
 
   @protected
@@ -7827,26 +7831,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   AppActivityEvent sse_decode_app_activity_event(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-
-    var tag_ = sse_decode_i_32(deserializer);
-    switch (tag_) {
-      case 0:
-        var var_field0 =
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-              deserializer,
-            );
-        return AppActivityEvent_Opened(var_field0);
-      case 1:
-        var var_field0 =
-            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-              deserializer,
-            );
-        return AppActivityEvent_Closed(var_field0);
-      case 2:
-        return AppActivityEvent_Unknown();
-      default:
-        throw UnimplementedError('');
-    }
+    var var_appIds =
+        sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+          deserializer,
+        );
+    return AppActivityEvent(appIds: var_appIds);
   }
 
   @protected
@@ -8559,6 +8548,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return InstallErrorStage.values[inner];
+  }
+
+  @protected
+  List<AppId>
+  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <AppId>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(
+        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+          deserializer,
+        ),
+      );
+    }
+    return ans_;
   }
 
   @protected
@@ -10423,22 +10431,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    switch (self) {
-      case AppActivityEvent_Opened(field0: final field0):
-        sse_encode_i_32(0, serializer);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-          field0,
-          serializer,
-        );
-      case AppActivityEvent_Closed(field0: final field0):
-        sse_encode_i_32(1, serializer);
-        sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
-          field0,
-          serializer,
-        );
-      case AppActivityEvent_Unknown():
-        sse_encode_i_32(2, serializer);
-    }
+    sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+      self.appIds,
+      serializer,
+    );
   }
 
   @protected
@@ -11128,6 +11124,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void
+  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+    List<AppId> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAppId(
+        item,
+        serializer,
+      );
+    }
   }
 
   @protected

@@ -103,13 +103,9 @@ impl Subscription for SubscribePassportFiatPreference {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, ql_codec::Codec)]
-#[repr(u32)]
 #[flutter_rust_bridge::frb(non_opaque)]
-pub enum AppActivityEvent {
-    Opened(AppId) = 1,
-    Closed(AppId) = 2,
-    #[codec(unknown)]
-    Unknown = 0,
+pub struct AppActivityEvent {
+    pub app_ids: Vec<AppId>,
 }
 
 impl Subscription for SubscribeAppActivity {

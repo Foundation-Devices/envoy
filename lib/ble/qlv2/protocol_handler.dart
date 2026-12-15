@@ -696,7 +696,7 @@ class QLV2ProtocolHandler {
       _listenSessionEvent(
         _session.subscribeAppActivity(),
         _QLV2AppActivityHandler(_handleAppActivity),
-        'app activity',
+        'app activity snapshot',
         device,
         onInterrupted: _stopBitcoinSubscriptions,
       ),
@@ -804,6 +804,7 @@ class QLV2ProtocolHandler {
   }
 
   Future<void> _handleAppActivity(qlv2.AppActivityEventKind event) async {
+    kPrint('[$deviceId] QL v2 app activity classified as ${event.name}');
     switch (event) {
       case qlv2.AppActivityEventKind.bitcoinOpened:
         if (_bitcoinAppOpen) return;
@@ -812,13 +813,12 @@ class QLV2ProtocolHandler {
       case qlv2.AppActivityEventKind.bitcoinClosed:
         if (!_bitcoinAppOpen) return;
         _stopBitcoinSubscriptions();
-      case qlv2.AppActivityEventKind.other:
-        return;
     }
   }
 
   void _registerBitcoinSubscriptions() {
     if (_disposed || !_isActive || !_bitcoinAppOpen) return;
+    kPrint('[$deviceId] QL v2 starting Bitcoin Wallet subscriptions');
     _resetBitcoinSubscriptionRetries();
     _registerAccountUpdatesSubscription();
     _registerActiveSeedFingerprintSubscription();
@@ -875,6 +875,9 @@ class QLV2ProtocolHandler {
   }
 
   void _stopBitcoinSubscriptions() {
+    if (_bitcoinAppOpen) {
+      kPrint('[$deviceId] QL v2 stopping Bitcoin Wallet subscriptions');
+    }
     _bitcoinAppOpen = false;
     _resetBitcoinSubscriptionRetries();
     _sessionController.disposeSubscriptions(
