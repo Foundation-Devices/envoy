@@ -1432,6 +1432,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "firmware_downloadingUpdate_timeRemaining": m7,
         "firmware_downloadingUpdate_transferring":
             MessageLookupByLibrary.simpleMessage("Passport Prime으로 전송 중"),
+        "firmware_rebootReconnect_content":
+            MessageLookupByLibrary.simpleMessage(
+          "Passport Prime이 재시작되면 Passport의 안내에 따라 Envoy와 페어링해 주세요. QR 코드가 나타나면 스캔해 주세요.",
+        ),
+        "firmware_rebootSetup_content": MessageLookupByLibrary.simpleMessage(
+          "Passport Prime이 재시작되면 처음부터 설정을 다시 시작해야 해요. Passport의 안내에 따라 진행한 후 화면에 표시된 QR 코드를 스캔해 주세요.",
+        ),
+        "firmware_rebootSetup_header": MessageLookupByLibrary.simpleMessage(
+          "Passport Prime 설정",
+        ),
         "firmware_updateAvailable_content2": m8,
         "firmware_updateAvailable_estimatedUpdateTime": m9,
         "firmware_updateAvailable_header": MessageLookupByLibrary.simpleMessage(
@@ -1741,6 +1751,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Passport 페어링 해제"),
         "manage_device_details_unpaired": MessageLookupByLibrary.simpleMessage(
           "페어링 해제됨",
+        ),
+        "manage_device_rename_modal_connectionRequired":
+            MessageLookupByLibrary.simpleMessage(
+          "Passport Prime에 연결한 후 다시 시도해 주세요.",
         ),
         "manage_device_rename_modal_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -2056,6 +2070,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(
           "Passport Prime을 설정하려면 Envoy를 설치해 주세요.",
         ),
+        "onboarding_bluetoothApproval_content":
+            MessageLookupByLibrary.simpleMessage(
+          "Passport Prime에서 연결 요청을 승인해 주세요.",
+        ),
+        "onboarding_bluetoothApproval_dismissOnPassport":
+            MessageLookupByLibrary.simpleMessage(
+          "Passport Prime에 연결 요청이 아직 표시되어 있다면 닫은 후 다시 시도해 주세요.",
+        ),
+        "onboarding_bluetoothApproval_finishing":
+            MessageLookupByLibrary.simpleMessage("연결 마무리 중…"),
+        "onboarding_bluetoothApproval_timeout":
+            MessageLookupByLibrary.simpleMessage(
+                "연결 요청 시간이 초과됐어요. 다시 시도해 주세요."),
         "onboarding_bluetoothDisabled_content":
             MessageLookupByLibrary.simpleMessage(
           "Passport Prime을 QuantumLink로 초기 설정하려면 Bluetooth가 필요해요. 이를 통해 날짜 및 시간 동기화, 펌웨어 업데이트, 보안 점검, 백업 등이 가능해요.\n\nEnvoy 설정에서 Bluetooth 권한을 허용해 주세요.",
