@@ -8,6 +8,7 @@ import 'package:envoy/generated/intl/messages_en.dart' as messages_en;
 import 'package:envoy/generated/intl/messages_es.dart' as messages_es;
 import 'package:envoy/generated/intl/messages_ca.dart' as messages_ca;
 import 'package:envoy/generated/intl/messages_pt.dart' as messages_pt;
+import 'package:envoy/generated/intl/messages_fr.dart' as messages_fr;
 import 'package:envoy/generated/intl/messages_ko_KR.dart' as messages_ko_kr;
 
 final String currentLocale =
@@ -35,6 +36,10 @@ String? getTranslationByKey(String key) {
 
     if (currentLocale.startsWith("pt")) {
       return messages_pt.MessageLookup();
+    }
+
+    if (currentLocale.startsWith("fr")) {
+      return messages_fr.MessageLookup();
     }
 
     if (currentLocale.startsWith("ko")) {
