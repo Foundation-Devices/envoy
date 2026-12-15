@@ -190,6 +190,8 @@ class _EnvoyAppState extends State<EnvoyApp> {
     // timeago requires this for any language that's not english or spanish
     timeago.setLocaleMessages('ca', timeago.CaMessages());
     timeago.setLocaleMessages('pt', timeago.PtBrMessages());
+    timeago.setLocaleMessages('fr', timeago.FrMessages());
+    timeago.setLocaleMessages('ko', timeago.KoMessages());
 
     return ProviderScope(
       child: DevBannerWrapper(

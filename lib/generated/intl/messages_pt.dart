@@ -1575,6 +1575,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "firmware_downloadingUpdate_transferring":
             MessageLookupByLibrary.simpleMessage(
                 "A Enviar para o Passport Prime"),
+        "firmware_rebootReconnect_content":
+            MessageLookupByLibrary.simpleMessage(
+          "Após o Passport Prime reiniciar, segue as instruções no Passport para o emparelhar com a Envoy. Digitaliza o código QR quando aparecer.",
+        ),
+        "firmware_rebootSetup_content": MessageLookupByLibrary.simpleMessage(
+          "Depois de o Passport Prime reiniciar, terás de começar a configuração do início. Segue as instruções no teu Passport e depois digitaliza o código QR apresentado no ecrã.",
+        ),
+        "firmware_rebootSetup_header": MessageLookupByLibrary.simpleMessage(
+          "Configura o Passport Prime",
+        ),
         "firmware_updateAvailable_content2": m8,
         "firmware_updateAvailable_estimatedUpdateTime": m9,
         "firmware_updateAvailable_header": MessageLookupByLibrary.simpleMessage(
@@ -1906,6 +1916,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Desemparelhar Passport"),
         "manage_device_details_unpaired": MessageLookupByLibrary.simpleMessage(
           "Desemparelhado",
+        ),
+        "manage_device_rename_modal_connectionRequired":
+            MessageLookupByLibrary.simpleMessage(
+          "Liga-te ao Passport Prime e tenta novamente.",
         ),
         "manage_device_rename_modal_heading":
             MessageLookupByLibrary.simpleMessage(
@@ -2267,6 +2281,20 @@ class MessageLookup extends MessageLookupByLibrary {
         "onboarding_appclip_subheaderPrime":
             MessageLookupByLibrary.simpleMessage(
           "Instala a Envoy para configurar o Passport Prime.",
+        ),
+        "onboarding_bluetoothApproval_content":
+            MessageLookupByLibrary.simpleMessage(
+          "Aprova o pedido de ligação no Passport Prime.",
+        ),
+        "onboarding_bluetoothApproval_dismissOnPassport":
+            MessageLookupByLibrary.simpleMessage(
+          "Se o pedido de ligação ainda estiver no Passport Prime, fecha-o antes de tentares novamente.",
+        ),
+        "onboarding_bluetoothApproval_finishing":
+            MessageLookupByLibrary.simpleMessage("A concluir a ligação…"),
+        "onboarding_bluetoothApproval_timeout":
+            MessageLookupByLibrary.simpleMessage(
+          "O pedido de ligação expirou. Tenta novamente.",
         ),
         "onboarding_bluetoothDisabled_content":
             MessageLookupByLibrary.simpleMessage(

@@ -20,6 +20,8 @@
 		<string>es</string>
 		<string>ca</string>
 		<string>pt</string>
+		<string>fr</string>
+		<string>ko</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>envoy</string>
