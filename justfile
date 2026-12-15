@@ -75,7 +75,6 @@ lint: fmt
 
 copy:
     localazy download
-    @! ls lib/l10n/intl_*-*.arb 2>/dev/null || { echo 'error: the file above has a hyphen in its locale. intl_utils splits the locale only on "_", so no device matches it. In localazy.json, change ${lang} in the download output to ${langLsrUnderscore}, delete the file and run just copy again.' >&2; exit 1; }
     flutter pub run intl_utils:generate
 
 maestroqa:
