@@ -21,6 +21,7 @@ import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/ui/widgets/blur_dialog.dart';
 import 'package:envoy/ui/widgets/envoy_step_item.dart';
 import 'package:envoy/util/console.dart';
+import 'package:envoy/util/rive_util.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -56,6 +57,8 @@ class _PrimeContinuingSetupState extends ConsumerState<PrimeContinuingSetup> {
   @override
   void dispose() {
     _onboardingStepSubscription?.close();
+    _controller?.dispose();
+    _riveFile?.dispose();
     super.dispose();
   }
 
@@ -83,18 +86,22 @@ class _PrimeContinuingSetupState extends ConsumerState<PrimeContinuingSetup> {
 
   void _loadRiveAnimation() async {
     try {
-      _riveFile = await rive.File.asset(
+      final file = await rive.File.asset(
         'assets/envoy_loader.riv',
-        riveFactory: rive.Factory.rive,
+        riveFactory: navigationRiveFactory,
       );
+      if (file == null) return;
+      if (!mounted) {
+        file.dispose();
+        return;
+      }
+      _riveFile = file;
       _controller = rive.RiveWidgetController(
-        _riveFile!,
+        file,
         stateMachineSelector: rive.StateMachineSelector.byName('STM'),
       );
 
-      if (mounted) {
-        setState(() => _isInitialized = true);
-      }
+      setState(() => _isInitialized = true);
     } catch (e) {
       kPrint('Error loading Rive file: $e');
     }
