@@ -14,6 +14,7 @@ import 'package:envoy/ui/routes/home_router.dart';
 import 'package:envoy/ui/routes/route_state.dart';
 import 'package:envoy/ui/routes/routes.dart';
 import 'package:envoy/ui/state/home_page_state.dart';
+import 'package:envoy/util/rive_util.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -425,12 +426,18 @@ class _HamburgerMenuState extends ConsumerState<HamburgerMenu> {
   }
 
   Future<void> _loadMenu() async {
-    _riveFile = await rive.File.asset(
+    final file = await rive.File.asset(
       'assets/hamburger.riv',
-      riveFactory: rive.Factory.rive,
+      riveFactory: navigationRiveFactory,
     );
+    if (file == null) return;
+    if (!mounted) {
+      file.dispose();
+      return;
+    }
+    _riveFile = file;
     _controller = rive.RiveWidgetController(
-      _riveFile!,
+      file,
       stateMachineSelector: rive.StateMachineSelector.byName('statemachine'),
     );
 
@@ -463,6 +470,7 @@ class _HamburgerMenuState extends ConsumerState<HamburgerMenu> {
           // ignore: deprecated_member_use
           stateMachine.number("state_pos")?.value = 1;
           await Future.delayed(Duration(milliseconds: 200));
+          if (!mounted || widget.iconState != HamburgerState.idle) return;
           //TODO: fix rive with databindings.
           // ignore: deprecated_member_use
           stateMachine.number("state_pos")?.value = 0;

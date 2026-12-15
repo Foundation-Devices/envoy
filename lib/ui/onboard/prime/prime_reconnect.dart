@@ -15,6 +15,7 @@ import 'package:envoy/ui/routes/devices_router.dart';
 import 'package:envoy/ui/theme/envoy_spacing.dart';
 import 'package:envoy/ui/theme/envoy_typography.dart';
 import 'package:envoy/util/console.dart';
+import 'package:envoy/util/rive_util.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -51,24 +52,29 @@ class _PrimeReconnectState extends ConsumerState<PrimeReconnect> {
       Devices().removeListener(_deviceListener!);
     }
     _controller?.dispose();
+    _riveFile?.dispose();
     super.dispose();
   }
 
   void _loadRiveAnimation() async {
     _listenForPairingState();
     try {
-      _riveFile = await rive.File.asset(
+      final file = await rive.File.asset(
         'assets/envoy_loader.riv',
-        riveFactory: rive.Factory.rive,
+        riveFactory: navigationRiveFactory,
       );
+      if (file == null) return;
+      if (!mounted) {
+        file.dispose();
+        return;
+      }
+      _riveFile = file;
       _controller = rive.RiveWidgetController(
-        _riveFile!,
+        file,
         stateMachineSelector: rive.StateMachineSelector.byName('STM'),
       );
 
-      if (mounted) {
-        setState(() => _isInitialized = true);
-      }
+      setState(() => _isInitialized = true);
     } catch (e) {
       kPrint('Error loading Rive file: $e');
     }

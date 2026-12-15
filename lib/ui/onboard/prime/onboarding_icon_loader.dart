@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // ignore_for_file: constant_identifier_names
 
+import 'package:envoy/util/rive_util.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rive/rive.dart' as rive;
 
@@ -32,7 +33,7 @@ class _IconLoaderState extends State<IconLoader> {
   void _initRive() async {
     final file = await rive.File.asset(
       "assets/envoy_loader.riv",
-      riveFactory: rive.Factory.rive,
+      riveFactory: navigationRiveFactory,
     );
     if (file == null) return;
     if (!mounted) {
